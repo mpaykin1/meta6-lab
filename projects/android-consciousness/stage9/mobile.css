@@ -10,7 +10,7 @@ body{height:100vh;height:100dvh;overflow:hidden}
 .screen .btn,.chip,.agcat summary{min-height:44px;box-sizing:border-box}
 .arsenal,#ashCatBody{touch-action:pan-y;overscroll-behavior:contain}
 #touch[hidden]{display:none!important}
-@media (pointer:coarse),(any-pointer:coarse) {
+@media (pointer:coarse),(hover:none) {
  :root{--hud-pad-t:max(10px,env(safe-area-inset-top,0px));--hud-pad-r:max(12px,env(safe-area-inset-right,0px));--hud-pad-b:max(12px,env(safe-area-inset-bottom,0px));--hud-pad-l:max(12px,env(safe-area-inset-left,0px))}
  .keys,.hotbar,.wstat{display:none}
  .tools{gap:6px}
@@ -50,7 +50,7 @@ body{height:100vh;height:100dvh;overflow:hidden}
  .jump{width:64px;height:64px;right:calc(var(--hud-pad-r) + clamp(82px,25vw,110px));bottom:calc(var(--hud-pad-b) + 46px)}
  .swap{width:52px;height:52px;right:calc(var(--hud-pad-r) + 14px);bottom:calc(var(--hud-pad-b) + 158px)}
 }
-@media (pointer:coarse) and (orientation:landscape) and (max-height:560px), (any-pointer:coarse) and (orientation:landscape) and (max-height:560px){
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px), (hover:none) and (orientation:landscape) and (max-height:560px){
  .minimap{width:62px;height:62px}
  .relics{top:calc(var(--hud-pad-t) + 122px)}
  .hud-row{max-width:45vw}

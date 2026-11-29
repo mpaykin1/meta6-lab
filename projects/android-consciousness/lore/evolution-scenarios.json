@@ -113,5 +113,9 @@
     "independent_of_morality": true
   },
   "status": "narrative_design_only",
-  "existing_save_version": 2
+  "existing_save_version": 2,
+  "asset_policy": {
+    "original": "reuse unchanged; no conversion",
+    "new_models": "true Sprite Stacking only; no primitives"
+  }
 }

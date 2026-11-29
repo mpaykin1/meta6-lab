@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-11-29T03:19:03.832Z",
+  "generated_at": "2026-11-29T13:50:04.221Z",
   "sha": {
-    "lab": "71b2944b04e76ce1d757cba74b1dbab0e4481f0d",
+    "lab": "22c0964236f82112683f6c01a90cb98c14796e62",
     "mg": "ca77c011d31cb4814b418007d77f34b6ebbf6a22"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/46219703239",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/46269410280",
   "review": {
     "protected": [
       {
@@ -435,23 +435,18 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46218823877",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46268175062",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46217490611",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46264394769",
         "step": "Check published public URLs"
       },
       {
         "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46217093395",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46263926856",
         "step": "Diagnose URLs still failing"
-      },
-      {
-        "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46128217019",
-        "step": "Play all games"
       }
     ],
     "redMg": [],
@@ -601,10 +596,10 @@
     }
   },
   "pr": {
-    "open": 8,
-    "conflicts": 5,
+    "open": 7,
+    "conflicts": 4,
     "merged": 103,
-    "closed": 196,
+    "closed": 197,
     "mergedItems": [
       {
         "number": 455,
@@ -1547,7 +1542,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3598,
+      "count": 3602,
       "folders": "нет данных"
     },
     "mg": {

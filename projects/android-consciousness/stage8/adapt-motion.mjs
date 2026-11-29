@@ -16,5 +16,8 @@ export function adaptMotion(source){
  s=once(s,"else if (hs > 0.45) { player.walk += hs * dt; frame = Math.floor(player.walk / 0.5) % 4; }","else if (hs > 0.45 && Math.hypot(p.x-motionX,p.z-motionZ)>0.0001) { player.walk += Math.hypot(p.x-motionX,p.z-motionZ); frame = Math.floor(player.walk / 0.5) % 4; }");
  s=once(s,"ASH.animate(a.inst, T, { speed: 1 });","ASH.animate(a.inst, T, { speed: Math.min(1.5,Math.hypot(x-px,z-pz)/Math.max(dt,0.001)/2.2), dt });");
  s=once(s,"st.sp = damp(st.sp || 0, sp, 2, .016); st.wr = (st.wr || 0) + st.sp * 14 * .016;","st.sp = damp(st.sp || 0, sp, 2, elapsedStep(o.dt)); st.wr = (st.wr || 0) + st.sp * 14 * elapsedStep(o.dt);");
+ s=once(s,"const p = m.p, sp = o.speed != null ? o.speed : 1;\n    for (let i = 0; i < NSEG; i++)","const p = m.p, sp = o.speed != null ? o.speed : 1;\n    const wave = o.dt == null ? t*(.5+sp*.5) : (m.st.wave=(m.st.wave ?? t*(.5+sp*.5))+elapsedStep(o.dt)*(.5+sp*.5));\n    for (let i = 0; i < NSEG; i++)");
+ s=once(s,"Math.sin(t * 2.2 * (.5 + sp * .5) - i * .55)","Math.sin(wave * 2.2 - i * .55)");
+ s=once(s,"lookY: clamp(Math.atan2(dxp, dzp) - m.yaw, -1, 1)","lookY: clamp(Math.atan2(Math.sin(Math.atan2(dxp,dzp)-m.yaw),Math.cos(Math.atan2(dxp,dzp)-m.yaw)), -1, 1)");
  return s;
 }

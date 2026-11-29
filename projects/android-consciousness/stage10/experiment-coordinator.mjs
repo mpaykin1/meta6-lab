@@ -39,6 +39,7 @@ export function createExperimentCoordinator({runtime,world,handlers={}}){
   try{result=a.handler.poll({token:copy(a.token),baseline:copy(a.baseline),world:w,events:j.events,run:j.run});}
   catch(e){blocked='world_handler_error';return;}
   a.cursor=j.seq;if(!result)return;
+  observeOrder();if(blocked)return;
   // Receipt must originate from the handler's observed outcomes, not authored expectations.
   try{
    if(result.status==='completed'){runtime.confirm(result);runtime.commit();order.settle({transactionId:a.token.id,committedChoice:a.token.choice});active=null;}

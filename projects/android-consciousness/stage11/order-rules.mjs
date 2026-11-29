@@ -20,7 +20,7 @@ const definitions={
  signal_choice:[fact('no_broadcast','forbidden','autonomous_signal','broadcast')],
  '14':[fact('reset_core','required','core','reset')]
 };
-export function orderRules(sceneId){if(!Object.hasOwn(definitions,sceneId))throw Error('Unknown order');return JSON.parse(JSON.stringify(definitions[sceneId]));}
+export function orderRules(sceneId){if(!Object.hasOwn(definitions,sceneId))throw Error('Unknown order');return JSON.parse(JSON.stringify(definitions[sceneId].map(r=>r.kind==='order:fact'?{...r,data:{...r.data,experiment:sceneId}}:r)));}
 export function createSceneOrder({scene,journal,world,deadlineSeconds=null}){
  if(!scene?.id||!journal||!Number.isFinite(world?.clock))throw Error('Missing authoritative order context');
  // No authored deadlines yet. A configured deadline is optional, never invented by UI.

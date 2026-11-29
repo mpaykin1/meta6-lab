@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {adaptSource} from './adapt-source.mjs';
 import {adaptAtmosphere} from '../stage6/adapt-atmosphere.mjs';
 import {adaptActors} from '../stage7/adapt-actors.mjs';
+import {adaptMotion} from '../stage8/adapt-motion.mjs';
 const dir=dirname(fileURLToPath(import.meta.url)),project=dirname(dir);
 const source=await readFile(join(project,'source-original.html'));
 const originalBlob=createHash('sha1').update('blob '+source.length+'\0').update(source).digest('hex');
@@ -12,7 +13,7 @@ if(originalBlob!=='24ede20477a1b8fce9b3120449ad7c458f72dd3f')throw Error('Protec
 const three=join(dir,'node_modules','three');
 const pkg=JSON.parse(await readFile(join(three,'package.json'),'utf8'));
 if(pkg.version!=='0.160.0')throw Error('Wrong Three.js version');
-const html=adaptActors(adaptAtmosphere(adaptSource(source.toString('utf8'))));
+const html=adaptMotion(adaptActors(adaptAtmosphere(adaptSource(source.toString('utf8')))));
 const tmp=await mkdtemp(join(dir,'.build-'));
 try{
  await mkdir(join(tmp,'vendor','three'),{recursive:true});
@@ -24,6 +25,7 @@ try{
  for(const file of ['asset-plan.mjs','scene-resolver.mjs']) await cp(join(project,'stage5',file),join(tmp,file));
  await cp(join(project,'stage6','atmosphere.mjs'),join(tmp,'atmosphere.mjs'));
  await cp(join(project,'stage7','actor-directory.mjs'),join(tmp,'actor-directory.mjs'));
+ await cp(join(project,'stage8','motion-clock.mjs'),join(tmp,'motion-clock.mjs'));
  await writeFile(join(tmp,'index.html'),html);
  // Explicitly a development directory, not an offline single-file release.
  const out=join(dir,'dev');await rm(out,{recursive:true,force:true});await rename(tmp,out);

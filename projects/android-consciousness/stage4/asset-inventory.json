@@ -5,7 +5,7 @@
   "source_lines": 11163,
   "policy": {
     "retain_all_source_assets": true,
-    "visible_solids": "true RGBA sprite stacking only",
+    "visible_solids": "existing original assets retain original renderer; new models true RGBA sprite stacking only",
     "no_new_primitive_models": true,
     "non_solid_fx": "retain original shader/particles/UI/audio"
   },
@@ -1508,8 +1508,8 @@
         ],
         "role_proposed": "герой",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "scavenger",
@@ -1525,8 +1525,8 @@
         ],
         "role_proposed": "Лира и девианты",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "soldier",
@@ -1542,8 +1542,8 @@
         ],
         "role_proposed": "подавление",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "strider_s",
@@ -1559,8 +1559,8 @@
         ],
         "role_proposed": "разведка",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "strider_m",
@@ -1576,8 +1576,8 @@
         ],
         "role_proposed": "боевой патруль и лесоруб",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "colossus",
@@ -1592,8 +1592,8 @@
         ],
         "role_proposed": "защитник системы",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "drone_quad",
@@ -1608,8 +1608,8 @@
         ],
         "role_proposed": "патруль",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "drone_eye",
@@ -1624,8 +1624,8 @@
         ],
         "role_proposed": "наблюдение",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "ash_worm",
@@ -1640,8 +1640,8 @@
         ],
         "role_proposed": "аномалия и угроза корням",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "turret",
@@ -1656,8 +1656,8 @@
         ],
         "role_proposed": "охрана",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "radar",
@@ -1671,8 +1671,8 @@
         ],
         "role_proposed": "наблюдение",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "campfire",
@@ -1686,8 +1686,8 @@
         ],
         "role_proposed": "убежище",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "rover",
@@ -1702,8 +1702,8 @@
         ],
         "role_proposed": "транспорт",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "lamp",
@@ -1717,8 +1717,8 @@
         ],
         "role_proposed": "освещение",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "bunker",
@@ -1730,8 +1730,8 @@
         "modes": [],
         "role_proposed": "центр эксперимента",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "hangar_ruin",
@@ -1743,8 +1743,8 @@
         "modes": [],
         "role_proposed": "убежище девиантов",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "wall_ruin",
@@ -1756,8 +1756,8 @@
         "modes": [],
         "role_proposed": "укрытие",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "water_tower",
@@ -1769,8 +1769,8 @@
         "modes": [],
         "role_proposed": "вода",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "viaduct",
@@ -1782,8 +1782,8 @@
         "modes": [],
         "role_proposed": "эвакуация",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "pylon",
@@ -1795,8 +1795,8 @@
         "modes": [],
         "role_proposed": "связь",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "barrel",
@@ -1808,8 +1808,8 @@
         "modes": [],
         "role_proposed": "вода",
         "render": "partial_existing_stack_plus_mesh",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "crate",
@@ -1821,8 +1821,8 @@
         "modes": [],
         "role_proposed": "запасы",
         "render": "partial_existing_stack_plus_mesh",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "tire_stack",
@@ -1834,8 +1834,8 @@
         "modes": [],
         "role_proposed": "прыжок",
         "render": "partial_existing_stack_plus_mesh",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "fence",
@@ -1847,8 +1847,8 @@
         "modes": [],
         "role_proposed": "граница",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "grave_cross",
@@ -1860,8 +1860,8 @@
         "modes": [],
         "role_proposed": "память",
         "render": "partial_existing_stack_plus_mesh",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "dead_tree_a",
@@ -1873,8 +1873,8 @@
         "modes": [],
         "role_proposed": "возрождение природы",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "dead_tree_b",
@@ -1886,8 +1886,8 @@
         "modes": [],
         "role_proposed": "возрождение природы",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "thorn_bush",
@@ -1899,8 +1899,8 @@
         "modes": [],
         "role_proposed": "защита корней",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "fungus",
@@ -1912,8 +1912,8 @@
         "modes": [],
         "role_proposed": "биосвет",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "wreck_truck",
@@ -1925,8 +1925,8 @@
         "modes": [],
         "role_proposed": "руины",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "rifle",
@@ -1938,8 +1938,8 @@
         "modes": [],
         "role_proposed": "запрещённое оружие",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "rocket",
@@ -1951,8 +1951,8 @@
         "modes": [],
         "role_proposed": "тяжёлое оружие",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "plasma",
@@ -1964,8 +1964,8 @@
         "modes": [],
         "role_proposed": "энергооружие",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       },
       {
         "id": "debris_set",
@@ -1977,8 +1977,8 @@
         "modes": [],
         "role_proposed": "разрушение",
         "render": "source_voxel_mesh_or_baked_billboard",
-        "target": "original_volume_RGBA_stack",
-        "conversion_required": true
+        "target": "reuse_original_model_and_renderer",
+        "conversion_required": false
       }
     ],
     "ground_tiles": [
@@ -3146,10 +3146,9 @@
   },
   "coverage_limits": [
     "Static source inventory; not runtime census; counts overlap across groups.",
-    "Four families use makeStack in one path, but ordinary mesh paths remain.",
-    "Flat sprites and baked directional sheets are not sprite stacking.",
     "Dynamic registrations and every reachable spawn, exact pivots, sizes, sockets and animation frames require runtime extraction.",
-    "No unapproved reconstruction of missing views."
+    "No unapproved reconstruction of missing views.",
+    "Original mesh and billboard rendering explicitly permitted; no mandatory conversion. New models require true RGBA slice stacks."
   ],
-  "next": "Stage 5: convert original volumes and joint poses to aligned RGBA slices; preserve identity, textures, motion and collision."
+  "next": "Stage 5: reuse and assign existing assets to scenes; identify only genuinely missing models and create those as true Sprite Stacking."
 }

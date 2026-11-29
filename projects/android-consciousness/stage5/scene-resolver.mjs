@@ -13,9 +13,12 @@ export function planExperiment(id,world){
  const locations=Object.fromEntries(spec.locations.map(model=>[model,sameBiome?structures.filter(s=>s.model===model&&finite3(s.position)).map(s=>({id:s.id,position:s.position,distance:distance(s.position,world.player.position)})).sort((a,b)=>a.distance-b.distance):[]]));
  // Type alone never identifies Lyra, Legacy or the aggressor; explicit gameplay identity binding is required.
  // Candidates are not authority to spawn, change allegiance, or confirm an outcome.
- const candidates=Object.fromEntries(Object.entries(spec.actors).map(([role,type])=>[role,sameBiome?foes.filter(f=>f.type===type&&isLive(f)).map(f=>({id:f.id,type:f.type})):[]]));
+ const identities=Array.isArray(world.identities?.actors)?world.identities.actors:[];
+ const bindings=Object.fromEntries(Object.keys(spec.actors).map(role=>[role,identities.find(a=>a.role===role)??null]));
+ const reserved=new Map(identities.filter(a=>a.role).map(a=>[a.id,a.role]));
+ const candidates=Object.fromEntries(Object.entries(spec.actors).map(([role,type])=>[role,sameBiome?foes.filter(f=>f.type===type&&isLive(f)&&(!reserved.has(f.id)||reserved.get(f.id)===role)&&(!bindings[role]||bindings[role].id===f.id)).map(f=>({id:f.id,type:f.type})):[]]));
  const missingLocations=Object.entries(locations).filter(([,v])=>!v.length).map(([k])=>k);
- return clone({experiment:id,phase:spec.phase,requiredBiome:spec.biome,currentBiome:world.biome,objective:spec.objective,models:spec.models,fx:spec.fx,systems:spec.systems??[],locations,candidates,missingLocations,requiresBiomeChange:!sameBiome,requiresActorBinding:Object.keys(spec.actors),worldReadiness:'candidate_only',tree:spec.systems?.includes('tree_growth')?world.tree??null:null});
+ return clone({experiment:id,phase:spec.phase,requiredBiome:spec.biome,currentBiome:world.biome,objective:spec.objective,models:spec.models,fx:spec.fx,systems:spec.systems??[],locations,candidates,bindings,missingLocations,requiresBiomeChange:!sameBiome,requiresActorBinding:Object.keys(spec.actors).filter(role=>!bindings[role]||bindings[role].status!=='present'||!candidates[role].length),worldReadiness:'candidate_only',tree:spec.systems?.includes('tree_growth')?world.tree??null:null});
 }
 export function listExperiments(){return Object.keys(ASSET_PLAN.scenes);}
 export function modelPolicy(id,originalIds){

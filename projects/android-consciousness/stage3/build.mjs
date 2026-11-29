@@ -19,6 +19,7 @@ try{
    await mkdir(dirname(dest),{recursive:true});await cp(join(three,part),dest,{recursive:true});
  }
  await cp(join(dir,'world-bridge.mjs'),join(tmp,'world-bridge.mjs'));
+ for(const file of ['asset-plan.mjs','scene-resolver.mjs']) await cp(join(project,'stage5',file),join(tmp,file));
  await writeFile(join(tmp,'index.html'),html);
  // Explicitly a development directory, not an offline single-file release.
  const out=join(dir,'dev');await rm(out,{recursive:true,force:true});await rename(tmp,out);

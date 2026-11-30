@@ -1,10 +1,12 @@
 // A coordinator, not another simulation. Only trusted world adapters can report completed actions.
 import campaign from './campaign.mjs';
 import {createSceneOrder} from '../stage11/order-rules.mjs';
+import {createConsequenceMonitor} from '../stage12/consequence-monitor.mjs';
+import {describeIntent} from '../stage12/dilemmas.mjs';
 const copy=x=>JSON.parse(JSON.stringify(x));
-export function createExperimentCoordinator({runtime,world,handlers={}}){
+export function createExperimentCoordinator({runtime,world,handlers={},playerActorId='player'}){
  if(!runtime||typeof world?.snapshot!=='function'||typeof world?.planExperiment!=='function'||typeof world?.since!=='function')throw Error('Missing experiment dependencies');
- let active=null,blocked=null,order=null;
+ let active=null,blocked=null,order=null;const consequenceHistory=[];
  function observeOrder(){if(!order||order.view().state!=='active')return;const v=order.view(),w=world.snapshot();order.observe(world.since(v.cursor),w.clock);const state=order.view().state;if(state==='blocked'||state==='expired')blocked='order_'+state;}
  const readiness=()=>{
   const v=runtime.view();if(!v.scene)return {ready:false,reason:'campaign_complete'};
@@ -19,15 +21,15 @@ export function createExperimentCoordinator({runtime,world,handlers={}}){
   if(!available.length)problems.push('world_handlers_missing');
   return {ready:problems.length===0,problems,available,plan:p};
  };
- const view=()=>({narrative:runtime.view(),readiness:readiness(),active:active?copy({token:active.token,run:active.run,cursor:active.cursor}):null,blocked,order:order?order.view():null});
+ const view=()=>({narrative:runtime.view(),readiness:readiness(),active:active?copy({token:active.token,run:active.run,cursor:active.cursor}):null,blocked,order:order?order.view():null,consequences:active?.assessment??consequenceHistory.at(-1)??null,consequenceHistory:copy(consequenceHistory)});
  function open(){if(blocked||active)throw Error('Unresolved experiment');const r=readiness();if(!r.ready)throw Error(r.problems.join(','));const phase=runtime.view().phase;if(phase==='idle'){const proposed=createSceneOrder({scene:runtime.view().scene,journal:world.since(0),world:world.snapshot()});runtime.issue();order=proposed;}if(runtime.view().phase==='order')runtime.open();return view();}
  function select(id){
   if(blocked||active||runtime.view().phase!=='deliberation')throw Error('Experiment not ready');
   observeOrder();if(blocked||!order)throw Error('Order unavailable');
   const r=readiness();if(!r.ready||!r.available.includes(id))throw Error('Action handler not available');
   const journal=world.since(0),h=handlers[runtime.view().scene.id][id],baseline=world.snapshot();
-  const classification=runtime.view().scene.choices.find(c=>c.id===id).order;
-  const v=runtime.select(id);order.select({choice:id,classification,transactionId:v.pending.id});active={token:v.pending,run:journal.run,cursor:journal.seq,baseline,handler:h};
+  const scene=runtime.view().scene,declaredIntent=describeIntent(scene,id),classification=declaredIntent.orderResponse;
+  const v=runtime.select(id);order.select({choice:id,classification,transactionId:v.pending.id});active={token:v.pending,run:journal.run,cursor:journal.seq,baseline,handler:h,assessment:null,monitor:createConsequenceMonitor({token:v.pending,run:journal.run,cursor:journal.seq,actorId:playerActorId,declaredIntent})};
   try{h.begin({token:copy(active.token),baseline:copy(baseline),plan:copy(r.plan)});}catch(e){blocked='handler_start_uncertain';throw e;}
   return view();
  }
@@ -35,16 +37,18 @@ export function createExperimentCoordinator({runtime,world,handlers={}}){
   if(blocked)return;observeOrder();if(!active||blocked)return;
   const a=active,j=world.since(a.cursor);
   if(j.run!==a.run||j.gap){blocked='world_reset_or_event_gap';return;}
+  a.monitor.observe(j);a.assessment=a.monitor.assess();if(a.assessment.blocked){blocked='consequence_evidence_invalid';return;}
   const w=world.snapshot();let result;
   try{result=a.handler.poll({token:copy(a.token),baseline:copy(a.baseline),world:w,events:j.events,run:j.run});}
   catch(e){blocked='world_handler_error';return;}
   a.cursor=j.seq;if(!result)return;
   observeOrder();if(blocked)return;
+  const tail=world.since(a.cursor);a.monitor.observe(tail);a.cursor=tail.seq;
   // Receipt must originate from the handler's observed outcomes, not authored expectations.
   try{
-   if(result.status==='completed'){runtime.confirm(result);runtime.commit();order.settle({transactionId:a.token.id,committedChoice:a.token.choice});active=null;}
-   else if(result.status==='failed'){runtime.fail(result);order.clearDecision(a.token.id);active=null;}
-   else if(result.status==='cancelled'){runtime.cancel(result);order.clearDecision(a.token.id);active=null;}
+   if(result.status==='completed'){a.assessment=a.monitor.assess(result);if(!a.assessment.canCommit){blocked='consequence_reconciliation_required';return;}runtime.confirm(result);runtime.commit();order.settle({transactionId:a.token.id,committedChoice:a.token.choice});consequenceHistory.push(copy(a.assessment));active=null;}
+   else if(result.status==='failed'){a.assessment=a.monitor.assess();if(a.assessment.blocked||a.assessment.evidence.length){blocked='failed_action_has_consequences';return;}runtime.fail(result);order.clearDecision(a.token.id);active=null;}
+   else if(result.status==='cancelled'){a.assessment=a.monitor.assess();if(a.assessment.blocked||a.assessment.evidence.length){blocked='cancelled_action_has_consequences';return;}runtime.cancel(result);order.clearDecision(a.token.id);active=null;}
    else blocked='unknown_handler_status';
   }catch(e){blocked='reconciliation_required';}
  }

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "meta-universal-narrative-game",
+  "version": "1.11.2",
+  "description": "Универсальная поэтапная разработка сюжетных игр с сохранением исходных ассетов и накоплением переносимых правил.",
+  "author": {
+    "name": "META GAMES"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "META Universal Narrative Game",
+        "shortDescription": "Разработка сюжетных игр",
+        "longDescription": "Восемнадцать обобщённых этапов разработки сюжетных игр, включая долгосрочную прогрессию мира и подтверждение игровых действий. Обязательное пополнение после каждого этапа. Эвакуация и незакрытые задачи: references/nocturne-rescue-blockers.md внутри основного скилла.",
+        "developerName": "META GAMES",
+        "defaultPrompt": "Продолжи следующий этап разработки и обнови универсальный скил."
+      }
+    }
+  }
+}

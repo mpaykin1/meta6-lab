@@ -24,3 +24,5 @@ https://mpaykin1.github.io/meta6-lab/asset-packs/incoming/tumannye-shpili-plus/
 https://mpaykin1.github.io/meta6-lab/reference/ink-carrion-stalker/
 https://mpaykin1.github.io/meta6-lab/reference/ink-car-bathyscaphe/
 https://mpaykin1.github.io/meta6-lab/asset-packs/incoming/black-train/
+
+https://mpaykin1.github.io/meta6-lab/preview/cartoon-capsule-rapier/demos/cartoon-capsule-rapier/demo.html

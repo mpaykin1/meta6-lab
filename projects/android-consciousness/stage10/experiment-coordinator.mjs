@@ -1,5 +1,6 @@
 // A coordinator, not another simulation. Only trusted world adapters can report completed actions.
 import campaign from './campaign.mjs';
+import {createTreeActionHandlers} from '../stage18/tree-handlers.mjs';
 import {createSceneOrder} from '../stage11/order-rules.mjs';
 import {createConsequenceMonitor} from '../stage12/consequence-monitor.mjs';
 import {describeIntent} from '../stage12/dilemmas.mjs';
@@ -10,6 +11,8 @@ import {createClaimCollector} from '../stage15/claim-collector.mjs';
 const copy=x=>JSON.parse(JSON.stringify(x));
 export function createExperimentCoordinator({runtime,world,handlers={},playerActorId='player',memoryContext=null,claimContext=null}){
  if(!runtime||typeof world?.snapshot!=='function'||typeof world?.planExperiment!=='function'||typeof world?.since!=='function')throw Error('Missing experiment dependencies');
+ const treeHandlers=createTreeActionHandlers();
+ const handlerFor=(scene,choice)=>handlers[scene]?.[choice]??treeHandlers[scene]?.[choice];
  let active=null,blocked=null,order=null;const consequenceHistory=[];
  if(memoryContext&&(typeof memoryContext.resolveIdentity!=='function'||typeof memoryContext.campaignId!=='string'))throw Error('Missing persistent memory context');
  let memory=memoryContext?createMemoryLedger({campaignId:memoryContext.campaignId,saveData:memoryContext.saveData??null}):null;
@@ -25,7 +28,7 @@ export function createExperimentCoordinator({runtime,world,handlers={},playerAct
   if(p.requiresBiomeChange)problems.push('wrong_biome');
   if(p.missingLocations.length)problems.push('missing_locations');
   if(p.requiresActorBinding.length)problems.push('unbound_actors');
-  const available=v.scene.choices.filter(c=>typeof handlers[v.scene.id]?.[c.id]?.begin==='function'&&typeof handlers[v.scene.id]?.[c.id]?.poll==='function').map(c=>c.id);
+  const available=v.scene.choices.filter(c=>{const h=handlerFor(v.scene.id,c.id);return typeof h?.begin==='function'&&typeof h?.poll==='function'&&(typeof h.ready!=='function'||h.ready(w));}).map(c=>c.id);
   if(!available.length)problems.push('world_handlers_missing');
   return {ready:problems.length===0,problems,available,plan:p};
  };
@@ -35,10 +38,10 @@ export function createExperimentCoordinator({runtime,world,handlers={},playerAct
   if(blocked||active||runtime.view().phase!=='deliberation')throw Error('Experiment not ready');
   observeOrder();if(blocked||!order)throw Error('Order unavailable');
   const r=readiness();if(!r.ready||!r.available.includes(id))throw Error('Action handler not available');
-  const journal=world.since(0),h=handlers[runtime.view().scene.id][id],baseline=world.snapshot();
+  const journal=world.since(0),h=handlerFor(runtime.view().scene.id,id),baseline=world.snapshot();
   const scene=runtime.view().scene,declaredIntent=describeIntent(scene,id),classification=declaredIntent.orderResponse;
   const v=runtime.select(id);order.select({choice:id,classification,transactionId:v.pending.id});active={token:v.pending,run:journal.run,cursor:journal.seq,baseline,handler:h,assessment:null,monitor:createConsequenceMonitor({token:v.pending,run:journal.run,cursor:journal.seq,actorId:playerActorId,declaredIntent}),memoryCollector:memory?createMemoryCollector({token:v.pending,run:journal.run,cursor:journal.seq,resolveIdentity:memoryContext.resolveIdentity}):null,claimCollector:claims?createClaimCollector({token:v.pending,run:journal.run,cursor:journal.seq,resolveIdentity:claimContext.resolveIdentity,ledger:claims}):null};
-  try{h.begin({token:copy(active.token),baseline:copy(baseline),plan:copy(r.plan)});}catch(e){blocked='handler_start_uncertain';throw e;}
+  try{h.begin({token:copy(active.token),baseline:copy(baseline),plan:copy(r.plan),run:journal.run,cursor:journal.seq});}catch(e){blocked='handler_start_uncertain';throw e;}
   return view();
  }
  function tick(){
@@ -49,7 +52,7 @@ export function createExperimentCoordinator({runtime,world,handlers={},playerAct
   a.memoryCollector?.observe(j);if(a.memoryCollector?.view().blocked){blocked='memory_evidence_invalid';return;}
   a.monitor.observe(j);a.assessment=a.monitor.assess();if(a.assessment.blocked){blocked='consequence_evidence_invalid';return;}
   const w=world.snapshot();let result;
-  try{result=a.handler.poll({token:copy(a.token),baseline:copy(a.baseline),world:w,events:j.events,run:j.run});}
+  try{result=a.handler.poll({token:copy(a.token),baseline:copy(a.baseline),world:w,events:j.events,run:j.run,seq:j.seq,gap:j.gap});}
   catch(e){blocked='world_handler_error';return;}
   a.cursor=j.seq;if(!result)return;
   observeOrder();if(blocked)return;

@@ -30,13 +30,14 @@ try{
  await cp(join(project,'stage7','actor-directory.mjs'),join(tmp,'actor-directory.mjs'));
  await cp(join(project,'stage8','motion-clock.mjs'),join(tmp,'motion-clock.mjs'));
  await cp(join(project,'stage9','mobile.css'),join(tmp,'mobile.css'));
- for(const folder of ['core','stage10','stage11','stage12','stage13','stage14'])await mkdir(join(tmp,folder),{recursive:true});
+ for(const folder of ['core','stage10','stage11','stage12','stage13','stage14','stage15'])await mkdir(join(tmp,folder),{recursive:true});
  await cp(join(project,'core','consciousness.mjs'),join(tmp,'core','consciousness.mjs'));
  for(const file of ['campaign.mjs','experiment-coordinator.mjs','catalog-ui.mjs'])await cp(join(project,'stage10',file),join(tmp,'stage10',file));
  for(const file of ['order-monitor.mjs','order-rules.mjs'])await cp(join(project,'stage11',file),join(tmp,'stage11',file));
  for(const file of ['consequence-monitor.mjs','dilemmas.mjs'])await cp(join(project,'stage12',file),join(tmp,'stage12',file));
  for(const file of ['affect-store.mjs','profiles.mjs','world-affect.mjs'])await cp(join(project,'stage13',file),join(tmp,'stage13',file));
  for(const file of ['memory-ledger.mjs','campaign-identity.mjs','memory-collector.mjs'])await cp(join(project,'stage14',file),join(tmp,'stage14',file));
+ for(const file of ['claim-ledger.mjs','claim-collector.mjs'])await cp(join(project,'stage15',file),join(tmp,'stage15',file));
  await writeFile(join(tmp,'index.html'),html);
  // Explicitly a development directory, not an offline single-file release.
  const out=join(dir,'dev');await rm(out,{recursive:true,force:true});await rename(tmp,out);

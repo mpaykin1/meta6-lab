@@ -1,11 +1,11 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-11-29T21:57:46.878Z | МГЛ: d5c3e38f56f92aa4f8f4f035381d7931ec173fd2 | МГ: ca77c011d31cb4814b418007d77f34b6ebbf6a22 | https://github.com/mpaykin1/meta6-lab/actions/runs/46314926572
+UTC: 2026-11-30T03:44:39.241Z | МГЛ: 542b428f1597fd07120f64719f018c8dd4c087a9 | МГ: ca77c011d31cb4814b418007d77f34b6ebbf6a22 | https://github.com/mpaykin1/meta6-lab/actions/runs/46348831196
 ## ПРОВЕРИТЬ CLAUDE
 - PR #439 96fe57465a770913991d99705e7a4d453259965d: .github/workflows/vetki-uborka.yml, scripts/lab/mutate-vetki-uborka.mjs
 - PR #436 c2d4d176479c02f89b99c2e43ad58a216312eb42: .github/workflows/b64-decode.yml, .github/workflows/grange-p22-audit.yml, .github/workflows/grange-publication-gate.yml, .github/workflows/stackgen.yml
 - ещё 48: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/46314397799 | Run node scripts/dispetcher/run.mjs
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/46310258154 | Check published public URLs
+- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/46347814145 | Run node scripts/dispetcher/run.mjs
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/46344986589 | Check published public URLs
 - МГЛ: ещё 1: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
@@ -39,7 +39,7 @@ L4 — не готов: НЕТ в таблице FINISH
 #453 Telegram Mini App — eleven META GAMES worlds | 8d02028e8d572bd96b280e36914d60fda872147a
 ещё 101: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3604 коммитов | нет данных
+МГЛ: 3606 коммитов | нет данных
 МГ: 71 коммитов | .github:6, AGENTS.md:1, automation:8, CLAUDE.md:1, games/wild-train-prologue:23, ink:6, ink.md:1, killklan:6, killklan-game:132, meta-games:1, OSHIBKI.md:1, playgama-catalog:36, playgama-games:3, reference:31, rules:14, scripts:2, SOURCE_INDEX.md:1
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

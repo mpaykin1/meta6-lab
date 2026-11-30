@@ -8,6 +8,7 @@ import {adaptActors} from '../stage7/adapt-actors.mjs';
 import {adaptMotion} from '../stage8/adapt-motion.mjs';
 import {adaptMobile} from '../stage9/adapt-mobile.mjs';
 import {adaptExperiments} from '../stage10/adapt-experiments.mjs';
+import {adaptAffect} from '../stage13/adapt-affect.mjs';
 const dir=dirname(fileURLToPath(import.meta.url)),project=dirname(dir);
 const source=await readFile(join(project,'source-original.html'));
 const originalBlob=createHash('sha1').update('blob '+source.length+'\0').update(source).digest('hex');
@@ -15,7 +16,7 @@ if(originalBlob!=='24ede20477a1b8fce9b3120449ad7c458f72dd3f')throw Error('Protec
 const three=join(dir,'node_modules','three');
 const pkg=JSON.parse(await readFile(join(three,'package.json'),'utf8'));
 if(pkg.version!=='0.160.0')throw Error('Wrong Three.js version');
-const html=adaptExperiments(adaptMobile(adaptMotion(adaptActors(adaptAtmosphere(adaptSource(source.toString('utf8')))))));
+const html=adaptAffect(adaptExperiments(adaptMobile(adaptMotion(adaptActors(adaptAtmosphere(adaptSource(source.toString('utf8'))))))));
 const tmp=await mkdtemp(join(dir,'.build-'));
 try{
  await mkdir(join(tmp,'vendor','three'),{recursive:true});
@@ -29,11 +30,12 @@ try{
  await cp(join(project,'stage7','actor-directory.mjs'),join(tmp,'actor-directory.mjs'));
  await cp(join(project,'stage8','motion-clock.mjs'),join(tmp,'motion-clock.mjs'));
  await cp(join(project,'stage9','mobile.css'),join(tmp,'mobile.css'));
- for(const folder of ['core','stage10','stage11','stage12'])await mkdir(join(tmp,folder),{recursive:true});
+ for(const folder of ['core','stage10','stage11','stage12','stage13'])await mkdir(join(tmp,folder),{recursive:true});
  await cp(join(project,'core','consciousness.mjs'),join(tmp,'core','consciousness.mjs'));
  for(const file of ['campaign.mjs','experiment-coordinator.mjs','catalog-ui.mjs'])await cp(join(project,'stage10',file),join(tmp,'stage10',file));
  for(const file of ['order-monitor.mjs','order-rules.mjs'])await cp(join(project,'stage11',file),join(tmp,'stage11',file));
  for(const file of ['consequence-monitor.mjs','dilemmas.mjs'])await cp(join(project,'stage12',file),join(tmp,'stage12',file));
+ for(const file of ['affect-store.mjs','profiles.mjs','world-affect.mjs'])await cp(join(project,'stage13',file),join(tmp,'stage13',file));
  await writeFile(join(tmp,'index.html'),html);
  // Explicitly a development directory, not an offline single-file release.
  const out=join(dir,'dev');await rm(out,{recursive:true,force:true});await rename(tmp,out);

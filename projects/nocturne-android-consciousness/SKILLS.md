@@ -1,0 +1,8 @@
+# Skill routing and sources
+
+Use the full local META Universal Narrative Game snapshot (v1.11.2). Other local SKILL.md snapshots are current readable instructions, not complete packages or proof of installed native dependencies. The public META SKILLS library has a pinned revision:
+https://github.com/mpaykin1/skills/tree/00b38a7a0bcb2f134a233609f133e51da4ee3462
+
+At that revision, catalog.json lists complete source snapshots (not necessarily current installed versions): meta-game-fusion 2.4.10, blender-model-animation-enhancer 1.9.12, hero-animator 0.19.4, animation-quality 0.13.0, game-style-forge 1.11.0, music-skill 0.22.0, sprite-stacking-grunge 0.1.0. Fetch packages from packages/<name>/, inspect licenses and actual dependencies. Do not silently replace a newer skill with an older mirror. Asset Planner and Asset Forge currently have local instructions; their full executable packages are not guaranteed in the pinned public catalog. Reconstruct or obtain missing scripts with owner authorization, explicitly list gaps. The game's embedded AndroidConsciousness implementation is the authoritative existing core; don't invent a separate installed plugin.
+
+Pipeline: Asset Planner -> Asset Forge -> Blender Model Animation Enhancer / Hero Animator -> Sprite Stacking Grunge -> Animation Quality + Solid Motion Guard -> META Game Fusion / Game Style Forge -> META Universal Narrative Game -> META Game Repair. MUSIC for verified offline audio integration. Animated World Guard and META LIVE HTML STANDARD are mandatory. Reuse existing shared assets if licensed/approved; no primitive visual substitutes, no 2D sprite warping.

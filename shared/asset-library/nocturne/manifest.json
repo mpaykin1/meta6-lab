@@ -1,0 +1,44 @@
+{
+  "schema": "nocturne-recovery-v1",
+  "status": "working-preview-not-ready",
+  "version": "0.17",
+  "asset_inventory": {
+    "covered": 49,
+    "total": 51,
+    "models_and_variants": 52,
+    "visual_approval": false
+  },
+  "source": "source/",
+  "private_library": "/META ASSETS/nocturne/",
+  "files": [
+    {
+      "name": "nocturne_17_assets.zip",
+      "sha256": "7ed2840522a8727672baed1757748a7bc65dcf6c6a139fa144967147e9d16fee"
+    },
+    {
+      "name": "nocturne_live_17.html",
+      "sha256": "fa5119da5fee56b00910950a45d81b0224358ab74152f3dbdae3b20549139c18"
+    },
+    {
+      "name": "historical-objects.zip",
+      "sha256": "2bbaeb9cc0f66c9c29eb89637d5f8e3b096b8793d1b2f8ba5d625606738bc7db"
+    },
+    {
+      "name": "recovery-index.json",
+      "sha256": "92481ab82db8d206a2e4afe86a754863810574abc8e1c9d5f14169642dc77557"
+    }
+  ],
+  "history": {
+    "presentations": "0.07–0.17",
+    "asset_archives": "0.10–0.17",
+    "unique_objects": 1094
+  },
+  "skills": {
+    "repository": "mpaykin1/skills",
+    "ref": "6a97c14f6a1af052d86b93aaaf953e23168aba02",
+    "packages": [
+      "sprite-stacking-asset-forge",
+      "sprite-stacking-asset-planner"
+    ]
+  }
+}

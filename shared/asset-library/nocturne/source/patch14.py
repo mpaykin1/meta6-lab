@@ -1,0 +1,40 @@
+from pathlib import Path
+import json
+P=Path(__file__).resolve().parent;s=(P/'scene13.html').read_text();pairs=json.loads((P/'fracture14.json').read_text())
+def rep(a,b):
+ global s
+ assert a in s,a[:100];s=s.replace(a,b,1)
+rep('const damageMap=new Map();','const fractureSpecs='+json.dumps(pairs,separators=(',',':'))+';const parts=[];let partHits=0,partRest=0;const hitKeys=new Set();const damageMap=new Map();')
+# Preserve damaged source bounds in rendering. Actual object collision derives from its geometry bounds.
+rep("function spawnShot(t,from,to,kind){let d=to.map((x,i)=>x-from[i]),l=Math.hypot(...d);if(l>1e-6)shots.push({kind,target:to.slice(),p:from.slice(),prev:from.slice(),v:d.map(x=>x/l*16),age:0})}","""function spawnShot(t,from,to,kind,obj=null){let d=to.map((x,i)=>x-from[i]),l=Math.hypot(...d);if(l>1e-6)shots.push({kind,target:to.slice(),obj,p:from.slice(),prev:from.slice(),v:d.map(x=>x/l*16),age:0})}
+function hitBox(a,b,o){let m=N[localDamage(o)||o.id].bounds,p=[o.x,o.y,o.z],lo=0,hi=1;for(let i=0;i<3;i++){let mn=p[i]+m[0][i]*o.s,mx=p[i]+m[1][i]*o.s,d=b[i]-a[i];if(Math.abs(d)<1e-8){if(a[i]<mn||a[i]>mx)return null;continue}let q=(mn-a[i])/d,r=(mx-a[i])/d;if(q>r)[q,r]=[r,q];lo=Math.max(lo,q);hi=Math.min(hi,r);if(lo>hi)return null}return lo}
+function pickTarget(id,t){let focus=cameraCenter(t);return city.filter(o=>o.id===id&&!localDamage(o)&&o.z>=5).sort((a,b)=>Math.abs(a.x-focus)-Math.abs(b.x-focus))[0]}
+function releasePart(o,t,hit){let v=fractureSpecs[o.id];if(!v||localDamage(o))return;damageMap.set(damageKey(o),v.remaining);let a=N[v.detached],p=[o.x,o.y+v.offset_y*o.s,o.z];let dir=hit.v||[0,0,1],len=Math.hypot(dir[0],dir[2])||1;parts.push({id:v.detached,p,prev:p.slice(),s:o.s,vel:[dir[0]/len*1.5,2.0,dir[2]/len*.75],angle:0,omega:dir[0]<0?-2.9:2.9,ground:false,age:0,half:[(a.bounds[1][0]-a.bounds[0][0])*.5,(a.bounds[1][1]-a.bounds[0][1])*.5,(a.bounds[1][2]-a.bounds[0][2])*.5]});partHits++;blasts.push({p:hit.p.slice(),at:t,kind:'roof'});flashUntil=t+.17}
+function updateParts(dt,t){for(let f of parts){if(f.ground)continue;f.age+=dt;f.prev=f.p.slice();let old=f.angle;f.vel[1]-=7.8*dt;f.p=f.p.map((v,i)=>v+f.vel[i]*dt);f.angle+=f.omega*dt;let h=(Math.abs(Math.cos(f.angle))*f.half[1]+Math.abs(Math.sin(f.angle))*f.half[0])*f.s,oh=(Math.abs(Math.cos(old))*f.half[1]+Math.abs(Math.sin(old))*f.half[0])*f.s;let top=roofAt(f.p[0],f.p[2]);if(top>f.prev[1]-oh+.025)top=0;if(f.vel[1]<0&&f.p[1]-h<=top){f.p[1]=top+h;f.vel[1]*=-.18;f.vel[0]*=.55;f.vel[2]*=.55;f.omega*=.48;if(top===0&&f.p[2]>7.45){ripples.push({p:f.p.slice(),at:t});f.splashed=true;f.ground=true;partRest++;continue}if(Math.abs(f.vel[1])<.35){f.ground=true;f.vel=[0,0,0];partRest++}}}if(parts.length>60)parts.splice(0,parts.length-60)}
+function drawParts(){for(let f of parts){if(f.splashed)continue;let a=N[f.id].spin,i=Math.round(((f.angle%TAU+TAU)%TAU)/TAU*a.n)%a.n,pg=Math.floor(i/8),j=i%8,im=imgpage(f.id+'/spin/'+pg,a.pages[pg],a.w*a.h*8*4);if(!im.complete||!im.naturalWidth)continue;let [x,y,scale]=project(...f.p),k=scale*f.s/a.scale;g.drawImage(im,j%4*a.w,Math.floor(j/4)*a.h,a.w,a.h,x-a.origin[0]*k,y-a.origin[1]*k,a.w*k,a.h*k);seen.add(f.id)}}""")
+rep('lastEpoch=epoch;fired=false;firedRoof=false;ev.reset()','lastEpoch=epoch;fired=false;firedRoof=false;hitKeys.clear();ev.reset()')
+rep("if(q>23&&!firedRoof){firedRoof=true;let target=city.filter(o=>o.id==='CITY-14'&&!localDamage(o)).sort((a,b)=>Math.abs(a.x-cameraCenter(t))-Math.abs(b.x-cameraCenter(t)))[0];if(target)spawnShot(t,pa,[target.x,target.y+.35*target.s,target.z],'roof')}","""if(q>23&&!firedRoof){firedRoof=true;let target=pickTarget('CITY-14',t);if(target)spawnShot(t,pa,[target.x,target.y+.35*target.s,target.z],'roof',target)}
+ for(let [at,id] of [[27,'CITY-08'],[32,'CITY-09'],[37,'CITY-10']])if(q>at&&!hitKeys.has(id)){hitKeys.add(id);let o=pickTarget(id,t);if(o){let a=N[id].bounds,target=[o.x,o.y+(a[0][1]+a[1][1])*.5*o.s,o.z];spawnShot(t,pa,target,'fixture',o)}}""")
+a=s.index(' for(let s of shots){s.prev=');b=s.index('shots=shots.filter(s=>!s.dead);',a)+len('shots=shots.filter(s=>!s.dead);')
+s=s[:a]+''' for(let s of shots){s.prev=s.p.slice();s.p=s.p.map((v,i)=>v+s.v[i]*dt);s.age+=dt;let target=s.kind==='ufo'?pa:s.target,hit=s.kind==='ufo'?segmentDistance(s.prev,s.p,target)<1.00:s.obj&&!localDamage(s.obj)&&hitBox(s.prev,s.p,s.obj)!==null;if(hit){s.dead=true;let key=s.obj?damageKey(s.obj):'ship';ev.emit({id:`${epoch}:${s.kind}:${key}:hit`,type:s.kind==='ufo'?'ufoHit':s.kind==='fixture'?'fixtureHit':'roofHit',source:s.kind==='ufo'?'UFO-02':'UFO-01',time:t,p:target.slice(),obj:s.obj,v:s.v.slice()})}if(s.age>2.3||s.p[1]<0)s.dead=true}shots=shots.filter(s=>!s.dead);'''+s[b:]
+rep("}else if(e.type==='roofHit'){", "}else if(e.type==='fixtureHit'){releasePart(e.obj,t,e)}else if(e.type==='roofHit'){")
+rep("let target=city.find(o=>o.id==='CITY-14'&&!localDamage(o)&&Math.hypot(o.x-e.p[0],o.z-e.p[2])<.20);", "let target=e.obj;")
+rep(' blasts=blasts.filter(b=>t-b.at<9);',' updateParts(dt,t);blasts=blasts.filter(b=>t-b.at<9);')
+rep('saucerSmall(pa,t);eventsDraw(t);water(t);','saucerSmall(pa,t);eventsDraw(t);drawParts();water(t);')
+# Use new pose cycle only after actual capture. Fall clip clamped to last pose during longer fall.
+rep("}else if(mode==='idle'&&t-actor.landAt<.4)","}else if(mode==='lift'&&t-actor.captureAt>=.5){mode='rotate';phase=t-actor.captureAt-.5}else if(mode==='fall'){mode='fall12';phase=Math.min(.599,t-actor.fallAt)}else if(mode==='idle'&&t-actor.landAt<.4)")
+rep("actor.state='fall';actor.v-=7.8*dt","if(actor.state!=='fall')actor.fallAt=t;actor.state='fall';actor.v-=7.8*dt")
+# Real hull heading and bank samples, with wake derived from the vessel's world velocity.
+a=s.index('function boat(t){');b=s.index('function render(time)',a)
+s=s[:a]+"""function boat(t){let a=N['VEH-01'],u=t*TAU/42+.7,px=2.1+4.25*Math.sin(u),pz=9.6+.65*Math.cos(u),vx=4.25*Math.cos(u),vz=-.65*Math.sin(u),yaw=Math.atan2(vz,vx),heading=(.23+.65*Math.atan2(center-px,24-pz)+yaw)%TAU,bank=.10*Math.sin(px*.44+t*1.6),bi=clamp(Math.round(bank/.10)+1,0,2),v=a.headingViews[bi],i=Math.round((heading+TAU)%TAU/TAU*24)%24,pg=Math.floor(i/8),j=i%8,im=imgpage('boat/'+bi+'/'+pg,v.pages[pg],v.w*v.h*8*4);if(!im.complete||!im.naturalWidth)return;let [x,y,ss]=project(px,-.15,pz),f=ss/v.scale*.72;y=waterline+sc*.45+(pz-9)*sc*.15+Math.sin(px*.44+t*1.6)*2;let left=x-v.origin[0]*f,top=y-v.origin[1]*f,w=v.w*f,h=v.h*f;g.save();g.beginPath();g.rect(0,waterline,W,H-waterline);g.clip();g.globalAlpha=.21;g.translate(0,2*y+2);g.scale(1,-1);g.drawImage(im,j%4*v.w,Math.floor(j/4)*v.h,v.w,v.h,left,top,w,h*.90);g.restore();g.drawImage(im,j%4*v.w,Math.floor(j/4)*v.h,v.w,v.h,left,top,w,h);let speed=Math.hypot(vx,vz),sg=vx<0?-1:1;g.strokeStyle='rgba(212,201,170,.22)';for(let k=0;k<4;k++){let r=(t*15+k*18)%70;g.globalAlpha=(1-r/70)*clamp(speed/3,.25,1);g.beginPath();g.ellipse(x-sg*r*.5,y+3+r*.08,8+r*.6,1.4+r*.06,0,0,TAU);g.stroke()}g.globalAlpha=1;seen.add('VEH-01')}
+"""+s[b:]
+# Camera remains on actual structure cluster during later actions, with smooth entry and exit.
+rep(".88*smooth(20,23,q)*(1-smooth(29,35,q))",".88*smooth(20,23,q)*(1-smooth(39,45,q))")
+# Reduce visual drift and strengthen engraved line work by lighting the nearest hit, not just a global flash.
+rep("let distant=clamp(.95+(o.z-5)*.025,.35,1)","let distant=clamp(.98+(o.z-5)*.029,.28,1)")
+# Correct static frame origin when drawing the seven camera views, and preserve effects.
+rep("get modelCount(){return Object.keys(N).length+1}","get modelCount(){return Object.keys(N).length+1},get detached(){return parts.map(x=>({id:x.id,ground:x.ground,p:x.p}))},get partHits(){return partHits},get partRest(){return partRest}")
+(P/'scene14.html').write_text(s)
+html=s.replace('__OLD__',(P/'old.json').read_text()).replace('__NEW__',(P/'new.json').read_text()).replace('__EMISSIVE__',(P/'emissive12.json').read_text()).replace('__RUNTIME__',(P/'runtime.js').read_text().replace('export ',''))
+Path('/mnt/data/nocturne_live_14.html').write_text(html)
+print('HTML',len(html),'models',len(json.loads((P/'new.json').read_text())))

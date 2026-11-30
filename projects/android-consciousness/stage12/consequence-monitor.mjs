@@ -47,9 +47,10 @@ export function createConsequenceMonitor({token,run,cursor,actorId,declaredInten
  function assess(receipt=null){
   const entries=[...facts.values()],all=entries.map(e=>e.fact),direct=all.filter(f=>f.attribution==='direct');
   const deaths=direct.filter(f=>f.kind==='harm'&&f.outcome==='death');
-  const byTarget=new Map();for(const f of deaths){if(byTarget.has(f.targetId))throw Error('Duplicate death target');byTarget.set(f.targetId,classifyLethalForce(f));}
+  const byTarget=new Map();let duplicateDeath=false;for(const f of deaths){if(byTarget.has(f.targetId)){duplicateDeath=true;continue;}byTarget.set(f.targetId,classifyLethalForce(f));}
   const lethal=[...byTarget].map(([targetId,classification])=>({targetId,classification}));
   const missing=[];
+  if(duplicateDeath)missing.push('duplicate_death_target');
   if(receipt?.effects?.kill){
    if(!lethal.length)missing.push('attributed_death_and_threat_context');
    else if(lethal.some(x=>x.classification==='undetermined'))missing.push('lethal_necessity_unknown');

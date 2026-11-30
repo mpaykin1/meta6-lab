@@ -31,7 +31,42 @@ if(!inTG&&user==='browser'&&scopedRaw===null&&data.world===null){
 const call=(method,...args)=>new Promise((resolve,reject)=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;reject(Error('Telegram timeout'))}},10000);try{cloud[method](...args,(err,v)=>{if(done)return;done=true;clearTimeout(t);err?reject(Error(String(err))):resolve(v)})}catch(e){clearTimeout(t);reject(e)}});
 const status=()=>el('worldSync');
 const say=s=>{status().textContent=s};
-const local=()=>write(scoped,JSON.stringify(data));
+// The journal is a durable local backup. Existing CloudStorage stays the only
+// remote sender; localStorage remains the synchronous legacy fallback.
+let journal=null;
+function local(){
+  write(scoped,JSON.stringify(data));
+  if(!journal)return;
+  try{
+    journal.persist(data).catch(error=>{
+      console.warn('Harmony journal write failed',error?.name||'Error');
+      say('Локальная копия · журнал не синхронизирован');
+    });
+  }catch(error){
+    console.warn('Harmony journal rejected snapshot',error?.name||'Error');
+  }
+}
+async function boot(){
+  if(window.MetaHarmonyJournal){
+    let candidate,timeout;
+    try{
+      candidate=window.MetaHarmonyJournal.createHarmonyJournal(user);
+      const recovered=await Promise.race([
+        candidate.restore(data),
+        new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Journal timeout')),2500)})
+      ]);
+      if(recovered.rev>data.rev){
+        data=recovered;write(scoped,JSON.stringify(data));dirty=true;
+      }
+      journal=candidate;
+    }catch(error){
+      if(candidate)candidate.close();
+      console.warn('Harmony journal unavailable',error?.name||'Error');
+      say('Локальное сохранение · резервный режим');
+    }finally{clearTimeout(timeout);}
+  }
+  await pull();
+}
 function scan(){if(!ready||visiting)return;let changed=false;for(const r of rewards)if(!data.earned.includes(r.id)&&r.check()){data.earned.push(r.id);changed=true}if(changed){touch();render()}}
 function touch(){data.rev=Math.max(Date.now(),Number(data.rev||0)+1);dirty=true;local()}
 function snapshot(){if(!active||visiting)return;const raw=read(worldKey);if(raw&&parse(raw)?.version===7&&raw!==data.world){data.world=raw;touch()}}
@@ -72,5 +107,5 @@ window.addEventListener('pagehide',event=>{
     active=false;
   }
 });
-render();pull();
+render();boot();
 })();

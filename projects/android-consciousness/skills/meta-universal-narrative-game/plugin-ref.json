@@ -1,8 +1,8 @@
 {
   "name": "meta-universal-narrative-game",
   "plugin_id": "plugins_6b0c53d7cf1c8191a0c568d3af92b3fb",
-  "current_release_id": "pluginrel_6b0d149ad0c881919b6dfe92b55a1894",
-  "version": "1.7.0",
+  "current_release_id": "pluginrel_6b0d1ad2e4388191b2342f448f9a3363",
+  "version": "1.8.0",
   "stages": [
     1,
     2,
@@ -17,8 +17,9 @@
     11,
     12,
     13,
-    14
+    14,
+    15
   ],
-  "next_stage": 15,
+  "next_stage": 16,
   "update_policy": "Read current release before each update; update same plugin and refresh this pointer; do not publish private plugin."
 }

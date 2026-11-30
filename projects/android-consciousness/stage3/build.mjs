@@ -2,6 +2,7 @@ import {readFile,mkdir,cp,writeFile,rename,rm,mkdtemp} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {join,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
+import {makeStandalone} from './standalone.mjs';
 import {adaptSource} from './adapt-source.mjs';
 import {adaptAtmosphere} from '../stage6/adapt-atmosphere.mjs';
 import {adaptActors} from '../stage7/adapt-actors.mjs';
@@ -45,7 +46,13 @@ try{
  await cp(join(project,'stage17','combat-evidence.mjs'),join(tmp,'stage17','combat-evidence.mjs'));
  for(const file of ['progression-observer.mjs','tree-progress.mjs','tree-handlers.mjs'])await cp(join(project,'stage18',file),join(tmp,'stage18',file));
  await writeFile(join(tmp,'index.html'),html);
- // Explicitly a development directory, not an offline single-file release.
+ const blockers=await readFile(join(project,'BLOCKERS.md'),'utf8');
+ const standalone=await makeStandalone(html,tmp,blockers);
+ const release=join(project,'android-consciousness.html');
+ const stagedRelease=join(tmp,'standalone.html');
+ await writeFile(stagedRelease,standalone);
+ await rename(stagedRelease,release);
  const out=join(dir,'dev');await rm(out,{recursive:true,force:true});await rename(tmp,out);
+ console.log('Standalone build: '+release);
  console.log('Local dev build: '+out+' (serve over HTTP; original remote font remains)');
 }catch(e){await rm(tmp,{recursive:true,force:true});throw e;}

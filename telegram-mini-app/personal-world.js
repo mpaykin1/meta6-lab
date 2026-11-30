@@ -23,9 +23,9 @@ const pendingVisit=parse(read(scoped+'_visit_backup'));if(pendingVisit&&Object.h
 // Only the standalone browser may import its original unscoped legacy world.
 // Telegram accounts without CloudStorage must still use their own namespace.
 if(!inTG&&user==='browser'&&scopedRaw===null&&data.world===null){
-  const legacy=read(worldKey);
-  if(parse(legacy)?.version===7){
-    data.world=legacy;data.rev=Date.now();write(scoped,JSON.stringify(data));
+  const standaloneSave=read(worldKey);
+  if(parse(standaloneSave)?.version===7){
+    data.world=standaloneSave;data.rev=Date.now();write(scoped,JSON.stringify(data));
   }
 }
 const call=(method,...args)=>new Promise((resolve,reject)=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;reject(Error('Telegram timeout'))}},10000);try{cloud[method](...args,(err,v)=>{if(done)return;done=true;clearTimeout(t);err?reject(Error(String(err))):resolve(v)})}catch(e){clearTimeout(t);reject(e)}});

@@ -16,10 +16,18 @@ const rewards=[
 {id:'isles',title:'Торговая пристань',kind:'market',desc:'Победить в Twilight Isles',check:()=>won('isles')},
 {id:'city',title:'Каменный зал',kind:'council',desc:'Открыть концовку Broken City',check:()=>{const v=parse(read('bc_endings'),{});return Object.values(v).some(x=>x===1)}}
 ];
-let data=parse(read(scoped),{rev:0,world:null,earned:[],used:[]}),backup=null,active=false,ready=false,dirty=false,busy=false,slot='a',lastSave=0,visiting=false,visitRaw=null,visitPopulated=false;
+const scopedRaw=read(scoped);
+let data=parse(scopedRaw,{rev:0,world:null,earned:[],used:[]}),backup=null,active=false,ready=false,dirty=false,busy=false,slot='a',lastSave=0,visiting=false,visitRaw=null,visitPopulated=false;
 if(!Array.isArray(data.earned)||!Array.isArray(data.used))data={rev:0,world:null,earned:[],used:[]};
 const pendingVisit=parse(read(scoped+'_visit_backup'));if(pendingVisit&&Object.hasOwn(pendingVisit,'raw')){write(worldKey,pendingVisit.raw);write(scoped+'_visit_backup',null)}
-if(!cloud&&data.world===null)data.world=read(worldKey);
+// Only the standalone browser may import its original unscoped legacy world.
+// Telegram accounts without CloudStorage must still use their own namespace.
+if(!inTG&&user==='browser'&&scopedRaw===null&&data.world===null){
+  const legacy=read(worldKey);
+  if(parse(legacy)?.version===7){
+    data.world=legacy;data.rev=Date.now();write(scoped,JSON.stringify(data));
+  }
+}
 const call=(method,...args)=>new Promise((resolve,reject)=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;reject(Error('Telegram timeout'))}},10000);try{cloud[method](...args,(err,v)=>{if(done)return;done=true;clearTimeout(t);err?reject(Error(String(err))):resolve(v)})}catch(e){clearTimeout(t);reject(e)}});
 const status=()=>el('worldSync');
 const say=s=>{status().textContent=s};
@@ -30,8 +38,8 @@ function snapshot(){if(!active||visiting)return;const raw=read(worldKey);if(raw&
 async function pull(){if(!cloud){ready=true;scan();render();return}say('Загружаю остров из облака…');try{const m=parse(await call('getItem','mgw_manifest'));if(m&&['a','b'].includes(m.s)&&Number.isInteger(m.n)&&m.n>0&&m.n<=96){const keys=Array.from({length:m.n},(_,i)=>'mgw_'+m.s+'_'+i);const parts=await call('getItems',keys);const raw=keys.map(k=>parts[k]||'').join('');const remote=parse(raw);if(remote&&remote.rev===m.rev&&Array.isArray(remote.earned)&&Array.isArray(remote.used)){slot=m.s;if(remote.rev>data.rev){data=remote;local()}else if(data.rev>remote.rev)dirty=true}else throw Error('Incomplete cloud snapshot')}else if(data.rev)dirty=true;say('Облако подключено')}catch{say('Облако недоступно · локальная копия')}finally{ready=true;scan();render()}}
 async function push(){if(!cloud||!ready||busy||!dirty)return;busy=true;const rev=data.rev;try{const raw=JSON.stringify(data),parts=raw.match(/[\s\S]{1,850}/g)||[];if(parts.length>96)throw Error('Cloud limit');const next=slot==='a'?'b':'a';for(let i=0;i<parts.length;i++)await call('setItem','mgw_'+next+'_'+i,parts[i]);await call('setItem','mgw_manifest',JSON.stringify({s:next,n:parts.length,rev}));slot=next;if(data.rev===rev)dirty=false;say('Остров сохранён в Telegram')}catch{say('Локальная копия · облако не синхронизировано')}finally{busy=false}}
 function render(){el('worldGo').disabled=!ready;el('rewardCount').textContent=data.earned.length+' / '+rewards.length;const root=el('worldRewards');root.replaceChildren();for(const r of rewards){const row=document.createElement('div');row.className='rewardRow';const a=document.createElement('div'),b=document.createElement('b'),c=document.createElement('small');b.textContent=r.title;c.textContent=data.used.includes(r.id)?'Установлено на острове':data.earned.includes(r.id)?'Готово к размещению':r.desc;a.append(b,c);const button=document.createElement('button');button.className='btn';button.textContent=data.used.includes(r.id)?'✓':data.earned.includes(r.id)?'На остров':'Задание';button.disabled=!ready||data.used.includes(r.id);button.onclick=()=>{full();openGame(data.earned.includes(r.id)?'home':r.id)};row.append(a,button);root.append(row)}el('worldGift').hidden=!active||visiting||!rewards.some(r=>data.earned.includes(r.id)&&!data.used.includes(r.id));marketUI();}
-function enter(){if(active)return;backup=read(worldKey);if(visiting)write(scoped+'_visit_backup',JSON.stringify({raw:backup}));if(visiting){visitPopulated=false;write(worldKey,visitRaw);}else if(cloud||data.world!==null)write(worldKey,data.world);active=true;render()}
-function leave(){if(!active)return;const wasVisit=visiting;snapshot();active=false;visiting=false;visitRaw=null;if(cloud||wasVisit)write(worldKey,backup);if(wasVisit)write(scoped+'_visit_backup',null);backup=null;render();push()}
+function enter(){if(active)return;backup=read(worldKey);if(visiting)write(scoped+'_visit_backup',JSON.stringify({raw:backup}));if(visiting){visitPopulated=false;write(worldKey,visitRaw);}else write(worldKey,data.world);active=true;render()}
+function leave(){if(!active)return;const wasVisit=visiting;snapshot();active=false;visiting=false;visitRaw=null;write(worldKey,backup);if(wasVisit)write(scoped+'_visit_backup',null);backup=null;render();push()}
 function placeGift(){if(!active||visiting)return;const r=rewards.find(r=>data.earned.includes(r.id)&&!data.used.includes(r.id));if(!r)return;let api;try{api=frame.contentWindow.__OBSERVER_WORLD_V7__}catch{}if(!api?.ready){el('worldGift').textContent='Остров загружается';return}const placed=placeKind(api,r.kind);if(!placed){el('worldGift').textContent='Найдите свободную землю';return}data.used.push(r.id);snapshot();touch();render();push();if(!el('worldGift').hidden)el('worldGift').textContent='Разместить дар';}
 function placeKind(api,kind){const p=api.native.player.pos;let placed=null;for(const distance of [4,6,8,10]){for(let j=0;j<12;j++){const a=j*Math.PI/6,x=p.x+Math.cos(a)*distance,z=p.z+Math.sin(a)*distance;const h=api.native.terrainTop(x,z);if(!Number.isFinite(h)||h<api.native.SEA||api.objects().some(o=>Math.hypot(o.x-x,o.z-z)<4.5))continue;try{placed=api.place(kind,x,z)}catch{}if(placed)break}if(placed)break}return placed}
 const market=[['granary','Амбар',20],['school','Школа',30],['monastery','Монастырь',40],['guild','Мастерская',25]];
@@ -52,6 +60,17 @@ window.MetaPersonalWorld={enter,leave,scan,canEnter:()=>ready,isVisit:()=>visiti
 el('worldGo').onclick=()=>{if(ready){full();openGame('home')}};el('worldGift').onclick=placeGift;
 setInterval(()=>{populateVisit();snapshot();scan();if(Date.now()-lastSave>15000){lastSave=Date.now();push()}},2500);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){snapshot();push()}});
-window.addEventListener('pagehide',()=>{snapshot();local();if(visiting){try{frame.contentWindow.__OBSERVER_WORLD_V7__?.unload()}catch{}write(worldKey,backup);write(scoped+'_visit_backup',null)}});
+window.addEventListener('pagehide',event=>{
+  snapshot();local();
+  // A cached page remains active. Restore the original editor on real unload.
+  if(active&&!event.persisted){
+    try{frame.contentWindow.__OBSERVER_WORLD_V7__?.unload()}catch(error){
+      console.warn('Observer cleanup failed',error?.name||'Error');
+    }
+    write(worldKey,backup);
+    if(visiting)write(scoped+'_visit_backup',null);
+    active=false;
+  }
+});
 render();pull();
 })();

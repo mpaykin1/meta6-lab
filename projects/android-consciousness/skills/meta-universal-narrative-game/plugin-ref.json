@@ -1,8 +1,8 @@
 {
   "name": "meta-universal-narrative-game",
   "plugin_id": "plugins_6b0c53d7cf1c8191a0c568d3af92b3fb",
-  "current_release_id": "pluginrel_6b0d56249af081918bfba5d6837ce0cf",
-  "version": "1.11.1",
+  "current_release_id": "pluginrel_6b0df7a4dbfc8191b3c2bb8f94570e4c",
+  "version": "1.11.3",
   "stages": [
     1,
     2,
@@ -24,5 +24,9 @@
     18
   ],
   "next_stage": 19,
-  "update_policy": "Read current release before each update; update same plugin and refresh this pointer; do not publish private plugin."
+  "update_policy": "Read current release before each update; update same plugin and refresh this pointer; do not publish private plugin.",
+  "source_snapshot": "skill-package/",
+  "library_snapshot": "https://github.com/mpaykin1/skills/tree/a16e1868172c132e66fc0d45a18e8294da26f983/packages/meta-universal-narrative-game/",
+  "snapshot_files": 16,
+  "legacy_modules_policy": "Preserve project-specific legacy modules; do not remove when mirroring current release."
 }

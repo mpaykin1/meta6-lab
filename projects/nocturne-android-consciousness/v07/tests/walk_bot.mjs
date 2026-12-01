@@ -1,15 +1,19 @@
 // NOCTURNE v0.7 district bot: drives the real build with keyboard input and asserts physics state.
 // Run: node v07/tests/walk_bot.mjs [html] [outDir]   (needs playwright + chromium; set CHROME=/path if not default)
-import { chromium } from 'playwright';
+import { chromium, webkit, devices } from 'playwright';
+process.on('uncaughtException', e => { console.error(e); process.exit(1); });
+process.on('unhandledRejection', e => { console.error(e); process.exit(1); });
 import http from 'http'; import fs from 'fs'; import path from 'path';
 const file = path.resolve(process.argv[2] || new URL('../NOCTURNE_Android_Consciousness_v07.html', import.meta.url).pathname);
 const out = process.argv[3] || 'walk_bot_out'; fs.mkdirSync(out, { recursive: true });
 const vw = +(process.env.VW || 844), vh = +(process.env.VH || 390);
 const srv = http.createServer((q, r) => { r.writeHead(200, { 'content-type': 'text/html' }); fs.createReadStream(file).pipe(r); }).listen(0);
 const url = `http://127.0.0.1:${srv.address().port}/`;
-const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
-const ctx = await b.newContext({ viewport: { width: vw, height: vh }, hasTouch: true, isMobile: true });
+const useWebKit = process.env.BROWSER === 'webkit';
+const b = await (useWebKit ? webkit.launch() : chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }));
+const ctx = await b.newContext({ ...(useWebKit ? devices['iPhone 13'] : {}), viewport: { width: vw, height: vh }, hasTouch: true, isMobile: true });
 const p = await ctx.newPage();
+if (useWebKit) await p.addInitScript(() => { for (const k of ['t','P','g','W','H']) Object.defineProperty(window,k,{value:Object.freeze({sentinel:k}),writable:true,configurable:true}); });
 const errors = []; p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 const results = []; const ok = (name, cond, info = '') => { results.push({ name, pass: !!cond, info }); console.log((cond ? 'PASS ' : 'FAIL ') + name + (info ? '  ' + info : '')); };
 const S = () => p.evaluate(() => window.__walk.state);
@@ -122,7 +126,9 @@ const fps = await p.evaluate(() => new Promise(r => { let n = 0, t0 = performanc
 ok('frame loop alive after reload', fps > 20, fps.toFixed(1) + ' fps (headless SwiftShader)');
 await p.click('#walkButton'); await p.waitForTimeout(2000); s = await S(); ok('re-enter body plays recovery from dormant pose', s.active && ['recovery', 'idle'].includes(s.clip), JSON.stringify(s));
 await shot('08_reentered');
+if (useWebKit) { const changed = await p.evaluate(() => ['t','P','g','W','H'].filter(k => window[k]?.sentinel !== k)); ok('global canaries preserved', changed.length === 0, changed.join(',')); }
 ok('no page errors', errors.length === 0, errors.join(' | '));
 fs.writeFileSync(`${out}/results.json`, JSON.stringify({ results, errors }, null, 1));
 console.log(results.filter(r => !r.pass).length ? 'BOT: FAILURES ' + results.filter(r => !r.pass).length : 'BOT: ALL PASS');
 await b.close(); srv.close();
+process.exitCode = results.some(r => !r.pass) || !results.length ? 1 : 0;

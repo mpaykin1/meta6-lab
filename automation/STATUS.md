@@ -1,12 +1,12 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-11-30T16:16:00.506Z | МГЛ: 4664ebb38ff2ae2d18bd77622138b708c1ff9e96 | МГ: ca77c011d31cb4814b418007d77f34b6ebbf6a22 | https://github.com/mpaykin1/meta6-lab/actions/runs/46459542633
+UTC: 2026-12-01T00:28:26.878Z | МГЛ: e5cace33600d64b26ac14f8af151c4c95024135b | МГ: ca77c011d31cb4814b418007d77f34b6ebbf6a22 | https://github.com/mpaykin1/meta6-lab/actions/runs/46545320740
 ## ПРОВЕРИТЬ CLAUDE
 - PR #439 96fe57465a770913991d99705e7a4d453259965d: .github/workflows/vetki-uborka.yml, scripts/lab/mutate-vetki-uborka.mjs
 - PR #436 c2d4d176479c02f89b99c2e43ad58a216312eb42: .github/workflows/b64-decode.yml, .github/workflows/grange-p22-audit.yml, .github/workflows/grange-publication-gate.yml, .github/workflows/stackgen.yml
 - ещё 48: https://github.com/mpaykin1/meta6-lab/pulls
 - МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/46454289419 | Run node scripts/dispetcher/run.mjs
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/46442794773 | Check published public URLs
-- МГЛ: ещё 3: https://github.com/mpaykin1/meta6-lab/actions
+- МГЛ: BEZ PATTERNOV | https://github.com/mpaykin1/meta6-lab/actions/runs/46433730334 | Capture entire catalog on main and scheduled audits
+- МГЛ: ещё 1: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
 - ещё 7: https://github.com/mpaykin1/meta6-lab/blob/main/automation/SLIYANIE.md
@@ -34,12 +34,12 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 7 | конфликт: 4 | слито: 103 | закрыто: 197
+открыто: 9 | конфликт: нет данных | слито: 103 | закрыто: 197
 #455 World Inside: turn quiz into a community platform | f546b8feadab1810781dd1a066a9d8dd951a4601
 #453 Telegram Mini App — eleven META GAMES worlds | 8d02028e8d572bd96b280e36914d60fda872147a
 ещё 101: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3610 коммитов | нет данных
+МГЛ: 3613 коммитов | нет данных
 МГ: 71 коммитов | .github:6, AGENTS.md:1, automation:8, CLAUDE.md:1, games/wild-train-prologue:23, ink:6, ink.md:1, killklan:6, killklan-game:132, meta-games:1, OSHIBKI.md:1, playgama-catalog:36, playgama-games:3, reference:31, rules:14, scripts:2, SOURCE_INDEX.md:1
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

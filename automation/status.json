@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-11-30T16:16:00.506Z",
+  "generated_at": "2026-12-01T00:28:26.878Z",
   "sha": {
-    "lab": "4664ebb38ff2ae2d18bd77622138b708c1ff9e96",
+    "lab": "e5cace33600d64b26ac14f8af151c4c95024135b",
     "mg": "ca77c011d31cb4814b418007d77f34b6ebbf6a22"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/46459542633",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/46545320740",
   "review": {
     "protected": [
       {
@@ -439,16 +439,6 @@
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
-        "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46442794773",
-        "step": "Check published public URLs"
-      },
-      {
-        "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46441791020",
-        "step": "Diagnose URLs still failing"
-      },
-      {
         "workflow": "BEZ PATTERNOV",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46433730334",
         "step": "Capture entire catalog on main and scheduled audits"
@@ -606,8 +596,8 @@
     }
   },
   "pr": {
-    "open": 7,
-    "conflicts": 4,
+    "open": 9,
+    "conflicts": "нет данных",
     "merged": 103,
     "closed": 197,
     "mergedItems": [
@@ -1552,7 +1542,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3610,
+      "count": 3613,
       "folders": "нет данных"
     },
     "mg": {

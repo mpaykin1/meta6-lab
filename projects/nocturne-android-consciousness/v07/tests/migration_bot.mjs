@@ -1,0 +1,30 @@
+// Save created by v0.6 must load in v0.7 (walker field optional), then body entry works and post-story walk/exit keeps the boat.
+// Run: node v07/tests/migration_bot.mjs <v06.html> <v07.html>
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs';
+const [f6, f7] = process.argv.slice(2);
+const serve = f => { const s = http.createServer((q, r) => { r.writeHead(200, { 'content-type': 'text/html' }); fs.createReadStream(f).pipe(r); }).listen(0); return s; };
+const s6 = serve(f6), s7 = serve(f7);
+const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+const ctx = await b.newContext({ viewport: { width: 844, height: 390 } });
+const p = await ctx.newPage(); const errors = []; p.on('pageerror', e => errors.push(e.message));
+await p.goto(`http://127.0.0.1:${s6.address().port}/`);
+await p.waitForSelector('#actions button', { timeout: 20000 }); await p.locator('#actions button').first().click();
+await p.waitForFunction(() => window.__game.missionDone, null, { timeout: 30000 });
+await p.locator('#actions button', { hasText: 'Перехватить' }).click(); await p.waitForTimeout(1500);
+const save6 = await p.evaluate(() => localStorage.getItem('nocturne-world-v4'));
+const q = await ctx.newPage(); q.on('pageerror', e => errors.push(e.message));
+await q.addInitScript(v => localStorage.setItem('nocturne-world-v4', v), save6);
+await q.goto(`http://127.0.0.1:${s7.address().port}/`); await q.waitForTimeout(2500);
+const st = await q.evaluate(() => ({ status: document.getElementById('status').textContent, marine: document.getElementById('hud').classList.contains('marine'), walker: window.__walk.state }));
+console.log(st.status === 'Прогресс восстановлен' && st.marine ? 'PASS v0.6 save restored in v0.7 (marine mode)' : 'FAIL restore ' + JSON.stringify(st));
+console.log(!JSON.parse(save6).walker && st.walker.active === false ? 'PASS missing walker field -> default body on its roof' : 'FAIL walker default');
+await q.click('#walkButton'); await q.waitForTimeout(1200);
+let w = await q.evaluate(() => window.__walk.state); console.log(w.active ? 'PASS body entered while boat is remote-controlled' : 'FAIL enter');
+await q.keyboard.down('ArrowLeft'); await q.waitForTimeout(1500); await q.keyboard.up('ArrowLeft'); await q.waitForTimeout(1500);
+const mx0 = await q.evaluate(() => window.__society ? 1 : 0);
+await q.keyboard.press('KeyF'); await q.waitForTimeout(800);
+const after = await q.evaluate(() => ({ walking: document.getElementById('hud').classList.contains('walking'), marine: document.getElementById('hud').classList.contains('marine'), w: window.__walk.state }));
+console.log(!after.walking && after.marine && after.w.clip === 'shutdown' ? 'PASS exit body returns to boat mode, body dormant' : 'FAIL exit ' + JSON.stringify(after));
+console.log(errors.length ? 'FAIL errors ' + errors.join('|') : 'PASS no page errors');
+await b.close(); s6.close(); s7.close();

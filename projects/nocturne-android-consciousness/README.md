@@ -17,3 +17,6 @@ The result is 10,489,470 bytes, SHA-256 `d370e91f2c61a56c46a10ce569699adb23d35c0
 Canvas 2.5D, original art, boat and UFO controls, moral decisions, district simulation, evacuation and resource delivery, save/restore, Web Audio. NPC sprite clips idle/lift/fall; no approved walking rig or full navigable 3D world supplied. Do not claim native physics, complete asset pipeline, device testing, or full game readiness without verification.
 
 Branch `nocturne-claude-handoff-v06` of `mpaykin1/meta6-lab` is the sandbox. Do not modify main or mpaykin1/meta6. The primary baseline is complete, but separate editable Blender source rigs and full binary packs of specialist plugins are not included. See SKILLS.md for sources and gaps.
+
+## v0.7 build
+`v07/NOCTURNE_Android_Consciousness_v07.html` — A-017 body with 18 genuine clips and a navigable waterfront. See [v07/README.md](v07/README.md) and [v07/BLOCKERS.md](v07/BLOCKERS.md). Baseline above unchanged.

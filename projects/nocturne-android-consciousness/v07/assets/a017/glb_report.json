@@ -1,0 +1,10 @@
+{
+ "a017_full.glb": {
+  "triangles": 160820,
+  "bytes": 6187864
+ },
+ "a017_game.glb": {
+  "triangles": 35380,
+  "bytes": 2143096
+ }
+}

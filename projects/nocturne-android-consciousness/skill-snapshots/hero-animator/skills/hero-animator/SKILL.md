@@ -288,3 +288,9 @@ skills://plugins/hero-animator/hero-animator/vendor/rembg/README.md
 skills://plugins/hero-animator/hero-animator/vendor/rife/LICENSE
 skills://plugins/hero-animator/hero-animator/vendor/rife/README.md
 skills://plugins/hero-animator/hero-animator/viewer/viewer.html
+## 0.20.0 — runtime state machine for genuine clips (NOCTURNE A-017, исполнено)
+Пример: `projects/nocturne-android-consciousness/v07/game/walker.js`. Правила, проверенные ботом `v07/tests/walk_bot.mjs` (25 проверок PASS, альбом 844×390 и портрет 390×844):
+- Скорость тела берётся из клипа (`speed_mps × U`), start/stop — покадровая `speed_curve`; автоматический спринт — удержание направления >0.9 с, без кнопки бега.
+- Разворот — отдельный клип `turn` без смещения; лестницы — свои `stairs_up`/`stairs_down`, а не ходьба по наклону; once-клипы (shutdown) держат последний кадр.
+- Прыжок: anticipation → takeoff (импульс в конце takeoff, «прыжок с края» если край достигнут во время подготовки) → air (цикл) → land/hit по высоте падения; койот-время 0.15 с.
+- Состояние тела сохраняется только в устойчивой точке (не во время полёта/марша), восстанавливается в позе «спящий» и пробуждается клипом recovery.

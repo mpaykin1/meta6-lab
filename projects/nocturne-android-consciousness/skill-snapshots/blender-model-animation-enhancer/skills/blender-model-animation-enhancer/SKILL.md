@@ -297,3 +297,9 @@ skills://plugins/blender-model-animation-enhancer/blender-model-animation-enhanc
 skills://plugins/blender-model-animation-enhancer/blender-model-animation-enhancer/scripts/skintokens_worker.py
 skills://plugins/blender-model-animation-enhancer/blender-model-animation-enhancer/scripts/test_meshopt_lossless.py
 skills://plugins/blender-model-animation-enhancer/blender-model-animation-enhancer/scripts/fixtures/meshopt-skinned-morph.glb
+## bpy 5.3 headless — проверенные ловушки (NOCTURNE, 2026-12-01)
+- `pip install bpy==5.3.0` (Python 3.13) работает без отдельного Blender; Rigify, glTF и Cycles CPU доступны. `Material.use_nodes` помечен устаревшим (удаление в 6.0).
+- IK на голени: `use_tail=True`, иначе при `chain_count=2` в цепочку попадает позвоночник и корпус переламывается.
+- `bpy.ops.nla.bake(visual_keying=True)` в фоне дал неверный корень; надёжно: прочитать `pose_bone.matrix` всех костей на кадр, затем `basis = rest_rel⁻¹ · parent_pose⁻¹ · pose` и ключевать.
+- Каждый клип — отдельный Action на NLA-дорожке; экспорт `export_animation_mode="NLA_TRACKS"` пишет их как отдельные glTF-анимации.
+- `PoseBone.bone.select` в 5.3 отсутствует — использовать `PoseBone.select`.

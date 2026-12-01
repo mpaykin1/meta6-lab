@@ -1,0 +1,16 @@
+{
+  "checkpoint": "20261201-v08-audio-input-candidate",
+  "status": "candidate-source-saved",
+  "base": "0f39c90955b469b6b7ddfca26286725f0abfa748",
+  "source_commit": "286fcc8a080d20e83cb9dacc8858a61c2dc11ef9",
+  "files": [
+    "audio_input.mjs",
+    "build_v08_audio.py"
+  ],
+  "library": "/META ASSETS/nocturne/checkpoints/20261201-v08-audio-input-candidate",
+  "build": {
+    "status": "blocked",
+    "reason": "Original Claude baseline HTML not materialized locally; candidate blob upload returned HTTP/2 body error. Original v0.7 remains unchanged."
+  },
+  "next": "Obtain exact baseline HTML blob, build standalone v0.8, verify actual browser playback and controls, update META ARTIFACTS only after verification."
+}

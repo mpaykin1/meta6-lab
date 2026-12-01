@@ -19,7 +19,7 @@
     for (const [ix,iz] of w.landCells) {
       if (ix<3||ix>60||iz<3||iz>60) continue;
       const x=ix+.5,z=iz+.5,d=Math.hypot(x-p.x,z-p.z);
-      if (d<2.5||d>22) continue;
+      if (d<2.5||d>32) continue;
       const h=w.hgt[w.ci(ix,iz)];
       if (h<=native.SEA+.15) continue;
       // Keep the native resident's entire wander area level, dry and clear.
@@ -34,7 +34,7 @@
       candidates.push({x,z,d,score:Math.abs(d-5.5)-.28*inward});
     }
     candidates.sort((a,b)=>a.score-b.score||a.x-b.x||a.z-b.z);
-    for(const radius of [8,14,22]){
+    for(const radius of [8,14,22,32]){
       const nearby=candidates.filter(a=>a.d<=radius);
       for(let i=0;i<nearby.length;i++) for(let j=i+1;j<nearby.length;j++) {
         const a=nearby[i],b=nearby[j];

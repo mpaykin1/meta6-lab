@@ -203,6 +203,15 @@
   ],
   "pendingGames": [
     {
+      "title": "We are not from this planet",
+      "slug": "we-are-not-from-this-planet",
+      "coverUrl": "https://mpaykin1.github.io/meta6/playgama-catalog/covers/we-are-not-from-this-planet.webp",
+      "playgamaUrl": "https://playgama.ai/play/aakiu67mbmrvdm",
+      "source": "Owner-provided cover and direct Playgama URL, 2026-12-01",
+      "verification": "Public Playgama page title confirmed. The connected Developer Console does not list the game; moderation and sandbox status not independently confirmed.",
+      "indexable": true
+    },
+    {
       "title": "KILLKLAN: Search Glitch",
       "slug": "killklan-search-glitch",
       "coverUrl": "https://mpaykin1.github.io/meta6/playgama-catalog/covers/killklan-search-glitch.webp",

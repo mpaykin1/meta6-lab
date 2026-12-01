@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-01T05:56:11.705Z",
+  "generated_at": "2026-12-01T07:20:37.599Z",
   "sha": {
-    "lab": "e6473bfa5bcce7ccea9b4750a96b4ffa1e62f202",
-    "mg": "ca77c011d31cb4814b418007d77f34b6ebbf6a22"
+    "lab": "918e9f6783be87a8a50e6b4a13b89818e21f25fc",
+    "mg": "ed8bcb31d6f3ec7363de95de949faa0ed6751aaa"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/46586466276",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/46597344824",
   "review": {
     "protected": [
       {
@@ -434,19 +434,24 @@
     ],
     "redLab": [
       {
-        "workflow": "KONTUR main",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46586466068",
-        "step": "Every permanent mutation on main"
-      },
-      {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46454289419",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46595344569",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
-        "workflow": "BEZ PATTERNOV",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46433730334",
-        "step": "Capture entire catalog on main and scheduled audits"
+        "workflow": "LAB Pages",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46589860441",
+        "step": "Check published public URLs"
+      },
+      {
+        "workflow": "Link Guard 200",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46589170628",
+        "step": "Diagnose URLs still failing"
+      },
+      {
+        "workflow": "KONTUR main",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46586466068",
+        "step": "Every permanent mutation on main"
       },
       {
         "workflow": "META BOT",
@@ -591,7 +596,7 @@
       },
       "B1": {
         "value": "подтверждено",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46143494965"
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46586466041"
       },
       "P1": {
         "value": "не подтверждено",
@@ -602,7 +607,7 @@
   },
   "pr": {
     "open": 9,
-    "conflicts": "нет данных",
+    "conflicts": 4,
     "merged": 103,
     "closed": 197,
     "mergedItems": [
@@ -1547,12 +1552,12 @@
   },
   "changes": {
     "lab": {
-      "count": 3618,
+      "count": 3620,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 71,
-      "folders": ".github:6, AGENTS.md:1, automation:8, CLAUDE.md:1, games/wild-train-prologue:23, ink:6, ink.md:1, killklan:6, killklan-game:132, meta-games:1, OSHIBKI.md:1, playgama-catalog:36, playgama-games:3, reference:31, rules:14, scripts:2, SOURCE_INDEX.md:1"
+      "count": 72,
+      "folders": ".github:6, AGENTS.md:1, automation:8, CLAUDE.md:1, games/wild-train-prologue:23, ink:6, ink.md:1, killklan:6, killklan-game:132, meta-games:1, OSHIBKI.md:1, playgama-catalog:36, playgama-games:3, reference:31, rules:15, scripts:3, SOURCE_INDEX.md:1"
     }
   },
   "games": [

@@ -1,0 +1,12 @@
+{
+  "version": "1.11.7",
+  "branch": "lab/cartoon-capsule-rapier",
+  "parent": "0be154bf10f4ac461793b411c489f0691a60ad9d",
+  "html": "demo.html",
+  "sha256": "977aca3a55b5e6fe80cd7ed71a96e68b11e63a8e836dc2ebee49a194372868dd",
+  "completed": ["Rapier contact-gated grip and release", "32-second fixed-step parity at 30/60/120 calls per second", "Offline Chromium inline smoke at 390x844 and 844x390"],
+  "in_progress": [],
+  "pending": ["Repeatable grip and recovery", "Reference approval", "Native mobile profiling"],
+  "blocked": ["Private META ASSETS Library upload unavailable in this session", "file:// blocked by browser policy"],
+  "next_action": "Calibrate pose recovery after release and collisions."
+}

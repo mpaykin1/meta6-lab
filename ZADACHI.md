@@ -24,6 +24,7 @@
 
 | Статус | Задача | Проект | Кто | Ветка | PR | Взято (UTC) | Последний коммит (UTC) |
 |---|---|---|---|---|---|---|---|
+| взято | NOCTURNE — ремонт скилов и доводка v0.8 | МГЛ | чат ChatGPT | `lab/nocturne-skily-dovodka` | — | 2026-12-01 00:28 UTC | — |
 | взято | Sprite Stacking — единая расширяемая игровая копия для пяти автозадач | МГЛ | чат ChatGPT | `lab/sprite-stacking-world-20261124` | — | 2026-11-24 UTC | — |
 | взято | Underwater World: плавное движение солнечных бликов по течению | МГЛ | чат ChatGPT | `lab/bez-patternov-underwater-water-20261116` | [#336](https://github.com/mpaykin1/meta6-lab/pull/336) | 2026-11-19 UTC | — |
 | взято | Лучник в тумане: волна плаща в такт бегу | МГЛ | чат ChatGPT | `lab/archer-retention-exp-1-game` | [#264](https://github.com/mpaykin1/meta6-lab/pull/264) | 2026-11-18 09:10 UTC | — |

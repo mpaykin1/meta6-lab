@@ -1,0 +1,684 @@
+{
+ "model": {
+  "name": "A-017",
+  "parts": 110,
+  "vertices": 80714,
+  "triangles": 160820,
+  "bones": 61,
+  "height": 1.9497860670089722,
+  "width": 1.479106843471527,
+  "materials": [
+   "A017_frame_graphite",
+   "A017_seam_engraved",
+   "A017_joint_bronze",
+   "A017_shell_worn",
+   "A017_shell_ceramic",
+   "A017_core_glow",
+   "A017_visor_glow"
+  ],
+  "ground_offset_applied": 0.018384555354714394,
+  "geometry_sha256": "ba36afac89acc616b9bd21f7692d5b53826c5667dcd192faefe64276b9c87467"
+ },
+ "parts": [
+  {
+   "part": "pelvis_frame",
+   "bone": "spine",
+   "verts": 1394,
+   "tris": 2784
+  },
+  {
+   "part": "pelvis_belt",
+   "bone": "spine",
+   "verts": 618,
+   "tris": 1232
+  },
+  {
+   "part": "tasset.L",
+   "bone": "spine",
+   "verts": 1426,
+   "tris": 2848
+  },
+  {
+   "part": "tasset.R",
+   "bone": "spine",
+   "verts": 1426,
+   "tris": 2848
+  },
+  {
+   "part": "abdomen_ring_0",
+   "bone": "spine.001",
+   "verts": 818,
+   "tris": 1632
+  },
+  {
+   "part": "abdomen_ring_1",
+   "bone": "spine.001",
+   "verts": 802,
+   "tris": 1600
+  },
+  {
+   "part": "abdomen_ring_2",
+   "bone": "spine.001",
+   "verts": 722,
+   "tris": 1440
+  },
+  {
+   "part": "abdomen_core",
+   "bone": "spine.001",
+   "verts": 96,
+   "tris": 188
+  },
+  {
+   "part": "cuirass",
+   "bone": "spine.003",
+   "verts": 3490,
+   "tris": 6976
+  },
+  {
+   "part": "chest_V_seam",
+   "bone": "spine.003",
+   "verts": 104,
+   "tris": 192
+  },
+  {
+   "part": "chest_keel",
+   "bone": "spine.003",
+   "verts": 48,
+   "tris": 80
+  },
+  {
+   "part": "collar_cowl",
+   "bone": "spine.004",
+   "verts": 1288,
+   "tris": 2464
+  },
+  {
+   "part": "cable_back.L",
+   "bone": "spine.003",
+   "verts": 32,
+   "tris": 48
+  },
+  {
+   "part": "belt_pouch.L",
+   "bone": "spine",
+   "verts": 1158,
+   "tris": 2312
+  },
+  {
+   "part": "cable_back.R",
+   "bone": "spine.003",
+   "verts": 32,
+   "tris": 48
+  },
+  {
+   "part": "belt_pouch.R",
+   "bone": "spine",
+   "verts": 1158,
+   "tris": 2312
+  },
+  {
+   "part": "dorsal_core_housing",
+   "bone": "spine.003",
+   "verts": 1682,
+   "tris": 3360
+  },
+  {
+   "part": "dorsal_core_glow",
+   "bone": "spine.003",
+   "verts": 122,
+   "tris": 240
+  },
+  {
+   "part": "spine_ridge_0",
+   "bone": "spine.002",
+   "verts": 570,
+   "tris": 1136
+  },
+  {
+   "part": "spine_ridge_1",
+   "bone": "spine.002",
+   "verts": 570,
+   "tris": 1136
+  },
+  {
+   "part": "spine_ridge_2",
+   "bone": "spine.003",
+   "verts": 570,
+   "tris": 1136
+  },
+  {
+   "part": "spine_ridge_3",
+   "bone": "spine.003",
+   "verts": 570,
+   "tris": 1136
+  },
+  {
+   "part": "spine_ridge_4",
+   "bone": "spine.003",
+   "verts": 570,
+   "tris": 1136
+  },
+  {
+   "part": "neck_ring_0",
+   "bone": "spine.004",
+   "verts": 418,
+   "tris": 832
+  },
+  {
+   "part": "neck_ring_1",
+   "bone": "spine.004",
+   "verts": 418,
+   "tris": 832
+  },
+  {
+   "part": "neck_ring_2",
+   "bone": "spine.005",
+   "verts": 418,
+   "tris": 832
+  },
+  {
+   "part": "neck_ring_3",
+   "bone": "spine.005",
+   "verts": 418,
+   "tris": 832
+  },
+  {
+   "part": "helmet",
+   "bone": "spine.006",
+   "verts": 2466,
+   "tris": 4928
+  },
+  {
+   "part": "face_plate",
+   "bone": "spine.006",
+   "verts": 1738,
+   "tris": 3472
+  },
+  {
+   "part": "visor_slit",
+   "bone": "spine.006",
+   "verts": 618,
+   "tris": 1232
+  },
+  {
+   "part": "audio_disc.L",
+   "bone": "spine.006",
+   "verts": 1402,
+   "tris": 2800
+  },
+  {
+   "part": "audio_disc.R",
+   "bone": "spine.006",
+   "verts": 1402,
+   "tris": 2800
+  },
+  {
+   "part": "antenna",
+   "bone": "spine.006",
+   "verts": 24,
+   "tris": 32
+  },
+  {
+   "part": "antenna_tip",
+   "bone": "spine.006",
+   "verts": 102,
+   "tris": 200
+  },
+  {
+   "part": "clavicle.L",
+   "bone": "shoulder.L",
+   "verts": 438,
+   "tris": 872
+  },
+  {
+   "part": "pauldron_0.L",
+   "bone": "upper_arm.L",
+   "verts": 818,
+   "tris": 1632
+  },
+  {
+   "part": "pauldron_1.L",
+   "bone": "upper_arm.L",
+   "verts": 818,
+   "tris": 1632
+  },
+  {
+   "part": "pauldron_2.L",
+   "bone": "upper_arm.L",
+   "verts": 626,
+   "tris": 1248
+  },
+  {
+   "part": "upper_arm_frame.L",
+   "bone": "upper_arm.L",
+   "verts": 96,
+   "tris": 188
+  },
+  {
+   "part": "upper_arm_shell.L",
+   "bone": "upper_arm.L",
+   "verts": 1242,
+   "tris": 2480
+  },
+  {
+   "part": "elbow_joint.L",
+   "bone": "forearm.L",
+   "verts": 614,
+   "tris": 1224
+  },
+  {
+   "part": "forearm_frame.L",
+   "bone": "forearm.L",
+   "verts": 116,
+   "tris": 228
+  },
+  {
+   "part": "forearm_shell.L",
+   "bone": "forearm.L",
+   "verts": 1962,
+   "tris": 3920
+  },
+  {
+   "part": "wrist_cuff.L",
+   "bone": "forearm.L",
+   "verts": 354,
+   "tris": 704
+  },
+  {
+   "part": "palm.L",
+   "bone": "hand.L",
+   "verts": 1282,
+   "tris": 2560
+  },
+  {
+   "part": "palm_plate.L",
+   "bone": "hand.L",
+   "verts": 502,
+   "tris": 1000
+  },
+  {
+   "part": "phal_index.01.L",
+   "bone": "f_index.01.L",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_index.02.L",
+   "bone": "f_index.02.L",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_index.03.L",
+   "bone": "f_index.03.L",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_middle.01.L",
+   "bone": "f_middle.01.L",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_middle.02.L",
+   "bone": "f_middle.02.L",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_middle.03.L",
+   "bone": "f_middle.03.L",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_ring.01.L",
+   "bone": "f_ring.01.L",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_ring.02.L",
+   "bone": "f_ring.02.L",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_ring.03.L",
+   "bone": "f_ring.03.L",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_pinky.01.L",
+   "bone": "f_pinky.01.L",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_pinky.02.L",
+   "bone": "f_pinky.02.L",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_pinky.03.L",
+   "bone": "f_pinky.03.L",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_thumb.01.L",
+   "bone": "thumb.01.L",
+   "verts": 478,
+   "tris": 952
+  },
+  {
+   "part": "phal_thumb.02.L",
+   "bone": "thumb.02.L",
+   "verts": 478,
+   "tris": 952
+  },
+  {
+   "part": "phal_thumb.03.L",
+   "bone": "thumb.03.L",
+   "verts": 478,
+   "tris": 952
+  },
+  {
+   "part": "hip_joint.L",
+   "bone": "thigh.L",
+   "verts": 614,
+   "tris": 1224
+  },
+  {
+   "part": "thigh_frame.L",
+   "bone": "thigh.L",
+   "verts": 96,
+   "tris": 188
+  },
+  {
+   "part": "thigh_shell.L",
+   "bone": "thigh.L",
+   "verts": 2354,
+   "tris": 4704
+  },
+  {
+   "part": "knee_cap.L",
+   "bone": "shin.L",
+   "verts": 1046,
+   "tris": 2088
+  },
+  {
+   "part": "knee_joint.L",
+   "bone": "shin.L",
+   "verts": 546,
+   "tris": 1088
+  },
+  {
+   "part": "shin_frame.L",
+   "bone": "shin.L",
+   "verts": 116,
+   "tris": 228
+  },
+  {
+   "part": "shin_shell.L",
+   "bone": "shin.L",
+   "verts": 1366,
+   "tris": 2728
+  },
+  {
+   "part": "ankle_joint.L",
+   "bone": "foot.L",
+   "verts": 478,
+   "tris": 952
+  },
+  {
+   "part": "boot.L",
+   "bone": "foot.L",
+   "verts": 1242,
+   "tris": 2480
+  },
+  {
+   "part": "boot_upper.L",
+   "bone": "foot.L",
+   "verts": 398,
+   "tris": 792
+  },
+  {
+   "part": "toe_cap.L",
+   "bone": "toe.L",
+   "verts": 470,
+   "tris": 936
+  },
+  {
+   "part": "clavicle.R",
+   "bone": "shoulder.R",
+   "verts": 438,
+   "tris": 872
+  },
+  {
+   "part": "pauldron_0.R",
+   "bone": "upper_arm.R",
+   "verts": 818,
+   "tris": 1632
+  },
+  {
+   "part": "pauldron_1.R",
+   "bone": "upper_arm.R",
+   "verts": 818,
+   "tris": 1632
+  },
+  {
+   "part": "pauldron_2.R",
+   "bone": "upper_arm.R",
+   "verts": 626,
+   "tris": 1248
+  },
+  {
+   "part": "upper_arm_frame.R",
+   "bone": "upper_arm.R",
+   "verts": 96,
+   "tris": 188
+  },
+  {
+   "part": "upper_arm_shell.R",
+   "bone": "upper_arm.R",
+   "verts": 1242,
+   "tris": 2480
+  },
+  {
+   "part": "elbow_joint.R",
+   "bone": "forearm.R",
+   "verts": 614,
+   "tris": 1224
+  },
+  {
+   "part": "forearm_frame.R",
+   "bone": "forearm.R",
+   "verts": 116,
+   "tris": 228
+  },
+  {
+   "part": "forearm_shell.R",
+   "bone": "forearm.R",
+   "verts": 1962,
+   "tris": 3920
+  },
+  {
+   "part": "wrist_cuff.R",
+   "bone": "forearm.R",
+   "verts": 354,
+   "tris": 704
+  },
+  {
+   "part": "palm.R",
+   "bone": "hand.R",
+   "verts": 1282,
+   "tris": 2560
+  },
+  {
+   "part": "palm_plate.R",
+   "bone": "hand.R",
+   "verts": 502,
+   "tris": 1000
+  },
+  {
+   "part": "phal_index.01.R",
+   "bone": "f_index.01.R",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_index.02.R",
+   "bone": "f_index.02.R",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_index.03.R",
+   "bone": "f_index.03.R",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_middle.01.R",
+   "bone": "f_middle.01.R",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_middle.02.R",
+   "bone": "f_middle.02.R",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_middle.03.R",
+   "bone": "f_middle.03.R",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_ring.01.R",
+   "bone": "f_ring.01.R",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_ring.02.R",
+   "bone": "f_ring.02.R",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_ring.03.R",
+   "bone": "f_ring.03.R",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_pinky.01.R",
+   "bone": "f_pinky.01.R",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_pinky.02.R",
+   "bone": "f_pinky.02.R",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_pinky.03.R",
+   "bone": "f_pinky.03.R",
+   "verts": 582,
+   "tris": 1160
+  },
+  {
+   "part": "phal_thumb.01.R",
+   "bone": "thumb.01.R",
+   "verts": 478,
+   "tris": 952
+  },
+  {
+   "part": "phal_thumb.02.R",
+   "bone": "thumb.02.R",
+   "verts": 478,
+   "tris": 952
+  },
+  {
+   "part": "phal_thumb.03.R",
+   "bone": "thumb.03.R",
+   "verts": 478,
+   "tris": 952
+  },
+  {
+   "part": "hip_joint.R",
+   "bone": "thigh.R",
+   "verts": 614,
+   "tris": 1224
+  },
+  {
+   "part": "thigh_frame.R",
+   "bone": "thigh.R",
+   "verts": 96,
+   "tris": 188
+  },
+  {
+   "part": "thigh_shell.R",
+   "bone": "thigh.R",
+   "verts": 2354,
+   "tris": 4704
+  },
+  {
+   "part": "knee_cap.R",
+   "bone": "shin.R",
+   "verts": 1046,
+   "tris": 2088
+  },
+  {
+   "part": "knee_joint.R",
+   "bone": "shin.R",
+   "verts": 546,
+   "tris": 1088
+  },
+  {
+   "part": "shin_frame.R",
+   "bone": "shin.R",
+   "verts": 116,
+   "tris": 228
+  },
+  {
+   "part": "shin_shell.R",
+   "bone": "shin.R",
+   "verts": 1366,
+   "tris": 2728
+  },
+  {
+   "part": "ankle_joint.R",
+   "bone": "foot.R",
+   "verts": 478,
+   "tris": 952
+  },
+  {
+   "part": "boot.R",
+   "bone": "foot.R",
+   "verts": 1242,
+   "tris": 2480
+  },
+  {
+   "part": "boot_upper.R",
+   "bone": "foot.R",
+   "verts": 398,
+   "tris": 792
+  },
+  {
+   "part": "toe_cap.R",
+   "bone": "toe.R",
+   "verts": 470,
+   "tris": 936
+  }
+ ]
+}

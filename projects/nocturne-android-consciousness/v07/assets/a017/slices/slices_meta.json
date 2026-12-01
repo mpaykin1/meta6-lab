@@ -1,0 +1,430 @@
+{
+ "slices": 64,
+ "grid": 72,
+ "cell_m": 0.017222222222222222,
+ "z_max_m": 2.05,
+ "box_half_m": 0.62,
+ "layout": "horizontal strip, tile k = slice k (bottom first)",
+ "poses": {
+  "walk/0": {
+   "file": "walk_000.png",
+   "solid_px": 10131
+  },
+  "walk/4": {
+   "file": "walk_004.png",
+   "solid_px": 10364
+  },
+  "walk/8": {
+   "file": "walk_008.png",
+   "solid_px": 10525
+  },
+  "walk/12": {
+   "file": "walk_012.png",
+   "solid_px": 10261
+  },
+  "walk/16": {
+   "file": "walk_016.png",
+   "solid_px": 10364
+  },
+  "walk/20": {
+   "file": "walk_020.png",
+   "solid_px": 10496
+  },
+  "walk/24": {
+   "file": "walk_024.png",
+   "solid_px": 10257
+  },
+  "run/0": {
+   "file": "run_000.png",
+   "solid_px": 10485
+  },
+  "run/4": {
+   "file": "run_004.png",
+   "solid_px": 10577
+  },
+  "run/8": {
+   "file": "run_008.png",
+   "solid_px": 10497
+  },
+  "run/12": {
+   "file": "run_012.png",
+   "solid_px": 10622
+  },
+  "start/0": {
+   "file": "start_000.png",
+   "solid_px": 10186
+  },
+  "start/4": {
+   "file": "start_004.png",
+   "solid_px": 10129
+  },
+  "start/8": {
+   "file": "start_008.png",
+   "solid_px": 10301
+  },
+  "start/12": {
+   "file": "start_012.png",
+   "solid_px": 10154
+  },
+  "stop/0": {
+   "file": "stop_000.png",
+   "solid_px": 10238
+  },
+  "stop/4": {
+   "file": "stop_004.png",
+   "solid_px": 10414
+  },
+  "stop/8": {
+   "file": "stop_008.png",
+   "solid_px": 10111
+  },
+  "stop/12": {
+   "file": "stop_012.png",
+   "solid_px": 10052
+  },
+  "stop/16": {
+   "file": "stop_016.png",
+   "solid_px": 10038
+  },
+  "stop/20": {
+   "file": "stop_020.png",
+   "solid_px": 10108
+  },
+  "stop/24": {
+   "file": "stop_024.png",
+   "solid_px": 10164
+  },
+  "stop/28": {
+   "file": "stop_028.png",
+   "solid_px": 10199
+  },
+  "stop/32": {
+   "file": "stop_032.png",
+   "solid_px": 10205
+  },
+  "stop/36": {
+   "file": "stop_036.png",
+   "solid_px": 10215
+  },
+  "stairs_up/0": {
+   "file": "stairs_up_000.png",
+   "solid_px": 10112
+  },
+  "stairs_up/4": {
+   "file": "stairs_up_004.png",
+   "solid_px": 10334
+  },
+  "stairs_up/8": {
+   "file": "stairs_up_008.png",
+   "solid_px": 10429
+  },
+  "stairs_up/12": {
+   "file": "stairs_up_012.png",
+   "solid_px": 10109
+  },
+  "stairs_up/16": {
+   "file": "stairs_up_016.png",
+   "solid_px": 10423
+  },
+  "stairs_up/20": {
+   "file": "stairs_up_020.png",
+   "solid_px": 10378
+  },
+  "stairs_up/24": {
+   "file": "stairs_up_024.png",
+   "solid_px": 9984
+  },
+  "idle/0": {
+   "file": "idle_000.png",
+   "solid_px": 10138
+  },
+  "idle/4": {
+   "file": "idle_004.png",
+   "solid_px": 10105
+  },
+  "idle/8": {
+   "file": "idle_008.png",
+   "solid_px": 9978
+  },
+  "idle/12": {
+   "file": "idle_012.png",
+   "solid_px": 10031
+  },
+  "idle/16": {
+   "file": "idle_016.png",
+   "solid_px": 10109
+  },
+  "idle/20": {
+   "file": "idle_020.png",
+   "solid_px": 9997
+  },
+  "idle/24": {
+   "file": "idle_024.png",
+   "solid_px": 9817
+  },
+  "idle/28": {
+   "file": "idle_028.png",
+   "solid_px": 10174
+  },
+  "idle/32": {
+   "file": "idle_032.png",
+   "solid_px": 10063
+  },
+  "idle/36": {
+   "file": "idle_036.png",
+   "solid_px": 10062
+  },
+  "idle/40": {
+   "file": "idle_040.png",
+   "solid_px": 10055
+  },
+  "idle/44": {
+   "file": "idle_044.png",
+   "solid_px": 10092
+  },
+  "turn/0": {
+   "file": "turn_000.png",
+   "solid_px": 10081
+  },
+  "turn/4": {
+   "file": "turn_004.png",
+   "solid_px": 9652
+  },
+  "turn/8": {
+   "file": "turn_008.png",
+   "solid_px": 9316
+  },
+  "turn/12": {
+   "file": "turn_012.png",
+   "solid_px": 9377
+  },
+  "turn/16": {
+   "file": "turn_016.png",
+   "solid_px": 10110
+  },
+  "jump_anticipation/0": {
+   "file": "jump_anticipation_000.png",
+   "solid_px": 10199
+  },
+  "jump_anticipation/4": {
+   "file": "jump_anticipation_004.png",
+   "solid_px": 10782
+  },
+  "jump_takeoff/0": {
+   "file": "jump_takeoff_000.png",
+   "solid_px": 10796
+  },
+  "jump_takeoff/4": {
+   "file": "jump_takeoff_004.png",
+   "solid_px": 10703
+  },
+  "jump_air/0": {
+   "file": "jump_air_000.png",
+   "solid_px": 10715
+  },
+  "jump_air/4": {
+   "file": "jump_air_004.png",
+   "solid_px": 10764
+  },
+  "jump_air/8": {
+   "file": "jump_air_008.png",
+   "solid_px": 10785
+  },
+  "jump_land/0": {
+   "file": "jump_land_000.png",
+   "solid_px": 10696
+  },
+  "jump_land/4": {
+   "file": "jump_land_004.png",
+   "solid_px": 10761
+  },
+  "jump_land/8": {
+   "file": "jump_land_008.png",
+   "solid_px": 10300
+  },
+  "interact/0": {
+   "file": "interact_000.png",
+   "solid_px": 10151
+  },
+  "interact/4": {
+   "file": "interact_004.png",
+   "solid_px": 10270
+  },
+  "interact/8": {
+   "file": "interact_008.png",
+   "solid_px": 10418
+  },
+  "interact/12": {
+   "file": "interact_012.png",
+   "solid_px": 10429
+  },
+  "interact/16": {
+   "file": "interact_016.png",
+   "solid_px": 10395
+  },
+  "interact/20": {
+   "file": "interact_020.png",
+   "solid_px": 10335
+  },
+  "repair/0": {
+   "file": "repair_000.png",
+   "solid_px": 10651
+  },
+  "repair/4": {
+   "file": "repair_004.png",
+   "solid_px": 10720
+  },
+  "repair/8": {
+   "file": "repair_008.png",
+   "solid_px": 10640
+  },
+  "repair/12": {
+   "file": "repair_012.png",
+   "solid_px": 10587
+  },
+  "repair/16": {
+   "file": "repair_016.png",
+   "solid_px": 10621
+  },
+  "repair/20": {
+   "file": "repair_020.png",
+   "solid_px": 10621
+  },
+  "repair/24": {
+   "file": "repair_024.png",
+   "solid_px": 10587
+  },
+  "repair/28": {
+   "file": "repair_028.png",
+   "solid_px": 10640
+  },
+  "hit/0": {
+   "file": "hit_000.png",
+   "solid_px": 10225
+  },
+  "hit/4": {
+   "file": "hit_004.png",
+   "solid_px": 10449
+  },
+  "hit/8": {
+   "file": "hit_008.png",
+   "solid_px": 10170
+  },
+  "attack/0": {
+   "file": "attack_000.png",
+   "solid_px": 10104
+  },
+  "attack/4": {
+   "file": "attack_004.png",
+   "solid_px": 10695
+  },
+  "attack/8": {
+   "file": "attack_008.png",
+   "solid_px": 10742
+  },
+  "attack/12": {
+   "file": "attack_012.png",
+   "solid_px": 10401
+  },
+  "shutdown/0": {
+   "file": "shutdown_000.png",
+   "solid_px": 10077
+  },
+  "shutdown/4": {
+   "file": "shutdown_004.png",
+   "solid_px": 10168
+  },
+  "shutdown/8": {
+   "file": "shutdown_008.png",
+   "solid_px": 10142
+  },
+  "shutdown/12": {
+   "file": "shutdown_012.png",
+   "solid_px": 10300
+  },
+  "shutdown/16": {
+   "file": "shutdown_016.png",
+   "solid_px": 10263
+  },
+  "shutdown/20": {
+   "file": "shutdown_020.png",
+   "solid_px": 10122
+  },
+  "shutdown/24": {
+   "file": "shutdown_024.png",
+   "solid_px": 10159
+  },
+  "shutdown/28": {
+   "file": "shutdown_028.png",
+   "solid_px": 9974
+  },
+  "shutdown/32": {
+   "file": "shutdown_032.png",
+   "solid_px": 9974
+  },
+  "recovery/0": {
+   "file": "recovery_000.png",
+   "solid_px": 9974
+  },
+  "recovery/4": {
+   "file": "recovery_004.png",
+   "solid_px": 9974
+  },
+  "recovery/8": {
+   "file": "recovery_008.png",
+   "solid_px": 10053
+  },
+  "recovery/12": {
+   "file": "recovery_012.png",
+   "solid_px": 10161
+  },
+  "recovery/16": {
+   "file": "recovery_016.png",
+   "solid_px": 10215
+  },
+  "recovery/20": {
+   "file": "recovery_020.png",
+   "solid_px": 10216
+  },
+  "recovery/24": {
+   "file": "recovery_024.png",
+   "solid_px": 10056
+  },
+  "recovery/28": {
+   "file": "recovery_028.png",
+   "solid_px": 10107
+  },
+  "recovery/32": {
+   "file": "recovery_032.png",
+   "solid_px": 10052
+  },
+  "stairs_down/0": {
+   "file": "stairs_down_000.png",
+   "solid_px": 9999
+  },
+  "stairs_down/4": {
+   "file": "stairs_down_004.png",
+   "solid_px": 10315
+  },
+  "stairs_down/8": {
+   "file": "stairs_down_008.png",
+   "solid_px": 10345
+  },
+  "stairs_down/12": {
+   "file": "stairs_down_012.png",
+   "solid_px": 9943
+  },
+  "stairs_down/16": {
+   "file": "stairs_down_016.png",
+   "solid_px": 10241
+  },
+  "stairs_down/20": {
+   "file": "stairs_down_020.png",
+   "solid_px": 10363
+  },
+  "stairs_down/24": {
+   "file": "stairs_down_024.png",
+   "solid_px": 9982
+  }
+ }
+}

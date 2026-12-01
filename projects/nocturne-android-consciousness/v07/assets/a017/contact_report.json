@@ -1,0 +1,128 @@
+{
+ "walk": {
+  "planted_samples": 28,
+  "max_planted_slide_mps": 0.001,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.002,
+  "pass": true
+ },
+ "run": {
+  "planted_samples": 11,
+  "max_planted_slide_mps": 0.002,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "start": {
+  "planted_samples": 15,
+  "max_planted_slide_mps": 0.002,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "stop": {
+  "planted_samples": 46,
+  "max_planted_slide_mps": 0.001,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "stairs_down": {
+  "planted_samples": 30,
+  "max_planted_slide_mps": 0.002,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "stairs_up": {
+  "planted_samples": 30,
+  "max_planted_slide_mps": 0.002,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "idle": {
+  "planted_samples": 94,
+  "max_planted_slide_mps": 0.0,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "turn": {
+  "planted_samples": 16,
+  "max_planted_slide_mps": 0.0,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "jump_anticipation": {
+  "planted_samples": 10,
+  "max_planted_slide_mps": 0.0,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "jump_takeoff": {
+  "planted_samples": 0,
+  "max_planted_slide_mps": 0.0,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "jump_air": {
+  "planted_samples": 0,
+  "max_planted_slide_mps": 0.0,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "jump_land": {
+  "planted_samples": 16,
+  "max_planted_slide_mps": 0.0,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "interact": {
+  "planted_samples": 46,
+  "max_planted_slide_mps": 0.0,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "repair": {
+  "planted_samples": 28,
+  "max_planted_slide_mps": 0.0,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "hit": {
+  "planted_samples": 12,
+  "max_planted_slide_mps": 0.0,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "attack": {
+  "planted_samples": 21,
+  "max_planted_slide_mps": 0.0,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "shutdown": {
+  "planted_samples": 38,
+  "max_planted_slide_mps": 0.0,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ },
+ "recovery": {
+  "planted_samples": 38,
+  "max_planted_slide_mps": 0.0,
+  "max_penetration_m": 0.0,
+  "loop_gap_m": 0.0,
+  "pass": true
+ }
+}

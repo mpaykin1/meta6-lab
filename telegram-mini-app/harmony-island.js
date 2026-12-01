@@ -11,24 +11,35 @@
     try { fresh = localStorage.getItem(key) === null; } catch {}
   }
   function sites(native) {
-    const p = native.player.pos, result = [];
-    const heading = native.camera.getWorldDirection(new native.THREE.Vector3());
-    const angle = Math.atan2(heading.z, heading.x);
-    for (const radius of [3.2, 4.5, 6, 7.5]) {
-      for (const offset of [-.65,.65,-1.2,1.2,0,2,-2,Math.PI]) {
-        const x = p.x + Math.cos(angle + offset) * radius;
-        const z = p.z + Math.sin(angle + offset) * radius;
-        if (x < 3 || x > 60 || z < 3 || z > 60) continue;
-        const h = native.terrainTop(x,z);
-        if (!Number.isFinite(h) || h < native.SEA + .4 || Math.abs(h-p.y)>2.5) continue;
-        const ground = native.buildGround(x,z,1.45);
-        if (ground.min < native.SEA + .2 || ground.max-ground.min>1.1) continue;
-        const tower = native.world?.tower;
-        if (tower && Math.hypot(x-tower.x,z-tower.z)<5) continue;
-        if (native.world?.trees?.some(t=>Math.hypot(x-t.x-.5,z-t.z-.5)<2.4)) continue;
-        if (result.some(s=>Math.hypot(s.x-x,s.z-z)<3)) continue;
-        result.push({x,z});
-        if (result.length === roles.length) return result;
+    const w=native.world,p=native.player.pos;
+    if (!w?.landCells || !w.reach || !w.stand || !w.vox) return [];
+    const home=w.spawn,beacon=w.beacon;
+    const dx=beacon.x-home.x,dz=beacon.z-home.z,len=Math.hypot(dx,dz)||1;
+    const candidates=[];
+    for (const [ix,iz] of w.landCells) {
+      if (ix<3||ix>60||iz<3||iz>60) continue;
+      const x=ix+.5,z=iz+.5,d=Math.hypot(x-p.x,z-p.z);
+      if (d<2.5||d>22) continue;
+      const h=w.hgt[w.ci(ix,iz)];
+      if (h<=native.SEA+.15) continue;
+      // Keep the native resident's entire wander area level, dry and clear.
+      let safe=true;
+      for(let az=-1;az<=1&&safe;az++) for(let ax=-1;ax<=1;ax++) {
+        const cx=ix+ax,cz=iz+az,i=w.ci(cx,cz);
+        if(w.reach[i]!==1||w.stand[i]!==h||w.hgt[i]!==h||
+           w.vox[w.at(cx,h,cz)]||w.vox[w.at(cx,h+1,cz)]) {safe=false;break;}
+      }
+      if(!safe) continue;
+      const inward=((x-home.x)*dx+(z-home.z)*dz)/len;
+      candidates.push({x,z,d,score:Math.abs(d-5.5)-.28*inward});
+    }
+    candidates.sort((a,b)=>a.score-b.score||a.x-b.x||a.z-b.z);
+    for(const radius of [8,14,22]){
+      const nearby=candidates.filter(a=>a.d<=radius);
+      for(let i=0;i<nearby.length;i++) for(let j=i+1;j<nearby.length;j++) {
+        const a=nearby[i],b=nearby[j];
+        if(Math.hypot(a.x-b.x,a.z-b.z)>=3.2)
+          return [{x:a.x,z:a.z},{x:b.x,z:b.z}];
       }
     }
     return [];

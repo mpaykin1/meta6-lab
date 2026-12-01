@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | Скилл рисованной графики — Капсула | МГЛ | чат ChatGPT | `lab/skill-risovannaya-grafika` | — | 2026-12-01 UTC | А1–Б8; исходник неизменен. |
 | взято | Telegram Mini App: изоляция личных островов и проверка браузерного сохранения | МГЛ | чат ChatGPT | `feat/personal-world-telegram-20261127` | [#454](https://github.com/mpaykin1/meta6-lab/pull/454) | 2026-11-30 UTC | Продолжение текущего PR; эталон Observer не менять. |
 | 🙋 НУЖЕН CLAUDE | KILLKLAN SEO: перенос PR #451 в meta6/killklan, проверка публичных URL, генерация и отправка Sitemap | МГ | чат ChatGPT | `lab/killklan-seo-20261125` | [#451](https://github.com/mpaykin1/meta6-lab/pull/451) | 2026-11-26 UTC | Только после зелёного CI; не менять игровой JS. |
 | взято | Z01: устранение конфликта визуального INK-инспектора #354 | МГЛ | чат ChatGPT | `lab/3d-master-visual-split-20261117` | [#354](https://github.com/mpaykin1/meta6-lab/pull/354) | 2026-11-19 UTC | — |

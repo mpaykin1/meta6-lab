@@ -10,6 +10,7 @@ INK-эталоны и как делать новые 3D-модели — [ink.md
 | `abyss-glow-2026-11-09` | abyss-glow-2026-11-09 | — | [МГЛ](https://mpaykin1.github.io/meta6-lab/reference/abyss-glow-2026-11-09/) | — | — |
 | `asqura-office` | ASQURA Office | — | [МГЛ](https://mpaykin1.github.io/meta6-lab/reference/asqura-office/) | — | — |
 | `broken-city-2026-11-09` | broken-city-2026-11-09 | — | [МГЛ](https://mpaykin1.github.io/meta6-lab/reference/broken-city-2026-11-09/) | — | — |
+| `capsule-illustrated` | «Капсула над планетой» — рисованная сцена владельца (основа «We are not from this planet») | — | [МГЛ](https://mpaykin1.github.io/meta6-lab/reference/capsule-illustrated/capsule-illustrated-v2.html) | — | — |
 | `graf-offline` | graf-offline | — | — | есть в МГ | — |
 | `ink-car-bathyscaphe` | INK · Машина → Батискаф — эталон 3D (OWNER PASS, 17.11.2026) | OWNER PASS | [МГЛ](https://mpaykin1.github.io/meta6-lab/reference/ink-car-bathyscaphe/) | [МГ](https://mpaykin1.github.io/meta6/reference/ink-car-bathyscaphe/) | [README](reference/ink-car-bathyscaphe/README.md) |
 | `ink-carrion-stalker` | INK · Падальщик — объёмная 3D-модель (OWNER PASS, 15.11.2026) | OWNER PASS | [МГЛ](https://mpaykin1.github.io/meta6-lab/reference/ink-carrion-stalker/) | — | [README](reference/ink-carrion-stalker/README.md) |

@@ -1,15 +1,16 @@
 # Z24 Улучшатель — прогресс
-Версия скила: 0.2.0 · PRAVILA: 1.0
+Версия скила: 0.3.0 · PRAVILA: 1.0
 Карточка: https://github.com/mpaykin1/meta6-lab/blob/main/automation/zadachi/Z24_ULUCHSHATEL.md
 ## Этапы
-- [ ] 1 пакет: https://github.com/mpaykin1/skills/pull/111 (draft). PRAVILA точная копия blob 36ba152798d97934180b6a547a5f1318500dc742 в GitHub. demo.html и инструкция адаптера AUDIT.md обновлены. Примеры OP/TL/CR/WK требуют подтверждения конкретных игр.
-- [ ] 2 аудитор: новый audit.mjs + mutations.mjs, SHA ветки 140c543f672c000ce4773bb4b05500e26b11d7c7. 16/16 синтетических отрицательных мутаций обнаружены в реальном Chromium: desktop/square, отдельно drag 10 с desktop и touch Chromium. Базовый fixture без FAIL. Использован fixture setContent без сетевой навигации; не подтверждает реальную игру. WebKit отсутствует, навигация file/http заблокирована ERR_BLOCKED_BY_ADMINISTRATOR; полный NT6 60с, offline reload, независимый baseline и визуальная проверка остаются.
-- [ ] 3 ChatGPT v0.2.0 обновлён: https://chatgpt.com/plugins/plugins_6b0eb35d2d1c8191939f6ff0d8b01059 ; release pluginrel_6b0f9e54e9b081919b208214ab431e6a. GitHub catalog обновлён в той же ветке; PR не слит. Полная копия PRAVILA ещё не встроена в архив плагина: raw DNS/доступ заблокирован; читать через GitHub connector по pin.
+- [ ] 1 пакет: https://github.com/mpaykin1/skills/pull/111 (draft). PRAVILA точная копия blob 36ba152798d97934180b6a547a5f1318500dc742 в GitHub. Примеры OP/TL/CR/WK требуют подтверждения конкретных игр.
+- [ ] 2 аудитор v0.3.0: 16/16 прежних браузерных мутаций Chromium обнаружены, базовый fixture без FAIL; отдельный браузерный тест сравнения двух HTML выявил замену hidden на fake при 2→2, семь сценариев guards прошли (синтетический таймер и проверки идентичности, не реальный 60с прогон). NT6: монотонный таймер до сброса, отсутствие семантики/ввода не PASS. WK3: отдельный baseline с SHA256, initial/final стабильными ID; ручная сверка скрытого состава сохраняется. Offline reload, настоящий WebKit drag, реальный 60с прогон и экзамен остаются.
+- [ ] 3 ChatGPT v0.3.0 https://chatgpt.com/plugins/plugins_6b0eb35d2d1c8191939f6ff0d8b01059 release pluginrel_6b0fb07be49481918628fbfcc7371472. Исходники и catalog в ветке lab/uluchshatel; отдельный CI https://github.com/mpaykin1/skills/commit/ea3337ed330d04f350da1fe6b867247194509ae5 — Chromium/WebKit matrix, проверка точного PRAVILA, полный ZIP после успеха. На момент проверки workflow_runs пуст. Слияние не выполнено. Локальный sync-rules.mjs готов, но DNS блокирует raw; полный PRAVILA отсутствует в текущем архиве ChatGPT, присутствует в GitHub. ZIP сохранён /META ASSETS/game-story-improver/game-story-improver-0.3.0.zip.
 - [ ] 4 экзамен реальной игры: не выполнен.
 ## Следующий шаг
-Получить канонический файл PRAVILA в локальный пакет и сверить SHA; запуск Playwright с WebKit в разрешённой среде/CI, добавить проверку истинного 60с stuck, offline reload, независимого СОСТАВА; подобрать свободную игру из ETALONY, адаптер только чтения + реальные вводы, 1–3 исправления слоем. Дополнить реальные примеры. Продолжать PR #111, не создавать новый. Не менять meta6.
+Проверить запуск нового CI по SHA ea3337ed330d04f350da1fe6b867247194509ae5; если нет run — устранить доступный блокер запуска, не подменять результаты. Получить полный ZIP с каноническим PRAVILA из CI artifact, проверить blob SHA и обновить тот же плагин. Проверить offline reload и настоящий touch drag WebKit, полноценный 60с тайминг. Подобрать свободную игру из ETALONY, адаптер только чтения + реальные вводы, 1–3 исправления слоем. Дополнить реальные примеры. Продолжать PR #111, не создавать новый. Не менять meta6.
 ## Развитие
 | дата | новых правил | новых авто-проверок | мутантов поймано/всего | повторов ошибок | игр проэкзаменовано |
 |---|---|---|---|---|---|
 | 01.12.2026 | 0 | 0 доказанных | 0/0 | — | 0 |
 | 02.12.2026 | 0 | 14 ID с частичной автоматизацией | 16/16 Chromium fixtures | — | 0 |
+| 02.12.2026 | 0 | усилены NT6, WK3 | 16/16 прежних + отдельный baseline; 7 сценариев guards | — | 0 |

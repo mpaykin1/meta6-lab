@@ -1,0 +1,46 @@
+name: GIF motion (P4 seam, P8 smooth, P9 moves)
+# Каждый новый или изменённый GIF в любой игре проверяется измерителем скила Grange:
+# нет рывков, нет «шаг-пауза», нет скачка на шве цикла, движение есть. Старые GIF не трогаем.
+on:
+  pull_request:
+    paths:
+      - '**/*.gif'
+      - 'scripts/gif-motion/**'
+      - '.github/workflows/gif-motion.yml'
+  push:
+    branches: [main]
+    paths:
+      - '**/*.gif'
+      - 'scripts/gif-motion/**'
+      - '.github/workflows/gif-motion.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gif-motion-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gif-motion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy
+      - name: Self-test and mutation traps
+        run: |
+          python scripts/gif-motion/selftest.py
+          python scripts/gif-motion/mutate.py
+      - name: Check new and changed GIFs
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then BASE="$HEAD~1"; fi
+          git diff --name-only --diff-filter=AM -z "$BASE" "$HEAD" -- '*.gif' ':!node_modules/**' > /tmp/gifs
+          xargs -0 -r python scripts/gif-motion/run.py < /tmp/gifs

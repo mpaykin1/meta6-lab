@@ -1,16 +1,24 @@
 {
-  "generated_at": "2026-12-01T11:40:03.015Z",
+  "generated_at": "2026-12-03T09:43:57.496Z",
   "sha": {
-    "lab": "cf8508c3a59fcd2ea60384a5910d6d53aaaa6292",
-    "mg": "c57919612e9df1e6c3d7c720dbeb15dcddd86481"
+    "lab": "bba5c772c107fa67023384fe89cbc4000178feef",
+    "mg": "cead45ba16522768fddcfceac8d41f71d4fcd171"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/46638381409",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47078696946",
   "review": {
     "protected": [
+      {
+        "number": 477,
+        "sha": "c36643e1d9726e2c009c1da6aa03996dc4fe0a8a",
+        "paths": [
+          ".github/workflows/gif-motion.yml",
+          "scripts/gif-motion/selftest.py"
+        ]
+      },
       {
         "number": 439,
         "sha": "96fe57465a770913991d99705e7a4d453259965d",
@@ -434,18 +442,8 @@
     ],
     "redLab": [
       {
-        "workflow": "KONTUR main",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46638381588",
-        "step": "Every permanent mutation on main"
-      },
-      {
-        "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46595344569",
-        "step": "Run node scripts/dispetcher/run.mjs"
-      },
-      {
         "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46395477314",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46988934805",
         "step": "Play all games"
       }
     ],
@@ -586,7 +584,7 @@
       },
       "B1": {
         "value": "подтверждено",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46586466041"
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46817714902"
       },
       "P1": {
         "value": "не подтверждено",
@@ -596,11 +594,16 @@
     }
   },
   "pr": {
-    "open": 9,
+    "open": 8,
     "conflicts": "нет данных",
-    "merged": 103,
-    "closed": 197,
+    "merged": 104,
+    "closed": 198,
     "mergedItems": [
+      {
+        "number": 477,
+        "title": "Сторож плавности GIF для всех игр (скил Grange)",
+        "sha": "c36643e1d9726e2c009c1da6aa03996dc4fe0a8a"
+      },
       {
         "number": 455,
         "title": "World Inside: turn quiz into a community platform",
@@ -1119,6 +1122,14 @@
     ],
     "protectedItems": [
       {
+        "number": 477,
+        "sha": "c36643e1d9726e2c009c1da6aa03996dc4fe0a8a",
+        "paths": [
+          ".github/workflows/gif-motion.yml",
+          "scripts/gif-motion/selftest.py"
+        ]
+      },
+      {
         "number": 439,
         "sha": "96fe57465a770913991d99705e7a4d453259965d",
         "paths": [
@@ -1542,12 +1553,12 @@
   },
   "changes": {
     "lab": {
-      "count": 3622,
+      "count": 3640,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 76,
-      "folders": ".github:6, AGENTS.md:1, automation:8, CLAUDE.md:1, games/wild-train-prologue:23, ink:6, ink.md:1, killklan:6, killklan-game:132, meta-games:1, OSHIBKI.md:1, playgama-catalog:51, playgama-games:3, reference:31, rules:17, scripts:3, SOURCE_INDEX.md:1"
+      "count": 93,
+      "folders": ".github:6, AGENTS.md:1, automation:8, CLAUDE.md:1, games/wild-train-prologue:23, ink:6, ink.md:1, killklan:6, killklan-game:132, meta-games:1, OSHIBKI.md:1, playgama-catalog:51, playgama-games:3, reference:31, rules:19, scripts:3, SOURCE_INDEX.md:1, work-notes:4"
     }
   },
   "games": [
@@ -1608,7 +1619,7 @@
     },
     {
       "name": "veil-terraces",
-      "bot": "не прошла",
+      "bot": "прошла",
       "storefront": "да"
     },
     {
@@ -1618,87 +1629,25 @@
     }
   ],
   "errors": [
-    "| 2026111801 | 18.11.2026 | BEZ PATTERNOV: у PR без игры каталога проверка по умолчанию мерила INK-шейдер и требовала улучшить его на 15% — красными стояли все PR ассетов и правил (#371, #409, #415 и др.), работа ChatGPT не сливалась | Claude: разбор «почему стоит работа», 7 красных прогонов за утро | scripts/visual/verify-targets.mjs (шаг в bez-patternov.yml) |",
-    "| 2026111802 | 18.11.2026 | Лимит пяти живых PR держал в очереди и сам ремонт ложно красной проверки, которая и мешала пяти старейшим слиться — тупик | Claude: #421 красный только по storozha-quota | scripts/storozha/verify-storozha.mjs: claude/* не блокируется, lab/* с похожим именем блокируется |",
-    "| 2026111803 | 18.11.2026 | ASSET CHECK судил INK-пак (format ink-pack/1) как htmlpack по эталону «Туманные шпили» только из-за window.__PACK__ на странице — ложный HARD HP1 | Claude: PR #420 | automation/asset-check/test_htmlpack.py::test_other_format_is_not_htmlpack |",
-    "| 2026111706 | 17.11.2026 | LAB Pages: сайт выкладывается, но шаг `check-links` с 11.11 ни разу не зелёный — выходит за 30 мин (таймаут = «cancelled») из‑за ~3000 повторов по мёртвым адресам: в main `games/skin-trainer` грузит несуществующий `skins/runtime/skin-runtime.js`; `LINKS.txt` держит `games/twilight-island/` и `games/ashen-path-asset-pack/` (их нет в main, только в нескольких preview); в старых preview нет `shared/components/observer-*` и шрифтов twilight-isles. [прогон](https://github.com/mpaykin1/meta6-lab/actions/runs/44168607909) | Суточный контроль Claude: лог check-links | ЛОВУШКИ ЕЩЁ НЕТ — починить ссылки (не ослаблять проверку), затем ловушка «check-links не зелёный > 24 ч = тревога» |",
-    "| 2026111705 | 17.11.2026 | META BOT при `bot.json.secondRun=\"hash\"` пропускал сбой второго запуска: `again.ok=false` или `again.hashes=[]` не влияли на `checkGame().ok`, получался ложный PASS | Воспроизведение `checkGame` на `main` с 4 исходами, кандидат исправляет 2 ложных PASS (патч для защищённого ядра) | `scripts/platform/mutate-meta-bot-second-run.mjs`: 3 мутации, включая маскировку по `secondRun=\"hash\"`; `docs/patches/meta-bot-second-run.patch` |",
-    "| 2026111702 | 17.11.2026 | Защищённое ядро META BOT `checkGame` возвращало `{ok:true,runs:[]}` при `viewports: []` или неизвестном экране — ложный успех без открытия игры | Воспроизведено на исходном `scripts/meta-bot/core.mjs` (PR #311, reports/bot-audit/PROGRESS.md) | scripts/meta-bot/mutate-viewports.mjs: настоящее ядро, 7 неверных и 4 верных конфигурации, checkGame отклоняет, 3 мутации ядра |",
-    "| 2026111701 | 17.11.2026 | META BOT could report success for zero screens; actual game configuration now fails KONTUR before acceptance | empty viewports and unknown screen fixtures | scripts/platform/mutate-bot-config.mjs: 3 mutations and real game configurations |",
-    "| 2026111401 | 14.11.2026 | Repair Bot молча пропускал недоступные JSON и менял часть набора при неисправимой ошибке; ссылка в предке позволяла писать вне проекта | Воспроизведено изолированными git-fixtures | scripts/repair-bot/selftest-safety.mjs: missing file, directory, batch rollback, junction; 3 мутации |",
-    "| 2026111402 | 14.11.2026 | ASSET CHECK распаковывал ZIP без лимита и оставлял временные папки; Windows-пути и дубли зависели от ОС | automation/asset-check/test_zip_safety.py | scripts/repair-bot/selftest-safety.mjs; automation/asset-check/test_zip_safety.py: 3 мутации ZIP |",
-    "| 2026111403 | 14.11.2026 | Охота на мутантов считала любое падение тестов доказательством пойманной мутации без зелёной исходной проверки | Windows baseline: ошибка symlink WinError 1314 | scripts/repair-bot/selftest-safety.mjs; automation/asset-check/test_mutation_runner.py: 3 обхода baseline |",
-    "| 32 | 10.11.2026 | CI запускал удалённую `games/veil-terraces-shared`, поэтому бот не находил `window.__META_BOT__` | [.github/workflows/lab-veil-shared.yml](.github/workflows/lab-veil-shared.yml) | `scripts/lab/mutate-veil-workflow-target.mjs`: отсутствующая игра, неверная игра, пропавшая команда бота |",
-    "| 33 | 10.11.2026 | Portal Visited ожидал жёсткие 12 карточек при 11 реальных ссылках; изменение каталога ломало проверку, не механику | [check-portal-visits.mjs](scripts/lab/check-portal-visits.mjs) | `scripts/lab/mutate-portal-links.mjs`: пустой каталог, дубли, внешние/небезопасные ссылки, неверный первый мир |",
-    "| 24 | 10.11.2026 | Сводка без progress.json или при ошибке GitHub API могла бы выдавать непроверенные пункты как «готово» и прятать красные прогоны; старые варианты #211/#212 не защищали эту сводку полным набором мутаций | Изолированные ответы: отсутствующий JSON, HTTP 403, failure workflow и подмена статуса PR | `scripts/status/selftest.mjs`: `missing-progress-as-ready`, `api-error-crashes-summary`, `red-run-as-green`, `merged-as-open`, `open-as-merged`, `protected-file-ignored`, ограничения размера, `hardcoded-protected-file-cheat` |",
-    "| 25 | 10.11.2026 | Сводка игнорировала новую запись OSHIBKI с уже использованным номером (в main номер 18 повторён) | Сравнение только по номеру ошибочно скрывало новую строку | `scripts/status/selftest.mjs`: `duplicate-error-number-hidden` |",
-    "| 26 | 10.11.2026 | Ошибка GitHub Compare возвращала строку «нет данных», а сводка печатала undefined коммитов | Подмена сравнения на исключение API | `scripts/status/selftest.mjs`: `failed-compare-disguised-as-zero` |",
-    "| 27 | 10.11.2026 | KONTUR Guard отверг бот сводки за прямую зависимость от `process.env.GITHUB_*` (К4.1) | [красный KONTUR Guard](https://github.com/mpaykin1/meta6-lab/actions/runs/42759421016) | `scripts/status/selftest.mjs`: `raw-github-env-rejected` (переменные передаются через `STATUS_*` workflow) |",
-    "| 28 | 10.11.2026 | Ошибка GitHub API для списка PR интерпретировалась как отсутствие защищённых PR (пустой список вместо «нет данных») | Изолированный ответ API 403 | `scripts/status/selftest.mjs`: `pr-api-error-hides-protected-merges` |",
-    "| 29 | 10.11.2026 | Диспетчер: KONTUR Guard отклонил условное чтение `process.env.GITHUB_*` и ветвление по `process.argv` в модуле библиотеки | [KONTUR Guard 42787965154](https://github.com/mpaykin1/meta6-lab/actions/runs/42787965154) | Разделён модуль `build.mjs` и `run.mjs`, авторизация без ветвления по среде; существующая вечная ловушка `scripts/kontur/mutate-kontur-guard.mjs` и `scripts/dispetcher/test/build.test.mjs` |",
-    "| 30 | 10.11.2026 | Диспетчер: первый прогон на main упал — пока строилась очередь, в main пришёл чужой коммит и `git push` отклонён (fetch first), DISPETCHER.md не появился | [прогон 42790554576](https://github.com/mpaykin1/meta6-lab/actions/runs/42790554576) | Шаг `Commit queue` в `.github/workflows/dispetcher.yml`: до 5 попыток — свежий main, пересборка очереди, повторный push; проверка `scripts/dispetcher/test/build.test.mjs`: `trap: workflow retries push when main moved` |",
-    "| 31 | 11.11.2026 | META BOT, ядро: `walkToGoal` шагал фиксированные 450 мс и считал направление по устаревшему положению героя — рядом с целью герой перелетал её и качался вокруг (≈1,36 ед. при шаге 2,7), самотест «цель меняется внутри уровня» падал ложным «застрял» и блокировал PR #87 | [META BOT 42912927017](https://github.com/mpaykin1/meta6-lab/actions/runs/42912927017/job/130167927169) | `scripts/meta-bot/selftest.mjs`: «шаг ходьбы у цели не перелетает цель» (`stepMs`: шаг не длиннее пути до цели; свежее состояние перед шагом) |",
-    "| 34 | 10.11.2026 | MG Dispatcher принимал GitHub `mergeable=null` за отсутствие конфликта после сдвига main, из-за чего очередь показывала неверный ноль конфликтов | [MG Dispatcher 42791769677](https://github.com/mpaykin1/meta6-lab/actions/runs/42791769677) и анализ `scripts/dispetcher/build.mjs` | `scripts/dispetcher/mutate-mergeable-null.mjs`: 5 мутаций — отсутствие повторов, потеря прежнего конфликта, выдача неизвестного статуса за чистый PR и обман с жёстко заданным `false`, ошибочное признание красного CI доказательством отсутствия конфликта; `scripts/dispetcher/test/mergeable-null.test.mjs` |",
-    "| 35 | 11.11.2026 | PR #238: компилятор журнала ветвился по `process.argv` и блокировался KONTUR Guard | [красный прогон 42999367374](https://github.com/mpaykin1/meta6-lab/actions/runs/42999367374) | `scripts/journal/mutate-journal.mjs`: argv-deception, validation-publishes, writer-dry-run, missing-source |",
-    "| 36 | 11.11.2026 | Сторож эталонов пропускал изменения тестов внутри папок `tests/` и файлов `*.spec.ts`: проверял только некоторые имена тестовых файлов | Сверка `referenceGate` с запретом менять существующие тесты | `scripts/storozha/mutate-storozha.mjs`: bypass nested test directory, bypass TypeScript spec file; `scripts/storozha/verify-storozha.mjs` |",
-    "| 37 | 11.11.2026 | PR #238: новая проверка pull_request запустилась из main, где до merge отсутствует scripts/storozha/weekly-watch.mjs; [красный run](https://github.com/mpaykin1/meta6-lab/actions/runs/43002124363) | В GitHub Actions реальный MODULE_NOT_FOUND | `scripts/storozha/mutate-workflows.mjs`: PR читает HEAD без права записи; только trusted-main writer обновляет DLYA_CLAUDE.md |",
-    "| 38 | 11.11.2026 | PR #251: ревизор пяти задач исчерпывал лимит GitHub API при обходе страниц PR/Issues и мог не обновить Issue | [красный run #43023214631](https://github.com/mpaykin1/meta6-lab/actions/runs/43023214631) | `scripts/auditor/mutate-auditor.mjs`: три ловушки — лишние запросы, создание дубликата Issue, запись Issue из pull_request |",
-    "| 1002 | 11.11.2026 | Индекс shared/components применял statSync к папкам и readFileSync к входным файлам; символьная ссылка могла вывести чтение за пределы утверждённого каталога и подменить источник | Статический разбор scripts/shared/build-index.mjs: statSync следует по symlink | scripts/shared/mutate-build-index-symlinks.mjs: блокировка symlink корня, папки, manifest, entry и три мутации (включая обман по имени ID) |",
-    "| 1003 | 11.11.2026 | PR #241: проверка symlink только на конечном файле пропускала подмену предка `shared/` или `reference/`; вывод `shared/index.json` мог перезаписать сторонний файл через symlink | Анализ `readRegularFile` и `fs.writeFileSync(target)` на существующем коде PR | `scripts/shared/mutate-build-index-symlinks.mjs`: атаки `shared-parent`, `reference-parent`, `target`, мутации обхода проверки предков и `O_NOFOLLOW` |",
-    "| 39 | 11.11.2026 | Публикация после merge: исходный demos/living-watercolor/index.html существует, но Pages даёт 404; прежний lab-pages проверял только каталог | Требование владельца от 11.11 и diff .github/workflows/lab-pages.yml | `scripts/lab/verify-link-ok.sh` + `scripts/lab/mutate-link-ok.sh` (404, чужой хост, CI-обман); [зелёная ловушка](https://github.com/mpaykin1/meta6-lab/actions/runs/43014018459), проверка всех index в PR #246 |",
-    "| 40 | 11.11.2026 | HTML 200 с недоступным JS/CSS/изображением/аудио: прежняя проверка игнорировала вложенные 404 | Локальный fixture HTML 200 + JS 404 и 3 мутации (пропуск script, чужой origin, CI-обман) | `scripts/lab/link-ok.sh` вызывает `scripts/lab/check-page-assets.sh` перед PASS; `scripts/lab/mutate-page-assets.mjs` + `scripts/lab/verify-check-page-assets.sh`, [PR #246](https://github.com/mpaykin1/meta6-lab/pull/246), [SHA bb60a8b](https://github.com/mpaykin1/meta6-lab/commit/bb60a8bff951c714fb6c332a323445119ac1486c) |",
-    "| 1105 | 13.11.2026 | ASSET CHECK v2 переименовывал A1/A6/A7 и заменял старые assertions; восстановлены все строки прежнего теста и стабильные диагностические ID | PR #267, сравнение с main: test_check_pack.py только 4 добавления/0 удалений | automation/asset-check/mutate_bot.py: 3 мутации переименования ID; прежние test_A1_no_manifest/test_A6_no_license/test_A7_no_content_flags сохранены |",
-    "| 1106 | 13.11.2026 | ZADACHI watch подменял ошибки API 403/429 пустыми списками, из-за чего числа зависших/заброшенных колебались без реальных PR изменений | [история ZADACHI](https://github.com/mpaykin1/meta6-lab/commits/main/ZADACHI.md) | `scripts/zadachi/mutate.mjs`: API 403 как пустой список и API 429 как пустые checks; [патч](https://github.com/mpaykin1/meta6-lab/commit/f751682d698d8923b1936da59fe47d3a7613c336) |",
-    "| 1107 | 13.11.2026 | STATUS скрывал 7 зелёных FINISH из-за отсутствия progress.json и считал изменение времени новыми фактами | [таблица FINISH](https://github.com/mpaykin1/meta6-lab/blob/main/rules/09-platforma/FINISH.md) | `scripts/status/selftest.mjs`: false-green-without-run-link, hourly-gate-removed, timestamp-trigger-misreported-as-fact; [патч](https://github.com/mpaykin1/meta6-lab/commit/b4254e356b689d023afdcf2d8a69379345c42add) |",
-    "| 1108 | 13.11.2026 | sliyanie-status создавал main-коммит из-за изменения времени при неизменных состояниях PR; API 403 подменял сведения словом «нет данных» | [workflow](https://github.com/mpaykin1/meta6-lab/blob/main/.github/workflows/sliyanie-status.yml) | `scripts/lab/test-sliyanie-status.py`: ловушка time-only-commit и 3 прежние; [патч](https://github.com/mpaykin1/meta6-lab/commit/1f0e1aa64edad1d5d70882818c4824f5c51235f1) |",
-    "| 1109 | 13.11.2026 | investigation-snapshot писал generated_at при прежних фактах и мог публиковать неполную выборку при исчерпании лимита GitHub API | [workflow](https://github.com/mpaykin1/meta6-lab/blob/main/.github/workflows/investigation-snapshot.yml) | `scripts/investigation/mutate-publish.mjs`: почасовой лимит, неполный API, время ≠ факт; [патч](https://github.com/mpaykin1/meta6-lab/commit/50db5add34a89257bb2234bdf7f038e786de17c5) |",
-    "| 1110 | 13.11.2026 | MG Dispatcher запрашивал PR из закрытой исторической очереди и падал на 403 GitHub API quota, теряя возможность публиковать исправную очередь | [красный run 43410481729](https://github.com/mpaykin1/meta6-lab/actions/runs/43410481729) | `scripts/dispetcher/mutate-quota.mjs`: 3 мутации на 403/429 и ошибочную авторизацию; [патч](https://github.com/mpaykin1/meta6-lab/commit/03836dddab7a05986b00de2f9b92dec9924c93cf) |",
-    "| 1120 | 14.11.2026 | STOROZHA quota держала «пять старейших» PR даже когда их нельзя слить без решения Claude (#3, #72, #87, #133, #191): очередь из 42 PR стояла целиком | [quota run 43552615225](https://github.com/mpaykin1/meta6-lab/actions/runs/43552615225/job/132318241088) | `scripts/storozha/mutate-storozha.mjs` (мутация «quota: draft PRs block the queue again») |",
-    "| 1121 | 14.11.2026 | STOROZHA reference на каждом PR тратил REST-квоту (GET /pulls/N и /files) и падал на «HTTP 403 API rate limit exceeded», блокируя #301 и #308 без ошибки в коде | [красный прогон](https://github.com/mpaykin1/meta6-lab/actions/runs/43493548770) | `scripts/storozha/mutate-storozha.mjs` (мутации «git files: …») |",
-    "| 1124 | 14.11.2026 | Library Machine напрямую коммитил 200 производных файлов в чужой PR #314 после push игр | В workflow ветка записи разрешалась для любой ветки кроме main | Ветку записи ограничить только `lab/library-machine-sync`, прежняя инвентаризация не отключена; 4 мутации, включая ложный широкий префикс: scripts/library/mutate-branch-ownership.mjs |",
-    "| 1122 | 14.11.2026 | Диспетчер вызывал REST на каждый исторический PR, бот SLIYANIE делал REST-запрос на каждую строку; семь workflow создавали лишнюю нагрузку | HTTP 403/429 прерывал очередь и мог маскироваться как пустой ответ | GraphQL пакетами до 100 PR, предварительный список открытых PR для диспетчера, 403/429 fail-closed с одним повтором до 8 минут; мутации в scripts/lab/mutate-pr-status-batch.mjs и scripts/dispetcher/test/api-budget.test.mjs |",
-    "| 1123 | 14.11.2026 | sliyanie-status обновлял строку времени даже при неизменных состояниях PR | Почасовой бессодержательный коммит и лишние каскадные Actions | Писать время только при изменении фактов; ловушка scripts/lab/mutate-sliyanie-facts.py (3 настоящих мутации, включая обман) |",
-    "| 1126 | 14.11.2026 | PR #316: KONTUR обнаружил условный запуск GraphQL-модуля по `process.argv`, [красный run 43560937686](https://github.com/mpaykin1/meta6-lab/actions/runs/43560937686) | К4.1 запрещает ветвления по имени теста/клиента | Чистый модуль и отдельный CLI, ловушка `scripts/kontur/guard.mjs` осталась неизменной; [зелёный KONTUR 43562631289](https://github.com/mpaykin1/meta6-lab/actions/runs/43562631289) |",
-    "| 1125 | 14.11.2026 | Source-only PR #314 after removing 200 Library Machine copies fails `Check PR catalog is committed`, although extractor and independent inventory passed | Source and derived library updates were forcibly bound to one PR, causing the bot to write into foreign branches | Keep original `git diff --exit-code -- shared/library` gate; accept only entirely added files for one NEW game and at most one owner ZIP via `scripts/library/source-only-gate.mjs` + 4 mutation traps in `scripts/library/mutate-source-only-gate.mjs`; main proposes separate library sync PR |",
-    "| 1111 | 13.11.2026 | Диспетчер выдавал красные и неподтверждённые типы задач автозадачам без статистики слияний | [MG Dispatcher](https://github.com/mpaykin1/meta6-lab/blob/main/scripts/dispetcher/build.mjs), [красный API 403](https://github.com/mpaykin1/meta6-lab/actions/runs/43410481729) | `scripts/karta-sil/mutate-karta-sil.mjs`: 403/429/null, брошенный PR как слитый, time-only commit, хардкод типа, красный тип в автоматической очереди |",
-    "| 1112 | 13.11.2026 | Статический импорт нового фильтра в диспетчере ломал старые data-URL мутации | [MG Dispatcher FAIL](https://github.com/mpaykin1/meta6-lab/actions/runs/43489853404) | Отложенный импорт только в main(), старые 13 сценариев сохраняются и обязательны в karta-sil.yml |",
-    "| 1113 | 13.11.2026 | Диспетчер считал очередь пустой, когда все карточки корректно ушли обычному чату; это блокировало TOLKNUT.md | [PR #301](https://github.com/mpaykin1/meta6-lab/pull/301) | assertNotEmpty теперь получает авто+чат+Claude; `scripts/karta-sil/mutate-karta-sil.mjs` проверяет красную маршрутизацию |",
-    "| 1114 | 13.11.2026 | Повтор ошибки №1110: MG Dispatcher читает закрытые исторические PR по одному и падает при исчерпании API quota | [run #43491373753](https://github.com/mpaykin1/meta6-lab/actions/runs/43491373753), GET /pulls/303 HTTP 403 | `scripts/dispetcher/test/open-pr-queue.test.mjs`: 403/429/null, полная пагинация, хардкод одного PR; запрос списка открытых PR вместо закрытой истории |",
-    "| 1115 | 13.11.2026 | Снимок Karta Sil включал lastCommit, поэтому новое время коммита при неизменных показателях запускало лишнюю публикацию | [PR #301](https://github.com/mpaykin1/meta6-lab/pull/301), [правило №1107–1109](https://github.com/mpaykin1/meta6-lab/blob/main/OSHIBKI.md) | `scripts/karta-sil/mutate-karta-sil.mjs`: одинаковый JSON после изменения только lastCommit, `publishablePr` исключает время |",
-    "| 1116 | 14.11.2026 | Ловушка пагинации принимала `per_page=100` за `page=1` из-за незафиксированной границы имени параметра | [Karta Sil FAIL #43492810999](https://github.com/mpaykin1/meta6-lab/actions/runs/43492810999) | `scripts/dispetcher/test/open-pr-queue.test.mjs`: разбор `URLSearchParams` и мутация 429 на второй странице; 100 PR не маскируют отсутствие следующей страницы |",
-    "| 1127 | 14.11.2026 | После честного merge main в PR #301 диспетчер сохранил GraphQL-очередь, но потерял имя `openNumbers`: действующая проверка api-budget.test.mjs отвергла новый HEAD | [MG Dispatcher FAIL 43564622036](https://github.com/mpaykin1/meta6-lab/actions/runs/43564622036), [Karta Sil FAIL 43564622055](https://github.com/mpaykin1/meta6-lab/actions/runs/43564622055) | Единый индекс openNumbers/openPrs, дополненная ловушка `scripts/dispetcher/test/api-budget.test.mjs` (4 настоящие мутации, включая hardcode двух PR) |",
-    "| 1128 | 13.11.2026 | Повтор №1107: STATUS ожидает finish в progress.json, хотя производитель пишет parts; ссылка на зелёный PR не подтверждает main | scripts/meta-progress/progress.mjs и 6 исторических Actions из FINISH.md | scripts/status/mutate-finish-summary.mjs: 7 мутаций — ветка, красный run, чужой URL, подмена run, JSON-схема, ранний этап 2, чужой workflow |",
-    "| 1129 | 14.11.2026 | Мутация accept-closed не проверяла GraphQL-индекс: якорь совпал с более ранним дублирующим REST-валидатором, дефект ускользал | [MG Dispatcher FAIL 43579028641](https://github.com/mpaykin1/meta6-lab/actions/runs/43579028641), [Karta Sil FAIL 43579028578](https://github.com/mpaykin1/meta6-lab/actions/runs/43579028578) | REST и GraphQL используют общий строгий `indexOpened`; четыре мутации в `scripts/dispetcher/test/api-budget.test.mjs` проверяют общий валидатор |",
-    "| 1130 | 14.11.2026 | PR #301 Карта сил: сбор статистики шёл REST-запросами на каждый PR (/pulls/N, /files, /commits, /actions/runs по ветке) — ~300 PR не укладывались ни в 10 минут, ни в квоту 1000/ч; локальный прогон оборван через 600 с. Плюс api-budget мутация accept-closed била не в ту функцию | локальный прогон run.mjs 14.11 09:20 UTC | `scripts/karta-sil/mutate-karta-sil.mjs` (тест «GraphQL-карта», 4 мутации); `scripts/dispetcher/test/api-budget.test.mjs` |",
-    "| 1131 | 14.11.2026 | Карта сил: первый запуск на main посчитал карту, но потерял её на «git push rejected (fetch first)» — main двигают другие боты | [прогон](https://github.com/mpaykin1/meta6-lab/actions/runs/43581137135) | `scripts/karta-sil/mutate-karta-sil.mjs` (тест «push повторяется после rebase», 3 мутации) |",
-    "| 1132 | 15.11.2026 | Карта сил относила закрытые сторожем и после 24ч простоя PR к обычным закрытиям | statusOf не различал причину закрытия | `scripts/karta-sil/mutate-karta-sil.mjs`: 3 мутации, включая обман |",
-    "| 1133 | 15.11.2026 | Карта сил пропускала строки OSHIBKI с SHA, /pull/N и Actions run ID, считая ошибки всех типов нулём | attributedErrors искал только `PR #N ` и дату ISO | `scripts/karta-sil/mutate-karta-sil.mjs`: 3 мутации, в том числе чужой SHA/чужой run ID |",
-    "| 1135 | 15.11.2026 | Диспетчер не видел стоимость красных прогонов и процент закрытых PR; улучшения 3-дневного окна терялись в 14 днях | Пропуск вычисления redPerMerge/closedShare и отсутствующий 3-дневный срез | `scripts/karta-sil/mutate-karta-sil.mjs`: 3 мутации стоимости, сравнение короткой когорты |",
-    "| 1136 | 15.11.2026 | Мутация порога красных прогонов скрывалась высоким процентом закрытий, поэтому неверный порог не распознавался | Самопроверка новых метрик карты сил: два условия включались одновременно | `scripts/karta-sil/mutate-karta-sil.mjs`: независимый redOnly и 3 мутации 3-дневного среза |",
-    "| 1138 | 15.11.2026 | Новая «Доля закрытых без слияния» ошибочно включала открытые заброшенные PR, завышая потери | Выделен isClosed для каждого PR, отдельный знаменатель метрики | `scripts/karta-sil/mutate-karta-sil.mjs`: различение открытого и закрытого «брошено», мутация расчёта |",
-    "| 1139 | 15.11.2026 | 3-дневный срез по дате создания PR скрывал сегодняшние слияния старых PR | Старый PR создан ранее 3 дней, но слит/закрыт сегодня | `scripts/karta-sil/mutate-karta-sil.mjs`: событийный срез по mergedAt/closedAt/updatedAt, без публикации временных полей |",
-    "| 1134 | 15.11.2026 | Карта сил теряла исполнителей без истории ZANYATO и явного приоритета подписи | Прежний проверенный identifyActor сохранён для истории; новый композитор источников применяет приоритет по контракту | `scripts/karta-sil/mutate-karta-sil.mjs`: 4 мутации, в том числе ложный успех по одному номеру PR |",
-    "| 1140 | 16.11.2026 | Карта сил обнулилась от одного HTTP 502 GitHub (markNoData стирал прошлые цифры), а при «нет данных» у строки «автозадача» диспетчер отдавал все карточки в чат — 39 из 40 запусков автозадач стали холостыми | [прогон 43814780178](https://github.com/mpaykin1/meta6-lab/actions/runs/43814780178) | `scripts/karta-sil/mutate-karta-sil.mjs` (тест «сбой не стирает карту…», 7 мутаций) |",
-    "| 1141 | 17.11.2026 | Vercel собирал превью на каждый пуш каждого PR: бесплатный лимит 100 сборок/сутки исчерпывался, красный статус «Vercel» висел на всех PR, автозадачи и диспетчер считали его блокером | [#311](https://github.com/mpaykin1/meta6-lab/pull/311), [#342](https://github.com/mpaykin1/meta6-lab/pull/342) | `scripts/karta-sil/mutate-karta-sil.mjs` (тест «Vercel: превью только для main», 3 мутации) |",
-    "| 1147 | 16.11.2026 | MG Dispatcher выдавал автозадачам PR #332/#337 с внешним Vercel build-rate-limit вместо разрешимой работы; попытка «исправить Vercel» ведёт к холостым прогонам | [DISPETCHER](https://github.com/mpaykin1/meta6-lab/blob/main/DISPETCHER.md), [PR #332](https://github.com/mpaykin1/meta6-lab/pull/332), [PR #337](https://github.com/mpaykin1/meta6-lab/pull/337) | `scripts/karta-sil/route.mjs`: строгое распознавание внешней квоты; `scripts/karta-sil/mutate-route-external-quota.mjs`: постоянная мутация; `scripts/dispetcher/test/route-external-quota.test.mjs`: обычный FAIL, 3 обмана, выключение фильтра |",
-    "| 1148 | 17.11.2026 | STATUS обнулял 7 ЗЕЛЁНЫХ пунктов FINISH.md, если API GitHub не отвечал на запрос старых прогонов: подтверждение смешивалось с решением Claude | [исходный status.json](https://github.com/mpaykin1/meta6-lab/blob/main/automation/status.json) | `scripts/status/mutate-canonical-finish.mjs`: 3 мутации (API off, ссылка без доказательства, ложный PASS), отдельная проверка Actions без перезаписи статуса FINISH |",
-    "| 1149 | 13.11.2026 | В 22 активных workflow не было concurrency; в трёх существующих смешанные push/PR могли отменять push/main | Сверка 44 workflow с веткой lab/ci-ochered-concurrency; отсутствие параллельного ограничения | `scripts/lab/mutate-workflow-concurrency.mjs`: удалённая настройка, безусловная отмена, пустая группа и маскировка комментарием |",
-    "| 1150 | 17.11.2026 | GITHUB_TOKEN упирался в лимит API (HTTP 403 «rate limit exceeded for installation»): 10 сторожей ходили в API каждый час, а B1 запускал браузер на каждом коммите сторожа в ZADACHI/STATUS | `.github/workflows/*` (расписания), `bot-b1-open-all.yml` (paths-ignore) | `scripts/lab/mutate-pr-status-batch.mjs`: 7 ловушек расписания на новые частоты (раз в 2–3 ч) |",
-    "| 1151 | 17.11.2026 | Claude влил verify-etalony-sync.yml с cancel-in-progress: true — постоянная ловушка concurrency краснела у KONTUR Guard на всех PR | .github/workflows/verify-etalony-sync.yml | scripts/lab/mutate-workflow-concurrency.mjs (уже ловит; урок: перед вливанием нового workflow прогонять постоянные мутации KONTUR) |",
-    "| 1152 | 17.11.2026 | Прямые пуши в main не проходили kontur-guard (он только на PR), поэтому поломка Claude (1151) всплыла на чужих PR | .github/workflows/kontur-main.yml, scripts/claude/pre-push.sh | все постоянные мутации на каждом содержательном пуше в main + обязательный pre-push Claude |",
-    "| 1156 | 17.11.2026 | Диспетчер маршрутизировал PR к Claude по исторической строке «НУЖЕН CLAUDE», хотя текущая первая строка уже «ЖДЁТ» или «ГОТОВ К ПРОВЕРКЕ» | [PR #331](https://github.com/mpaykin1/meta6-lab/pull/331), проверка старого regex в `scripts/karta-sil/route.mjs` | `scripts/karta-sil/mutate-current-claude-marker.mjs`: проверка текущего статуса, эскалации после двух провалов и 3 мутации, в том числе обман по номеру PR |",
-    "| 2026111703 | 17.11.2026 | Ассеты спрайт-стакинга (PR #367, готический город) сделаны «по списку», но не по эскизу: постройки парят над островами эталона, фон — плоская стена из полос, собор — трапеция с полосами, самолёт над крышами вместо полёта между башнями; бот проверял только PNG-срезы, не снимок игры рядом с эскизом | asset-packs/incoming/nebesny-pilot-gotika/ | вид spritestack: «плоский фасад из полос» и «здание без земли» — задание в automation/prompts/NEBESNY_GOTIKA_FIX.md п.2; урок в SPEC.md «Уроки» 2026-11-17 |",
-    "| 1153 | 17.11.2026 | Система INK: рецепт, БЕЗ ПАТТЕРНОВ, шаблон и сканер лежали только в ветках (#286 закрыт без слияния, #290 висит) — ChatGPT в main их не видел; рецепт и ink.md отправляли к старому рендеру с узором из синусов | ink.md, RECEPT_INK_MIR.md, BEZ_PATTERNOV.md, shared/ink/, scripts/visual/ | scripts/visual/mutate-no-patterns.mjs (17 ловушек) — теперь постоянная мутация KONTUR; карточка Z20 |",
-    "| 1154 | 17.11.2026 | Сторожа коммитили сводки, когда менялись только время/SHA, а status-dlya-claude запускался на каждый коммит другой сводки — каскад ~60 коммитов за ночь и расход лимита API | zadachi-watch, status-dlya-claude, sliyanie-status, dispetcher, zanyato-watch, karta-sil | scripts/lab/meaningful-diff.sh + постоянная ловушка scripts/lab/mutate-meaningful-diff.mjs |",
-    "| 1155 | 17.11.2026 | Эталоны описаны в 4 местах (ink.md, README, паспорта, AGENTS) — чаты не видели полного списка | ETALONY.md | scripts/lab/verify-etalony-catalog.mjs + mutate-etalony-catalog.mjs |",
-    "| 2026111704 | 17.11.2026 | BLACK TRAIN PR #382 визуально показывал ассеты, но не позволял снять одинаковые кадры с показанным/скрытым отдельным ассетом; зелёный ASSET CHECK для incoming не проверял этот контракт | [PR #382](https://github.com/mpaykin1/meta6-lab/pull/382), [изолятор](https://github.com/mpaykin1/meta6-lab/commit/f86c89870ee3803e12bd721a44c822ce8a0007c7) | `kinds/ink.py` IK18; `test_kinds.py` хорошая/дефектная сцены; мутант в `mutate_bot.py` |",
-    "| 2026111801 | 18.11.2026 | Бот ассетов 16–17.11: 23 ветки, слита 1 игра — 5 чатов параллельно делали Last Healer (#392–#395), PR ассетов правили общие файлы и застревали в конфликтах, «зелёный ASSET CHECK» не значил HARD=0 для incoming, compare.png не делали | разбор Claude 18.11, промпт v3.4 | `scripts/asset-guard/rules.mjs` + `scripts/asset-guard/mutate-asset-guard.mjs` (9 ловушек, 5/5 мутантов), шаг ASSET GUARD и HARD=0 для паков PR в `.github/workflows/asset-check.yml` |",
-    "| 2026111802 | 18.11.2026 | Автозадачи 16–17.11 открыли ~20 PR по одному делу Z01 (#351–#407): каждый правил общий журнал automation/NADZOR.md и карточку Z01_ZAVALY.md, все конфликтовали между собой, ни один не слился, следующий запуск открывал новый; GPT.md указывал журнал в несуществующей ветке | разбор Claude 18.11 | `scripts/odin-pr/core.mjs` + `scripts/odin-pr/mutate-odin-pr.mjs` (7 мутантов), проверка `.github/workflows/odin-pr.yml`, правило «ОДИН PR НА ДЕЛО» в GPT.md 0А |",
-    "| 2026111802 | 18.11.2026 | Ни одна игра не дошла до слияния: ASSET GUARD требовал _check/compare.png, а у ChatGPT нет настоящего браузера; заодно BEZ_PATTERNOV «visual» валил каждый PR без изменения INK (контроль ink-shader-probe не может «улучшиться» на 15%, когда шейдер не трогали: #411, #412) | разбор Claude 18.11, тестовый PR #417 | лист сравнения снимает CI: `automation/asset-check/compare_sheet.mjs` + шаг «ЛИСТ СРАВНЕНИЯ» в `asset-check.yml`; ловушки `sheetVerdict` в `scripts/asset-guard/mutate-asset-guard.mjs` (6/6 мутантов); `scripts/visual/measure-pattern-fft.py` пропускает только неизменённый контроль; К3 kontur-guard не требует OSHIBKI от PR, где только свой пак + отчёт (спорил с З2, #410) — ловушки в `scripts/kontur/mutate-kontur-guard.mjs` |",
-    "| 2026111804 | 18.11.2026 | Сторожа (gh-list.mjs) при повторном или пустом курсоре GraphQL 20 раз обрабатывали одни и те же PR и только потом падали «truncated» (PR #423, ядро охраны — только Claude) | Claude перенёс #423 в main 18.11 | `scripts/storozha/mutate-gh-list.mjs` (4 мутанта, старый код ловится: calls=20) |",
-    "| 2026112301 | 23.11.2026 | Страница Bullet Car была в main, но Pages оставалась 404: из-за общей workflow concurrency группы свежий main push DEPLOY был отменён, пока предыдущая сборка выполняла долгий check-links; адрес отсутствовал в LINKS.txt | 404 на публичной странице и отменённый запуск LAB Pages #45221300862 | `scripts/lab/mutate-link-ok.sh` — HTTP 200 для адресов из LINKS; `scripts/lab/mutate-workflow-concurrency.mjs` — ловушка на потерю запусков из-за concurrency |",
-    "| 2026112401 | 24.11.2026 | Bullet Car 1.2 на Playgama тормозил на телефонах: 18 ламп (7 выключенных), зеркало перерисовывало весь мир, ~270 отрисовок и ~250 000 треугольников, ~600 КБ геометрии и большая текстура грязи пересылались каждый кадр; из 592 запусков до 30 секунд игры дошли 267 | Замер Claude 24.11 на сборке с Playgama | [scripts/telefon-bez-tormozov-selftest.sh](scripts/telefon-bez-tormozov-selftest.sh) + сторож [telefon-bez-tormozov.yml](.github/workflows/telefon-bez-tormozov.yml) |",
-    "| 2026112402 | 24.11.2026 | МГЛ перестала публиковаться с 07:56: сайт собирался из 429 веток lab/* (1.95 ГБ), deploy-pages падал на каждом запуске, новые игры (Sprite Stacking World, PR #436) оставались 404 | Claude: 404 после слияния #436, лог запуска LAB Pages #45362798095 (artifact metadata) | `scripts/lab/mutate-site-size.mjs` — фильтр старых превью и лимит размера сайта в build-site.sh |",
-    "| 2026112403 | 24.11.2026 | После уменьшения сайта до 392 МБ публикация МГЛ всё равно падала: deploy-pages запрашивал артефакт через 1 с после загрузки и получал «No artifacts named github-pages» | Claude: запуск LAB Pages #45375150198, артефакт при этом существовал | `scripts/lab/mutate-pages-retry.mjs` — повтор публикации после паузы в lab-pages.yml |"
+    "| 24 | 24.11.2026 | Bullet Car 1.2 на Playgama тормозил на телефонах: 18 ламп (7 выключенных), зеркало перерисовывало весь мир, ~270 отрисовок, ~600 КБ геометрии и большая текстура каждый кадр | Замер Claude 24.11 | [scripts/telefon-bez-tormozov-selftest.sh](scripts/telefon-bez-tormozov-selftest.sh) + [telefon-bez-tormozov.yml](.github/workflows/telefon-bez-tormozov.yml) |",
+    "| 25 | 24.11.2026 | «Адажио»: на небе вертикальные полосы-потёки (полосы были в самой картинке неба) и прямые швы на стыке повторов; кольцо дальнего леса (полупрозрачное) рисовалось поверх фасада тёмной горизонтальной полосой | Владелец, скриншот с iPhone | ЛОВУШКИ ЕЩЁ НЕТ в репозитории — проверено ботом Claude (скриншоты Chrome, экран ПК и телефона). Нужна проверка: «2 копии неба рядом — стыка нет», «фоновый слой drawn раньше зданий (renderOrder)» |",
+    "| 26 | 24.11.2026 | «Адажио»: оружие от первого лица всё время качалось (ходьба, «дыхание», запаздывание). Правило: оружие неподвижно, двигается только когда игрок наводит прицел; анимация оружия играет только когда прицел на цели | Владелец | ЛОВУШКИ ЕЩЁ НЕТ — проверка: 3 с без ввода → позиция оружия на экране не меняется |",
+    "| 27 | 24.11.2026 | «Адажио»: точка прицела и направление арбалета не совпадали. Правило: оружие поворачивается так, чтобы наконечник смотрел на точку прицела; выстрел летит в эту точку | Владелец | ЛОВУШКИ ЕЩЁ НЕТ — проверка: луч выстрела проходит через экранную точку прицела, наконечник повёрнут к ней |",
+    "| 28 | 24.11.2026 | «Адажио»: из арбалета не было видно вылетающей стрелы (летела из центра камеры слишком быстро). Правило: стрела видимо вылетает из наконечника оружия на экране и летит к цели | Владелец | ЛОВУШКИ ЕЩЁ НЕТ — проверка: кадр через 0,1 с после выстрела, стрела видна между наконечником и прицелом |",
+    "| 29 | 24.11.2026 | «Адажио»: прицел был только в центре экрана. Правило: прицелиться можно в любую точку экрана (мышь/касание), оружие поворачивается к ней; поворот камеры — у края экрана | Владелец | ЛОВУШКИ ЕЩЁ НЕТ — проверка: прицел в 4 углах экрана → выстрел попадает в цель в этом углу |",
+    "| 30 | 24.11.2026 | «Адажио»: пианистка всё время показывала страшное лицо (в зацикленном GIF был кадр с мордой). Правило: страшный кадр персонажа — отдельная анимация, играет только по правилам игры и неожиданно; всё остальное время — спокойная анимация | Владелец | ЛОВУШКИ ЕЩЁ НЕТ — проверка: 60 с без событий → страшная анимация не показана ни разу |",
+    "| 31 | 01.12.2026 | «We are not from this planet» 1.0.0: Подсказка в головоломке не появлялась: код каждый кадр заново «показывал» тот же текст, и плавное появление всё время начиналось сначала | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 1 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
+    "| 32 | 01.12.2026 | «We are not from this planet» 1.0.0: На телефоне (портрет) головоломки закрывали подсказку сверху и капсулу | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 2 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
+    "| 33 | 01.12.2026 | «We are not from this planet» 1.0.0: После «ожить за рекламу» во время ремонта деталь пропала, ремонт не продолжался — тупик | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 3 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
+    "| 34 | 01.12.2026 | «We are not from this planet» 1.0.0: Круговое движение пальцем для ремонта заставляло героя ходить | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 4 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
+    "| 35 | 01.12.2026 | «We are not from this planet» 1.0.0: Камни с кристаллами и подсказка «стреляй» появлялись раньше патронов | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 5 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
+    "| 36 | 01.12.2026 | «We are not from this planet» 1.0.0: Выстрел летел в точку нажатия и промахивался по движущейся цели | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 6 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
+    "| 37 | 01.12.2026 | «We are not from this planet» 1.0.0: Без патронов нельзя было добыть патроны | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 7 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
+    "| 38 | 01.12.2026 | «We are not from this planet» 1.0.0: Капсула разбивалась, и спуск молча начинался заново | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 8 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
+    "| 39 | 01.12.2026 | «We are not from this planet» 1.0.0: Было непонятно, какой местный продаёт деталь | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 9 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
+    "| 40 | 01.12.2026 | «We are not from this planet» 1.0.0: Нажатие на растение или кучу издалека ничего не давало и ничего не объясняло | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 10 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
+    "| 41 | 01.12.2026 | «We are not from this planet» 1.0.0: Текст «пират крадёт кредиты» не совпадал с поведением | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 11 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
+    "| 42 | 01.12.2026 | «We are not from this planet» 1.0.0: В «Как играть» не было выхода наружу, растений, космоса и станции | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 12 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
+    "| 43 | 02.12.2026 | GIF с рывками (шов цикла, «шаг-пауза», почти нет движения) проверялись только в папке Bullet Car; в Symphonia и других играх попадали без проверки — найдено 16 таких GIF | Проверка Claude скилом Grange (check_gif.py) по всем GIF МГЛ | [scripts/gif-motion/selftest.py](scripts/gif-motion/selftest.py) + 3 мутации [mutate.py](scripts/gif-motion/mutate.py); сторож [.github/workflows/gif-motion.yml](.github/workflows/gif-motion.yml) на каждый новый или изменённый GIF |"
   ]
 }

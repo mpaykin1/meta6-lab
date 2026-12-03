@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T02:28:16.476Z",
+  "generated_at": "2026-12-03T02:16:04.391Z",
   "sources": [
     {
       "path": "ZADACHI.md",
@@ -2409,7 +2409,7 @@
       "title": "Готовность META GAMES — отчёт",
       "state": "open",
       "sha": null,
-      "updated_at": "2026-12-01T05:50:09Z"
+      "updated_at": "2026-12-02T02:41:31Z"
     },
     {
       "label": "automation-watchdog",
@@ -2739,6 +2739,13 @@
       "problem": "«We are not from this planet» 1.0.0: В «Как играть» не было выхода наружу, растений, космоса и станции",
       "detection": "Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE",
       "trap": "Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 12 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ"
+    },
+    {
+      "id": 43,
+      "date": "02.12.2026",
+      "problem": "GIF с рывками (шов цикла, «шаг-пауза», почти нет движения) проверялись только в папке Bullet Car; в Symphonia и других играх попадали без проверки — найдено 16 таких GIF",
+      "detection": "Проверка Claude скилом Grange (check_gif.py) по всем GIF МГЛ",
+      "trap": "[scripts/gif-motion/selftest.py](scripts/gif-motion/selftest.py) + 3 мутации [mutate.py](scripts/gif-motion/mutate.py); сторож [.github/workflows/gif-motion.yml](.github/workflows/gif-motion.yml) на каждый новый или изменённый GIF"
     }
   ],
   "warnings": [

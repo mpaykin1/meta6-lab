@@ -1,11 +1,7 @@
-# ASCII-Кузница — план и прогресс
-
-Промпт: [work-notes/ai/prompts/ascii-forge-bot.md](../work-notes/ai/prompts/ascii-forge-bot.md)
-
-Бот внутри игры: игрок пишет фразу («прилетел дракон», «построили готический город»), бот строит живой 3D-ассет в ASCII-виде принятого «Острова сумерек» 0.7.7.
+# ASCII-Кузница — F-word-dawn (независимый участок F11+)
 
 ## Сделано
-(одна строка на шаг со ссылкой на коммит)
+- [F-word-dawn.1](https://github.com/mpaykin1/meta6-lab/commit/90c0065bd43dce86f41514ed28c6b261d3c7ee51): `ascii-forge/mod/dawn.mjs`, 2910 байт, blob 76b3f15fdb090df6571651de03d215b276d87152. Новый модификатор рассвета, 19 словоформ без коллизий с F2.1 (readback); меняет существующие свет, небо и туман плавно, без второго renderer или новых ламп. Повторно использует сцены и экспоненциальное сглаживание F1.2. Визуальный результат не проверен; не влито, не опубликовано.
 
 ## Следующий шаг
-F1, шаг 1: скопировать ASCII-проход из mpaykin1/skills (ветка lab/real-ascii-converter-v010, meta-assets/projects/real-ascii-converter/skills/real-ascii-converter/) в ascii-forge/vendor/ без изменений и записать сюда, какие файлы взяты и их SHA.
+После завершения F1, F2 и F6: в интеграционной ветке передать `withDawn(lexicon)` в createParser; сохранить ссылку на существующий HemisphereLight вместо создания нового; создать `createDawnModifier(THREE,{scene,hemisphere,sun,sky})`; вызывать setActive(parsed.properties.includes('dawn')) при новом запросе и update(dt) перед ascii.update(clock). Диспетчер F6 должен дать модификатору исключительное владение параметрами света/тумана на время перехода (night/misty разрешить явно, не перезаписывать их каждый кадр). Проверить фразу «рассветный лес», промежуточные кадры, возврат к исходному свету и повторный запуск; Chromium и WebKit, обе ориентации, глифы ×3, iPhone FPS отдельно. Не закрывать claim до независимой проверки и merge. Ветки F1/F2 не менять. Синхронизация META ASSETS и полный cross-skill orchestration не подтверждены.

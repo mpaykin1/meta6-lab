@@ -1,3 +1,5 @@
+> **ВНИМАНИЕ (Claude, 04.12.2026): этот промпт больше НЕ ЗАПУСКАТЬ.** Файл оставлен только как описание участков (что именно сделать в участке). Кто, в каком порядке и какой полосой (GPT / Codex) берёт участки — решает единая доска https://github.com/mpaykin1/skills/blob/main/conveyor/DOSKA.md . Запускать: ChatGPT — https://github.com/mpaykin1/meta6-lab/blob/main/automation/prompts/ASCII_GPT.md , Codex — https://github.com/mpaykin1/meta6-lab/blob/main/automation/prompts/ASCII_CODEX.md .
+
 # Infinite Vertical Worlds 0.8 — Real ASCII и управление как в эталоне (много чатов GPT, многоразовый, саморазвивающийся)
 
 Владелец отправляет ЭТОТ ЖЕ текст (или ссылку на этот файл) в любое число чатов ChatGPT одновременно и повторно сколько угодно раз — без изменений. Каждый запуск сам находит свободный участок, занимает его, делает один шаг, сохраняет и отвечает. Вопросов владельцу не задавать.

@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-04T12:41:10.719Z",
+  "generated_at": "2026-12-04T17:28:41.897Z",
   "sha": {
-    "lab": "9132341d43b611b2507bac46fdad419793a121b7",
+    "lab": "2c1c4fedcfded6fc6fb0297015470c4eae240a18",
     "mg": "224ce29f68b2206e93b6ed30400b14ec4a3cbd48"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47336299962",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47387121614",
   "review": {
     "protected": [
       {
@@ -219,16 +219,7 @@
       {
         "number": 246,
         "sha": "72a2be2281e8f4c54785599732024b111d50bfd1",
-        "paths": [
-          ".github/workflows/lab-pages.yml",
-          ".github/workflows/link-guard.yml",
-          "scripts/lab/mutate-link-ok.sh",
-          "scripts/lab/mutate-page-assets.mjs",
-          "scripts/lab/mutate-page-assets.py",
-          "scripts/lab/verify-check-page-assets.sh",
-          "scripts/lab/verify-link-ok.sh",
-          "scripts/lab/verify-page-assets.py"
-        ]
+        "paths": "нет данных"
       },
       {
         "number": 318,
@@ -249,10 +240,7 @@
       {
         "number": 320,
         "sha": "fd4ea42560b6c1f43ecdf1a7df2e667160943c18",
-        "paths": [
-          ".github/workflows/karta-sil.yml",
-          "scripts/karta-sil/mutate-karta-sil.mjs"
-        ]
+        "paths": "нет данных"
       },
       {
         "number": 340,
@@ -308,6 +296,11 @@
         ]
       },
       {
+        "number": 243,
+        "sha": "98d7334782dfeac39984972d3b2bf2067828bd81",
+        "paths": "нет данных"
+      },
+      {
         "number": 217,
         "sha": "d0417f26b97b2ab3a8bd4edbd67694e7d41b2ff3",
         "paths": [
@@ -326,9 +319,7 @@
       {
         "number": 231,
         "sha": "8790e6339ccf62af9584a4353749c864d4cf7785",
-        "paths": [
-          "scripts/dispetcher/mutate-mergeable-null.mjs"
-        ]
+        "paths": "нет данных"
       },
       {
         "number": 227,
@@ -448,7 +439,23 @@
         ]
       }
     ],
-    "redLab": [],
+    "redLab": [
+      {
+        "workflow": "MG Dispatcher",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47383794824",
+        "step": "Run node scripts/dispetcher/run.mjs"
+      },
+      {
+        "workflow": "LAB Pages",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47366291243",
+        "step": "Check published public URLs"
+      },
+      {
+        "workflow": "Link Guard 200",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47365293587",
+        "step": "Diagnose URLs still failing"
+      }
+    ],
     "redMg": [],
     "sliyanie": [
       "| PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |",
@@ -586,7 +593,7 @@
       },
       "B1": {
         "value": "подтверждено",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47316235541"
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47336299977"
       },
       "P1": {
         "value": "не подтверждено",
@@ -596,8 +603,8 @@
     }
   },
   "pr": {
-    "open": 7,
-    "conflicts": "нет данных",
+    "open": 8,
+    "conflicts": 5,
     "merged": 109,
     "closed": 201,
     "mergedItems": [
@@ -1356,16 +1363,7 @@
       {
         "number": 246,
         "sha": "72a2be2281e8f4c54785599732024b111d50bfd1",
-        "paths": [
-          ".github/workflows/lab-pages.yml",
-          ".github/workflows/link-guard.yml",
-          "scripts/lab/mutate-link-ok.sh",
-          "scripts/lab/mutate-page-assets.mjs",
-          "scripts/lab/mutate-page-assets.py",
-          "scripts/lab/verify-check-page-assets.sh",
-          "scripts/lab/verify-link-ok.sh",
-          "scripts/lab/verify-page-assets.py"
-        ]
+        "paths": "нет данных"
       },
       {
         "number": 318,
@@ -1386,10 +1384,7 @@
       {
         "number": 320,
         "sha": "fd4ea42560b6c1f43ecdf1a7df2e667160943c18",
-        "paths": [
-          ".github/workflows/karta-sil.yml",
-          "scripts/karta-sil/mutate-karta-sil.mjs"
-        ]
+        "paths": "нет данных"
       },
       {
         "number": 340,
@@ -1445,6 +1440,11 @@
         ]
       },
       {
+        "number": 243,
+        "sha": "98d7334782dfeac39984972d3b2bf2067828bd81",
+        "paths": "нет данных"
+      },
+      {
         "number": 217,
         "sha": "d0417f26b97b2ab3a8bd4edbd67694e7d41b2ff3",
         "paths": [
@@ -1463,9 +1463,7 @@
       {
         "number": 231,
         "sha": "8790e6339ccf62af9584a4353749c864d4cf7785",
-        "paths": [
-          "scripts/dispetcher/mutate-mergeable-null.mjs"
-        ]
+        "paths": "нет данных"
       },
       {
         "number": 227,
@@ -1588,7 +1586,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3698,
+      "count": 3708,
       "folders": "нет данных"
     },
     "mg": {

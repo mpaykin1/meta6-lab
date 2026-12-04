@@ -1,10 +1,11 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-03T09:43:57.496Z | МГЛ: bba5c772c107fa67023384fe89cbc4000178feef | МГ: cead45ba16522768fddcfceac8d41f71d4fcd171 | https://github.com/mpaykin1/meta6-lab/actions/runs/47078696946
+UTC: 2026-12-04T05:23:33.378Z | МГЛ: 2a0a329670d8d86fde388b255d3a3c1a02985754 | МГ: c9fcd646e7bd35fc02dba4d234345610aa2db87d | https://github.com/mpaykin1/meta6-lab/actions/runs/47273364248
 ## ПРОВЕРИТЬ CLAUDE
 - PR #477 c36643e1d9726e2c009c1da6aa03996dc4fe0a8a: .github/workflows/gif-motion.yml, scripts/gif-motion/selftest.py
 - PR #439 96fe57465a770913991d99705e7a4d453259965d: .github/workflows/vetki-uborka.yml, scripts/lab/mutate-vetki-uborka.mjs
 - ещё 49: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: META BOT | https://github.com/mpaykin1/meta6-lab/actions/runs/46988934805 | Play all games
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/47272023160 | Check published public URLs
+- МГЛ: META BOT | https://github.com/mpaykin1/meta6-lab/actions/runs/47248731401 | Play all games
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
 - ещё 7: https://github.com/mpaykin1/meta6-lab/blob/main/automation/SLIYANIE.md
@@ -18,7 +19,7 @@ Actions M2: не подтверждено (https://api.github.com/repos/mpaykin1
 Actions M3: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42656155211): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
 Actions M4: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42647105211): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
 Actions M5: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42656155211): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
-Actions B1: подтверждено (https://github.com/mpaykin1/meta6-lab/actions/runs/46817714902)
+Actions B1: подтверждено (https://github.com/mpaykin1/meta6-lab/actions/runs/47266543939)
 Actions P1: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42644769308): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
 M6 — не готов: НЕТ в таблице FINISH
 B2 — не готов: НЕТ в таблице FINISH
@@ -32,19 +33,19 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 8 | конфликт: нет данных | слито: 104 | закрыто: 198
+открыто: 7 | конфликт: нет данных | слито: 104 | закрыто: 200
 #477 Сторож плавности GIF для всех игр (скил Grange) | c36643e1d9726e2c009c1da6aa03996dc4fe0a8a
 #455 World Inside: turn quiz into a community platform | f546b8feadab1810781dd1a066a9d8dd951a4601
 ещё 102: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3640 коммитов | нет данных
-МГ: 93 коммитов | .github:6, AGENTS.md:1, automation:8, CLAUDE.md:1, games/wild-train-prologue:23, ink:6, ink.md:1, killklan:6, killklan-game:132, meta-games:1, OSHIBKI.md:1, playgama-catalog:51, playgama-games:3, reference:31, rules:19, scripts:3, SOURCE_INDEX.md:1, work-notes:4
+МГЛ: 3657 коммитов | нет данных
+МГ: 96 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да
 asqura-ilya-reference — не запускалась | витрина: нет
 broken-city — не запускалась | витрина: да
 broken-city-copy — не запускалась | витрина: нет
-ostrov-aptekarya — прошла | витрина: нет
+ostrov-aptekarya — не прошла | витрина: нет
 rainbow-acceleration — не запускалась | витрина: нет
 skin-trainer — не запускалась | витрина: нет
 sumerki-i-pepel-2 — не запускалась | витрина: да

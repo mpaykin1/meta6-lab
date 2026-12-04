@@ -1,9 +1,17 @@
-# ASCII-Кузница — план и прогресс (F2)
+# ASCII-Кузница — план и прогресс
 
-Общий план: [main/ascii-forge/NEXT.md](https://github.com/mpaykin1/meta6-lab/blob/main/ascii-forge/NEXT.md).
+Промпт: [work-notes/ai/prompts/ascii-forge-bot.md](../work-notes/ai/prompts/ascii-forge-bot.md)
+
+Бот внутри игры: игрок пишет фразу («прилетел дракон», «построили готический город»), бот строит живой 3D-ассет в ASCII-виде принятого «Острова сумерек» 0.7.7.
 
 ## Сделано
-- F2.1: словарь 3 сущностей, 10 свойств, 3 действий; офлайн-разбор, нормализация ё/е, падежи и синонимы, fallback для неизвестной сущности; 50 фраз и 3 мутации выполнены в JS. [Коммит F2.1 в истории ветки](https://github.com/mpaykin1/meta6-lab/commits/work/ascii-forge/F2/). Node и CI ещё не подтверждены.
+(одна строка на шаг со ссылкой на коммит)
+- Проверено Claude 04.12.2026: work/ascii-forge/F1 (сцена, перо, ASCII-проход) запускается в Chromium 390×844 без ошибок; work/ascii-forge/F2 (словарь 3 сущностей); work/ascii-forge/F-word-dawn (свойство «рассветный»). Ничего не влито в main и не опубликовано.
+- 04.12.2026 решение владельца: бот собирает объекты из деталей — каталог ascii-forge/PARTS.md. Учителя не делать.
+
+- F2.1: [словарь и парсер](https://github.com/mpaykin1/meta6-lab/commit/8afb369aa2cf3d396ae124d1b78c6c0b0c3b43e5). 50 фраз и 3 мутации повторно проверены в изолированном V8 с исходным словарём и логикой теста; запуск Node/CI ещё не подтверждён.
 
 ## Следующий шаг
-F2.2: выполнить `node ascii-forge/parser.test.mjs`, проверить свежий main, открыть PR, получить CI и независимое ревью. F2 не закрывать до подтверждения. Контракт F1/F6: `createParser(lexicon)(phrase)` возвращает `{entity, properties, action, unknown, fallback}`; fallback=true — сцена рисует мерцающий знак вопроса. При нескольких сущностях/действиях выбирается первое; свойства уникальны в порядке ввода. Рендер и генераторы не входят в F2.
+Каждый участок продолжает по NEXT.md своей work-ветки. Свободные участки — по порядку из промпта (F3 сборщик, F2b, P-детали из PARTS.md).
+
+- F2.2: после PR проверить `node ascii-forge/parser.test.mjs` в CI, независимое ревью; не отмечать done до слияния. Контракт: `createParser(lexicon)(phrase)` возвращает `{entity, properties, action, unknown, fallback}`.

@@ -18,3 +18,7 @@
 Проверка нагрузки теперь запускает Кузницу с общим Three.js из корня репозитория. Локальный замер Chromium при 390×844 прошёл: 3 отрисовки и 55 792 треугольника за кадр.
 Следующий шаг: проверить новый прогон Actions в PR #484, слить при зелёных проверках, проверить HTTP 200 и отметить F-merge на доске. Затем взять F3.
 Сборка переиспользует существующий Three.js из Twilight Isles. Автономный HTML создаётся командой `node ascii-forge/build-offline.mjs` и хранится как артефакт Actions.
+
+## P-arch-tower — gpt-4c71ae
+- Сделано, шаг 1/3: `ascii-forge/parts/architecture/tower.js` — три генератора башен, закрытый объём, рельеф кладки и сокеты. Коммит: [история ветки](https://github.com/mpaykin1/meta6-lab/commits/work/ascii-forge/P-arch-tower/).
+- Следующий шаг 2/3: создать `ascii-forge/parts/architecture/tower-demo.html` на существующем Real ASCII converter, три башни на опорах, вращение камеры; проверить силуэты, непрозрачность, крепления и скриншот ×3 на Chromium и iPhone WebKit. Шаг 3: проверка и PR. Не сливать самостоятельно.

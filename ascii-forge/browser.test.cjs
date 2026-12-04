@@ -34,7 +34,10 @@ const effects = [
   ['пепел', 'ash'],
 ];
 
-async function checkPhraseMatrix(page, engine, omitted) {
+// Compare the same phrases across engines while varying the sample by run.
+const omitted = randomInt(1, 31);
+
+async function checkPhraseMatrix(page, engine) {
   const output = path.join(process.env.FORGE_SCREENSHOTS, engine);
   await mkdir(output, {recursive: true});
   const canvas = page.locator('#world');
@@ -91,7 +94,7 @@ async function checkPhraseMatrix(page, engine, omitted) {
   console.log(engine + ' PASS 30 effect phrases and 20 seconds of touch input; omitted mask ' + omitted);
 }
 
-async function check(browser, device, url, omitted) {
+async function check(browser, device, url) {
   const page = await browser.newPage(device);
   try {
     const errors = [];
@@ -127,7 +130,7 @@ async function check(browser, device, url, omitted) {
     await page.locator('#menuToggle').tap();
     assert.deepEqual(await page.evaluate(() => [scrollX, scrollY]), [0, 0]);
     if (process.env.FORGE_SCREENSHOTS && url.endsWith('/')) {
-      await checkPhraseMatrix(page, browser.browserType().name(), omitted);
+      await checkPhraseMatrix(page, browser.browserType().name());
     }
     assert(await page.locator('#fatal').isHidden());
     assert.deepEqual(errors, []);
@@ -144,8 +147,6 @@ async function main() {
   });
   const origin = 'http://127.0.0.1:' + server.address().port + '/ascii-forge';
   const urls = [origin + '/', origin + '/standalone.html'];
-  // Compare the same phrases across engines while varying the sample by run.
-  const omitted = randomInt(1, 31);
   try {
     for (const engine of process.argv.slice(2).length ? process.argv.slice(2) : ['chromium', 'webkit']) {
       const browser = await {chromium, webkit}[engine].launch(engine === 'chromium' ? {
@@ -154,7 +155,7 @@ async function main() {
       } : {});
       try {
         for (const url of urls) {
-          await check(browser, devices['iPhone 13'], url, omitted);
+          await check(browser, devices['iPhone 13'], url);
           console.log(engine + ' PASS ' + url);
         }
       } finally {

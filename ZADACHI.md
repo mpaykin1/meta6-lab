@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | IVW-BOAT-B5 | skills | gpt-b5c604 | [work/ivw-boat/B5](https://github.com/mpaykin1/skills/tree/work/ivw-boat/B5) | — | 2026-12-04 UTC | Проверка движения воды и ловушка неподвижного кадра |
 | взято | IVW-BOAT-B1 | skills | gpt-b1a604 | [work/ivw-boat/B1](https://github.com/mpaykin1/skills/tree/work/ivw-boat/B1) | — | 2026-12-04 UTC | Авторская лодка Three.js |
 | взято | IVW-BOAT-W0 | skills | gpt-7c4b2e | [work/ivw-boat/W0](https://github.com/mpaykin1/skills/tree/work/ivw-boat/W0) | — | 2026-12-04 UTC | ASCII Water Engine 1.0.1 | 
 | взято | IVW-BOAT-W1 | skills | gpt-9e2c4a | [work/ivw-boat/W1](https://github.com/mpaykin1/skills/tree/work/ivw-boat/W1) | — | 2026-12-04 UTC | GPU water shader + Cascade candidate | 

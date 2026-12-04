@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-arch-chimney | МГЛ | gpt-8dc52a | [work/ascii-forge/P-arch-chimney](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-chimney) | — | 2026-12-04 UTC | Дымоходы: фигурная кладка и архитектурные варианты |
 | взято | ASCII-P-char-body | МГЛ | gpt-7a21bc | [work/ascii-forge/P-char-body](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-body) | — | 2026-12-04 UTC | Телосложение персонажа, объёмные силуэты |
 | взято | ASCII-P-gun-stock | МГЛ | gpt-7ac1e4 | [work/ascii-forge/P-gun-stock](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-gun-stock) | — | 2026-12-04 UTC | Декоративная задняя часть игрового реквизита |
 | взято | ASCII-P-arch-buttress | МГЛ | gpt-8b41e2 | [work/ascii-forge/P-arch-buttress](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-buttress) | — | 2026-12-04 UTC | Готические контрфорсы и аркбутаны |

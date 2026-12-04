@@ -1,5 +1,5 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-04T09:48:38.801Z | МГЛ: 0b72844421fa6e66b3129964285cfb0187f2f041 | МГ: c9fcd646e7bd35fc02dba4d234345610aa2db87d | https://github.com/mpaykin1/meta6-lab/actions/runs/47309778286
+UTC: 2026-12-04T10:29:42.087Z | МГЛ: 2058913ab1b4dafda875bed45248d1234f2fbee0 | МГ: 62b7a07b67fcf9d4bca0463442413c922a171ef0 | https://github.com/mpaykin1/meta6-lab/actions/runs/47316235494
 ## ПРОВЕРИТЬ CLAUDE
 - PR #477 c36643e1d9726e2c009c1da6aa03996dc4fe0a8a: .github/workflows/gif-motion.yml, scripts/gif-motion/selftest.py
 - PR #439 96fe57465a770913991d99705e7a4d453259965d: .github/workflows/vetki-uborka.yml, scripts/lab/mutate-vetki-uborka.mjs
@@ -18,7 +18,7 @@ Actions M2: не подтверждено (https://api.github.com/repos/mpaykin1
 Actions M3: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42656155211): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
 Actions M4: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42647105211): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
 Actions M5: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42656155211): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
-Actions B1: подтверждено (https://github.com/mpaykin1/meta6-lab/actions/runs/47273364094)
+Actions B1: подтверждено (https://github.com/mpaykin1/meta6-lab/actions/runs/47309778255)
 Actions P1: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42644769308): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
 M6 — не готов: НЕТ в таблице FINISH
 B2 — не готов: НЕТ в таблице FINISH
@@ -32,13 +32,13 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 7 | конфликт: нет данных | слито: 104 | закрыто: 201
+открыто: 7 | конфликт: 5 | слито: 105 | закрыто: 201
+#480 ASCII: единая доска задач и два промпта | 2058913ab1b4dafda875bed45248d1234f2fbee0
 #477 Сторож плавности GIF для всех игр (скил Grange) | c36643e1d9726e2c009c1da6aa03996dc4fe0a8a
-#455 World Inside: turn quiz into a community platform | f546b8feadab1810781dd1a066a9d8dd951a4601
-ещё 102: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
+ещё 103: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3674 коммитов | нет данных
-МГ: 96 коммитов | нет данных
+МГЛ: 3676 коммитов | нет данных
+МГ: 97 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да
 asqura-ilya-reference — не запускалась | витрина: нет

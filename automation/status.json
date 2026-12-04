@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-04T09:48:38.801Z",
+  "generated_at": "2026-12-04T10:29:42.087Z",
   "sha": {
-    "lab": "0b72844421fa6e66b3129964285cfb0187f2f041",
-    "mg": "c9fcd646e7bd35fc02dba4d234345610aa2db87d"
+    "lab": "2058913ab1b4dafda875bed45248d1234f2fbee0",
+    "mg": "62b7a07b67fcf9d4bca0463442413c922a171ef0"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47309778286",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47316235494",
   "review": {
     "protected": [
       {
@@ -584,7 +584,7 @@
       },
       "B1": {
         "value": "подтверждено",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47273364094"
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47309778255"
       },
       "P1": {
         "value": "не подтверждено",
@@ -595,10 +595,15 @@
   },
   "pr": {
     "open": 7,
-    "conflicts": "нет данных",
-    "merged": 104,
+    "conflicts": 5,
+    "merged": 105,
     "closed": 201,
     "mergedItems": [
+      {
+        "number": 480,
+        "title": "ASCII: единая доска задач и два промпта",
+        "sha": "2058913ab1b4dafda875bed45248d1234f2fbee0"
+      },
       {
         "number": 477,
         "title": "Сторож плавности GIF для всех игр (скил Grange)",
@@ -1553,11 +1558,11 @@
   },
   "changes": {
     "lab": {
-      "count": 3674,
+      "count": 3676,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 96,
+      "count": 97,
       "folders": "нет данных"
     }
   },

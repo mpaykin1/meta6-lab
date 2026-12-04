@@ -34,7 +34,7 @@ const effects = [
   ['пепел', 'ash'],
 ];
 
-async function checkPhraseMatrix(page, engine) {
+async function checkPhraseMatrix(page, engine, omitted) {
   const output = path.join(process.env.FORGE_SCREENSHOTS, engine);
   await mkdir(output, {recursive: true});
   const canvas = page.locator('#world');
@@ -43,7 +43,6 @@ async function checkPhraseMatrix(page, engine) {
   const input = page.locator('#phrase');
   const cases = [];
   // Select 30 of the 31 nonempty combinations, including the all-effects case.
-  const omitted = randomInt(1, 31);
   for (let mask = 1; mask < 32; mask++) {
     if (mask === omitted) continue;
     const selected = effects.filter((_, index) => mask & (1 << index));
@@ -92,7 +91,7 @@ async function checkPhraseMatrix(page, engine) {
   console.log(engine + ' PASS 30 effect phrases and 20 seconds of touch input; omitted mask ' + omitted);
 }
 
-async function check(browser, device, url) {
+async function check(browser, device, url, omitted) {
   const page = await browser.newPage(device);
   try {
     const errors = [];
@@ -128,7 +127,7 @@ async function check(browser, device, url) {
     await page.locator('#menuToggle').tap();
     assert.deepEqual(await page.evaluate(() => [scrollX, scrollY]), [0, 0]);
     if (process.env.FORGE_SCREENSHOTS && url.endsWith('/')) {
-      await checkPhraseMatrix(page, browser.browserType().name());
+      await checkPhraseMatrix(page, browser.browserType().name(), omitted);
     }
     assert(await page.locator('#fatal').isHidden());
     assert.deepEqual(errors, []);
@@ -145,6 +144,8 @@ async function main() {
   });
   const origin = 'http://127.0.0.1:' + server.address().port + '/ascii-forge';
   const urls = [origin + '/', origin + '/standalone.html'];
+  // Compare the same phrases across engines while varying the sample by run.
+  const omitted = randomInt(1, 31);
   try {
     for (const engine of process.argv.slice(2).length ? process.argv.slice(2) : ['chromium', 'webkit']) {
       const browser = await {chromium, webkit}[engine].launch(engine === 'chromium' ? {
@@ -153,7 +154,7 @@ async function main() {
       } : {});
       try {
         for (const url of urls) {
-          await check(browser, devices['iPhone 13'], url);
+          await check(browser, devices['iPhone 13'], url, omitted);
           console.log(engine + ' PASS ' + url);
         }
       } finally {

@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-arch-door | МГЛ | gpt-d74a21 | [work/ascii-forge/P-arch-door](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-door) | — | 2026-12-04 12:32 UTC | Объёмные двери и ворота с инерционным открыванием |
 | взято | ASCII-P-arch-window | МГЛ | gpt-a9c42e | [work/ascii-forge/P-arch-window](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-window) | — | 2026-12-04 12:32 UTC | Объёмные оконные переплёты и витражи |
 | взято | ASCII-P-arch-facade | МГЛ | gpt-fa4d62 | [work/ascii-forge/P-arch-facade](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-facade) | — | 2026-12-04 12:10 UTC | Фасад: объемная кладка, проемы, сокеты |
 | взято | ASCII-P-arch-foundation | МГЛ | gpt-f04a61 | [work/ascii-forge/P-arch-foundation](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-foundation) | — | 2026-12-04 12:10 UTC | Фундамент: три варианта, сокеты |

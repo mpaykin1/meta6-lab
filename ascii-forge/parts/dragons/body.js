@@ -43,7 +43,9 @@ export function createDragonBody(THREE,options={}){
      const a=j*Math.PI*2/radial,pt=surface(t,a),bottom=Math.max(0,-Math.sin(a));
      positions.push(...pt);
      // A subtle GPU morph breathes without moving the front/rear attachment rings.
-     const breathing=.022*envelope(t)*Math.pow(Math.abs(Math.cos(a)),2);
+     const fixedRings=[.25,.64,.68];
+     const clearance=Math.min(...fixedRings.map(x=>Math.min(1,Math.abs(t-x)/.12)));
+     const breathing=.022*envelope(t)*clearance**2*Math.pow(Math.abs(Math.cos(a)),2);
      breath.push(pt[0]*(1+breathing),pt[1]+H*breathing*.2,pt[2]);
      color.copy(skin).lerp(belly,bottom**2*.7).lerp(ridge,Math.max(0,Math.sin(a))**9*.48);
      color.multiplyScalar(1+.045*Math.sin(a*16+t*61+phase)+.025*Math.sin(a*37-t*92));

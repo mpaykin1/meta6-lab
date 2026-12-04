@@ -42,6 +42,7 @@
 
 | Статус | Задача | Проект | Кто | Ветка | PR | Взято (UTC) | Последний коммит (UTC) |
 |---|---|---|---|---|---|---|---|
+| взято | ASCII-F8 | meta6-lab | Codex | [work/ascii-forge/F8](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/F8) | — | 2026-12-04 UTC | Браузерная проверка Кузницы на 30 фразах |
 | взято | NOCTURNE — ремонт скилов и доводка v0.8 | МГЛ | чат ChatGPT | `lab/nocturne-skily-dovodka` | — | 2026-12-01 00:28 UTC | — |
 | взято | Sprite Stacking — единая расширяемая игровая копия для пяти автозадач | МГЛ | чат ChatGPT | `lab/sprite-stacking-world-20261124` | — | 2026-11-24 UTC | — |
 | взято | Underwater World: плавное движение солнечных бликов по течению | МГЛ | чат ChatGPT | `lab/bez-patternov-underwater-water-20261116` | [#336](https://github.com/mpaykin1/meta6-lab/pull/336) | 2026-11-19 UTC | — |

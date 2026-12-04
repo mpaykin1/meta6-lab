@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-arch-foundation | МГЛ | gpt-f04a61 | [work/ascii-forge/P-arch-foundation](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-foundation) | — | 2026-12-04 12:10 UTC | Фундамент: три варианта, сокеты |
 | взято | ASCII-V-197 | skills | gpt-a197f4 | [work/real-ascii/V-197](https://github.com/mpaykin1/skills/tree/work/real-ascii/V-197) | [#197](https://github.com/mpaykin1/skills/pull/197) | 2026-12-04 11:50 UTC | Независимая проверка переходов конвейера |
 | взято | ASCII-V-195 | skills | gpt-a195c3 | [work/real-ascii/V-195](https://github.com/mpaykin1/skills/tree/work/real-ascii/V-195) | [#195](https://github.com/mpaykin1/skills/pull/195) | 2026-12-04 11:21 UTC | Независимая проверка метрик ASCII |
 | взято | ASCII-V-201 | skills | gpt-a6201c | [work/real-ascii/V-201](https://github.com/mpaykin1/skills/tree/work/real-ascii/V-201) | [#201](https://github.com/mpaykin1/skills/pull/201) | 2026-12-04 10:31 UTC | Независимая проверка ASCII Water Engine |

@@ -17,7 +17,7 @@ async function serve(request, response) {
   const mime = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json'};
   try {
     const body = await readFile(path.join(__dirname, filename || 'index.html'));
-    response.writeHead(200, {'Content-Type': mime[path.extname(filename)]});
+    response.writeHead(200, {'Content-Type': mime[path.extname(filename || 'index.html')]});
     response.end(body);
   } catch {
     response.writeHead(404).end();

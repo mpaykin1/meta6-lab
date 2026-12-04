@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-F2b | МГЛ | gpt-2bf604 | [work/ascii-forge/F2b](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/F2b) | — | 2026-12-04 13:44 UTC | Словарь рецептов, деталей и стилей |
 | взято | ASCII-F3 | meta6-lab | Codex | [work/ascii-forge/F3](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/F3) | — | 2026-12-04 UTC | Сборщик по сокетам и рецепты первой цели |
 | взято | ASCII-M-engine | skills | Codex | [work/ivw/M-engine](https://github.com/mpaykin1/skills/tree/work/ivw/M-engine) | — | 2026-12-04 UTC | Двусторонние подъёмники для пассажира и груза |
 | взято | ASCII-P-arch-roof | МГЛ | gpt-8d43ac | [work/ascii-forge/P-arch-roof](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-roof) | — | 2026-12-04 12:32 UTC | Крыши: готика, мансарда, пагода |

@@ -124,6 +124,7 @@ async function check(browser, device, url, engine) {
     await input.fill('');
     await page.locator('#submit').tap();
     assert.equal(await page.locator('#availability').textContent(), 'Scene reset.');
+    await page.locator('#menuToggle').tap();
     assert.deepEqual(await page.evaluate(() => [scrollX, scrollY]), [0, 0]);
     if (process.env.FORGE_SCREENSHOTS && url.endsWith('/')) {
       await checkPhraseMatrix(page, engine);

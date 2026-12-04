@@ -70,8 +70,8 @@ export function createDragonJaw(THREE,options={}){
     const p=[],ix=[],n=8;
     for(const side of [-1,1])for(let i=0;i<c.teeth;i++){
       const t=(i+(lowerRow?.42:0))/c.teeth;
-      const z=l*(.23+.61*t),x=side*w*(.76-.34*t);
-      const baseY=h*(lowerRow?(-.35+.13*t):(.25-.09*t));
+      const z=l*(.23+.61*t),x=side*w*(.57-.29*t);
+      const baseY=h*(lowerRow?(-.57+.15*t):(.49-.15*t));
       const length=h*(.39+.18*(1-t))*(.85+.15*rnd())*(lowerRow?.72:1);
       const dir=lowerRow?1:-1,r=w*(.065-.025*t);
       const start=p.length/3;
@@ -84,7 +84,7 @@ export function createDragonJaw(THREE,options={}){
       }
       for(let j=0;j<2;j++)for(let k=0;k<n;k++){
         const a=start+j*n+k,b=start+j*n+(k+1)%n;
-        if(lowerRow)ix.push(a,b,a+n,b,b+n,a+n);else ix.push(a,a+n,b,b,a+n,b+n);
+        if(lowerRow)ix.push(a,a+n,b,b,a+n,b+n);else ix.push(a,b,a+n,b,b+n,a+n);
       }
       for(let j of [0,2]){
         const center=p.length/3;p.push(x,baseY+dir*length*j/2,z-.075*l*(j/2)**2);

@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-03T09:43:57.496Z",
+  "generated_at": "2026-12-04T04:27:03.477Z",
   "sha": {
-    "lab": "bba5c772c107fa67023384fe89cbc4000178feef",
+    "lab": "5938e83fc05f576688c838def68176e80cf3f3e9",
     "mg": "cead45ba16522768fddcfceac8d41f71d4fcd171"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47078696946",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47266543930",
   "review": {
     "protected": [
       {
@@ -442,8 +442,13 @@
     ],
     "redLab": [
       {
+        "workflow": "LAB Pages",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47265216002",
+        "step": "Check published public URLs"
+      },
+      {
         "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46988934805",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47248731401",
         "step": "Play all games"
       }
     ],
@@ -584,7 +589,7 @@
       },
       "B1": {
         "value": "подтверждено",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/46817714902"
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47078696968"
       },
       "P1": {
         "value": "не подтверждено",
@@ -594,10 +599,10 @@
     }
   },
   "pr": {
-    "open": 8,
-    "conflicts": "нет данных",
+    "open": 6,
+    "conflicts": 4,
     "merged": 104,
-    "closed": 198,
+    "closed": 200,
     "mergedItems": [
       {
         "number": 477,
@@ -1553,7 +1558,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3640,
+      "count": 3647,
       "folders": "нет данных"
     },
     "mg": {
@@ -1584,7 +1589,7 @@
     },
     {
       "name": "ostrov-aptekarya",
-      "bot": "прошла",
+      "bot": "не прошла",
       "storefront": "нет"
     },
     {

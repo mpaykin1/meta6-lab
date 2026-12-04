@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const {randomInt} = require('node:crypto');
-const {mkdir, readFile, writeFile} = require('node:fs/promises');
+const {readFile} = require('node:fs/promises');
+const {mkdir, writeFile} = require('node:fs/promises');
 const {createServer} = require('node:http');
 const path = require('node:path');
 const {chromium, devices, webkit} = require('playwright');
@@ -91,7 +92,7 @@ async function checkPhraseMatrix(page, engine) {
   console.log(engine + ' PASS 30 effect phrases and 20 seconds of touch input; omitted mask ' + omitted);
 }
 
-async function check(browser, device, url, engine) {
+async function check(browser, device, url) {
   const page = await browser.newPage(device);
   try {
     const errors = [];
@@ -127,7 +128,7 @@ async function check(browser, device, url, engine) {
     await page.locator('#menuToggle').tap();
     assert.deepEqual(await page.evaluate(() => [scrollX, scrollY]), [0, 0]);
     if (process.env.FORGE_SCREENSHOTS && url.endsWith('/')) {
-      await checkPhraseMatrix(page, engine);
+      await checkPhraseMatrix(page, browser.browserType().name());
     }
     assert(await page.locator('#fatal').isHidden());
     assert.deepEqual(errors, []);
@@ -152,7 +153,7 @@ async function main() {
       } : {});
       try {
         for (const url of urls) {
-          await check(browser, devices['iPhone 13'], url, engine);
+          await check(browser, devices['iPhone 13'], url);
           console.log(engine + ' PASS ' + url);
         }
       } finally {

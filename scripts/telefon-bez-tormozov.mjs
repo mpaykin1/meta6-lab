@@ -6,7 +6,6 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 
 // Лимиты для телефона (средний телефон, 390×844). Менять только с решения владельца.
 export const LIMITS = {
@@ -27,23 +26,29 @@ const arg = cli[0];
 const baseFile = optVal('--baseline');
 const base = baseFile && fs.existsSync(baseFile) ? JSON.parse(fs.readFileSync(baseFile, 'utf8')).metrics : null;
 const jsonOut = optVal('--json');
-if (!arg) { console.error('Usage: node scripts/telefon-bez-tormozov.mjs <game.html|url> [--json out.json]'); process.exit(2); }
+if (!arg) { console.error('Usage: node scripts/telefon-bez-tormozov.mjs <game.html|url> [--root directory] [--json out.json]'); process.exit(2); }
 // Локальную игру отдаём маленьким сервером (модули и fetch не работают через file://).
 let server = null, url = arg;
 if (!/^https?:\/\//.test(arg)) {
   const http = await import('node:http');
   const file = path.resolve(arg); if (!fs.existsSync(file)) { console.error('Нет файла: ' + arg); if (server) server.close(); process.exit(2); }
-  const root = path.dirname(file);
+  const root = path.resolve(optVal('--root') ?? path.dirname(file));
+  const insideRoot = p => p.startsWith(root === path.parse(root).root ? root : root + path.sep);
+  if (!insideRoot(file)) { console.error('Файл игры находится вне --root: ' + arg); process.exit(2); }
   const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.glb': 'model/gltf-binary', '.wasm': 'application/wasm', '.css': 'text/css', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
   server = http.createServer((q, s) => {
-    const p = path.join(root, decodeURIComponent(q.url.split('?')[0]));
-    if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { s.writeHead(404); return s.end(); }
+    let p;
+    try {
+      const requested = path.join(root, decodeURIComponent(q.url.split('?')[0]));
+      if (insideRoot(requested)) p = fs.realpathSync(requested);
+    } catch {}
+    if (!p || !insideRoot(p) || !fs.statSync(p).isFile()) { s.writeHead(404); return s.end(); }
     s.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(s);
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
-  url = `http://127.0.0.1:${server.address().port}/${path.basename(file)}`;
+  const entry = path.relative(root, file).split(path.sep).map(encodeURIComponent).join('/');
+  url = `http://127.0.0.1:${server.address().port}/${entry}`;
 }
-void pathToFileURL;
 
 const PROBE = () => {
   const S = window.__tbt = { frames: [], cur: null, lights: { dir: 0, point: 0, spot: 0, hemi: 0, rect: 0 }, shadow: false, armed: false, lamp: {} };

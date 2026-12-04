@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ASCII Forge</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html,body{position:fixed;inset:0;margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#302b3d;color:#f1e7d7;font:16px system-ui,sans-serif}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#menuToggle{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:48px;height:48px;border:0;border-radius:50%;background:#211c30a0;color:#eee2d2;display:grid;place-items:center;touch-action:manipulation}
+#menuToggle svg{width:28px;height:28px}
+#panel{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 58px);right:max(12px,env(safe-area-inset-right));width:min(340px,calc(100% - 24px));max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;background:#211c30e8;border:1px solid #8d7c91;border-radius:14px;padding:18px}
+[hidden]{display:none!important}h1{font-size:20px;margin:0 0 14px}p{font-size:14px;line-height:1.4}label{display:block;margin-bottom:6px}input{width:100%;font:inherit;color:inherit;background:#141321;border:1px solid #8d7c91;border-radius:8px;padding:10px;user-select:text;-webkit-user-select:text}#submit{font:inherit;color:inherit;background:#56475d;border:0;border-radius:8px;padding:10px;margin-top:10px}#submit:disabled{opacity:.45}#fatal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:85%;background:#211c30;padding:18px;border-radius:12px;text-align:center}
+</style></head>
+<body><canvas id="world" aria-label="3D world"></canvas>
+<button id="menuToggle" type="button" aria-label="Open forge menu" aria-controls="panel" aria-expanded="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27c6-8 8-13 19-22 4-3 5 0 2 5-3 5-7 10-14 12L5 27Z M11 23l12-14M7 27h20"/><path d="M19 25h7m-5 4h5"/></svg></button>
+<section id="panel" hidden aria-label="Forge menu"><h1>ASCII Forge</h1><form id="phraseForm"><label for="phrase">Describe a creation</label><input id="phrase" maxlength="200" autocomplete="off" placeholder="A dragon arrives"><button id="submit" type="submit">Create</button></form><p id="availability" aria-live="polite">Try dawn, fireflies, rain, snow, or ash.</p></section>
+<div id="fatal" role="alert" hidden></div>
+<script type="module">
+import * as THREE from '../games/twilight-isles/lib/three.module.js';
+import {createAsciiConverter} from './vendor/three-ascii.mjs';
+import {createParser} from './parser.js';
+import {withAsh, createAshModifier} from './mod/ash.mjs';
+import {withDawn, createDawnModifier} from './mod/dawn.mjs';
+import {withFireflies, createFirefliesModifier} from './mod/fireflies.mjs';
+import {withRain, createRainModifier} from './mod/rain.mjs';
+import {withSnow, createSnowModifier} from './mod/snow.mjs';
+
+const response = await fetch(new URL('./lexicon.json', import.meta.url));
+if (!response.ok) throw new Error('The forge dictionary could not be loaded');
+const lexicon = await response.json();
+(() => {
+'use strict';
+const canvas=document.getElementById('world'),fatal=document.getElementById('fatal'),panel=document.getElementById('panel'),toggle=document.getElementById('menuToggle');
+const showError=()=>{fatal.textContent='The 3D scene could not start. Reload or try another browser.';fatal.hidden=false;};
+toggle.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close forge menu':'Open forge menu');});
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});}catch(e){console.error(e);showError();return;}
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.setClearColor(0x302b3d);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x302b3d);scene.fog=new THREE.FogExp2(0x3d354a,.021);
+const camera=new THREE.PerspectiveCamera(43,1,.1,180);
+const hemisphere=new THREE.HemisphereLight(0xd5c2da,0x36283d,1.6);scene.add(hemisphere);
+const sun=new THREE.DirectionalLight(0xffcba2,1.7);sun.position.set(-35,50,-18);scene.add(sun);
+const skyGeo=new THREE.SphereGeometry(110,40,20),skyPos=skyGeo.attributes.position,skyRGB=[];
+const horizon=new THREE.Color(0x554451),zenith=new THREE.Color(0x201c36),low=new THREE.Color(0x302b3d),col=new THREE.Color();
+for(let i=0;i<skyPos.count;i++){const q=skyPos.getY(i)/110;col.copy(q<0?low:horizon).lerp(q<0?horizon:zenith,q<0?Math.max(0,1+q*4):Math.pow(q,.65));skyRGB.push(col.r,col.g,col.b);}
+skyGeo.setAttribute('color',new THREE.Float32BufferAttribute(skyRGB,3));
+const sky=new THREE.Mesh(skyGeo,new THREE.MeshBasicMaterial({side:THREE.BackSide,vertexColors:true,fog:false,depthWrite:false}));sky.userData.asciiSkip=true;sky.renderOrder=-10;scene.add(sky);
+const noise=(x,z)=>Math.sin(x*.41+Math.sin(z*.24)*1.7)*Math.cos(z*.35-x*.09)+.42*Math.sin(x*.87+z*.61)+.17*Math.cos(x*2.1-z*1.4);
+const height=(x,z)=>{const a=Math.atan2(z,x),r=Math.hypot(x,z),coast=16+2.1*Math.sin(a*3+.6)+1.3*Math.cos(a*5-.7);return -2.1+Math.max(0,1-(r/coast)**2)*6.5+noise(x,z)*Math.max(.08,Math.min(1,(coast-r+1)/6));};
+const landGeo=new THREE.PlaneGeometry(50,50,144,144);landGeo.rotateX(-Math.PI/2);const p=landGeo.attributes.position,landRGB=[];
+const rock=new THREE.Color(0x594767),moss=new THREE.Color(0x526355),sand=new THREE.Color(0x80716b),deep=new THREE.Color(0x353a50);
+for(let i=0;i<p.count;i++){let x=p.getX(i),z=p.getZ(i),y=height(x,z);p.setY(i,y);const n=noise(x,z);if(y<0)col.copy(deep).lerp(sand,Math.max(0,Math.min(1,(y+1.7)/1.7)));else if(y<.8)col.copy(sand).lerp(rock,y/.8);else col.copy(rock).lerp(moss,Math.max(0,Math.min(.75,.42+n*.37)));col.multiplyScalar(1+n*.09);landRGB.push(col.r,col.g,col.b);}
+landGeo.setAttribute('color',new THREE.Float32BufferAttribute(landRGB,3));landGeo.computeVertexNormals();
+const land=new THREE.Mesh(landGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95}));land.userData.asciiMaterial='stone';scene.add(land);
+const waterGeo=new THREE.PlaneGeometry(130,130,80,80);waterGeo.rotateX(-Math.PI/2);
+const waterClock={value:0},waterMaterial=new THREE.MeshStandardMaterial({color:0x345c83,roughness:.32,metalness:.13});
+waterMaterial.onBeforeCompile=shader=>{shader.uniforms.forgeWaveTime=waterClock;shader.vertexShader='uniform float forgeWaveTime;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y += .075*sin(position.x*.75+position.z*.39-forgeWaveTime*1.1)+.035*sin(position.z*1.4-position.x*.26+forgeWaveTime*.7);');};
+waterMaterial.customProgramCacheKey=()=> 'forge-wave-v1';
+const water=new THREE.Mesh(waterGeo,waterMaterial);water.userData.asciiMaterial='water';scene.add(water);
+const unsupported=[];const ascii=createAsciiConverter(THREE,{mode:'replace',density:12,semanticDensity:true,onUnsupported:(m,o,reason)=>{unsupported.push(reason);console.warn('ASCII material:',reason);}});ascii.scan(scene);
+const parsePhrase = createParser(withSnow(withRain(withFireflies(withDawn(withAsh(lexicon))))));
+const modifiers = new Map([
+  ['ash', createAshModifier(THREE, {scene})],
+  ['dawn', createDawnModifier(THREE, {scene, hemisphere, sun, sky})],
+  ['fireflies', createFirefliesModifier(THREE, {scene, height})],
+  ['rain', createRainModifier(THREE, {scene})],
+  ['snow', createSnowModifier(THREE, {scene})],
+]);
+const phrase = document.getElementById('phrase');
+const availability = document.getElementById('availability');
+document.getElementById('phraseForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const {properties, entity} = parsePhrase(phrase.value);
+  const active = properties.filter(property => modifiers.has(property));
+  if (phrase.value.trim() && !active.length) {
+    availability.textContent = entity
+      ? 'Object assembly is coming later. Try adding dawn, fireflies, rain, snow, or ash.'
+      : 'Try dawn, fireflies, rain, snow, or ash. Clear the field to reset the scene.';
+    return;
+  }
+  for (const [name, modifier] of modifiers) modifier.setActive(active.includes(name));
+  availability.textContent = active.length ? `Effects: ${active.join(', ')}.` : 'Scene reset.';
+});
+let angle=.9,targetAngle=.9,drag=null,clock=0,last=null,frame=0,lost=false;
+const deviceRatio=()=>Math.min(1.5,window.devicePixelRatio||1);
+let renderRatio=deviceRatio(),sampleMs=0,sampleFrames=0,slowWindows=0,fastWindows=0;
+function resetSampling(){sampleMs=sampleFrames=slowWindows=fastWindows=0;}
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderRatio=Math.min(renderRatio,deviceRatio());if(renderer.getPixelRatio()!==renderRatio)renderer.setPixelRatio(renderRatio);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function adaptResolution(ms){
+  if(document.hidden||ms<=0||ms>250){resetSampling();return;}
+  sampleMs+=ms;sampleFrames++;
+  if(sampleMs<1500)return;
+  const fps=1000*sampleFrames/sampleMs;sampleMs=sampleFrames=0;
+  slowWindows=fps<30?slowWindows+1:0;fastWindows=fps>52?fastWindows+1:0;
+  const ceiling=deviceRatio(),floor=Math.min(.75,ceiling);
+  let next=renderRatio;
+  if(slowWindows>=2)next=Math.max(floor,renderRatio-.25);
+  else if(fastWindows>=4)next=Math.min(ceiling,renderRatio+.25);
+  if(next!==renderRatio){renderRatio=next;resetSampling();resize();}
+}
+window.addEventListener('resize',resize);resize();
+canvas.addEventListener('pointerdown',e=>{if(drag!==null||!e.isPrimary)return;drag={id:e.pointerId,x:e.clientX};canvas.setPointerCapture(e.pointerId);e.preventDefault();});
+canvas.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;targetAngle-=(e.clientX-drag.x)*.008;drag.x=e.clientX;e.preventDefault();});
+const release=e=>{if(drag?.id===e.pointerId)drag=null;};for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,release);
+window.addEventListener('blur',()=>{drag=null;last=null;resetSampling();});document.addEventListener('visibilitychange',()=>{drag=null;last=null;resetSampling();});canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(frame);showError();});
+canvas.addEventListener('webglcontextrestored',()=>{lost=false;fatal.hidden=true;last=null;resetSampling();frame=requestAnimationFrame(tick);});
+function tick(now){if(lost)return;const elapsed=last===null?0:Math.max(0,now-last);if(last!==null)adaptResolution(elapsed);const dt=Math.min(.05,elapsed/1000);last=now;clock+=dt;if(!drag&&panel.hidden)targetAngle+=dt*.035;angle+=(targetAngle-angle)*(1-Math.exp(-5*dt));const portrait=camera.aspect<1,distance=portrait?42:32;camera.position.set(Math.cos(angle)*distance,portrait?22:17,Math.sin(angle)*distance);camera.lookAt(0,1.9,0);waterClock.value=clock;for(const modifier of modifiers.values())modifier.update(dt);ascii.update(clock);renderer.render(scene,camera);frame=requestAnimationFrame(tick);}
+frame=requestAnimationFrame(tick);
+})();
+</script></body></html>

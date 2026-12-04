@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-arch-buttress | МГЛ | gpt-8b41e2 | [work/ascii-forge/P-arch-buttress](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-buttress) | — | 2026-12-04 UTC | Готические контрфорсы и аркбутаны |
 | взято | ASCII-P-arch-column | МГЛ | gpt-5f8c21 | [work/ascii-forge/P-arch-column](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-column) | — | 2026-12-04 UTC | Пять вариантов резных каменных колонн |
 | взято | ASCII-P-gun-grip | МГЛ | gpt-4fa2c9 | [work/ascii-forge/P-gun-grip](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-gun-grip) | — | 2026-12-04 21:08 UTC | Декоративные рукояти игрового реквизита |
 | взято | ASCII-P-dragon-legs | МГЛ | gpt-93bc71 | [work/ascii-forge/P-dragon-legs](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-legs) | — | 2026-12-04 UTC | Лапы дракона: пять вариантов, суставы и сокеты |

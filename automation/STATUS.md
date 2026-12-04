@@ -1,5 +1,5 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-04T04:32:01.483Z | МГЛ: 6b5273404acd07df2bff093d3f84626d8e351c01 | МГ: cead45ba16522768fddcfceac8d41f71d4fcd171 | https://github.com/mpaykin1/meta6-lab/actions/runs/47267146493
+UTC: 2026-12-04T04:33:43.345Z | МГЛ: 549c45ccf65f0ce1c49a8c7510984e6b107f5821 | МГ: cead45ba16522768fddcfceac8d41f71d4fcd171 | https://github.com/mpaykin1/meta6-lab/actions/runs/47267363401
 ## ПРОВЕРИТЬ CLAUDE
 - PR #477 c36643e1d9726e2c009c1da6aa03996dc4fe0a8a: .github/workflows/gif-motion.yml, scripts/gif-motion/selftest.py
 - PR #439 96fe57465a770913991d99705e7a4d453259965d: .github/workflows/vetki-uborka.yml, scripts/lab/mutate-vetki-uborka.mjs
@@ -37,7 +37,7 @@ L4 — не готов: НЕТ в таблице FINISH
 #455 World Inside: turn quiz into a community platform | f546b8feadab1810781dd1a066a9d8dd951a4601
 ещё 102: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3651 коммитов | нет данных
+МГЛ: 3653 коммитов | нет данных
 МГ: 93 коммитов | .github:6, AGENTS.md:1, automation:8, CLAUDE.md:1, games/wild-train-prologue:23, ink:6, ink.md:1, killklan:6, killklan-game:132, meta-games:1, OSHIBKI.md:1, playgama-catalog:51, playgama-games:3, reference:31, rules:19, scripts:3, SOURCE_INDEX.md:1, work-notes:4
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

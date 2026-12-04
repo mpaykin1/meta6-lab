@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-04T10:29:42.087Z",
+  "generated_at": "2026-12-04T11:45:53.501Z",
   "sha": {
-    "lab": "2058913ab1b4dafda875bed45248d1234f2fbee0",
+    "lab": "d571153453fc3c4e1854f4a10524942a7ff320bb",
     "mg": "62b7a07b67fcf9d4bca0463442413c922a171ef0"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47316235494",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47327907291",
   "review": {
     "protected": [
       {
@@ -584,7 +584,7 @@
       },
       "B1": {
         "value": "подтверждено",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47309778255"
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47316235541"
       },
       "P1": {
         "value": "не подтверждено",
@@ -596,9 +596,14 @@
   "pr": {
     "open": 7,
     "conflicts": 5,
-    "merged": 105,
+    "merged": 106,
     "closed": 201,
     "mergedItems": [
+      {
+        "number": 481,
+        "title": "ASCII: плоское → объёмное при переводе",
+        "sha": "d571153453fc3c4e1854f4a10524942a7ff320bb"
+      },
       {
         "number": 480,
         "title": "ASCII: единая доска задач и два промпта",
@@ -1558,7 +1563,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3676,
+      "count": 3680,
       "folders": "нет данных"
     },
     "mg": {

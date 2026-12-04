@@ -8,12 +8,24 @@ function verify(parse) {
   for (const [phrase, entity="", props="", action="", unknown=""] of cases) {
     const expected={entity:entity||null,properties:props?props.split(" "):[],action:action||null,
       unknown:unknown?unknown.split(" "):[],fallback:!entity};
-    const actual=parse(phrase);
+    const { style, details, ...actual }=parse(phrase);
     if (JSON.stringify(actual)!==JSON.stringify(expected)) throw new Error(phrase+": "+JSON.stringify(actual));
   }
 }
 const parse=createParser(lexicon);
 verify(parse);
+const architecture = parse("готический город с витражами и мансардной крышей");
+assert.equal(architecture.entity, "city");
+assert.equal(architecture.style, "gothic");
+assert.ok(architecture.properties.includes("gothic"));
+assert.deepEqual(architecture.details, ["arch-window:stained", "arch-roof:mansard"]);
+assert.deepEqual(parse("город с окном-розой и подъёмной решёткой").details,
+  ["arch-window:rose", "arch-door:portcullis"]);
+assert.deepEqual(parse("витраж витражами").details, ["arch-window:stained"]);
+assert.equal(parse("лес").style, null);
+assert.deepEqual(parse("лес").details, []);
+const {details, styles, ...legacyLexicon} = lexicon;
+verify(createParser(legacyLexicon));
 assert.throws(()=>parse(null),TypeError);
 assert.throws(()=>createParser({...lexicon,actions:{...lexicon.actions,duplicate:["дракон"]}}));
 const mutants=[p=>({...parse(p),fallback:false}),

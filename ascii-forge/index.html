@@ -48,15 +48,30 @@ waterMaterial.customProgramCacheKey=()=> 'forge-wave-v1';
 const water=new THREE.Mesh(waterGeo,waterMaterial);water.userData.asciiMaterial='water';scene.add(water);
 const unsupported=[];const ascii=createAsciiConverter(THREE,{mode:'replace',density:12,semanticDensity:true,onUnsupported:(m,o,reason)=>{unsupported.push(reason);console.warn('ASCII material:',reason);}});ascii.scan(scene);
 let angle=.9,targetAngle=.9,drag=null,clock=0,last=null,frame=0,lost=false;
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+const deviceRatio=()=>Math.min(1.5,window.devicePixelRatio||1);
+let renderRatio=deviceRatio(),sampleMs=0,sampleFrames=0,slowWindows=0,fastWindows=0;
+function resetSampling(){sampleMs=sampleFrames=slowWindows=fastWindows=0;}
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderRatio=Math.min(renderRatio,deviceRatio());if(renderer.getPixelRatio()!==renderRatio)renderer.setPixelRatio(renderRatio);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function adaptResolution(ms){
+  if(document.hidden||ms<=0||ms>250){resetSampling();return;}
+  sampleMs+=ms;sampleFrames++;
+  if(sampleMs<1500)return;
+  const fps=1000*sampleFrames/sampleMs;sampleMs=sampleFrames=0;
+  slowWindows=fps<30?slowWindows+1:0;fastWindows=fps>52?fastWindows+1:0;
+  const ceiling=deviceRatio(),floor=Math.min(.75,ceiling);
+  let next=renderRatio;
+  if(slowWindows>=2)next=Math.max(floor,renderRatio-.25);
+  else if(fastWindows>=4)next=Math.min(ceiling,renderRatio+.25);
+  if(next!==renderRatio){renderRatio=next;resetSampling();resize();}
+}
 window.addEventListener('resize',resize);resize();
 canvas.addEventListener('pointerdown',e=>{if(drag!==null||!e.isPrimary)return;drag={id:e.pointerId,x:e.clientX};canvas.setPointerCapture(e.pointerId);e.preventDefault();});
 canvas.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;targetAngle-=(e.clientX-drag.x)*.008;drag.x=e.clientX;e.preventDefault();});
 const release=e=>{if(drag?.id===e.pointerId)drag=null;};for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,release);
-window.addEventListener('blur',()=>{drag=null;last=null;});document.addEventListener('visibilitychange',()=>{drag=null;last=null;});canvas.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('blur',()=>{drag=null;last=null;resetSampling();});document.addEventListener('visibilitychange',()=>{drag=null;last=null;resetSampling();});canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(frame);showError();});
-canvas.addEventListener('webglcontextrestored',()=>{lost=false;fatal.hidden=true;last=null;frame=requestAnimationFrame(tick);});
-function tick(now){if(lost)return;const dt=last===null?0:Math.min(.05,Math.max(0,(now-last)/1000));last=now;clock+=dt;if(!drag&&panel.hidden)targetAngle+=dt*.035;angle+=(targetAngle-angle)*(1-Math.exp(-5*dt));const portrait=camera.aspect<1,distance=portrait?42:32;camera.position.set(Math.cos(angle)*distance,portrait?22:17,Math.sin(angle)*distance);camera.lookAt(0,1.9,0);waterClock.value=clock;ascii.update(clock);renderer.render(scene,camera);frame=requestAnimationFrame(tick);}
+canvas.addEventListener('webglcontextrestored',()=>{lost=false;fatal.hidden=true;last=null;resetSampling();frame=requestAnimationFrame(tick);});
+function tick(now){if(lost)return;const elapsed=last===null?0:Math.max(0,now-last);if(last!==null)adaptResolution(elapsed);const dt=Math.min(.05,elapsed/1000);last=now;clock+=dt;if(!drag&&panel.hidden)targetAngle+=dt*.035;angle+=(targetAngle-angle)*(1-Math.exp(-5*dt));const portrait=camera.aspect<1,distance=portrait?42:32;camera.position.set(Math.cos(angle)*distance,portrait?22:17,Math.sin(angle)*distance);camera.lookAt(0,1.9,0);waterClock.value=clock;ascii.update(clock);renderer.render(scene,camera);frame=requestAnimationFrame(tick);}
 frame=requestAnimationFrame(tick);
 })();
 </script></body></html>

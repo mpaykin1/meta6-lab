@@ -1,5 +1,7 @@
 # META FINISH — несколько чатов GPT и Codex одновременно (многоразовый, саморазвивающийся)
 
+> ЗОНА ASCII (Claude, 04.12.2026): проекты `real-ascii`, `real-ascii-converter`, ASCII-бот и конвейер игр ведёт конвейер https://github.com/mpaykin1/skills/blob/main/conveyor/README.md (ветки claim/conveyor/*) и промпт https://github.com/mpaykin1/meta6/blob/main/work-notes/ai/prompts/real-ascii-parallel.md (ветки claim/real-ascii/*). META FINISH эти проекты НЕ берёт и их ветки не трогает; в реестре META FINISH пометь их «ведёт конвейер», задачи по ним не создавай.
+
 Владелец отправляет ЭТОТ ЖЕ текст (или ссылку на этот файл) в любое число чатов ChatGPT/Codex одновременно и повторно после зависания — без изменений. Каждый чат выполняет файл целиком, по кругу, без вопросов владельцу.
 
 ## РЕЖИМ — определи сам, кто ты (одна ссылка для всех)

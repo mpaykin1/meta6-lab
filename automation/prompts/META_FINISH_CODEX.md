@@ -1,5 +1,7 @@
 # META FINISH — Codex (длинная работа, пока есть токены)
 
+> ЗОНА ASCII (Claude, 04.12.2026): проекты `real-ascii`, `real-ascii-converter`, ASCII-бот и конвейер игр ведёт конвейер https://github.com/mpaykin1/skills/blob/main/conveyor/README.md (ветки claim/conveyor/*) и промпт https://github.com/mpaykin1/meta6/blob/main/work-notes/ai/prompts/real-ascii-parallel.md (ветки claim/real-ascii/*). META FINISH эти проекты НЕ берёт и их ветки не трогает; в реестре META FINISH пометь их «ведёт конвейер», задачи по ним не создавай.
+
 Владелец отправляет ЭТОТ ЖЕ текст (или ссылку) в Codex сколько угодно раз — после обрыва, после окончания токенов, в несколько окон Codex одновременно. Каждый запуск выполняет файл целиком, по кругу, без вопросов владельцу.
 
 Codex и чаты ChatGPT работают **параллельно с одним реестром**. Разделение:

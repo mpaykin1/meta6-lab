@@ -1,16 +1,24 @@
 {
-  "generated_at": "2026-12-04T12:10:39.843Z",
+  "generated_at": "2026-12-04T12:41:10.719Z",
   "sha": {
-    "lab": "d6afddb4a32056609c7babd916b1ece7d2e438e2",
+    "lab": "9132341d43b611b2507bac46fdad419793a121b7",
     "mg": "224ce29f68b2206e93b6ed30400b14ec4a3cbd48"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47331633348",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47336299962",
   "review": {
     "protected": [
+      {
+        "number": 484,
+        "sha": "9132341d43b611b2507bac46fdad419793a121b7",
+        "paths": [
+          ".github/workflows/ascii-forge.yml",
+          ".github/workflows/telefon-bez-tormozov.yml"
+        ]
+      },
       {
         "number": 477,
         "sha": "c36643e1d9726e2c009c1da6aa03996dc4fe0a8a",
@@ -440,13 +448,7 @@
         ]
       }
     ],
-    "redLab": [
-      {
-        "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47284692564",
-        "step": "Run node scripts/dispetcher/run.mjs"
-      }
-    ],
+    "redLab": [],
     "redMg": [],
     "sliyanie": [
       "| PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |",
@@ -595,10 +597,15 @@
   },
   "pr": {
     "open": 7,
-    "conflicts": 5,
-    "merged": 108,
+    "conflicts": "нет данных",
+    "merged": 109,
     "closed": 201,
     "mergedItems": [
+      {
+        "number": 484,
+        "title": "ASCII-Кузница F-merge: сцена, словарь и пять эффектов",
+        "sha": "9132341d43b611b2507bac46fdad419793a121b7"
+      },
       {
         "number": 483,
         "title": "ASCII: IVW на втором месте",
@@ -1142,6 +1149,14 @@
     ],
     "protectedItems": [
       {
+        "number": 484,
+        "sha": "9132341d43b611b2507bac46fdad419793a121b7",
+        "paths": [
+          ".github/workflows/ascii-forge.yml",
+          ".github/workflows/telefon-bez-tormozov.yml"
+        ]
+      },
+      {
         "number": 477,
         "sha": "c36643e1d9726e2c009c1da6aa03996dc4fe0a8a",
         "paths": [
@@ -1573,7 +1588,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3685,
+      "count": 3698,
       "folders": "нет данных"
     },
     "mg": {

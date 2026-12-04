@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-arch-window | МГЛ | gpt-a9c42e | [work/ascii-forge/P-arch-window](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-window) | — | 2026-12-04 12:32 UTC | Объёмные оконные переплёты и витражи |
 | взято | ASCII-P-arch-facade | МГЛ | gpt-fa4d62 | [work/ascii-forge/P-arch-facade](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-facade) | — | 2026-12-04 12:10 UTC | Фасад: объемная кладка, проемы, сокеты |
 | взято | ASCII-P-arch-foundation | МГЛ | gpt-f04a61 | [work/ascii-forge/P-arch-foundation](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-foundation) | — | 2026-12-04 12:10 UTC | Фундамент: три варианта, сокеты |
 | взято | ASCII-V-197 | skills | gpt-a197f4 | [work/real-ascii/V-197](https://github.com/mpaykin1/skills/tree/work/real-ascii/V-197) | [#197](https://github.com/mpaykin1/skills/pull/197) | 2026-12-04 11:50 UTC | Независимая проверка переходов конвейера |

@@ -28,3 +28,7 @@
 
 ## Согласование PR
 PR #479 автоматически закрыт из-за пересечения NEXT.md с #478 ([комментарий охранника](https://github.com/mpaykin1/meta6-lab/pull/479#issuecomment-7402558003)). Продолжаем в #478, сохраняем F2 из [6b14be9](https://github.com/mpaykin1/meta6-lab/commit/6b14be906f3338cdc00652c727bdbe05913a2cd6) и F-word-fireflies из [ab3aad9](https://github.com/mpaykin1/meta6-lab/commit/ab3aad97e5feb8c176e06f7c9e8e74077e0e6a7b). Следующий шаг: проверить Node parser.test.mjs и браузерный preview в CI; F1/F3 остаются отдельными незавершёнными участками. Не отмечать done до независимой проверки и слияния.
+
+## F-word-fireflies: единый источник движка
+- В текущем [PR #478](https://github.com/mpaykin1/meta6-lab/pull/478) `previews/fireflies.html` использует уже существующий локальный Three.js r160 (blob `0bcc7a286da2c115853ceec9deea19923e10ddc1`), без копии 1,28 МБ в исходнике. ASCII-адаптер, частицы и сцена побайтно сохранены. `build-fireflies-offline.mjs` восстанавливает прежний автономный HTML; проверено точное обратное преобразование исходного HTML в V8. [Причина блокировки](https://github.com/mpaykin1/meta6-lab/actions/runs/47275709015/job/144848963302): встроенная сторонняя библиотека содержала три запрещённых охранником обозначения. Охранник и движок не изменены.
+- Далее: `node ascii-forge/build-fireflies-offline.mjs /tmp/ascii-forge-fireflies.html`, затем Chromium/WebKit 390×844 и 844×390, визуально сравнить оба варианта, проверить GLSL, parser.test.mjs и новый CI #478. Публичный Pages ещё не подтверждён. F1/F3 не закрыты.

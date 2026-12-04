@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-04T06:55:13.338Z",
+  "generated_at": "2026-12-04T07:29:10.063Z",
   "sha": {
-    "lab": "8dfd93dd6ba107497ab3ce10d5a93833cf2182c3",
+    "lab": "f3892ae407b06d38ff67aa21a5f9fed383ed3ddd",
     "mg": "c9fcd646e7bd35fc02dba4d234345610aa2db87d"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47284927349",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47289384192",
   "review": {
     "protected": [
       {
@@ -447,11 +447,6 @@
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
-        "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47282451335",
-        "step": "Check published public URLs"
-      },
-      {
         "workflow": "META BOT",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47248731401",
         "step": "Play all games"
@@ -605,7 +600,7 @@
   },
   "pr": {
     "open": 7,
-    "conflicts": 4,
+    "conflicts": "нет данных",
     "merged": 104,
     "closed": 201,
     "mergedItems": [
@@ -1563,7 +1558,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3658,
+      "count": 3660,
       "folders": "нет данных"
     },
     "mg": {

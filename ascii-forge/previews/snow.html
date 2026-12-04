@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ASCII Forge · Snow</title>
+<style>
+*{box-sizing:border-box}html,body{position:fixed;inset:0;margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#302b3d;color:#f1e7d7;font:16px system-ui,sans-serif}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#menuToggle{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:48px;height:48px;border:0;border-radius:50%;background:#211c30a0;color:#eee2d2;display:grid;place-items:center;touch-action:manipulation}
+#menuToggle svg{width:28px;height:28px}
+#panel{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 58px);right:max(12px,env(safe-area-inset-right));width:min(340px,calc(100% - 24px));max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;background:#211c30e8;border:1px solid #8d7c91;border-radius:14px;padding:18px}
+[hidden]{display:none!important}h1{font-size:20px;margin:0 0 14px}p{font-size:14px;line-height:1.4}label{display:block;margin-bottom:6px}input{width:100%;font:inherit;color:inherit;background:#141321;border:1px solid #8d7c91;border-radius:8px;padding:10px;user-select:text;-webkit-user-select:text}#submit{font:inherit;color:inherit;background:#56475d;border:0;border-radius:8px;padding:10px;margin-top:10px}#submit:disabled{opacity:.45}#fatal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:85%;background:#211c30;padding:18px;border-radius:12px;text-align:center}
+#menuToggle{display:none!important}
+</style></head>
+<body><canvas id="world" aria-label="3D world"></canvas>
+<button id="menuToggle" type="button" aria-label="Open forge menu" aria-controls="panel" aria-expanded="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27c6-8 8-13 19-22 4-3 5 0 2 5-3 5-7 10-14 12L5 27Z M11 23l12-14M7 27h20"/><path d="M19 25h7m-5 4h5"/></svg></button>
+<section id="panel" hidden aria-label="Forge menu"><h1>ASCII Forge</h1><form id="phraseForm"><label for="phrase">Describe a creation</label><input id="phrase" maxlength="200" autocomplete="off" placeholder="A dragon arrives"><button id="submit" type="submit" disabled>Create</button></form><p id="availability" aria-live="polite">Asset generators are not connected in this scene build.</p></section>
+<div id="fatal" role="alert" hidden></div>
+<script type="module">
+'use strict';
+import * as THREE from '../../games/twilight-isles/lib/three.module.js';
+const {createAsciiConverter}=(()=>{
+const {materials,inventory}=(()=>{
+const materials = {
+  stone: { glyphs: ' .:#/%', density: 15 },
+  wood: { glyphs: ' -=|/', density: 12 },
+  metal: { glyphs: ' .:+#', density: 18 },
+  skin: { glyphs: ' .:o', density: 22 },
+  fabric: { glyphs: ' .:/', density: 20 },
+  foliage: { glyphs: ' .,v^', density: 14 },
+  water: { glyphs: ' .:-~', density: 16, flow: [0.12, -0.5] },
+  fire: { glyphs: ' .:^*', density: 12, flow: [0, -1.8] },
+  smoke: { glyphs: ' .:~', density: 8, flow: [0.1, -0.35] },
+  glass: { glyphs: ' .:+', density: 18 },
+};
+
+function inventory(root) {
+  const rows = [];
+  root.traverse(object => {
+    if (!object.isMesh && !object.isPoints && !object.isSprite && !object.isLight) return;
+    const originals = [object.material].flat().filter(Boolean);
+    rows.push({
+      id: object.uuid,
+      name: object.name,
+      type: object.type,
+      vertices: object.geometry?.attributes?.position?.count ?? 0,
+      skinned: !!object.isSkinnedMesh,
+      instanced: !!object.isInstancedMesh,
+      morphs: !!object.morphTargetInfluences,
+      clips: (object.animations ?? []).map(({ name, duration }) => ({ name, duration })),
+      materials: originals.map(material => ({
+        name: material.name,
+        type: material.type,
+        transparent: material.transparent,
+        custom: !!material.isShaderMaterial,
+        semantic: object.userData?.asciiMaterial ?? material.userData?.asciiMaterial ?? null,
+      })),
+      protected: !!object.userData?.asciiSkip,
+    });
+  });
+  return rows;
+}
+
+function surfacePhase(kind, time) {
+  return (materials[kind]?.flow ?? [0, 0]).map(velocity => velocity * time);
+}
+
+function glyphLOD(projectedCellPixels) {
+  return Math.max(0, Math.min(1, (projectedCellPixels - 1.5) / 3));
+}
+
+// Kept for external v0.6 material adapters.
+const flowGLSL = `
+  vec2 asciiFlow(vec2 surfaceUV, vec2 velocity, float elapsed) {
+    return surfaceUV + velocity * elapsed;
+  }
+  float asciiVisibility(vec2 uv) {
+    float footprint = max(length(dFdx(uv)), length(dFdy(uv)));
+    return 1.0 - smoothstep(0.25, 0.75, footprint);
+  }
+`;
+
+return {materials,inventory};
+})();
+// Real ASCII Converter 0.7 — reversible spatial glyph material adapter.
+
+
+const DICT = { ...materials, stone:{...materials.stone,glyphs:' .:+#@'}, skin:{...materials.skin,glyphs:' .:o#@'}, foliage:{...materials.foliage,glyphs:" .,v^'"}, weather:{glyphs:' .:*|',density:12}, sky:{glyphs:' .*',density:12}, default:{glyphs:' .:+=#@',density:12} };
+const monoGLSL = `uniform float raMono;
+float raLum(vec3 c){return dot(c,vec3(0.2126,0.7152,0.0722));}
+vec3 raGray(vec3 c){return mix(c,vec3(raLum(c)),raMono);}`;
+const vary='varying vec3 raPosition; varying vec3 raNormal;\n';
+function createAsciiConverter(THREE,{mode='replace',density=12,ink=1.15,paper=.16,monochrome=false,semanticDensity=false,lightDrivenGlyphs=false,resolve=(m,o)=>o.userData?.asciiMaterial||m.userData?.asciiMaterial||'default',resolveShader=()=>null,onUnsupported=()=>{}}={}){
+ if(!['replace','modulate'].includes(mode)||!Number.isFinite(density)||density<=0||density>1000)throw Error('Invalid ASCII options');
+ const replace=mode==='replace', originals=new Map(),cache=new Map(),atlas=new Map(); let enabled=true;
+ const time={value:0},spacing={value:density},mono={value:monochrome?1:0};
+ function glyphAtlas(kind){if(atlas.has(kind))return atlas.get(kind);const chars=(replace?DICT[kind].glyphs:({default:' .:;+=#',stone:materials.stone.glyphs,skin:materials.skin.glyphs}[kind]??DICT[kind].glyphs)),c=document.createElement('canvas');c.width=8*64;c.height=64;const g=c.getContext('2d');g.fillStyle='black';g.fillRect(0,0,c.width,64);g.font=replace?'bold 60px monospace':'bold 52px monospace';g.textAlign='center';g.textBaseline='middle';g.fillStyle='white';Array.from(chars).forEach((ch,i)=>g.fillText(ch,i*64+32,32));const texture=new THREE.CanvasTexture(c);texture.minFilter=replace?THREE.LinearFilter:THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=!replace;texture.wrapS=texture.wrapT=THREE.ClampToEdgeWrapping;const out={texture,count:chars.length};atlas.set(kind,out);return out;}
+ const surfaceGLSL=()=>vary+`
+ uniform sampler2D raAtlas;
+ uniform float raCount,raDensity,raInk,raPaper,raTime,raProfileDensity,raCharacter;
+ uniform vec2 raFlow;
+ float raHash(vec2 p){return fract(sin(dot(mod(p,251.0),vec2(12.9898,78.233)))*43758.5453);}
+ vec2 raPlane(vec3 p){vec3 n=abs(raNormal);return n.x>=n.y&&n.x>=n.z?p.yz:n.y>=n.z?p.xz:p.xy;}
+ vec2 raGrid(){return raPlane(raPosition)*(raDensity*raProfileDensity);}
+ float raFoot(vec2 p){return max(length(dFdx(p)),length(dFdy(p)));}
+ float raLod(vec2 p){return clamp(log2(max(1.0,raFoot(p)*5.0)),0.0,2.0);}
+ float raCell(vec2 p,float light){
+   vec2 tile=floor(p),f=clamp(fract(p),vec2(.015),vec2(.985));
+   float rnd=raHash(tile),idx;
+   if(light<0.0){idx=1.0+floor(rnd*max(1.0,raCount-1.0));}
+   else {idx=floor(clamp(light+(rnd-.5)*.16,0.0,.999)*raCount);}
+   return smoothstep(.06,.68,texture2D(raAtlas,vec2((idx+f.x)/8.0,f.y)).r);
+ }
+ float raMask(vec2 p,float light){
+   p+=raFlow*raTime;
+   ${replace?`float lod=raLod(p)*(1.0-raCharacter),k=floor(lod),s=exp2(k);float a=raCell(p/s,light);float b=raCell(p/min(4.0,s*2.0),light);return mix(a,b,smoothstep(0.25,0.85,fract(lod)));`:`float vis=1.0-smoothstep(.12,.5,raFoot(p));vec2 tile=mod(floor(p),251.0);float key=mod(dot(tile,vec2(13.,29.)),raCount-1.0);float idx=key+1.0;if(light>=0.0)idx=floor(clamp(light+(key/max(1.,raCount-1.)-.5)*.36,0.,.999)*raCount);vec2 f=clamp(fract(p),vec2(.02),vec2(.98));float cov=texture2DGradEXT(raAtlas,vec2((idx+f.x)/8.,f.y),dFdx(p)/vec2(8.,1.),dFdy(p)/vec2(8.,1.)).r;return mix((1.0-raPaper)/max(raInk-raPaper,.001),cov,vis);`}
+ }
+ float raGlyph(float light){${replace?`return raMask(raGrid(),light);`:`vec3 n=abs(raNormal);vec3 w=pow(n/max(max(n.x,n.y),max(n.z,.0001)),vec3(12.0));w/=max(dot(w,vec3(1.0)),.0001);vec3 p=raPosition*(raDensity*raProfileDensity);return raMask(p.yz,light)*w.x+raMask(p.xz,light)*w.y+raMask(p.xy,light)*w.z;`}}
+ float raLevel(vec3 c){float y=max(0.0,raLum(c));return ${replace?`clamp(max(.22+.78*pow(y/(y+.02),.55),raCharacter*.58),0.0,.999)`:`clamp(pow(y,.45)*.9,0.0,.999)`};}
+ // Draw both cell tones from the same lit surface palette.
+ vec3 raPaint(vec3 c,float light){float g=raGlyph(light);${replace?`vec3 rgb=max(c,vec3(0.0));vec3 bg=rgb*mix(.74,.62,raCharacter);vec3 fg=rgb*1.28+vec3(.012);return mix(bg,fg,g);`:`return c*mix(raPaper,raInk,g);`}}
+ // Estimate UV change over a rest-space glyph cell, not over an arbitrary screen tile.
+ // Four fixed samples approximate the cell's mean color; exact alpha is retained for cutouts.
+ vec2 raUvOffset(vec2 uv,vec2 delta,vec2 p){vec2 x=dFdx(p),y=dFdy(p);float det=x.x*y.y-x.y*y.x;if(abs(det)<1e-8)return vec2(0.0);vec2 t=vec2(delta.x*y.y-delta.y*y.x,x.x*delta.y-x.y*delta.x)/det;return dFdx(uv)*t.x+dFdy(uv)*t.y;}
+ vec4 raAverageAt(sampler2D tex,vec2 uv,vec2 p){
+   float s=exp2(floor(raLod(p)+.5));vec2 d=(.5-fract(p/s))*s;
+   vec2 center=uv+raUvOffset(uv,d,p),a=raUvOffset(uv,vec2(s*.23,0.),p),b=raUvOffset(uv,vec2(0.,s*.23),p);
+   vec3 c=(texture2D(tex,center+a+b).rgb+texture2D(tex,center-a+b).rgb+texture2D(tex,center+a-b).rgb+texture2D(tex,center-a-b).rgb)*.25;
+   return vec4(c,texture2D(tex,uv).a);
+ }
+ vec4 raAverage(sampler2D tex,vec2 uv){return raAverageAt(tex,uv,raGrid());}
+ // Sample the current atlas frame alone. Keep exact alpha for the original silhouette.
+ vec4 raAverageSkin(sampler2D tex,vec2 uv,mat3 transform){
+   vec2 p=raGrid();
+   vec2 center=uv+raUvOffset(uv,.5-fract(p),p);
+   vec2 a=raUvOffset(uv,vec2(.23,0.),p),b=raUvOffset(uv,vec2(0.,.23),p);
+   vec2 start=transform[2].xy,span=transform[0].xy+transform[1].xy;
+   vec2 low=min(start,start+span)+.0001,high=max(start,start+span)-.0001;
+   vec4 q0=texture2D(tex,clamp(center+a+b,low,high)),q1=texture2D(tex,clamp(center-a+b,low,high));
+   vec4 q2=texture2D(tex,clamp(center+a-b,low,high)),q3=texture2D(tex,clamp(center-a-b,low,high));
+   vec4 original=texture2D(tex,uv);float total=q0.a+q1.a+q2.a+q3.a;
+   vec3 mean=(q0.rgb*q0.a+q1.rgb*q1.a+q2.rgb*q2.a+q3.rgb*q3.a)/max(total,.0001);
+   return vec4(total>.0001?mean:original.rgb,original.a);
+ }
+ vec3 raSky(vec3 c){vec3 d=normalize(raPosition);vec2 p=vec2(atan(d.z,d.x),asin(clamp(d.y,-1.0,1.0)))*24.0;float r=raHash(floor(p));float idx=r>.985?2.0:1.0;vec2 f=fract(p);float g=texture2D(raAtlas,vec2((idx+f.x)/8.0,f.y)).r*step(.92,r);return mix(c,c*1.28+vec3(.012),g);}
+ `;
+ const pointGLSL=`uniform sampler2D raAtlas;uniform float raCount;
+ float raPoint(float idx){vec2 uv=vec2((idx+gl_PointCoord.x)/8.0,1.0-gl_PointCoord.y);float a=texture2D(raAtlas,uv).r;float px=1.0/max(fwidth(gl_PointCoord.x),.001);return mix(.23,a,smoothstep(1.5,6.0,px));}`;
+ function supported(m,o){return (m.isMeshStandardMaterial||m.isMeshPhysicalMaterial||m.isMeshPhongMaterial||m.isMeshLambertMaterial||m.isMeshBasicMaterial||m.isMeshToonMaterial||m.isSpriteMaterial)&&!m.wireframe&&(o.isSprite||o.geometry?.attributes?.normal);}
+ function makeMaterial(m,o){
+   if(!m||o.userData?.asciiSkip||m.userData?.asciiSkip)return m;
+   const rule=m.isShaderMaterial?resolveShader(m,o):null;if(!rule&&!supported(m,o)){onUnsupported(m,o,'unsupported material');return m;}
+   const selected=resolve(m,o),kind=Object.hasOwn(DICT,selected)?selected:'default',profile=DICT[kind];
+   let group=cache.get(m);if(!group)cache.set(m,group=new Map());const key=JSON.stringify([kind,rule,!!o.isSprite]);if(group.has(key))return group.get(key);
+   const a=glyphAtlas(kind),uniforms={raAtlas:{value:a.texture},raCount:{value:a.count},raDensity:spacing,raMono:mono,raTime:time,raCharacter:{value:kind==='skin'?1:0},raProfileDensity:{value:(semanticDensity?profile.density/12:1)*(rule?.densityScale??(replace&&kind==='skin' ? .9 : 1))},raFlow:{value:new THREE.Vector2(...(profile.flow??[0,0]))},raInk:{value:ink},raPaper:{value:paper}};
+   const copy=rule?new THREE.ShaderMaterial().copy(m):m.clone();
+   if(rule){
+     const {vertexAnchor,fragmentAnchor,position='position',normal='normal',color='gl_FragColor.rgb',glyphOpacity=false,point=false,glyphIndex='min(4.0,raCount-1.0)',sky=false,average=[]}=rule;
+     if((!point&&(!vertexAnchor||!m.vertexShader.includes(vertexAnchor)))||!fragmentAnchor||!m.fragmentShader.includes(fragmentAnchor)){copy.dispose();onUnsupported(m,o,'missing custom shader anchor');return m;}
+     copy.uniforms={...m.uniforms,...uniforms};
+     if(!point)copy.vertexShader=vary+m.vertexShader.replace(vertexAnchor,`${vertexAnchor}\nraPosition=${position}; raNormal=${normal};\n`);
+     let f=m.fragmentShader;
+     if(replace&&!point)for(const sampler of average){f=f.replace(new RegExp('texture2D\\(\\s*'+sampler+'\\s*,','g'),'raAverage('+sampler+',');}
+     const level=replace||lightDrivenGlyphs?`raLevel(${color})`:'-1.0';
+     let apply;
+     if(point){apply=glyphOpacity||replace?`gl_FragColor.a*=raPoint(${glyphIndex});`:`${color}*=mix(.7,1.2,raPoint(${glyphIndex}));`;}
+     else if(sky&&replace)apply=`${color}=raSky(${color});`;
+     else if(glyphOpacity)apply=`gl_FragColor.a*=${replace?`raGlyph(${level})`:`mix(raPaper,raInk,raGlyph(${level}))`};`;
+     else apply=`${color}=raPaint(${color},${level});`;
+     f=f.replace(fragmentAnchor,`${fragmentAnchor}\n${apply}\n${color}=raGray(${color});\n`);
+     copy.fragmentShader=monoGLSL+(point?pointGLSL:surfaceGLSL())+f;
+   }
+   const prior=m.customProgramCacheKey.call(m);
+   copy.onBeforeCompile=function(shader,renderer){
+     m.onBeforeCompile(shader,renderer);if(rule)return;
+     const anchor=o.isSprite?'#include <uv_vertex>':'#include <begin_vertex>';
+     if(!shader.vertexShader.includes(anchor)||!shader.fragmentShader.includes('#include <map_fragment>')||!shader.fragmentShader.includes('#include <opaque_fragment>')){onUnsupported(m,o,'incompatible shader chunks');return;}
+     Object.assign(shader.uniforms,uniforms);
+     shader.vertexShader=vary+shader.vertexShader.replace(anchor,anchor+`\nraPosition=position; raNormal=${o.isSprite?'vec3(0.0,0.0,1.0)':'normal'};`);
+     let f=shader.fragmentShader;
+     // Keep the exact current animated character frame: transparent neighbouring atlas cells must not contaminate glyph color.
+     if(replace){
+       for(const [chunk,sampler,uv,define] of [['map_fragment','map','vMapUv','USE_MAP'],['emissivemap_fragment','emissiveMap','vEmissiveMapUv','USE_EMISSIVEMAP']]){
+         if(!f.includes('#include <'+chunk+'>'))continue;
+         const original=THREE.ShaderChunk[chunk],transform=sampler+'Transform';
+         const sample=kind==='skin'?`raAverageSkin(${sampler},${uv},${transform})`:`raAverage(${sampler},${uv})`;
+         const source=original.replace(new RegExp('texture2D\\(\\s*'+sampler+'\\s*,\\s*'+uv+'\\s*\\)','g'),sample);
+         f=f.replace('#include <'+chunk+'>',source);
+         if(kind==='skin')f=`#ifdef ${define}\nuniform mat3 ${transform};\n#endif\n`+f;
+       }
+     }
+     if(replace||lightDrivenGlyphs)f=f.replace('#include <opaque_fragment>','outgoingLight=raPaint(outgoingLight,raLevel(outgoingLight));\n#include <opaque_fragment>');else f=f.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=raPaint(diffuseColor.rgb,-1.0);');
+     f=f.replace('#include <fog_fragment>', '#include <fog_fragment>'+'\n'+'gl_FragColor.rgb=raGray(gl_FragColor.rgb);');
+     shader.fragmentShader=monoGLSL+surfaceGLSL()+f;
+   };
+   copy.customProgramCacheKey=()=>`${prior}|real-ascii-075|${mode}|${lightDrivenGlyphs}|${key}`;group.set(key,copy);return copy;
+ }
+ function sync(original,converted){if(original===converted||original.isShaderMaterial)return;if(Array.isArray(original)){original.forEach((m,i)=>sync(m,converted[i]));return;}for(const k of ['map','emissiveMap','alphaMap','normalMap','roughnessMap','metalnessMap','envMap'])if(k in original&&original[k]!==converted[k]){converted[k]=original[k];converted.needsUpdate=true;}for(const k of ['color','emissive'])if(original[k]?.isColor)converted[k].copy(original[k]);for(const k of ['emissiveIntensity','opacity','roughness','metalness','alphaTest'])if(k in original)converted[k]=original[k];}
+ function scan(root){const seen=new Set();root.traverse(o=>{if((!o.isMesh&&!o.isPoints&&!o.isSprite)||!o.material)return;seen.add(o);const p=originals.get(o);if(p&&(o.material===p.original||o.material===p.converted)){sync(p.original,p.converted);return;}const original=o.material,converted=Array.isArray(original)?original.map(m=>makeMaterial(m,o)):makeMaterial(original,o);originals.set(o,{original,converted});if(enabled)o.material=converted;});for(const [o,r] of originals)if(!seen.has(o)){if(o.material===r.converted)o.material=r.original;originals.delete(o);}return api;}
+ function setEnabled(value){enabled=!!value;for(const [o,r] of originals){if(o.material===r.original||o.material===r.converted){sync(r.original,r.converted);o.material=enabled?r.converted:r.original;}}return api;}
+ function dispose(){setEnabled(false);for(const group of cache.values())for(const m of group.values())m.dispose();for(const a of atlas.values())a.texture.dispose();cache.clear();atlas.clear();originals.clear();}
+ const api={scan,setEnabled,dispose,update(seconds){if(Number.isFinite(seconds))time.value=seconds;},setDensity(value){if(Number.isFinite(value)&&value>0&&value<=1000)spacing.value=value;},setMonochrome(value){mono.value=value?1:0;},get enabled(){return enabled;},mode};return api;
+}
+
+return {createAsciiConverter};
+})();
+
+// ASCII Forge: snow glyphs in world space, one draw call, F1 renderer/clock.
+const snowForms = Object.freeze(['снег','снега','снегу','снегом','снеге','снежный','снежного','снежному','снежным','снежном','снежная','снежной','снежную','снежное','снежные','снежных','снежными','снегопад','снегопада','метель','метели','метелью','snow','snowy','snowfall','blizzard']);
+
+function withSnow(lexicon) {
+  if (Object.hasOwn(lexicon.properties,'snow')) return lexicon;
+  return {...lexicon,properties:{...lexicon.properties,snow:[...snowForms]}};
+}
+
+function createSnowModifier(THREE,{scene,count=360,seed=1}={}) {
+  if (!scene?.isScene) throw new TypeError('Snow requires the F1 scene');
+  const n=Math.max(1,Math.min(520,Math.floor(Number.isFinite(count)?count:360)));
+  let state=(seed>>>0)||1;
+  function random(){state^=state<<13;state^=state>>>17;state^=state<<5;return (state>>>0)/4294967296;}
+  const positions=new Float32Array(n*3), colors=new Float32Array(n*3), speed=new Float32Array(n);
+  const dark=new THREE.Color(0xaab9d5), light=new THREE.Color(0xe6e5ef), tint=new THREE.Color();
+  for(let i=0;i<n;i++){
+    positions[3*i]=(random()-.5)*48;
+    positions[3*i+1]=random()*25;
+    positions[3*i+2]=(random()-.5)*48;
+    speed[i]=.55+random()*1.4;
+    tint.copy(dark).lerp(light,random()*.72);
+    colors[3*i]=tint.r;colors[3*i+1]=tint.g;colors[3*i+2]=tint.b;
+  }
+  // Reuse ash's one-time glyph texture and PointsMaterial pipeline.
+  // Six-armed snowflake glyph with transparent edges; no solid point sprites.
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=32;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)throw new Error('Snow glyph canvas unavailable');
+  ctx.font='25px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='#fff';ctx.fillText('❄',16,15);
+  const map=new THREE.CanvasTexture(canvas);
+  map.minFilter=map.magFilter=THREE.LinearFilter;map.generateMipmaps=false;
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  geometry.setAttribute('color',new THREE.BufferAttribute(colors,3));
+  geometry.setAttribute('snowSpeed',new THREE.BufferAttribute(speed,1));
+  const time={value:0},phase={value:(seed>>>0)%4093*.023};
+  const material=new THREE.PointsMaterial({map,vertexColors:true,size:.42,
+    sizeAttenuation:true,transparent:true,opacity:0,depthWrite:false,alphaTest:.012,fog:true});
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.snowTime=time;shader.uniforms.snowPhase=phase;
+    shader.vertexShader='uniform float snowTime;\nuniform float snowPhase;\nattribute float snowSpeed;\nvarying float vSnowLife;\n'+shader.vertexShader.replace(
+      '#include <begin_vertex>',
+      `#include <begin_vertex>
+      float hash=fract(sin(position.x*31.7+position.z*79.3+snowPhase)*43758.5453);
+      float travel=snowTime*snowSpeed;
+      float flutter=snowTime*(.55+hash*.8)+hash*6.2831853;
+      transformed.y=mod(position.y+hash*25.0-travel,25.0)-2.0;
+      transformed.x=mod(position.x+24.0+hash*8.0+snowTime*.38+sin(flutter)*.85,48.0)-24.0;
+      transformed.z=mod(position.z+24.0+snowTime*.16+cos(flutter*.73)*.58,48.0)-24.0;
+      vSnowLife=smoothstep(-2.0,0.0,transformed.y)*(1.0-smoothstep(20.0,23.0,transformed.y));
+      vSnowLife*=smoothstep(0.0,3.0,24.0-abs(transformed.x))*smoothstep(0.0,3.0,24.0-abs(transformed.z));`);
+    shader.fragmentShader='varying float vSnowLife;\n'+shader.fragmentShader.replace(
+      '#include <color_fragment>','#include <color_fragment>\n diffuseColor.a *= vSnowLife;');
+  };
+  material.customProgramCacheKey=()=> 'forge-snow-glyph-v1';
+  const points=new THREE.Points(geometry,material);
+  points.name='forge-snow-glyphs';points.userData.asciiSkip=true;
+  points.visible=false;points.frustumCulled=false;scene.add(points);
+  let active=false,blend=0,disposed=false;
+  function setActive(value,nextSeed){
+    if(disposed)return;
+    active=Boolean(value);
+    if(Number.isFinite(nextSeed))phase.value=(nextSeed>>>0)%4093*.023;
+    if(active)points.visible=true;
+  }
+  function update(dt){
+    if(disposed||(!active&&blend===0))return;
+    const step=Math.min(.05,Math.max(0,Number.isFinite(dt)?dt:0));
+    time.value+=step;
+    blend+=((active?1:0)-blend)*(1-Math.exp(-2.4*step));
+    if(!active&&blend<.001)blend=0;
+    if(active&&blend>.999)blend=1;
+    material.opacity=.82*blend;
+    points.visible=active||blend>0;
+  }
+  function dispose(){
+    if(disposed)return;
+    disposed=true;scene.remove(points);geometry.dispose();material.dispose();map.dispose();
+  }
+  return {setActive,update,dispose};
+}
+
+(() => {
+'use strict';
+const canvas=document.getElementById('world'),fatal=document.getElementById('fatal'),panel=document.getElementById('panel'),toggle=document.getElementById('menuToggle');
+const showError=()=>{fatal.textContent='The 3D scene could not start. Reload or try another browser.';fatal.hidden=false;};
+toggle.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close forge menu':'Open forge menu');});
+document.getElementById('phraseForm').addEventListener('submit',e=>e.preventDefault());
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});}catch(e){console.error(e);showError();return;}
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.setClearColor(0x302b3d);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x302b3d);scene.fog=new THREE.FogExp2(0x3d354a,.021);
+const camera=new THREE.PerspectiveCamera(43,1,.1,180);
+scene.add(new THREE.HemisphereLight(0xd5c2da,0x36283d,1.6));
+const sun=new THREE.DirectionalLight(0xffcba2,1.7);sun.position.set(-35,50,-18);scene.add(sun);
+const skyGeo=new THREE.SphereGeometry(110,40,20),skyPos=skyGeo.attributes.position,skyRGB=[];
+const horizon=new THREE.Color(0x554451),zenith=new THREE.Color(0x201c36),low=new THREE.Color(0x302b3d),col=new THREE.Color();
+for(let i=0;i<skyPos.count;i++){const q=skyPos.getY(i)/110;col.copy(q<0?low:horizon).lerp(q<0?horizon:zenith,q<0?Math.max(0,1+q*4):Math.pow(q,.65));skyRGB.push(col.r,col.g,col.b);}
+skyGeo.setAttribute('color',new THREE.Float32BufferAttribute(skyRGB,3));
+const sky=new THREE.Mesh(skyGeo,new THREE.MeshBasicMaterial({side:THREE.BackSide,vertexColors:true,fog:false,depthWrite:false}));sky.userData.asciiSkip=true;sky.renderOrder=-10;scene.add(sky);
+const noise=(x,z)=>Math.sin(x*.41+Math.sin(z*.24)*1.7)*Math.cos(z*.35-x*.09)+.42*Math.sin(x*.87+z*.61)+.17*Math.cos(x*2.1-z*1.4);
+const height=(x,z)=>{const a=Math.atan2(z,x),r=Math.hypot(x,z),coast=16+2.1*Math.sin(a*3+.6)+1.3*Math.cos(a*5-.7);return -2.1+Math.max(0,1-(r/coast)**2)*6.5+noise(x,z)*Math.max(.08,Math.min(1,(coast-r+1)/6));};
+const landGeo=new THREE.PlaneGeometry(50,50,144,144);landGeo.rotateX(-Math.PI/2);const p=landGeo.attributes.position,landRGB=[];
+const rock=new THREE.Color(0x594767),moss=new THREE.Color(0x526355),sand=new THREE.Color(0x80716b),deep=new THREE.Color(0x353a50);
+for(let i=0;i<p.count;i++){let x=p.getX(i),z=p.getZ(i),y=height(x,z);p.setY(i,y);const n=noise(x,z);if(y<0)col.copy(deep).lerp(sand,Math.max(0,Math.min(1,(y+1.7)/1.7)));else if(y<.8)col.copy(sand).lerp(rock,y/.8);else col.copy(rock).lerp(moss,Math.max(0,Math.min(.75,.42+n*.37)));col.multiplyScalar(1+n*.09);landRGB.push(col.r,col.g,col.b);}
+landGeo.setAttribute('color',new THREE.Float32BufferAttribute(landRGB,3));landGeo.computeVertexNormals();
+const land=new THREE.Mesh(landGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95}));land.userData.asciiMaterial='stone';scene.add(land);
+const waterGeo=new THREE.PlaneGeometry(130,130,80,80);waterGeo.rotateX(-Math.PI/2);
+const waterClock={value:0},waterMaterial=new THREE.MeshStandardMaterial({color:0x345c83,roughness:.32,metalness:.13});
+waterMaterial.onBeforeCompile=shader=>{shader.uniforms.forgeWaveTime=waterClock;shader.vertexShader='uniform float forgeWaveTime;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y += .075*sin(position.x*.75+position.z*.39-forgeWaveTime*1.1)+.035*sin(position.z*1.4-position.x*.26+forgeWaveTime*.7);');};
+waterMaterial.customProgramCacheKey=()=> 'forge-wave-v1';
+const water=new THREE.Mesh(waterGeo,waterMaterial);water.userData.asciiMaterial='water';scene.add(water);
+const unsupported=[];const ascii=createAsciiConverter(THREE,{mode:'replace',density:12,semanticDensity:true,onUnsupported:(m,o,reason)=>{unsupported.push(reason);console.warn('ASCII material:',reason);}});ascii.scan(scene);
+const snow=createSnowModifier(THREE,{scene,height,seed:617});snow.setActive(true,617);
+let angle=.9,targetAngle=.9,drag=null,clock=0,last=null,frame=0,lost=false;
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);resize();
+canvas.addEventListener('pointerdown',e=>{if(drag!==null||!e.isPrimary)return;drag={id:e.pointerId,x:e.clientX};canvas.setPointerCapture(e.pointerId);e.preventDefault();});
+canvas.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;targetAngle-=(e.clientX-drag.x)*.008;drag.x=e.clientX;e.preventDefault();});
+const release=e=>{if(drag?.id===e.pointerId)drag=null;};for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,release);
+window.addEventListener('blur',()=>{drag=null;last=null;});document.addEventListener('visibilitychange',()=>{drag=null;last=null;});canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(frame);showError();});
+canvas.addEventListener('webglcontextrestored',()=>{lost=false;fatal.hidden=true;last=null;frame=requestAnimationFrame(tick);});
+function tick(now){if(lost)return;const dt=last===null?0:Math.min(.05,Math.max(0,(now-last)/1000));last=now;clock+=dt;if(!drag&&panel.hidden)targetAngle+=dt*.035;angle+=(targetAngle-angle)*(1-Math.exp(-5*dt));const portrait=camera.aspect<1,distance=portrait?42:32;camera.position.set(Math.cos(angle)*distance,portrait?22:17,Math.sin(angle)*distance);camera.lookAt(0,1.9,0);waterClock.value=clock;snow.update(dt);ascii.update(clock);renderer.render(scene,camera);frame=requestAnimationFrame(tick);}
+frame=requestAnimationFrame(tick);
+})();
+
+</script></body></html>

@@ -9,10 +9,12 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
-| взято | ASCII-F-merge | meta6-lab | Codex | [work/ascii-forge/F-merge](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/F-merge) | — | 2026-12-04 UTC | Сцена, словарь и пять эффектов Кузницы |
+| взято | ASCII-P-arch-facade | МГЛ | gpt-fa4d62 | [work/ascii-forge/P-arch-facade](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-facade) | — | 2026-12-04 12:10 UTC | Фасад: объемная кладка, проемы, сокеты |
+| взято | ASCII-P-arch-foundation | МГЛ | gpt-f04a61 | [work/ascii-forge/P-arch-foundation](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-foundation) | — | 2026-12-04 12:10 UTC | Фундамент: три варианта, сокеты |
 | взято | ASCII-V-197 | skills | gpt-a197f4 | [work/real-ascii/V-197](https://github.com/mpaykin1/skills/tree/work/real-ascii/V-197) | [#197](https://github.com/mpaykin1/skills/pull/197) | 2026-12-04 11:50 UTC | Независимая проверка переходов конвейера |
 | взято | ASCII-V-195 | skills | gpt-a195c3 | [work/real-ascii/V-195](https://github.com/mpaykin1/skills/tree/work/real-ascii/V-195) | [#195](https://github.com/mpaykin1/skills/pull/195) | 2026-12-04 11:21 UTC | Независимая проверка метрик ASCII |
 | взято | ASCII-V-201 | skills | gpt-a6201c | [work/real-ascii/V-201](https://github.com/mpaykin1/skills/tree/work/real-ascii/V-201) | [#201](https://github.com/mpaykin1/skills/pull/201) | 2026-12-04 10:31 UTC | Независимая проверка ASCII Water Engine |
+| взято | ASCII-F-merge | meta6-lab | Codex | [work/ascii-forge/F-merge](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/F-merge) | [#484](https://github.com/mpaykin1/meta6-lab/pull/484) | 2026-12-04 UTC | Сцена, словарь и пять эффектов Кузницы |
 | взято | IVW-BOAT-B5 | skills | gpt-b5c604 | [work/ivw-boat/B5](https://github.com/mpaykin1/skills/tree/work/ivw-boat/B5) | — | 2026-12-04 UTC | Проверка движения воды и ловушка неподвижного кадра |
 | взято | IVW-BOAT-B1 | skills | gpt-b1a604 | [work/ivw-boat/B1](https://github.com/mpaykin1/skills/tree/work/ivw-boat/B1) | — | 2026-12-04 UTC | Авторская лодка Three.js |
 | взято | IVW-BOAT-W0 | skills | gpt-7c4b2e | [work/ivw-boat/W0](https://github.com/mpaykin1/skills/tree/work/ivw-boat/W0) | — | 2026-12-04 UTC | ASCII Water Engine 1.0.1 | 

@@ -4,6 +4,7 @@ import { assemble } from './assembler.js';
 import { recipes } from './recipes.js';
 
 const releases = [];
+const frames = [];
 const factory = {
   variants: ['a', 'b', 'c'],
   create(_three, { seed, variant, collision = false }) {
@@ -20,6 +21,7 @@ const factory = {
         new THREE.Vector3(-1, collision ? -2 : -1, -1),
         new THREE.Vector3(1, 1, 1)
       )],
+      update(time) { frames.push([seed, time]); },
       dispose() { releases.push(seed); }
     };
   }
@@ -37,7 +39,11 @@ assert.ok(first.object.children[2].position.distanceTo(new THREE.Vector3(4, 0, 0
 const choices = assembly => assembly.object.children.map(part => part.userData);
 assert.deepEqual(choices(first), choices(second));
 assert.notDeepEqual(choices(first), choices(third));
+first.update(1.25);
+assert.deepEqual(frames, choices(first).map(({ seed }) => [seed, 1.25]));
 for (const assembly of [first, second, third]) assembly.dispose();
+first.update(2);
+assert.equal(frames.length, 3);
 first.dispose();
 assert.equal(releases.length, 9);
 

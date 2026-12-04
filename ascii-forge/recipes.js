@@ -2,7 +2,7 @@ export const recipes = {
   city: [
     { id: 'foundation', part: 'arch-foundation', options: { width: 7 } },
     { id: 'facade', part: 'arch-facade', attach: { parent: 'foundation', to: 'facade', from: 'foundation' } },
-    { id: 'roof', part: 'arch-roof', attach: { parent: 'facade', to: 'roof', from: 'eaves' } }
+    { id: 'roof', part: 'arch-roof', attach: { parent: 'facade', to: 'roof', from: 'facade' } }
   ],
   dragon: [
     { id: 'body', part: 'dragon-body' },

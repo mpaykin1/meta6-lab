@@ -28,10 +28,16 @@ export function assemble(THREE, recipe, catalog, { seed = 0, properties = [] } =
   const group = new THREE.Group();
   const parts = new Map();
   const releases = [];
+  const animations = [];
   const solids = [];
   const dimensions = new THREE.Vector3();
   let roots = 0;
   let disposed = false;
+
+  function update(time) {
+    if (disposed) return;
+    for (const animate of animations) animate(time);
+  }
 
   function dispose() {
     if (disposed) return;
@@ -55,6 +61,7 @@ export function assemble(THREE, recipe, catalog, { seed = 0, properties = [] } =
         variant: step.options?.variant ?? factory.variants?.[localSeed % factory.variants.length]
       });
       if (result.dispose) releases.push(() => result.dispose());
+      if (result.update) animations.push(time => result.update(time));
       const { object, sockets, solidBoxes = [] } = result;
       if (!object?.isObject3D || object.parent || !sockets) throw new Error(`Invalid Forge part: ${part}`);
       if (!object.scale.toArray().every(value => Number.isFinite(value) && value > 0)) {
@@ -95,7 +102,7 @@ export function assemble(THREE, recipe, catalog, { seed = 0, properties = [] } =
       parts.set(id, { object, sockets, used: new Set(attach ? [attach.from] : []) });
     }
     if (roots !== 1) throw new Error('A Forge recipe must have one root part');
-    return { object: group, dispose };
+    return { object: group, update, dispose };
   } catch (error) {
     dispose();
     throw error;

@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-dragon-tail | МГЛ | gpt-b72e9c | [work/ascii-forge/P-dragon-tail](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-tail) | — | 2026-12-04 21:06 UTC | Хвост дракона: варианты и волновое движение |
 | взято | ASCII-P-dragon-neck | МГЛ | gpt-6f29bc | [work/ascii-forge/P-dragon-neck](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-neck) | — | 2026-12-04 14:07 UTC | Шея дракона: три формы и живое движение |
 | взято | ASCII-P-dragon-jaw | МГЛ | gpt-c4a92e | [work/ascii-forge/P-dragon-jaw](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-jaw) | — | 2026-12-04 14:08 UTC | Пасть дракона: три формы и подвижная челюсть |
 | взято | ASCII-P-dragon-head | МГЛ | gpt-d7a641 | [work/ascii-forge/P-dragon-head](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-head) | — | 2026-12-04 13:44 UTC | Голова дракона: пять силуэтов, челюсть и сокеты |

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ASCII Forge · Foundations</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:#302b3d}canvas{display:block;width:100%;height:100%;touch-action:none}nav{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:18px}button{width:52px;height:52px;border:1px solid #b7a7a45c;border-radius:50%;background:#211c3059;color:#f1e7d7;display:grid;place-items:center;touch-action:manipulation}svg{width:26px;height:26px}
+</style></head><body><canvas aria-label="Объёмные фундаменты"></canvas><nav aria-label="Варианты фундамента"><button id="prev" aria-label="Предыдущий вариант"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m15 4-8 8 8 8"/></svg></button><button id="next" aria-label="Следующий вариант"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 4 8 8-8 8"/></svg></button></nav>
+<script type="module">
+import * as THREE from '../../../games/twilight-isles/lib/three.module.js';
+import {createAsciiConverter} from '../../vendor/three-ascii.mjs';
+import {createFoundation,FOUNDATION_VARIANTS} from './foundation.js';
+const canvas=document.querySelector('canvas');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x302b3d);scene.fog=new THREE.FogExp2(0x3d354a,.032);
+const camera=new THREE.PerspectiveCamera(43,1,.1,90);
+scene.add(new THREE.HemisphereLight(0xd5c2da,0x36283d,1.6));
+const sun=new THREE.DirectionalLight(0xffcba2,1.7);sun.position.set(-9,13,7);scene.add(sun);
+const groundGeo=new THREE.PlaneGeometry(45,45,80,80);groundGeo.rotateX(-Math.PI/2);
+const p=groundGeo.attributes.position,colors=[],moss=new THREE.Color(0x526355),rock=new THREE.Color(0x594767),c=new THREE.Color();
+for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z),n=Math.sin(x*1.8+z*.55)*Math.cos(z*.9-x*.33);p.setY(i,-.035-Math.min(.7,Math.max(0,r-3.3)*.035)+Math.min(.15,Math.max(0,r-3.3)*.025)*n);c.copy(rock).lerp(moss,.44+.22*n);colors.push(c.r,c.g,c.b);}
+groundGeo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));groundGeo.computeVertexNormals();
+const ground=new THREE.Mesh(groundGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95}));ground.userData.asciiMaterial='stone';scene.add(ground);
+const variants=FOUNDATION_VARIANTS.map((variant,i)=>{
+  const part=createFoundation(THREE,{variant,seed:12457+i*81,width:4,depth:3,height:1.5});
+  const group=new THREE.Group();group.add(part.object);
+  // Small bearing wall made from chamfered individual stones, aligned to the facade socket.
+  const wall=new THREE.Group(),[x,y,z]=part.sockets.facade.position;wall.position.set(x,y,z);
+  const stone=new THREE.MeshStandardMaterial({color:0x77796e,roughness:.94});
+  for(let row=0;row<3;row++){const count=row%2?5:4;for(let j=0;j<count;j++){
+    const w=3.1/count-.022,h=.23,d=.48,b=.045;
+    const s=new THREE.Shape();s.moveTo(-w/2+b,-d/2+b);s.lineTo(w/2-b,-d/2+b);s.lineTo(w/2-b,d/2-b);s.lineTo(-w/2+b,d/2-b);s.closePath();
+    const g=new THREE.ExtrudeGeometry(s,{depth:h-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:1,steps:1});g.rotateX(-Math.PI/2);g.translate(0,b,0);
+    const m=new THREE.Mesh(g,stone);m.position.set(-1.55+(j+.5)*3.1/count,row*h,0);m.userData.asciiMaterial='stone';wall.add(m);
+  }}group.add(wall);scene.add(group);
+  part.object.traverse(o=>{if(o.isMesh)o.userData.asciiMaterial=o.material?.color?.getHex()===0x524538?'wood':'stone';});
+  return group;
+});
+const ascii=createAsciiConverter(THREE,{mode:'replace',density:12,semanticDensity:true});ascii.scan(scene);
+let selected=0;function select(i){selected=(i+variants.length)%variants.length;variants.forEach((v,j)=>{v.visible=j===selected;});canvas.dataset.variant=FOUNDATION_VARIANTS[selected];}
+select(0);document.querySelector('#prev').onclick=()=>select(selected-1);document.querySelector('#next').onclick=()=>select(selected+1);
+let angle=.8,target=.8,drag=null,last=null,clock=0;
+function resize(){renderer.setPixelRatio(Math.min(1.5,devicePixelRatio||1));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);camera.aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+canvas.addEventListener('pointerdown',e=>{if(drag||!e.isPrimary)return;drag={id:e.pointerId,x:e.clientX};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;target-=(e.clientX-drag.x)*.008;drag.x=e.clientX;});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{if(drag?.id===e.pointerId)drag=null;});
+function tick(now){const dt=last===null?0:Math.min(.05,(now-last)/1000);last=now;clock+=dt;if(!drag)target+=dt*.13;angle+=(target-angle)*(1-Math.exp(-5*dt));const radius=Math.max(8.6,6.1/Math.max(.42,camera.aspect));camera.position.set(Math.cos(angle)*radius,radius*.49,Math.sin(angle)*radius);camera.lookAt(0,.95,0);ascii.update(clock);renderer.render(scene,camera);requestAnimationFrame(tick);}
+requestAnimationFrame(tick);
+</script></body></html>

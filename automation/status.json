@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-04T12:08:53.796Z",
+  "generated_at": "2026-12-04T12:10:39.843Z",
   "sha": {
-    "lab": "0e4e766f4739831f48f9a30f4a3a05df9ca09a5c",
+    "lab": "d6afddb4a32056609c7babd916b1ece7d2e438e2",
     "mg": "224ce29f68b2206e93b6ed30400b14ec4a3cbd48"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47331348545",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47331633348",
   "review": {
     "protected": [
       {
@@ -596,9 +596,14 @@
   "pr": {
     "open": 7,
     "conflicts": 5,
-    "merged": 107,
+    "merged": 108,
     "closed": 201,
     "mergedItems": [
+      {
+        "number": 483,
+        "title": "ASCII: IVW на втором месте",
+        "sha": "d6afddb4a32056609c7babd916b1ece7d2e438e2"
+      },
       {
         "number": 482,
         "title": "ASCII: Кузница на первом месте",
@@ -1568,7 +1573,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3683,
+      "count": 3685,
       "folders": "нет данных"
     },
     "mg": {

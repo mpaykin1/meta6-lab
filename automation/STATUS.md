@@ -1,5 +1,5 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-04T12:08:53.796Z | МГЛ: 0e4e766f4739831f48f9a30f4a3a05df9ca09a5c | МГ: 224ce29f68b2206e93b6ed30400b14ec4a3cbd48 | https://github.com/mpaykin1/meta6-lab/actions/runs/47331348545
+UTC: 2026-12-04T12:10:39.843Z | МГЛ: d6afddb4a32056609c7babd916b1ece7d2e438e2 | МГ: 224ce29f68b2206e93b6ed30400b14ec4a3cbd48 | https://github.com/mpaykin1/meta6-lab/actions/runs/47331633348
 ## ПРОВЕРИТЬ CLAUDE
 - PR #477 c36643e1d9726e2c009c1da6aa03996dc4fe0a8a: .github/workflows/gif-motion.yml, scripts/gif-motion/selftest.py
 - PR #439 96fe57465a770913991d99705e7a4d453259965d: .github/workflows/vetki-uborka.yml, scripts/lab/mutate-vetki-uborka.mjs
@@ -32,12 +32,12 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 7 | конфликт: 5 | слито: 107 | закрыто: 201
+открыто: 7 | конфликт: 5 | слито: 108 | закрыто: 201
+#483 ASCII: IVW на втором месте | d6afddb4a32056609c7babd916b1ece7d2e438e2
 #482 ASCII: Кузница на первом месте | 0e4e766f4739831f48f9a30f4a3a05df9ca09a5c
-#481 ASCII: плоское → объёмное при переводе | d571153453fc3c4e1854f4a10524942a7ff320bb
-ещё 105: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
+ещё 106: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3683 коммитов | нет данных
+МГЛ: 3685 коммитов | нет данных
 МГ: 98 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

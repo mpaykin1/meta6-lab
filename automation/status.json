@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-04T07:39:36.802Z",
+  "generated_at": "2026-12-04T09:48:38.801Z",
   "sha": {
-    "lab": "dafee8785bf78b35b3d1c69a07d63101f41b3341",
+    "lab": "0b72844421fa6e66b3129964285cfb0187f2f041",
     "mg": "c9fcd646e7bd35fc02dba4d234345610aa2db87d"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47290811347",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47309778286",
   "review": {
     "protected": [
       {
@@ -445,11 +445,6 @@
         "workflow": "MG Dispatcher",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47284692564",
         "step": "Run node scripts/dispetcher/run.mjs"
-      },
-      {
-        "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47248731401",
-        "step": "Play all games"
       }
     ],
     "redMg": [],
@@ -1558,7 +1553,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3667,
+      "count": 3674,
       "folders": "нет данных"
     },
     "mg": {

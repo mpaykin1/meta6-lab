@@ -1,11 +1,14 @@
 // NOCTURNE v0.7 district bot: drives the real build with keyboard input and asserts physics state.
 // Run: node v07/tests/walk_bot.mjs [html] [outDir]   (needs playwright + chromium; set CHROME=/path if not default)
 import { chromium } from 'playwright';
+import { once } from 'node:events';
 import http from 'http'; import fs from 'fs'; import path from 'path';
 const file = path.resolve(process.argv[2] || new URL('../NOCTURNE_Android_Consciousness_v07.html', import.meta.url).pathname);
 const out = process.argv[3] || 'walk_bot_out'; fs.mkdirSync(out, { recursive: true });
 const vw = +(process.env.VW || 844), vh = +(process.env.VH || 390);
-const srv = http.createServer((q, r) => { r.writeHead(200, { 'content-type': 'text/html' }); fs.createReadStream(file).pipe(r); }).listen(0);
+const srv = http.createServer((q, r) => { r.writeHead(200, { 'content-type': 'text/html' }); fs.createReadStream(file).pipe(r); });
+srv.listen(0, '127.0.0.1');
+await once(srv, 'listening');
 const url = `http://127.0.0.1:${srv.address().port}/`;
 const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 const ctx = await b.newContext({ viewport: { width: vw, height: vh }, hasTouch: true, isMobile: true });

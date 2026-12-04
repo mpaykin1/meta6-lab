@@ -1,0 +1,30 @@
+name: ASCII Forge
+on:
+  pull_request:
+    paths:
+      - 'ascii-forge/**'
+      - '.github/workflows/ascii-forge.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'ascii-forge/**'
+      - '.github/workflows/ascii-forge.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  forge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node ascii-forge/parser.test.mjs
+      - run: node ascii-forge/build-offline.mjs
+      - run: git diff --exit-code -- ascii-forge/standalone.html
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node ascii-forge/browser.test.cjs

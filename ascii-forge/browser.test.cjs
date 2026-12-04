@@ -1,0 +1,95 @@
+const assert = require('node:assert/strict');
+const {readFile} = require('node:fs/promises');
+const {createServer} = require('node:http');
+const path = require('node:path');
+const {chromium, devices, webkit} = require('playwright');
+
+async function serve(request, response) {
+  const filename = request.url === '/' ? 'index.html' : request.url.slice(1);
+  if (!/^[\w./-]+$/.test(filename) || filename.split("/").includes("..")) {
+    response.writeHead(404).end();
+    return;
+  }
+  const mime = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json'};
+  try {
+    const body = await readFile(path.join(__dirname, filename));
+    response.writeHead(200, {'Content-Type': mime[path.extname(filename)]});
+    response.end(body);
+  } catch {
+    response.writeHead(404).end();
+  }
+}
+
+async function check(browser, device, url) {
+  const page = await browser.newPage(device);
+  try {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => {
+      if (message.type() === 'error' || message.text().startsWith('ASCII material:')) {
+        errors.push(message.text());
+      }
+    });
+    if (url.endsWith('/standalone.html')) {
+      await page.route('**/*', route => {
+        if (route.request().url() === url) return route.continue();
+        errors.push('Unexpected offline request: ' + route.request().url());
+        return route.abort();
+      });
+    }
+    await page.addInitScript(() => Object.assign(window, {t: 1, P: 2, g: 3, W: 4, H: 5}));
+    await page.goto(url);
+    await page.locator('#menuToggle').tap();
+    const input = page.locator('#phrase');
+    await input.fill('рассвет леса снег пепел дождь светлячки');
+    await page.locator('#submit').tap();
+    assert.equal(await page.locator('#availability').textContent(), 'Effects: dawn, snow, ash, rain, fireflies.');
+    await page.locator('#menuToggle').tap();
+    const canvas = page.locator('#world');
+    const frame = await canvas.screenshot();
+    await page.waitForTimeout(500);
+    assert(!frame.equals(await canvas.screenshot()), 'The scene must animate with all five modifiers');
+    await page.locator('#menuToggle').tap();
+    await input.fill('');
+    await page.locator('#submit').tap();
+    assert.equal(await page.locator('#availability').textContent(), 'Scene reset.');
+    assert.deepEqual(await page.evaluate(() => [scrollX, scrollY]), [0, 0]);
+    assert(await page.locator('#fatal').isHidden());
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+}
+
+async function main() {
+  const server = createServer(serve);
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const urls = [origin + '/', origin + '/standalone.html'];
+  try {
+    for (const engine of process.argv.slice(2).length ? process.argv.slice(2) : ['chromium', 'webkit']) {
+      const browser = await {chromium, webkit}[engine].launch(engine === 'chromium' ? {
+        executablePath: process.env.FORGE_CHROMIUM || undefined,
+        args: ['--enable-unsafe-swiftshader'],
+      } : {});
+      try {
+        for (const url of urls) {
+          await check(browser, devices['iPhone 13'], url);
+          console.log(engine + ' PASS ' + url);
+        }
+      } finally {
+        await browser.close();
+      }
+    }
+  } finally {
+    server.close();
+  }
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

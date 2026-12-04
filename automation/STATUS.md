@@ -1,5 +1,5 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-04T07:36:25.845Z | МГЛ: 0646bffc97ac97624f0afbae3c665028c8a0851b | МГ: c9fcd646e7bd35fc02dba4d234345610aa2db87d | https://github.com/mpaykin1/meta6-lab/actions/runs/47290455417
+UTC: 2026-12-04T07:39:36.802Z | МГЛ: dafee8785bf78b35b3d1c69a07d63101f41b3341 | МГ: c9fcd646e7bd35fc02dba4d234345610aa2db87d | https://github.com/mpaykin1/meta6-lab/actions/runs/47290811347
 ## ПРОВЕРИТЬ CLAUDE
 - PR #477 c36643e1d9726e2c009c1da6aa03996dc4fe0a8a: .github/workflows/gif-motion.yml, scripts/gif-motion/selftest.py
 - PR #439 96fe57465a770913991d99705e7a4d453259965d: .github/workflows/vetki-uborka.yml, scripts/lab/mutate-vetki-uborka.mjs
@@ -38,7 +38,7 @@ L4 — не готов: НЕТ в таблице FINISH
 #455 World Inside: turn quiz into a community platform | f546b8feadab1810781dd1a066a9d8dd951a4601
 ещё 102: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3664 коммитов | нет данных
+МГЛ: 3667 коммитов | нет данных
 МГ: 96 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

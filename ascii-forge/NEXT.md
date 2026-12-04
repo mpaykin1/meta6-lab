@@ -1,3 +1,23 @@
+# ASCII-Кузница — план и прогресс
+
+Промпт: [work-notes/ai/prompts/ascii-forge-bot.md](../work-notes/ai/prompts/ascii-forge-bot.md)
+
+Бот внутри игры: игрок пишет фразу («прилетел дракон», «построили готический город»), бот строит живой 3D-ассет в ASCII-виде принятого «Острова сумерек» 0.7.7.
+
+## Сделано
+(одна строка на шаг со ссылкой на коммит)
+- Проверено Claude 04.12.2026: work/ascii-forge/F1 (сцена, перо, ASCII-проход) запускается в Chromium 390×844 без ошибок; work/ascii-forge/F2 (словарь 3 сущностей); work/ascii-forge/F-word-dawn (свойство «рассветный»). Ничего не влито в main и не опубликовано.
+- 04.12.2026 решение владельца: бот собирает объекты из деталей — каталог ascii-forge/PARTS.md. Учителя не делать.
+
+- F2.1: [словарь и парсер](https://github.com/mpaykin1/meta6-lab/commit/8afb369aa2cf3d396ae124d1b78c6c0b0c3b43e5). 50 фраз и 3 мутации повторно проверены в изолированном V8 с исходным словарём и логикой теста; запуск Node/CI ещё не подтверждён.
+
+## Следующий шаг
+Каждый участок продолжает по NEXT.md своей work-ветки. Свободные участки — по порядку из промпта (F3 сборщик, F2b, P-детали из PARTS.md).
+
+- F2.2: после PR проверить `node ascii-forge/parser.test.mjs` в CI, независимое ревью; не отмечать done до слияния. Контракт: `createParser(lexicon)(phrase)` возвращает `{entity, properties, action, unknown, fallback}`.
+
+---
+
 # ASCII-Кузница — F-word-fireflies
 
 ## Сделано
@@ -5,3 +25,6 @@
 
 ## Следующий шаг
 Открыть `ascii-forge/previews/fireflies.html` локально в Chromium и WebKit 390×844/844×390; проверить два изменяющихся непустых кадра, глифы ×3, отсутствие ошибок GLSL и внешних запросов, FPS и окклюзию рельефом. Контейнер не разрешает DNS GitHub Pages; публичный URL не подтверждён. После F1/F2/F6 добавить `withFireflies(lexicon)`, `createFirefliesModifier(THREE,{scene,height})`, `setActive(parsed.properties.includes('fireflies'),seed)` и `update(dt)` до ascii.update(clock) в исходный runtime. Не заменять общий F1, не закрывать claim до независимой проверки. Синхронизация META ASSETS не подтверждена.
+
+## Согласование PR
+PR #479 автоматически закрыт из-за пересечения NEXT.md с #478 ([комментарий охранника](https://github.com/mpaykin1/meta6-lab/pull/479#issuecomment-7402558003)). Продолжаем в #478, сохраняем F2 из [6b14be9](https://github.com/mpaykin1/meta6-lab/commit/6b14be906f3338cdc00652c727bdbe05913a2cd6) и F-word-fireflies из [ab3aad9](https://github.com/mpaykin1/meta6-lab/commit/ab3aad97e5feb8c176e06f7c9e8e74077e0e6a7b). Следующий шаг: проверить Node parser.test.mjs и браузерный preview в CI; F1/F3 остаются отдельными незавершёнными участками. Не отмечать done до независимой проверки и слияния.

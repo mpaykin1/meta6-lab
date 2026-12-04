@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-04T04:34:48.461Z",
+  "generated_at": "2026-12-04T05:23:33.378Z",
   "sha": {
-    "lab": "d1a4d519ef3ad68631c358f674a3af21a88f9414",
-    "mg": "cead45ba16522768fddcfceac8d41f71d4fcd171"
+    "lab": "2a0a329670d8d86fde388b255d3a3c1a02985754",
+    "mg": "c9fcd646e7bd35fc02dba4d234345610aa2db87d"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47267501082",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47273364248",
   "review": {
     "protected": [
       {
@@ -442,6 +442,11 @@
     ],
     "redLab": [
       {
+        "workflow": "LAB Pages",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47272023160",
+        "step": "Check published public URLs"
+      },
+      {
         "workflow": "META BOT",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47248731401",
         "step": "Play all games"
@@ -594,8 +599,8 @@
     }
   },
   "pr": {
-    "open": 6,
-    "conflicts": 4,
+    "open": 7,
+    "conflicts": "нет данных",
     "merged": 104,
     "closed": 200,
     "mergedItems": [
@@ -1553,12 +1558,12 @@
   },
   "changes": {
     "lab": {
-      "count": 3655,
+      "count": 3657,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 93,
-      "folders": ".github:6, AGENTS.md:1, automation:8, CLAUDE.md:1, games/wild-train-prologue:23, ink:6, ink.md:1, killklan:6, killklan-game:132, meta-games:1, OSHIBKI.md:1, playgama-catalog:51, playgama-games:3, reference:31, rules:19, scripts:3, SOURCE_INDEX.md:1, work-notes:4"
+      "count": 96,
+      "folders": "нет данных"
     }
   },
   "games": [

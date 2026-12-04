@@ -12,7 +12,7 @@
 - Это настоящее 3D: камера плавно облетает объект, у объектов есть объём, свет и туман.
 
 ИСТОЧНИКИ (брать готовое, не переписывать — правило REUSE):
-- Рендер ASCII: скилл Real ASCII Converter, mpaykin1/skills, ветка lab/real-ascii-converter-v010, папка meta-assets/projects/real-ascii-converter/skills/real-ascii-converter/ (SKILL.md, START_HERE.md, three-bridge-source.mjs, сборка «Острова»). ASCII-проход взять оттуда как есть. Свой второй ASCII-шейдер не писать.
+- Рендер ASCII (где лежит код: пока нет ветки done/conveyor/C01-ascii-in-main — ветка lab/real-ascii-converter-v010, после — main): скилл Real ASCII Converter, mpaykin1/skills, ветка lab/real-ascii-converter-v010, папка meta-assets/projects/real-ascii-converter/skills/real-ascii-converter/ (SKILL.md, START_HERE.md, three-bridge-source.mjs, сборка «Острова»). ASCII-проход взять оттуда как есть. Свой второй ASCII-шейдер не писать.
 - Мои скиллы, подключить к боту (они в mpaykin1/skills/packages и внутри ChatGPT). Каждый скилл используй по его SKILL.md:
   • monster-anatomy-3d — существа (дракон, змей, зверь): скелет, сегменты, позы;
   • png-living-3d-city и meta-game-fusion — здания и города (готика: шпили, стрельчатые арки, окна);

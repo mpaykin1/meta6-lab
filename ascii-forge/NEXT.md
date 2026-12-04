@@ -6,6 +6,8 @@
 
 ## Сделано
 (одна строка на шаг со ссылкой на коммит)
+- Проверено Claude 04.12.2026: work/ascii-forge/F1 (сцена, перо, ASCII-проход) запускается в Chromium 390×844 без ошибок; work/ascii-forge/F2 (словарь 3 сущностей); work/ascii-forge/F-word-dawn (свойство «рассветный»). Ничего не влито в main и не опубликовано.
+- 04.12.2026 решение владельца: бот собирает объекты из деталей — каталог ascii-forge/PARTS.md. Учителя не делать.
 
 ## Следующий шаг
-F1, шаг 1: скопировать ASCII-проход из mpaykin1/skills (ветка lab/real-ascii-converter-v010, meta-assets/projects/real-ascii-converter/skills/real-ascii-converter/) в ascii-forge/vendor/ без изменений и записать сюда, какие файлы взяты и их SHA.
+Каждый участок продолжает по NEXT.md своей work-ветки. Свободные участки — по порядку из промпта (F3 сборщик, F2b, P-детали из PARTS.md).

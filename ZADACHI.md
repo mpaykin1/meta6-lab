@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | IVW-BOAT-W0 | skills | gpt-7c4b2e | [work/ivw-boat/W0](https://github.com/mpaykin1/skills/tree/work/ivw-boat/W0) | — | 2026-12-04 UTC | ASCII Water Engine 1.0.1 | 
 | взято | Z24 Улучшатель игр и сюжета | МГЛ | чат ChatGPT | `lab/uluchshatel` | — | 2026-12-01 UTC | Пакет в mpaykin1/skills; Z24. |
 | взято | Скилл рисованной графики — Капсула | МГЛ | чат ChatGPT | `lab/skill-risovannaya-grafika` | — | 2026-12-01 UTC | А1–Б8; исходник неизменен. |
 | взято | Telegram Mini App: изоляция личных островов и проверка браузерного сохранения | МГЛ | чат ChatGPT | `feat/personal-world-telegram-20261127` | [#454](https://github.com/mpaykin1/meta6-lab/pull/454) | 2026-11-30 UTC | Продолжение текущего PR; эталон Observer не менять. |

@@ -5,14 +5,18 @@ const path = require('node:path');
 const {chromium, devices, webkit} = require('playwright');
 
 async function serve(request, response) {
-  const filename = request.url === '/' ? 'index.html' : request.url.slice(1);
-  if (!/^[\w./-]+$/.test(filename) || filename.split("/").includes("..")) {
+  const sharedThree = '/games/twilight-isles/lib/three.module.js';
+  const filename = request.url === sharedThree
+    ? '..' + sharedThree
+    : request.url.replace(/^\/ascii-forge\//, '');
+  if (filename !== '..' + sharedThree &&
+      (!/^[\w./-]*$/.test(filename) || filename.startsWith('/') || filename.split('/').includes('..'))) {
     response.writeHead(404).end();
     return;
   }
   const mime = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json'};
   try {
-    const body = await readFile(path.join(__dirname, filename));
+    const body = await readFile(path.join(__dirname, filename || 'index.html'));
     response.writeHead(200, {'Content-Type': mime[path.extname(filename)]});
     response.end(body);
   } catch {
@@ -67,7 +71,7 @@ async function main() {
     server.once('error', reject);
     server.listen(0, '127.0.0.1', resolve);
   });
-  const origin = 'http://127.0.0.1:' + server.address().port;
+  const origin = 'http://127.0.0.1:' + server.address().port + '/ascii-forge';
   const urls = [origin + '/', origin + '/standalone.html'];
   try {
     for (const engine of process.argv.slice(2).length ? process.argv.slice(2) : ['chromium', 'webkit']) {

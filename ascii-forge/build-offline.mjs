@@ -22,7 +22,7 @@ function assemble(three,surface,converter,html){
  if(!match)throw Error("Missing forge scene");
  const modules=[];
  const scene=match[1]
-   .replace(/^import .* from '\.\/vendor\/(?:three\.module\.js|three-ascii\.mjs)';$/gm,"")
+   .replace(/^import .* from '(?:\.\.\/games\/twilight-isles\/lib\/three\.module\.js|\.\/vendor\/three-ascii\.mjs)';$/gm,"")
    .replace(/^import \{([\w, ]+)\} from '(\.\/[\w.\/-]+)';$/gm, (_, names, path) => {
      const body=strip(read(path));
      modules.push(`const {${names}}=(()=>{\n${body}\nreturn {${names}};\n})();`);
@@ -37,7 +37,7 @@ function assemble(three,surface,converter,html){
  const script="'use strict';\nconst THREE=(()=>{\n"+threeBody+"\nreturn {"+names.join(",")+"};\n})();\nconst {createAsciiConverter}=(()=>{\nconst {materials,inventory}=(()=>{\n"+surfaceBody+"\nreturn {materials,inventory};\n})();\n"+asciiBody+"\nreturn {createAsciiConverter};\n})();\n"+modules.join("\n")+"\n"+scene;
  return {script,html:html.slice(0,match.index)+'<script type="module">\n'+script+'\n</script>'+html.slice(match.index+match[0].length)};
 }
-const paths=["vendor/three.module.js","vendor/surface.mjs","vendor/three-ascii.mjs","index.html"];
+const paths=["../games/twilight-isles/lib/three.module.js","vendor/surface.mjs","vendor/three-ascii.mjs","index.html"];
 const inputs=paths.map(read);
 const out=assemble(...inputs);
 new Script(out.script,{filename:'standalone-inline.js'});

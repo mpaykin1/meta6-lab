@@ -13,7 +13,7 @@
 <section id="panel" hidden aria-label="Forge menu"><h1>ASCII Forge</h1><form id="phraseForm"><label for="phrase">Describe a creation</label><input id="phrase" maxlength="200" autocomplete="off" placeholder="A dragon arrives"><button id="submit" type="submit">Create</button></form><p id="availability" aria-live="polite">Try dawn, fireflies, rain, snow, or ash.</p></section>
 <div id="fatal" role="alert" hidden></div>
 <script type="module">
-import * as THREE from './vendor/three.module.js';
+import * as THREE from '../games/twilight-isles/lib/three.module.js';
 import {createAsciiConverter} from './vendor/three-ascii.mjs';
 import {createParser} from './parser.js';
 import {withAsh, createAshModifier} from './mod/ash.mjs';

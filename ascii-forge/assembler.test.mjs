@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import * as THREE from '../games/twilight-isles/lib/three.module.js';
+import { assemble } from './assembler.js';
+import { recipes } from './recipes.js';
+
+const releases = [];
+const factory = {
+  variants: ['a', 'b', 'c'],
+  create(_three, { seed, variant, collision = false }) {
+    const object = new THREE.Group();
+    object.userData = { seed, variant };
+    return {
+      object,
+      sockets: {
+        top: { position: [0, 1, 0], normal: [0, 1, 0], type: 'joint' },
+        side: { position: [1, 0, 0], normal: [1, 0, 0], type: 'joint' },
+        bottom: { position: [0, -1, 0], normal: [0, -1, 0], type: 'joint' }
+      },
+      solidBoxes: [new THREE.Box3(
+        new THREE.Vector3(-1, collision ? -2 : -1, -1),
+        new THREE.Vector3(1, 1, 1)
+      )],
+      dispose() { releases.push(seed); }
+    };
+  }
+};
+const catalog = new Map([['fixture', factory]]);
+const base = { id: 'base', part: 'fixture' };
+const child = { id: 'child', part: 'fixture', attach: { parent: 'base', to: 'side', from: 'bottom' } };
+const tip = { id: 'tip', part: 'fixture', attach: { parent: 'child', to: 'top', from: 'bottom' } };
+const chain = [base, child, tip];
+const first = assemble(THREE, chain, catalog, { seed: 27 });
+const second = assemble(THREE, chain, catalog, { seed: 27 });
+const third = assemble(THREE, chain, catalog, { seed: 28 });
+assert.ok(first.object.children[1].position.distanceTo(new THREE.Vector3(2, 0, 0)) < 1e-6);
+assert.ok(first.object.children[2].position.distanceTo(new THREE.Vector3(4, 0, 0)) < 1e-6);
+const choices = assembly => assembly.object.children.map(part => part.userData);
+assert.deepEqual(choices(first), choices(second));
+assert.notDeepEqual(choices(first), choices(third));
+for (const assembly of [first, second, third]) assembly.dispose();
+first.dispose();
+assert.equal(releases.length, 9);
+
+assert.throws(() => assemble(THREE, [base, { ...child, options: { collision: true } }], catalog), /Parts overlap/);
+assert.equal(releases.length, 11);
+assert.throws(() => assemble(THREE, [base, child, { ...child, id: 'other' }], catalog), /Socket already occupied/);
+assert.throws(() => assemble(THREE, [child, base], catalog), /Unknown parent/);
+assert.throws(() => assemble(THREE, [base, { ...base, id: 'other' }], catalog), /one root/);
+assert.throws(() => assemble(THREE, recipes.city, catalog), /Missing Forge part: arch-foundation/);
+assert.deepEqual(Object.keys(recipes).sort(), ['character', 'city', 'dragon', 'firearm']);
+console.log('Forge assembler: socket alignment, deterministic seeds, occupancy and disposal pass');

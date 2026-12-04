@@ -53,10 +53,10 @@ export function createDragonLeg(THREE,options={}){
    for(let j=0;j<r;j++){
     const q=j/r*2*Math.PI,pt=center.clone().addScaledVector(frames.normals[i],rr*Math.cos(q)).addScaledVector(frames.binormals[i],rr*Math.sin(q)*.78);
     p.push(pt.x,pt.y,pt.z);c.push(col.r,col.g,col.b);
-    if(i<n){const x=i*r+j,y=i*r+(j+1)%r;idx.push(x,x+r,y,y,x+r,y+r);}
+    if(i<n){const x=i*r+j,y=i*r+(j+1)%r;idx.push(x,y,x+r,y,y+r,x+r);}
    }
   }
-  for(const i of [0,n]){const q=p.length/3,pt=curve.getPointAt(i/n);p.push(pt.x,pt.y,pt.z);c.push(col.r,col.g,col.b);for(let j=0;j<r;j++){const x=i*r+j,y=i*r+(j+1)%r;idx.push(...(i===0?[q,x,y]:[q,y,x]));}}
+  for(const i of [0,n]){const q=p.length/3,pt=curve.getPointAt(i/n);p.push(pt.x,pt.y,pt.z);c.push(col.r,col.g,col.b);for(let j=0;j<r;j++){const x=i*r+j,y=i*r+(j+1)%r;idx.push(...(i===0?[q,y,x]:[q,x,y]));}}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(c,3));geo.setIndex(idx);geo.computeVertexNormals();resources.push(geo);
   const mesh=new THREE.Mesh(geo,mat);mesh.castShadow=true;mesh.receiveShadow=true;ankle.add(mesh);
  }
@@ -64,7 +64,8 @@ export function createDragonLeg(THREE,options={}){
  for(let j=0;j<count;j++){
   const spread=(j-(count-1)/2)*.125,reach=.34+.055*(1-Math.abs(j-(count-1)/2)/count)+random()*.025;
   digit([V(spread*.35,-.11,.07),V(spread,-.14,.23),V(spread*1.18,-.13,reach)],[paw*.44,paw*.35,paw*.25],material,skin);
-  digit([V(spread*1.18,-.13,reach-.025),V(spread*1.22,-.13,reach+.065),V(spread*1.24,-.20,reach+.11)],[paw*.27,paw*.19,.008],horn,skin);
+  if(variant==='hoofed')digit([V(spread*1.18,-.13,reach-.06),V(spread*1.19,-.16,reach+.035),V(spread*1.2,-.19,reach+.07)],[paw*.43,paw*.42,paw*.32],horn,skin);
+  else digit([V(spread*1.18,-.13,reach-.025),V(spread*1.22,-.13,reach+.065),V(spread*1.24,-.20,reach+.11)],[paw*.27,paw*.19,.008],horn,skin);
  }
  if(variant==='webbed')for(let j=0;j<count-1;j++){
   const x=(j-(count-1)/2)*.125,y=x+.125;

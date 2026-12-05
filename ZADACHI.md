@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-dragon-armor | МГЛ | gpt-6c8d91 | [work/ascii-forge/P-dragon-armor](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-armor) | — | 2026-12-05 UTC | Накладные доспехи дракона |
 | взято | ASCII-P-dragon-crest | МГЛ | gpt-4c91de | [work/ascii-forge/P-dragon-crest](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-crest) | — | 2026-12-05 UTC | Сменный объёмный спинной гребень дракона |
 | взято | ASCII-P-dragon-eyes | МГЛ | gpt-7e5c91 | [work/ascii-forge/P-dragon-eyes](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-eyes) | — | 2026-12-05 UTC | Объёмные глаза дракона |
 | взято | ASCII-P-arch-balcony | МГЛ | gpt-83b6e2 | [work/ascii-forge/P-arch-balcony](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-balcony) | — | 2026-12-04 UTC | Объёмные балконы: пять вариантов и сокеты |

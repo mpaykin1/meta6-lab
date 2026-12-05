@@ -22,9 +22,9 @@ export function createHair(THREE,options={}){
   }
   for(let j=0;j<m;j++)for(let i=0;i<n;i++){
     const a=offset+j*n+i,b=offset+j*n+(i+1)%n;
-    indices.push(a,b,a+n,b,b+n,a+n);
+    indices.push(a,a+n,b,b,a+n,b+n);
   }
-  for(let i=1;i<n-1;i++){indices.push(offset,offset+i+1,offset+i);const k=offset+m*n;indices.push(k,k+i,k+i+1);}
+  for(let i=1;i<n-1;i++){indices.push(offset,offset+i,offset+i+1);const k=offset+m*n;indices.push(k,k+i+1,k+i);}
   // Tapered swept lock: closed rings transported along a curved centreline.
   function lock(points,width,depth,phase){
     const curve=new THREE.CatmullRomCurve3(points),segments=16,sides=9,start=pos.length/3;

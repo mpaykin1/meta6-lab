@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-char-headwear | МГЛ | gpt-a8f431 | [work/ascii-forge/P-char-headwear](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-headwear) | — | 2026-12-05 UTC | Объёмные головные уборы персонажей |
 | взято | ASCII-P-char-head | МГЛ | gpt-2f8c4a | [work/ascii-forge/P-char-head](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-head) | — | 2026-12-05 UTC | Объёмные лица персонажей и сокеты |
 | взято | ASCII-P-dragon-cover | МГЛ | gpt-6e93bf | [work/ascii-forge/P-dragon-cover](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-cover) | — | 2026-12-05 UTC | Покров дракона: чешуя, броня, перья, кора, кристаллы |
 | взято | ASCII-P-dragon-armor | МГЛ | gpt-6c8d91 | [work/ascii-forge/P-dragon-armor](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-armor) | — | 2026-12-05 UTC | Накладные доспехи дракона |

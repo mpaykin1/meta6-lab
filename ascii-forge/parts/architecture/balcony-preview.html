@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>ASCII Forge — Балконы</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}html,body{margin:0;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:#14131d;color:#e9ded0;font:15px system-ui}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none}nav{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:96vw}button{width:48px;height:48px;border:1px solid #8e7c69;background:#25232ded;color:#e6d4ba;border-radius:50%;font-size:24px;touch-action:manipulation}output{min-width:140px;text-align:center;letter-spacing:.06em;text-shadow:0 2px 6px #000}small{display:block;color:#b4a79d;letter-spacing:0;margin-top:4px}#fatal{position:fixed;inset:40% 10% auto;text-align:center}
+</style></head><body><canvas id="world" aria-label="Объёмный балкон"></canvas><nav><button id="prev" aria-label="Предыдущий вариант">‹</button><output id="name" aria-live="polite"></output><button id="next" aria-label="Следующий вариант">›</button></nav><div id="fatal" hidden>Не удалось запустить WebGL.</div>
+<script type="module">
+import * as THREE from '../../../games/twilight-isles/lib/three.module.js';
+import {createAsciiConverter} from '../../vendor/three-ascii.mjs';
+import {createBalcony,variants} from './balcony.js';
+const canvas=document.querySelector('#world'),fatal=document.querySelector('#fatal');
+try {
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x22202c);scene.fog=new THREE.FogExp2(0x22202c,.035);
+const camera=new THREE.PerspectiveCamera(39,1,.08,80);
+scene.add(new THREE.HemisphereLight(0xc6c6e2,0x423042,1.55));
+const key=new THREE.DirectionalLight(0xffd4a0,2.3);key.position.set(-5,8,6);scene.add(key);
+const fill=new THREE.DirectionalLight(0x9bb5de,.7);fill.position.set(5,2,-5);scene.add(fill);
+const stoneMats=Array.from({length:8},(_,i)=>new THREE.MeshStandardMaterial({color:new THREE.Color(0x77747a).multiplyScalar(.77+i*.065),roughness:.95}));
+const mortar=new THREE.MeshStandardMaterial({color:0x41404b,roughness:1}),trim=new THREE.MeshStandardMaterial({color:0x9a9188,roughness:.91}),dark=new THREE.MeshStandardMaterial({color:0x322c35,roughness:.9});
+const wall=new THREE.Group();scene.add(wall);
+function mesh(g,m,x,y,z){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.userData.asciiMaterial='stone';wall.add(o);return o;}
+function block(w,h,d,x,y,z,m){const s=new THREE.Shape();const a=w/2,b=h/2,k=Math.min(.035,w*.08,h*.08);s.moveTo(-a+k,-b);s.lineTo(a-k,-b);s.lineTo(a,-b+k);s.lineTo(a,b-k);s.lineTo(a-k,b);s.lineTo(-a+k,b);s.lineTo(-a,b-k);s.lineTo(-a,-b+k);s.closePath();return mesh(new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:1,curveSegments:1}),m,x,y,z);}
+const openingHalf=.65, spring=1.30, radius=.65;
+function opening(y){if(y<0||y>spring+radius)return 0;if(y<=spring)return openingHalf;return Math.sqrt(Math.max(0,radius*radius-(y-spring)**2));}
+for(let j=0;j<14;j++){const y=-1.7+(j+.5)*.30,edge=Math.max(opening(y-.15),opening(y+.15),opening(y));const intervals=edge>0?[[-2.05,-edge-.02],[edge+.02,2.05]]:[[-2.05,2.05]];for(const [a,b] of intervals){let x=a,i=0;while(x<b-.025){const w=Math.min((i===0&&j%2?.34:.66),b-x);block(w-.021,.272,.48,x+w/2,y,-.50,stoneMats[(j*7+i*3)%8]);x+=w;i++;}}}
+for(const side of [-1,1])for(let i=0;i<5;i++)block(.19,.255,.15,side*.755,(i+.5)*spring/5,-.16,trim);
+for(let i=0;i<12;i++){const a=i*Math.PI/12+.017,b=(i+1)*Math.PI/12-.017,s=new THREE.Shape();s.absarc(0,spring,.85,a,b,false);s.absarc(0,spring,.66,b,a,true);s.closePath();mesh(new THREE.ExtrudeGeometry(s,{depth:.17,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:1,curveSegments:6}),trim,0,0,-.18);}
+const doorShape=new THREE.Shape();doorShape.moveTo(-.64,0);doorShape.lineTo(.64,0);doorShape.lineTo(.64,spring);doorShape.absarc(0,spring,.64,0,Math.PI,false);doorShape.closePath();mesh(new THREE.ExtrudeGeometry(doorShape,{depth:.045,bevelEnabled:false,curveSegments:20}),dark,0,0,-.43);
+for(let i=-3;i<=3;i++){const x=i*.16,top=spring+Math.sqrt(.60*.60-x*x);block(.018,top-.07,.025,x,top/2,-.375,mortar);}
+for(let i=0;i<2;i++)block(4.22-i*.13,.11,.61-i*.06,0,2.41+i*.12,-.54,trim);
+const ascii=createAsciiConverter(THREE,{mode:'replace',density:12,semanticDensity:true});ascii.scan(scene);
+let part=null,index=0;
+const names=['Готика','Барокко','Дерево','Ковка','Руины'];
+function select(n){index=(n+variants.length)%variants.length;if(part){scene.remove(part);part.traverse(o=>{if(o.isMesh){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms)m.dispose();}});}const item=createBalcony(THREE,{variant:variants[index],seed:47,width:3.2,depth:1.25,railHeight:.95,wear:.45});part=item.object;part.traverse(o=>{if(o.isMesh)o.userData.asciiMaterial='stone';});scene.add(part);ascii.scan(part);document.querySelector('#name').innerHTML=names[index]+'<small>'+(index+1)+' / '+variants.length+'</small>';}
+select(0);document.querySelector('#prev').onclick=()=>select(index-1);document.querySelector('#next').onclick=()=>select(index+1);
+let angle=.62,target=.62,elevation=.30,targetElevation=.30,drag=null,last=null,clock=0,id=0,lost=false;
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setPixelRatio(Math.min(1.5,devicePixelRatio||1));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+canvas.addEventListener('pointerdown',e=>{if(drag||!e.isPrimary)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);e.preventDefault();});
+canvas.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;target-=(e.clientX-drag.x)*.008;targetElevation=Math.max(-.42,Math.min(.95,targetElevation+(e.clientY-drag.y)*.005));drag.x=e.clientX;drag.y=e.clientY;e.preventDefault();});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{if(drag?.id===e.pointerId)drag=null;});
+canvas.addEventListener('contextmenu',e=>e.preventDefault());addEventListener('keydown',e=>{if(e.key==='ArrowLeft')select(index-1);if(e.key==='ArrowRight')select(index+1);});
+document.addEventListener('visibilitychange',()=>{last=null;drag=null;});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(id);fatal.hidden=false;});canvas.addEventListener('webglcontextrestored',()=>{lost=false;fatal.hidden=true;last=null;id=requestAnimationFrame(tick);});
+function tick(now){if(lost)return;const dt=last===null?0:Math.min(.05,(now-last)/1000);last=now;clock+=dt;const k=1-Math.exp(-8*dt);angle+=(target-angle)*k;elevation+=(targetElevation-elevation)*k;const d=8.9/Math.min(1,camera.aspect*1.32);camera.position.set(Math.sin(angle)*Math.cos(elevation)*d,.25+Math.sin(elevation)*d,.12+Math.cos(angle)*Math.cos(elevation)*d);camera.lookAt(0,.25,.12);ascii.update(clock);renderer.render(scene,camera);id=requestAnimationFrame(tick);}
+id=requestAnimationFrame(tick);
+}catch(e){console.error(e);fatal.hidden=false;}
+</script></body></html>

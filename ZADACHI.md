@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-dragon-eyes | МГЛ | gpt-7e5c91 | [work/ascii-forge/P-dragon-eyes](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-eyes) | — | 2026-12-05 UTC | Объёмные глаза дракона |
 | взято | ASCII-P-arch-balcony | МГЛ | gpt-83b6e2 | [work/ascii-forge/P-arch-balcony](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-balcony) | — | 2026-12-04 UTC | Объёмные балконы: пять вариантов и сокеты |
 | взято | ASCII-P-arch-chimney | МГЛ | gpt-8dc52a | [work/ascii-forge/P-arch-chimney](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-chimney) | — | 2026-12-04 UTC | Дымоходы: фигурная кладка и архитектурные варианты |
 | взято | ASCII-P-char-body | МГЛ | gpt-7a21bc | [work/ascii-forge/P-char-body](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-body) | — | 2026-12-04 UTC | Телосложение персонажа, объёмные силуэты |

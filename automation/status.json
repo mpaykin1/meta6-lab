@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-05T11:13:50.143Z",
+  "generated_at": "2026-12-05T20:57:27.720Z",
   "sha": {
-    "lab": "122dcab9165d332d8bd19d0b1f866509b6558364",
+    "lab": "813e95039149e230791c4a9921c794bf1edbee7b",
     "mg": "224ce29f68b2206e93b6ed30400b14ec4a3cbd48"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47513281039",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47568270080",
   "review": {
     "protected": [
       {
@@ -451,23 +451,23 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47511777301",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47566955563",
         "step": "Run node scripts/dispetcher/run.mjs"
+      },
+      {
+        "workflow": "LAB Pages",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47554644385",
+        "step": "Check published public URLs"
+      },
+      {
+        "workflow": "Link Guard 200",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47554094472",
+        "step": "Diagnose URLs still failing"
       },
       {
         "workflow": "META BOT",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47503202905",
         "step": "Play all games"
-      },
-      {
-        "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47500418586",
-        "step": "Check published public URLs"
-      },
-      {
-        "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47499976362",
-        "step": "Diagnose URLs still failing"
       }
     ],
     "redMg": [],
@@ -618,7 +618,7 @@
   },
   "pr": {
     "open": 8,
-    "conflicts": "нет данных",
+    "conflicts": 5,
     "merged": 109,
     "closed": 201,
     "mergedItems": [
@@ -1609,7 +1609,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3733,
+      "count": 3736,
       "folders": "нет данных"
     },
     "mg": {

@@ -7,3 +7,5 @@
 - [EVOLVE_KRATKO.md](EVOLVE_KRATKO.md) — ежедневное саморазвитие графики и технологий (полный текст — evolve.md)
 - [evolve.md](evolve.md) — EVOLVE — полный контракт саморазвития
 - [model-quality.md](model-quality.md) — качество лабораторных моделей
+
+- [ASCII_OPTIMIZACIYA.md](ASCII_OPTIMIZACIYA.md) — ASCII ОПТИМИЗАЦИЯ: 30 методов (06.12.2026)

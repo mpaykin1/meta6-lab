@@ -53,7 +53,7 @@ export function createSpiralStairs(THREE,options={}){
   const samples=[];
   for(let j=0;j<=count*5;j++){
     const u=j/(count*5);
-    samples.push(polar(railR,dir*u*count*angle,rise+u*(height-rise)+railH));
+    samples.push(polar(railR,dir*u*count*angle,(.5+u*count)*rise+railH));
   }
   const tube=(points,r,name,seg)=>add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),seg,r,8,false),trim,name);
   tube(samples,timber?.052:.039,'continuous-handrail',count*5);

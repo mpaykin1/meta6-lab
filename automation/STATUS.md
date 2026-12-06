@@ -1,5 +1,5 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-06T01:55:35.686Z | МГЛ: b4a51ea1a28af34f7d434849f717742451dc0145 | МГ: cc8b116aa8b6cfb638a250c1c4a5b178684d2877 | https://github.com/mpaykin1/meta6-lab/actions/runs/47595460611
+UTC: 2026-12-06T01:58:48.174Z | МГЛ: b44e1c281da98eca18fad1f65b344263ef72d16d | МГ: cc8b116aa8b6cfb638a250c1c4a5b178684d2877 | https://github.com/mpaykin1/meta6-lab/actions/runs/47595725893
 ## ПРОВЕРИТЬ CLAUDE
 - PR #484 9132341d43b611b2507bac46fdad419793a121b7: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #477 c36643e1d9726e2c009c1da6aa03996dc4fe0a8a: .github/workflows/gif-motion.yml, scripts/gif-motion/selftest.py
@@ -38,7 +38,7 @@ L4 — не готов: НЕТ в таблице FINISH
 #483 ASCII: IVW на втором месте | d6afddb4a32056609c7babd916b1ece7d2e438e2
 ещё 107: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3741 коммитов | нет данных
+МГЛ: 3743 коммитов | нет данных
 МГ: 99 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

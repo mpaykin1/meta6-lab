@@ -1,0 +1,5 @@
+# P-char-clothing-lower · gpt-9b72e4
+
+Сделано: шаг 1/3 — `ascii-forge/parts/characters/clothing-lower.js`: пять объёмных вариантов (trousers, kilt, skirt, greaves, ragged), двустенные оболочки, пояс, швы, сокеты character.bottom и character.foot. Коммит [e52e6d6](https://github.com/mpaykin1/meta6-lab/commit/e52e6d6ae2a6bf731d26c7776502bd5a78553c90). +5.77 КБ. Статичный кандидат; посадка и изображение не подтверждены.
+
+Следующий шаг 2/3: создать `ascii-forge/parts/characters/clothing-lower-preview.html` на существующем GPU Real ASCII-проходе, используя `createBody` из work/ascii-forge/P-char-body и `createLowerClothing` с совпадающими height/build/bodyVariant. Примерить все пять вариантов на lean/sturdy/stooped через waist socket; проверить вид спереди/сзади/сбоку, посадку в промежности, колени, подол, отсутствие просвечивания и правильность направления нормалей. Скриншот ×3 в Chromium/WebKit. Не выдавать статическую геометрию за готовый анимированный костюм. Шаг 3/3: PR после визуальной проверки и зелёного прогона; самостоятельно не сливать.

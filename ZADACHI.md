@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-char-hands | МГЛ | gpt-e6a291 | [work/ascii-forge/P-char-hands](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-hands) | — | 2026-12-06 UTC | Объёмные кисти, перчатки и наручи |
 | взято | ASCII-P-arch-exterior-stairs | МГЛ | gpt-a7c921 | [work/ascii-forge/P-arch-exterior-stairs](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-exterior-stairs) | — | 2026-12-06 UTC | Наружные объёмные лестницы |
 | взято | ASCII-P-char-footwear | МГЛ | gpt-53e8c1 | [work/ascii-forge/P-char-footwear](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-footwear) | — | 2026-12-06 UTC | Объёмная обувь персонажей |
 | взято | ASCII-P-char-clothing-lower | МГЛ | gpt-9b72e4 | [work/ascii-forge/P-char-clothing-lower](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-clothing-lower) | — | 2026-12-06 UTC | Объёмная нижняя одежда персонажа |

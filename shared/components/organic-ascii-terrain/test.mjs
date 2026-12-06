@@ -34,7 +34,7 @@ for(const [name,vp,mobile] of [["phone",{width:390,height:844},true],["pc",{widt
     await page.goto(`${base}?still&x=${x}&y=${y}&z=5`);
     await page.waitForFunction(()=>window.__terrain&&__terrain.T.stats().resident>=4&&__terrain.T.stats().pending===0,null,{timeout:60000}).catch(()=>errors.push(tag+": chunks not loaded"));
     await page.waitForTimeout(600);
-    const file=`${out}/${name}-${tag}.png`;await page.screenshot({path:file});
+    const file=`${out}/${name}-${tag}.jpg`;await page.screenshot({path:file,type:"jpeg",quality:70,scale:"css"});
     // Voids = visible chunk slots that were not drawn this frame.
     const probe=await page.evaluate(()=>__terrain.T.stats());
     probe.empty=probe.visibleTiles-probe.drawnTiles;probe.tot=probe.visibleTiles;probe.stats=probe;

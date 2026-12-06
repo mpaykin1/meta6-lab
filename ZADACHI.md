@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-arch-stair | МГЛ | gpt-7ca91d | [work/ascii-forge/P-arch-stair](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-stair) | — | 2026-12-06 UTC | Внутренние винтовые лестницы башен (не наружные марши) |
 | взято | ASCII-P-arch-stairs | МГЛ | gpt-c84f26 | [work/ascii-forge/P-arch-stairs](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-stairs) | — | 2026-12-06 UTC | Внутренние винтовые лестницы |
 | взято | ASCII-P-char-accessories | МГЛ | gpt-8c24af | [work/ascii-forge/P-char-accessories](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-accessories) | — | 2026-12-06 UTC | Объёмные аксессуары персонажа |
 | взято | ASCII-P-char-hands | МГЛ | gpt-e6a291 | [work/ascii-forge/P-char-hands](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-hands) | — | 2026-12-06 UTC | Объёмные кисти, перчатки и наручи |

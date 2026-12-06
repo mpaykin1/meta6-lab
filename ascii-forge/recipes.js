@@ -1,7 +1,8 @@
 export const recipes = {
   city: [
     { id: 'foundation', part: 'arch-foundation', options: { width: 7 } },
-    { id: 'facade', part: 'arch-facade', attach: { parent: 'foundation', to: 'facade', from: 'foundation' } },
+    // Cap stones finish 0.012 units below the foundation's nominal facade socket.
+    { id: 'facade', part: 'arch-facade', attach: { parent: 'foundation', to: 'facade', from: 'foundation', seatDepth: 0.012 } },
     { id: 'roof', part: 'arch-roof', attach: { parent: 'facade', to: 'roof', from: 'facade' } }
   ],
   dragon: [

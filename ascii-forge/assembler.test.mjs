@@ -74,4 +74,17 @@ const beamRecipe = minX => [
 // Both beams overlap the base's world-aligned bounding box. Only the second enters the base.
 assemble(THREE, beamRecipe(1), rotatedCatalog).dispose();
 assert.throws(() => assemble(THREE, beamRecipe(0.1), rotatedCatalog), /Parts overlap: beam and base/);
+const seatCatalog = new Map(rotatedCatalog);
+seatCatalog.set('beam', { create: () => ({
+  object: new THREE.Group(),
+  sockets: { edge: { position: [0, 0, 0], normal: [0, 1, 0] } }
+}) });
+const seatedRecipe = beamRecipe(1);
+seatedRecipe[1].attach.seatDepth = 0.012;
+const seated = assemble(THREE, seatedRecipe, seatCatalog);
+const expectedSeat = new THREE.Vector3(-1, 1, 0).normalize().multiplyScalar(0.012);
+assert.ok(seated.object.children[1].position.distanceTo(expectedSeat) < 1e-8);
+seated.dispose();
+seatedRecipe[1].attach.seatDepth = -1;
+assert.throws(() => assemble(THREE, seatedRecipe, seatCatalog), /Invalid seat depth/);
 console.log('Forge assembler: socket alignment, deterministic seeds, occupancy and disposal pass');

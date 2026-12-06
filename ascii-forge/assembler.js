@@ -104,6 +104,9 @@ export function assemble(THREE, recipe, catalog, { seed = 0, properties = [] } =
         if (!parent) throw new Error(`Unknown parent ${attach.parent} for ${id}`);
         if (parent.used.has(attach.to)) throw new Error(`Socket already occupied: ${attach.parent}.${attach.to}`);
         const target = readSocket(THREE, parent.sockets, attach.to, attach.parent);
+        const seatDepth = attach.seatDepth ?? 0;
+        if (!Number.isFinite(seatDepth) || seatDepth < 0) throw new Error(`Invalid seat depth for ${id}`);
+        target.position.addScaledVector(target.normal, -seatDepth);
         const source = readSocket(THREE, sockets, attach.from, id);
         if (target.type && source.type && target.type !== source.type) {
           throw new Error(`Incompatible sockets for ${id}: ${target.type} and ${source.type}`);

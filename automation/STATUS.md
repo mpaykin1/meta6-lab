@@ -1,11 +1,11 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-06T06:25:37.486Z | МГЛ: 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780 | МГ: e227f627781d8b129103eaa94353ba1f9f213464 | https://github.com/mpaykin1/meta6-lab/actions/runs/47617741440
+UTC: 2026-12-06T13:59:09.989Z | МГЛ: 93c82c26223eb8533dc5f86cf3521c315165f557 | МГ: e227f627781d8b129103eaa94353ba1f9f213464 | https://github.com/mpaykin1/meta6-lab/actions/runs/47658012352
 ## ПРОВЕРИТЬ CLAUDE
 - PR #486 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780: shared/modules/organic-ascii-terrain/test.mjs
 - PR #484 9132341d43b611b2507bac46fdad419793a121b7: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - ещё 51: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/47602714701 | Run node scripts/dispetcher/run.mjs
-- МГЛ: META BOT | https://github.com/mpaykin1/meta6-lab/actions/runs/47503202905 | Play all games
+- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/47656653169 | Run node scripts/dispetcher/run.mjs
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/47646139664 | Check published public URLs
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
 - ещё 7: https://github.com/mpaykin1/meta6-lab/blob/main/automation/SLIYANIE.md
@@ -19,7 +19,7 @@ Actions M2: не подтверждено (https://api.github.com/repos/mpaykin1
 Actions M3: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42656155211): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
 Actions M4: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42647105211): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
 Actions M5: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42656155211): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
-Actions B1: подтверждено (https://github.com/mpaykin1/meta6-lab/actions/runs/47336299977)
+Actions B1: подтверждено (https://github.com/mpaykin1/meta6-lab/actions/runs/47617741413)
 Actions P1: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42644769308): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
 M6 — не готов: НЕТ в таблице FINISH
 B2 — не готов: НЕТ в таблице FINISH
@@ -33,19 +33,19 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 8 | конфликт: нет данных | слито: 110 | закрыто: 201
+открыто: 9 | конфликт: 5 | слито: 110 | закрыто: 201
 #486 Organic ASCII Terrain — reusable GPU terrain module | 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780
 #484 ASCII-Кузница F-merge: сцена, словарь и пять эффектов | 9132341d43b611b2507bac46fdad419793a121b7
 ещё 108: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3746 коммитов | нет данных
+МГЛ: 3757 коммитов | нет данных
 МГ: 100 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да
 asqura-ilya-reference — не запускалась | витрина: нет
 broken-city — не запускалась | витрина: да
 broken-city-copy — не запускалась | витрина: нет
-ostrov-aptekarya — прошла | витрина: нет
+ostrov-aptekarya — не прошла | витрина: нет
 rainbow-acceleration — не запускалась | витрина: нет
 skin-trainer — не запускалась | витрина: нет
 sumerki-i-pepel-2 — не запускалась | витрина: да

@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-06T06:25:37.486Z",
+  "generated_at": "2026-12-06T13:59:09.989Z",
   "sha": {
-    "lab": "0440c1935f1c3d5e442f0ac5cf08539a1f9d2780",
+    "lab": "93c82c26223eb8533dc5f86cf3521c315165f557",
     "mg": "e227f627781d8b129103eaa94353ba1f9f213464"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47617741440",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47658012352",
   "review": {
     "protected": [
       {
@@ -458,13 +458,13 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47602714701",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47656653169",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
-        "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47503202905",
-        "step": "Play all games"
+        "workflow": "LAB Pages",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47646139664",
+        "step": "Check published public URLs"
       }
     ],
     "redMg": [],
@@ -604,7 +604,7 @@
       },
       "B1": {
         "value": "подтверждено",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47336299977"
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47617741413"
       },
       "P1": {
         "value": "не подтверждено",
@@ -614,8 +614,8 @@
     }
   },
   "pr": {
-    "open": 8,
-    "conflicts": "нет данных",
+    "open": 9,
+    "conflicts": 5,
     "merged": 110,
     "closed": 201,
     "mergedItems": [
@@ -1618,7 +1618,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3746,
+      "count": 3757,
       "folders": "нет данных"
     },
     "mg": {
@@ -1649,7 +1649,7 @@
     },
     {
       "name": "ostrov-aptekarya",
-      "bot": "прошла",
+      "bot": "не прошла",
       "storefront": "нет"
     },
     {

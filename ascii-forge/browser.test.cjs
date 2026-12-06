@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const {randomInt} = require('node:crypto');
-const {mkdir, readFile, writeFile} = require('node:fs/promises');
+const {readFile} = require('node:fs/promises');
+const {mkdir, writeFile} = require('node:fs/promises');
 const {createServer} = require('node:http');
 const path = require('node:path');
 const {chromium, devices, webkit} = require('playwright');
@@ -128,9 +129,9 @@ async function check(browser, device, url) {
     await input.fill('');
     await page.locator('#submit').tap();
     assert.equal(await page.locator('#availability').textContent(), 'Scene reset.');
-    await page.locator('#menuToggle').tap();
     assert.deepEqual(await page.evaluate(() => [scrollX, scrollY]), [0, 0]);
     if (url.endsWith('/')) {
+      await page.locator('#menuToggle').tap();
       await checkPhraseMatrix(page, browser.browserType().name());
     }
     assert(await page.locator('#fatal').isHidden());

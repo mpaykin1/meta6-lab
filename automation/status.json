@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-05T20:57:27.720Z",
+  "generated_at": "2026-12-06T01:55:35.686Z",
   "sha": {
-    "lab": "813e95039149e230791c4a9921c794bf1edbee7b",
-    "mg": "224ce29f68b2206e93b6ed30400b14ec4a3cbd48"
+    "lab": "b4a51ea1a28af34f7d434849f717742451dc0145",
+    "mg": "cc8b116aa8b6cfb638a250c1c4a5b178684d2877"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47568270080",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47595460611",
   "review": {
     "protected": [
       {
@@ -455,16 +455,6 @@
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
-        "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47554644385",
-        "step": "Check published public URLs"
-      },
-      {
-        "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47554094472",
-        "step": "Diagnose URLs still failing"
-      },
-      {
         "workflow": "META BOT",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47503202905",
         "step": "Play all games"
@@ -618,7 +608,7 @@
   },
   "pr": {
     "open": 8,
-    "conflicts": 5,
+    "conflicts": "нет данных",
     "merged": 109,
     "closed": 201,
     "mergedItems": [
@@ -1609,11 +1599,11 @@
   },
   "changes": {
     "lab": {
-      "count": 3736,
+      "count": 3741,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 98,
+      "count": 99,
       "folders": "нет данных"
     }
   },

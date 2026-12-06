@@ -274,7 +274,10 @@
         "terrainHeight",
         "generateChunk",
         "scatterChunk",
-        "createTerrainRenderer"
+        "createTerrainRenderer",
+        "coastNoise",
+        "sampleChunk",
+        "isLand"
       ],
       "needs": [
         "WebGL2",
@@ -284,8 +287,8 @@
       "source": {
         "repository": "mpaykin1/meta6-lab",
         "path": "shared/components/organic-ascii-terrain/terrain.mjs",
-        "commit": "240efa1e10b0fa5c26ad7b3e470c1091d73e358d",
-        "git_blob_sha": "81007472d0cd0eb555ae12b03485bebc331b1301",
+        "commit": "66cfb48cc5dc7d9baf01d3375699204f9f06b81a",
+        "git_blob_sha": "52f4ac22fe55d661354481609f3c0faebe0fa285",
         "origin": "original-component"
       },
       "license": "UNSPECIFIED",
@@ -293,7 +296,9 @@
       "ads": false,
       "dependency_policy": "host-browser-APIs-only",
       "approval": "candidate",
-      "execution": "review-required"
+      "execution": "review-required",
+      "demo": "demos/organic-ascii-terrain/index.html",
+      "test": "shared/components/organic-ascii-terrain/test.mjs"
     }
   ]
 }

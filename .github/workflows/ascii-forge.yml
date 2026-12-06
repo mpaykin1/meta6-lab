@@ -28,6 +28,7 @@ jobs:
           node-version: 22
       - run: node scripts/ascii-forge/mutate-cleanup.mjs
       - run: node ascii-forge/assembler.test.mjs
+      - run: node scripts/ascii-forge/mutate-artifacts.mjs
       - run: node ascii-forge/check-phrase-artifacts.test.mjs
       - run: node ascii-forge/parser.test.mjs
       - run: node ascii-forge/build-offline.mjs

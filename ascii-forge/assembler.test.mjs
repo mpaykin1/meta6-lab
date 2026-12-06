@@ -87,4 +87,39 @@ assert.ok(seated.object.children[1].position.distanceTo(expectedSeat) < 1e-8);
 seated.dispose();
 seatedRecipe[1].attach.seatDepth = -1;
 assert.throws(() => assemble(THREE, seatedRecipe, seatCatalog), /Invalid seat depth/);
+// A broken factory cleanup must not strand the remaining parts or keep callbacks alive.
+const cleanupCalls = [];
+const cleanupFailure = new Error('broken part cleanup');
+const cleanupCatalog = new Map([['cleanup', { create: (_three, { broken = false }) => ({
+  object: new THREE.Group(),
+  sockets: {
+    top: { position: [0, 1, 0], normal: [0, 1, 0] },
+    bottom: { position: [0, -1, 0], normal: [0, -1, 0] }
+  },
+  dispose() {
+    cleanupCalls.push(broken ? 'broken' : 'healthy');
+    if (broken) throw cleanupFailure;
+  }
+}) }]]);
+const cleanupRecipe = [
+  { id: 'base', part: 'cleanup' },
+  { id: 'child', part: 'cleanup', options: { broken: true },
+    attach: { parent: 'base', to: 'top', from: 'bottom' } }
+];
+const cleanupAssembly = assemble(THREE, cleanupRecipe, cleanupCatalog);
+assert.throws(() => cleanupAssembly.dispose(), error =>
+  error instanceof AggregateError && error.errors.includes(cleanupFailure));
+assert.deepEqual(cleanupCalls, ['broken', 'healthy']);
+assert.equal(cleanupAssembly.object.children.length, 0);
+cleanupAssembly.dispose();
+assert.equal(cleanupCalls.length, 2);
+cleanupCalls.length = 0;
+assert.throws(() => assemble(THREE, [
+  ...cleanupRecipe,
+  { id: 'missing', part: 'missing' }
+], cleanupCatalog), error =>
+  error instanceof AggregateError &&
+  /Missing Forge part/.test(error.errors[0].message) &&
+  error.errors[1].errors.includes(cleanupFailure));
+assert.deepEqual(cleanupCalls, ['broken', 'healthy']);
 console.log('Forge assembler: socket alignment, deterministic seeds, occupancy and disposal pass');

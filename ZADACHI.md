@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-char-clothing-lower | МГЛ | gpt-9b72e4 | [work/ascii-forge/P-char-clothing-lower](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-clothing-lower) | — | 2026-12-06 UTC | Объёмная нижняя одежда персонажа |
 | взято | ASCII-P-char-hair | МГЛ | gpt-4f9c82 | [work/ascii-forge/P-char-hair](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-hair) | — | 2026-12-05 UTC | Объёмные волосы персонажа |
 | взято | ASCII-P-char-clothing-upper | МГЛ | gpt-7d3a91 | [work/ascii-forge/P-char-clothing-upper](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-clothing-upper) | — | 2026-12-05 UTC | Объёмная верхняя одежда персонажа |
 | взято | ASCII-P-char-headwear | МГЛ | gpt-a8f431 | [work/ascii-forge/P-char-headwear](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-headwear) | — | 2026-12-05 UTC | Объёмные головные уборы персонажей |

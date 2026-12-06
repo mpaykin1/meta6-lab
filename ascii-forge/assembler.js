@@ -75,7 +75,15 @@ export function assemble(THREE, recipe, catalog, { seed = 0, properties = [] } =
     disposed = true;
     group.removeFromParent();
     group.clear();
-    for (const release of releases.reverse()) release();
+    const errors = [];
+    for (let index = releases.length - 1; index >= 0; index--) {
+      try { releases[index](); } catch (error) { errors.push(error); }
+    }
+    releases.length = 0;
+    animations.length = 0;
+    solids.length = 0;
+    parts.clear();
+    if (errors.length) throw new AggregateError(errors, 'Forge part cleanup failed');
   }
 
   try {
@@ -137,7 +145,9 @@ export function assemble(THREE, recipe, catalog, { seed = 0, properties = [] } =
     if (roots !== 1) throw new Error('A Forge recipe must have one root part');
     return { object: group, update, dispose };
   } catch (error) {
-    dispose();
+    try { dispose(); } catch (cleanupError) {
+      throw new AggregateError([error, cleanupError], 'Forge assembly and cleanup failed');
+    }
     throw error;
   }
 }

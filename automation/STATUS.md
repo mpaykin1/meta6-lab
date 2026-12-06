@@ -1,10 +1,10 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-06T01:58:48.174Z | МГЛ: b44e1c281da98eca18fad1f65b344263ef72d16d | МГ: cc8b116aa8b6cfb638a250c1c4a5b178684d2877 | https://github.com/mpaykin1/meta6-lab/actions/runs/47595725893
+UTC: 2026-12-06T03:31:12.710Z | МГЛ: efddb05624d1bf71f4f4600c55277e0168d196a8 | МГ: e227f627781d8b129103eaa94353ba1f9f213464 | https://github.com/mpaykin1/meta6-lab/actions/runs/47603559348
 ## ПРОВЕРИТЬ CLAUDE
 - PR #484 9132341d43b611b2507bac46fdad419793a121b7: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #477 c36643e1d9726e2c009c1da6aa03996dc4fe0a8a: .github/workflows/gif-motion.yml, scripts/gif-motion/selftest.py
 - ещё 50: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/47566955563 | Run node scripts/dispetcher/run.mjs
+- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/47602714701 | Run node scripts/dispetcher/run.mjs
 - МГЛ: META BOT | https://github.com/mpaykin1/meta6-lab/actions/runs/47503202905 | Play all games
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
@@ -33,13 +33,13 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 8 | конфликт: нет данных | слито: 109 | закрыто: 201
+открыто: 8 | конфликт: 5 | слито: 109 | закрыто: 201
 #484 ASCII-Кузница F-merge: сцена, словарь и пять эффектов | 9132341d43b611b2507bac46fdad419793a121b7
 #483 ASCII: IVW на втором месте | d6afddb4a32056609c7babd916b1ece7d2e438e2
 ещё 107: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3743 коммитов | нет данных
-МГ: 99 коммитов | нет данных
+МГЛ: 3744 коммитов | нет данных
+МГ: 100 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да
 asqura-ilya-reference — не запускалась | витрина: нет

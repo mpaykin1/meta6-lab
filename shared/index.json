@@ -262,43 +262,6 @@
         "veil-terraces"
       ],
       "ads": false
-    },
-    {
-      "id": "organic-ascii-terrain",
-      "title": "Organic ASCII Terrain — бесшовный процедурный ландшафт, GPU streaming",
-      "kind": "terrain",
-      "entry": "terrain.mjs",
-      "exports": [
-        "hash2",
-        "simplex",
-        "terrainHeight",
-        "generateChunk",
-        "scatterChunk",
-        "createTerrainRenderer",
-        "coastNoise",
-        "sampleChunk",
-        "isLand"
-      ],
-      "needs": [
-        "WebGL2",
-        "Web Workers (optional)",
-        "Canvas 2D glyph atlas"
-      ],
-      "source": {
-        "repository": "mpaykin1/meta6-lab",
-        "path": "shared/components/organic-ascii-terrain/terrain.mjs",
-        "commit": "66cfb48cc5dc7d9baf01d3375699204f9f06b81a",
-        "git_blob_sha": "52f4ac22fe55d661354481609f3c0faebe0fa285",
-        "origin": "original-component"
-      },
-      "license": "UNSPECIFIED",
-      "used_by": [],
-      "ads": false,
-      "dependency_policy": "host-browser-APIs-only",
-      "approval": "candidate",
-      "execution": "review-required",
-      "demo": "demos/organic-ascii-terrain/index.html",
-      "test": "shared/components/organic-ascii-terrain/test.mjs"
     }
   ]
 }

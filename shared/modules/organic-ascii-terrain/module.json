@@ -1,0 +1,16 @@
+{
+  "id": "organic-ascii-terrain",
+  "title": "Organic ASCII Terrain — бесшовный процедурный ландшафт с природным берегом, GPU streaming",
+  "kind": "terrain",
+  "version": "1.1",
+  "entry": "terrain.mjs",
+  "exports": ["hash2", "simplex", "terrainHeight", "coastNoise", "generateChunk", "sampleChunk", "isLand", "scatterChunk", "createTerrainRenderer"],
+  "needs": ["WebGL2", "Web Workers (optional)", "Canvas 2D glyph atlas"],
+  "origin": "original-code (not an owner-game original, so it is not in shared/components or shared/index.json)",
+  "demo": "demos/organic-ascii-terrain/index.html",
+  "test": "shared/modules/organic-ascii-terrain/test.mjs",
+  "evidence": "shared/modules/organic-ascii-terrain/evidence/report.txt",
+  "rules": ["БЕЗ РОВНЫХ КРАЁВ", "БЕЗ РЯБИ", "ASCII ОПТИМИЗАЦИЯ", "ЧИСТЫЙ ЭКРАН"],
+  "ads": false,
+  "approval": "candidate — PASS/FAIL only by owner"
+}

@@ -8,7 +8,7 @@ phone south: missing chunks 0/8, resident 24, worker true
 phone west: missing chunks 0/8, resident 24, worker true
 phone east: missing chunks 0/8, resident 24, worker true
 phone far: missing chunks 0/6, resident 20, worker true
-phone stability: land changed 163/89161, water animated 9468/121439
+phone stability: land changed 153/89158, water animated 9316/121442
 phone console errors: 0
 pc center: missing chunks 0/20, resident 42, worker true
 pc north: missing chunks 0/20, resident 42, worker true
@@ -16,6 +16,6 @@ pc south: missing chunks 0/20, resident 42, worker true
 pc west: missing chunks 0/20, resident 42, worker true
 pc east: missing chunks 0/20, resident 42, worker true
 pc far: missing chunks 0/15, resident 35, worker true
-pc stability: land changed 86/55563, water animated 6532/108277
+pc stability: land changed 102/55572, water animated 6490/108268
 pc console errors: 0
 ИТОГ: PASS

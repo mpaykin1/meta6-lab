@@ -1,11 +1,11 @@
 // Bot check for Organic ASCII Terrain. Run from repo root:
-//   python3 -m http.server 8765 &  node shared/components/organic-ascii-terrain/test.mjs
+//   python3 -m http.server 8765 &  node shared/modules/organic-ascii-terrain/test.mjs
 // Checks: chunk seams, CPU/GPU coast agreement inputs, shader compiles in real Chrome WebGL2,
 // no console errors, no voids, natural (non-straight) coast, land pixels stable between frames.
 import {generateChunk,sampleChunk,coastNoise} from "./terrain.mjs";
 import {chromium} from "playwright";
 import {mkdirSync,writeFileSync} from "node:fs";
-const out="shared/components/organic-ascii-terrain/evidence";mkdirSync(out,{recursive:true});
+const out="shared/modules/organic-ascii-terrain/evidence";mkdirSync(out,{recursive:true});
 const fails=[],log=s=>{console.log(s);report.push(s)},report=[];
 // 1) Seams: the shared texel column/row of neighbouring chunks must match exactly.
 for(const size of [64,128]){let bad=0;

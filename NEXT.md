@@ -1,0 +1,3 @@
+# P-arch-exterior-stairs · gpt-a7c921
+Сделано: шаг 1/3 — модуль ascii-forge/parts/architecture/exterior-stairs.js, пять вариантов, сокеты, геометрия ступеней и ограждений, статический batching и три уровня детализации; коммит — текущий HEAD (атомарно с NEXT).
+Следующий шаг 2/3: создать exterior-stairs-preview.html рядом с модулем на существующем ascii-forge/vendor/three-ascii.mjs и Three.js из games/twilight-isles/lib; подключить пять вариантов, поворот камеры, нижнюю и верхнюю площадки; проверить путь импортов, примыкания и смену LOD. Шаг 3/3: визуально проверить Chromium/WebKit, открыть PR в main после зелёных проверок. Пока нет опубликованной страницы и визуальной проверки.

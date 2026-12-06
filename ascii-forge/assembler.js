@@ -22,6 +22,38 @@ function readSocket(THREE, sockets, name, id) {
   return { position, normal: normal.normalize(), type: socket.type };
 }
 
+function orientedBox(THREE, box, object) {
+  return {
+    center: box.getCenter(new THREE.Vector3()).applyMatrix4(object.matrix),
+    extents: box.getSize(new THREE.Vector3()).multiply(object.scale).multiplyScalar(0.5).toArray(),
+    axes: [
+      new THREE.Vector3(1, 0, 0),
+      new THREE.Vector3(0, 1, 0),
+      new THREE.Vector3(0, 0, 1)
+    ].map(axis => axis.applyQuaternion(object.quaternion))
+  };
+}
+
+function boxesOverlap(first, second) {
+  const offset = second.center.clone().sub(first.center);
+  const axis = first.center.clone();
+  const radius = (box, direction) => box.axes.reduce(
+    (sum, basis, index) => sum + box.extents[index] * Math.abs(basis.dot(direction)), 0
+  );
+  const separates = direction =>
+    radius(first, direction) + radius(second, direction) - Math.abs(offset.dot(direction)) <= contactTolerance;
+
+  // Test both sets of face normals and the axes perpendicular to pairs of edges.
+  if (first.axes.some(separates) || second.axes.some(separates)) return false;
+  for (const firstEdge of first.axes) {
+    for (const secondEdge of second.axes) {
+      axis.crossVectors(firstEdge, secondEdge);
+      if (axis.lengthSq() > Number.EPSILON && separates(axis.normalize())) return false;
+    }
+  }
+  return true;
+}
+
 // Factories return a fresh Object3D, local sockets, and optionally local
 // solid boxes. Use several boxes around openings instead of boxing empty space.
 export function assemble(THREE, recipe, catalog, { seed = 0, properties = [] } = {}) {
@@ -30,7 +62,6 @@ export function assemble(THREE, recipe, catalog, { seed = 0, properties = [] } =
   const releases = [];
   const animations = [];
   const solids = [];
-  const dimensions = new THREE.Vector3();
   let roots = 0;
   let disposed = false;
 
@@ -88,11 +119,10 @@ export function assemble(THREE, recipe, catalog, { seed = 0, properties = [] } =
       }
 
       object.updateMatrix();
-      const boxes = solidBoxes.map(box => box.clone().applyMatrix4(object.matrix));
+      const boxes = solidBoxes.filter(box => !box.isEmpty()).map(box => orientedBox(THREE, box, object));
       for (const box of boxes) {
         for (const solid of solids) {
-          box.clone().intersect(solid.box).getSize(dimensions);
-          if (dimensions.x > contactTolerance && dimensions.y > contactTolerance && dimensions.z > contactTolerance) {
+          if (boxesOverlap(box, solid.box)) {
             throw new Error(`Parts overlap: ${id} and ${solid.id}`);
           }
         }

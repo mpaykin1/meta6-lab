@@ -54,4 +54,24 @@ assert.throws(() => assemble(THREE, [child, base], catalog), /Unknown parent/);
 assert.throws(() => assemble(THREE, [base, { ...base, id: 'other' }], catalog), /one root/);
 assert.throws(() => assemble(THREE, recipes.city, catalog), /Missing Forge part: arch-foundation/);
 assert.deepEqual(Object.keys(recipes).sort(), ['character', 'city', 'dragon', 'firearm']);
+
+const rotatedCatalog = new Map([
+  ['base', { create: () => ({
+    object: new THREE.Group(),
+    sockets: { edge: { position: [0, 0, 0], normal: [1, -1, 0] } },
+    solidBoxes: [new THREE.Box3(new THREE.Vector3(-0.25, -0.25, -0.25), new THREE.Vector3(0.25, 0.25, 0.25))]
+  }) }],
+  ['beam', { create: (_three, { minX }) => ({
+    object: new THREE.Group(),
+    sockets: { edge: { position: [0, 0, 0], normal: [0, 1, 0] } },
+    solidBoxes: [new THREE.Box3(new THREE.Vector3(minX, -2, -0.2), new THREE.Vector3(2, 2, 0.2))]
+  }) }]
+]);
+const beamRecipe = minX => [
+  { id: 'base', part: 'base' },
+  { id: 'beam', part: 'beam', options: { minX }, attach: { parent: 'base', to: 'edge', from: 'edge' } }
+];
+// Both beams overlap the base's world-aligned bounding box. Only the second enters the base.
+assemble(THREE, beamRecipe(1), rotatedCatalog).dispose();
+assert.throws(() => assemble(THREE, beamRecipe(0.1), rotatedCatalog), /Parts overlap: beam and base/);
 console.log('Forge assembler: socket alignment, deterministic seeds, occupancy and disposal pass');

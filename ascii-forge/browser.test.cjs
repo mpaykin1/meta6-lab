@@ -1,7 +1,6 @@
 const assert = require('node:assert/strict');
 const {randomInt} = require('node:crypto');
-const {readFile} = require('node:fs/promises');
-const {mkdir, writeFile} = require('node:fs/promises');
+const {mkdir, readFile, writeFile} = require('node:fs/promises');
 const {createServer} = require('node:http');
 const path = require('node:path');
 const {chromium, devices, webkit} = require('playwright');
@@ -34,12 +33,11 @@ const effects = [
   ['пепел', 'ash'],
 ];
 
-// Compare the same phrases across engines while varying the sample by run.
-const omitted = randomInt(1, 31);
+// Keep the all-effects case and allow a failed random sample to be replayed.
+const omitted = Number(process.env.FORGE_OMIT_MASK ?? randomInt(1, 31));
 
 async function checkPhraseMatrix(page, engine) {
-  const output = path.join(process.env.FORGE_SCREENSHOTS, engine);
-  await mkdir(output, {recursive: true});
+  const output = process.env.FORGE_SCREENSHOTS && path.join(process.env.FORGE_SCREENSHOTS, engine);
   const canvas = page.locator('#world');
   const toggle = page.locator('#menuToggle');
   const availability = page.locator('#availability');
@@ -55,7 +53,10 @@ async function checkPhraseMatrix(page, engine) {
       file: String(mask).padStart(2, '0') + '.png',
     });
   }
-  await writeFile(path.join(output, 'phrases.json'), JSON.stringify(cases, null, 2) + '\n');
+  if (output) {
+    await mkdir(output, {recursive: true});
+    await writeFile(path.join(output, 'phrases.json'), JSON.stringify(cases, null, 2) + '\n');
+  }
 
   for (const {phrase, expected, file} of cases) {
     await toggle.tap();
@@ -79,7 +80,7 @@ async function checkPhraseMatrix(page, engine) {
       return visible;
     });
     assert.deepEqual(visibleText, [], phrase);
-    await canvas.screenshot({path: path.join(output, file)});
+    if (output) await canvas.screenshot({path: path.join(output, file)});
   }
 
   const box = await canvas.boundingBox();
@@ -129,7 +130,7 @@ async function check(browser, device, url) {
     assert.equal(await page.locator('#availability').textContent(), 'Scene reset.');
     await page.locator('#menuToggle').tap();
     assert.deepEqual(await page.evaluate(() => [scrollX, scrollY]), [0, 0]);
-    if (process.env.FORGE_SCREENSHOTS && url.endsWith('/')) {
+    if (url.endsWith('/')) {
       await checkPhraseMatrix(page, browser.browserType().name());
     }
     assert(await page.locator('#fatal').isHidden());
@@ -140,6 +141,9 @@ async function check(browser, device, url) {
 }
 
 async function main() {
+  assert(Number.isInteger(omitted) && omitted >= 1 && omitted <= 30,
+    'FORGE_OMIT_MASK must be an integer from 1 to 30');
+  console.log('Forge phrase sample: FORGE_OMIT_MASK=' + omitted);
   const server = createServer(serve);
   await new Promise((resolve, reject) => {
     server.once('error', reject);

@@ -1,16 +1,31 @@
 {
-  "generated_at": "2026-12-04T12:10:39.843Z",
+  "generated_at": "2026-12-06T13:59:09.989Z",
   "sha": {
-    "lab": "d6afddb4a32056609c7babd916b1ece7d2e438e2",
-    "mg": "224ce29f68b2206e93b6ed30400b14ec4a3cbd48"
+    "lab": "93c82c26223eb8533dc5f86cf3521c315165f557",
+    "mg": "e227f627781d8b129103eaa94353ba1f9f213464"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47331633348",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47658012352",
   "review": {
     "protected": [
+      {
+        "number": 486,
+        "sha": "0440c1935f1c3d5e442f0ac5cf08539a1f9d2780",
+        "paths": [
+          "shared/modules/organic-ascii-terrain/test.mjs"
+        ]
+      },
+      {
+        "number": 484,
+        "sha": "9132341d43b611b2507bac46fdad419793a121b7",
+        "paths": [
+          ".github/workflows/ascii-forge.yml",
+          ".github/workflows/telefon-bez-tormozov.yml"
+        ]
+      },
       {
         "number": 477,
         "sha": "c36643e1d9726e2c009c1da6aa03996dc4fe0a8a",
@@ -443,8 +458,13 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47284692564",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47656653169",
         "step": "Run node scripts/dispetcher/run.mjs"
+      },
+      {
+        "workflow": "LAB Pages",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47646139664",
+        "step": "Check published public URLs"
       }
     ],
     "redMg": [],
@@ -584,7 +604,7 @@
       },
       "B1": {
         "value": "подтверждено",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47316235541"
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47617741413"
       },
       "P1": {
         "value": "не подтверждено",
@@ -594,11 +614,21 @@
     }
   },
   "pr": {
-    "open": 7,
+    "open": 9,
     "conflicts": 5,
-    "merged": 108,
+    "merged": 110,
     "closed": 201,
     "mergedItems": [
+      {
+        "number": 486,
+        "title": "Organic ASCII Terrain — reusable GPU terrain module",
+        "sha": "0440c1935f1c3d5e442f0ac5cf08539a1f9d2780"
+      },
+      {
+        "number": 484,
+        "title": "ASCII-Кузница F-merge: сцена, словарь и пять эффектов",
+        "sha": "9132341d43b611b2507bac46fdad419793a121b7"
+      },
       {
         "number": 483,
         "title": "ASCII: IVW на втором месте",
@@ -1142,6 +1172,21 @@
     ],
     "protectedItems": [
       {
+        "number": 486,
+        "sha": "0440c1935f1c3d5e442f0ac5cf08539a1f9d2780",
+        "paths": [
+          "shared/modules/organic-ascii-terrain/test.mjs"
+        ]
+      },
+      {
+        "number": 484,
+        "sha": "9132341d43b611b2507bac46fdad419793a121b7",
+        "paths": [
+          ".github/workflows/ascii-forge.yml",
+          ".github/workflows/telefon-bez-tormozov.yml"
+        ]
+      },
+      {
         "number": 477,
         "sha": "c36643e1d9726e2c009c1da6aa03996dc4fe0a8a",
         "paths": [
@@ -1573,11 +1618,11 @@
   },
   "changes": {
     "lab": {
-      "count": 3685,
+      "count": 3757,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 98,
+      "count": 100,
       "folders": "нет данных"
     }
   },

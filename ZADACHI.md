@@ -9,6 +9,33 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-arch-gargoyle | МГЛ | gpt-4b8e73 | [work/ascii-forge/P-arch-gargoyle](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-gargoyle) | — | 2026-12-06 UTC | Резные горгульи-водостоки |
+| взято | ASCII-P-arch-stair | МГЛ | gpt-7ca91d | [work/ascii-forge/P-arch-stair](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-stair) | — | 2026-12-06 UTC | Внутренние винтовые лестницы башен (не наружные марши) |
+| взято | ASCII-P-arch-stairs | МГЛ | gpt-c84f26 | [work/ascii-forge/P-arch-stairs](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-stairs) | — | 2026-12-06 UTC | Внутренние винтовые лестницы |
+| взято | ASCII-P-char-accessories | МГЛ | gpt-8c24af | [work/ascii-forge/P-char-accessories](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-accessories) | — | 2026-12-06 UTC | Объёмные аксессуары персонажа |
+| взято | ASCII-P-char-hands | МГЛ | gpt-e6a291 | [work/ascii-forge/P-char-hands](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-hands) | — | 2026-12-06 UTC | Объёмные кисти, перчатки и наручи |
+| взято | ASCII-P-arch-exterior-stairs | МГЛ | gpt-a7c921 | [work/ascii-forge/P-arch-exterior-stairs](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-exterior-stairs) | — | 2026-12-06 UTC | Наружные объёмные лестницы |
+| взято | ASCII-P-char-footwear | МГЛ | gpt-53e8c1 | [work/ascii-forge/P-char-footwear](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-footwear) | — | 2026-12-06 UTC | Объёмная обувь персонажей |
+| взято | ASCII-P-char-clothing-lower | МГЛ | gpt-9b72e4 | [work/ascii-forge/P-char-clothing-lower](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-clothing-lower) | — | 2026-12-06 UTC | Объёмная нижняя одежда персонажа |
+| взято | ASCII-P-char-hair | МГЛ | gpt-4f9c82 | [work/ascii-forge/P-char-hair](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-hair) | — | 2026-12-05 UTC | Объёмные волосы персонажа |
+| взято | ASCII-P-char-clothing-upper | МГЛ | gpt-7d3a91 | [work/ascii-forge/P-char-clothing-upper](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-clothing-upper) | — | 2026-12-05 UTC | Объёмная верхняя одежда персонажа |
+| взято | ASCII-P-char-headwear | МГЛ | gpt-a8f431 | [work/ascii-forge/P-char-headwear](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-headwear) | — | 2026-12-05 UTC | Объёмные головные уборы персонажей |
+| взято | ASCII-P-char-head | МГЛ | gpt-2f8c4a | [work/ascii-forge/P-char-head](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-head) | — | 2026-12-05 UTC | Объёмные лица персонажей и сокеты |
+| взято | ASCII-P-dragon-cover | МГЛ | gpt-6e93bf | [work/ascii-forge/P-dragon-cover](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-cover) | — | 2026-12-05 UTC | Покров дракона: чешуя, броня, перья, кора, кристаллы |
+| взято | ASCII-P-dragon-armor | МГЛ | gpt-6c8d91 | [work/ascii-forge/P-dragon-armor](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-armor) | — | 2026-12-05 UTC | Накладные доспехи дракона |
+| взято | ASCII-P-dragon-crest | МГЛ | gpt-4c91de | [work/ascii-forge/P-dragon-crest](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-crest) | — | 2026-12-05 UTC | Сменный объёмный спинной гребень дракона |
+| взято | ASCII-P-dragon-eyes | МГЛ | gpt-7e5c91 | [work/ascii-forge/P-dragon-eyes](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-eyes) | — | 2026-12-05 UTC | Объёмные глаза дракона |
+| взято | ASCII-P-arch-balcony | МГЛ | gpt-83b6e2 | [work/ascii-forge/P-arch-balcony](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-balcony) | — | 2026-12-04 UTC | Объёмные балконы: пять вариантов и сокеты |
+| взято | ASCII-P-arch-chimney | МГЛ | gpt-8dc52a | [work/ascii-forge/P-arch-chimney](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-chimney) | — | 2026-12-04 UTC | Дымоходы: фигурная кладка и архитектурные варианты |
+| взято | ASCII-P-char-body | МГЛ | gpt-7a21bc | [work/ascii-forge/P-char-body](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-char-body) | — | 2026-12-04 UTC | Телосложение персонажа, объёмные силуэты |
+| взято | ASCII-P-gun-stock | МГЛ | gpt-7ac1e4 | [work/ascii-forge/P-gun-stock](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-gun-stock) | — | 2026-12-04 UTC | Декоративная задняя часть игрового реквизита |
+| взято | ASCII-P-arch-buttress | МГЛ | gpt-8b41e2 | [work/ascii-forge/P-arch-buttress](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-buttress) | — | 2026-12-04 UTC | Готические контрфорсы и аркбутаны |
+| взято | ASCII-P-arch-column | МГЛ | gpt-5f8c21 | [work/ascii-forge/P-arch-column](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-column) | — | 2026-12-04 UTC | Пять вариантов резных каменных колонн |
+| взято | ASCII-P-gun-grip | МГЛ | gpt-4fa2c9 | [work/ascii-forge/P-gun-grip](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-gun-grip) | — | 2026-12-04 21:08 UTC | Декоративные рукояти игрового реквизита |
+| взято | ASCII-P-dragon-legs | МГЛ | gpt-93bc71 | [work/ascii-forge/P-dragon-legs](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-legs) | — | 2026-12-04 UTC | Лапы дракона: пять вариантов, суставы и сокеты |
+| взято | ASCII-P-dragon-tail | МГЛ | gpt-b72e9c | [work/ascii-forge/P-dragon-tail](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-tail) | — | 2026-12-04 21:06 UTC | Хвост дракона: варианты и волновое движение |
+| взято | ASCII-P-dragon-neck | МГЛ | gpt-6f29bc | [work/ascii-forge/P-dragon-neck](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-neck) | — | 2026-12-04 14:07 UTC | Шея дракона: три формы и живое движение |
+| взято | ASCII-P-dragon-jaw | МГЛ | gpt-c4a92e | [work/ascii-forge/P-dragon-jaw](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-jaw) | — | 2026-12-04 14:08 UTC | Пасть дракона: три формы и подвижная челюсть |
 | взято | ASCII-P-dragon-head | МГЛ | gpt-d7a641 | [work/ascii-forge/P-dragon-head](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-head) | — | 2026-12-04 13:44 UTC | Голова дракона: пять силуэтов, челюсть и сокеты |
 | взято | ASCII-P-arch-tower | МГЛ | gpt-4c71ae | [work/ascii-forge/P-arch-tower](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-tower) | — | 2026-12-04 13:44 UTC | Башни: готический шпиль, маяк, минарет |
 | взято | ASCII-F2b | МГЛ | gpt-2bf604 | [work/ascii-forge/F2b](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/F2b) | — | 2026-12-04 13:44 UTC | Словарь рецептов, деталей и стилей |
@@ -44,6 +71,8 @@
 
 | Статус | Задача | Проект | Кто | Ветка | PR | Взято (UTC) | Последний коммит (UTC) |
 |---|---|---|---|---|---|---|---|
+| взято | ASCII-P-gun-receiver | МГЛ | gpt-8c4e21 | [work/ascii-forge/P-gun-receiver](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-gun-receiver) | — | 2026-12-04 21:06 UTC | Художественные корпуса игрового реквизита |
+| взято | ASCII-P-dragon-body | МГЛ | gpt-a83d6e | [work/ascii-forge/P-dragon-body](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-body) | — | 2026-12-04 14:07 UTC | Туловище дракона: пять форм, дыхание, сокеты |
 | взято | ASCII-F8 | meta6-lab | Codex | [work/ascii-forge/F8](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/F8) | — | 2026-12-04 UTC | Браузерная проверка Кузницы на 30 фразах |
 | взято | NOCTURNE — ремонт скилов и доводка v0.8 | МГЛ | чат ChatGPT | `lab/nocturne-skily-dovodka` | — | 2026-12-01 00:28 UTC | — |
 | взято | Sprite Stacking — единая расширяемая игровая копия для пяти автозадач | МГЛ | чат ChatGPT | `lab/sprite-stacking-world-20261124` | — | 2026-11-24 UTC | — |

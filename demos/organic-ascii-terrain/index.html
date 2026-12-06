@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Organic ASCII Terrain</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#264a57;overscroll-behavior:none;touch-action:none;position:fixed;inset:0}
+canvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;touch-action:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Ландшафт: тяните пальцем или мышью, щипок или колесо — масштаб"></canvas>
+<script type="module">
+import {createTerrainRenderer} from "../../shared/modules/organic-ascii-terrain/terrain.mjs";
+const q=new URLSearchParams(location.search),canvas=document.getElementById("c");
+const T=createTerrainRenderer(canvas,{seed:+(q.get("seed")||2718)});
+// Heavy cinematic camera: target -> LERP position, inertia after release, idle drift.
+const cam={x:+(q.get("x")||0),y:+(q.get("y")||0),z:+(q.get("z")||5)},tgt={...cam},vel={x:0,y:0};
+const still=q.has("still");let idle=0,last=performance.now();
+const pts=new Map();let pinch=0;
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});idle=0});
+canvas.addEventListener("pointermove",e=>{const p=pts.get(e.pointerId);if(!p)return;
+  if(pts.size===1){const dx=(e.clientX-p.x)/tgt.z,dy=(e.clientY-p.y)/tgt.z;tgt.x-=dx;tgt.y-=dy;vel.x=-dx*60;vel.y=-dy*60}
+  p.x=e.clientX;p.y=e.clientY;
+  if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)tgt.z=Math.min(16,Math.max(2,tgt.z*d/pinch));pinch=d}idle=0});
+const up=e=>{pts.delete(e.pointerId);pinch=0};
+canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);
+addEventListener("wheel",e=>{e.preventDefault();tgt.z=Math.min(16,Math.max(2,tgt.z*Math.exp(-e.deltaY*.0015)))},{passive:false});
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;idle+=dt;
+  if(!pts.size&&!still){tgt.x+=vel.x*dt;tgt.y+=vel.y*dt;const f=Math.exp(-dt*2.2);vel.x*=f;vel.y*=f;
+    if(idle>4){const s=Math.min(1,(idle-4)/3)*6;tgt.x+=Math.cos(now*.00007)*s*dt;tgt.y+=Math.sin(now*.00005)*s*dt}}
+  const k=1-Math.exp(-dt*6);cam.x+=(tgt.x-cam.x)*k;cam.y+=(tgt.y-cam.y)*k;cam.z+=(tgt.z-cam.z)*k;
+  T.render(cam.x,cam.y,cam.z,now);requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+window.__terrain={T,cam,tgt};
+</script>
+</body>
+</html>

@@ -203,6 +203,15 @@
   ],
   "pendingGames": [
     {
+      "title": "Planet of Understanding",
+      "slug": "planet-of-understanding",
+      "coverUrl": "https://mpaykin1.github.io/meta6/playgama-catalog/covers/planet-of-understanding.jpeg",
+      "playgamaUrl": "https://playgama.ai/play/467tl5ygsimgq4",
+      "source": "Owner-provided title, screenshot and direct Playgama URL, 2026-12-04",
+      "verification": "Owner requested catalog listing; Developer Console and public Playgama status not independently confirmed.",
+      "indexable": true
+    },
+    {
       "title": "We are not from this planet",
       "slug": "we-are-not-from-this-planet",
       "coverUrl": "https://mpaykin1.github.io/meta6/playgama-catalog/covers/we-are-not-from-this-planet.webp",

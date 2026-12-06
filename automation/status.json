@@ -1,16 +1,23 @@
 {
-  "generated_at": "2026-12-06T03:31:12.710Z",
+  "generated_at": "2026-12-06T06:25:37.486Z",
   "sha": {
-    "lab": "efddb05624d1bf71f4f4600c55277e0168d196a8",
+    "lab": "0440c1935f1c3d5e442f0ac5cf08539a1f9d2780",
     "mg": "e227f627781d8b129103eaa94353ba1f9f213464"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47603559348",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47617741440",
   "review": {
     "protected": [
+      {
+        "number": 486,
+        "sha": "0440c1935f1c3d5e442f0ac5cf08539a1f9d2780",
+        "paths": [
+          "shared/modules/organic-ascii-terrain/test.mjs"
+        ]
+      },
       {
         "number": 484,
         "sha": "9132341d43b611b2507bac46fdad419793a121b7",
@@ -608,10 +615,15 @@
   },
   "pr": {
     "open": 8,
-    "conflicts": 5,
-    "merged": 109,
+    "conflicts": "нет данных",
+    "merged": 110,
     "closed": 201,
     "mergedItems": [
+      {
+        "number": 486,
+        "title": "Organic ASCII Terrain — reusable GPU terrain module",
+        "sha": "0440c1935f1c3d5e442f0ac5cf08539a1f9d2780"
+      },
       {
         "number": 484,
         "title": "ASCII-Кузница F-merge: сцена, словарь и пять эффектов",
@@ -1160,6 +1172,13 @@
     ],
     "protectedItems": [
       {
+        "number": 486,
+        "sha": "0440c1935f1c3d5e442f0ac5cf08539a1f9d2780",
+        "paths": [
+          "shared/modules/organic-ascii-terrain/test.mjs"
+        ]
+      },
+      {
         "number": 484,
         "sha": "9132341d43b611b2507bac46fdad419793a121b7",
         "paths": [
@@ -1599,7 +1618,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3744,
+      "count": 3746,
       "folders": "нет данных"
     },
     "mg": {

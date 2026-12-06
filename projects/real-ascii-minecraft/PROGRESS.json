@@ -1,0 +1,48 @@
+{
+  "source": {
+    "commit": "ba1dd531528a2aa4bed14d4dd3c18da5730264d2",
+    "tree": "5af2d8889fa042f1bd82fd376b19698ca164ed57",
+    "verifiedCheckout": true,
+    "fsckExitCode": 0,
+    "trackedFiles": 4367,
+    "location": "authorized Desktop Commander device; temporary checkout"
+  },
+  "progress": {
+    "total": 60,
+    "completed": [
+      1
+    ],
+    "inProgress": [
+      2
+    ]
+  },
+  "inventory": {
+    "godot": {
+      "files": 1253,
+      "glb": 177,
+      "entities": 31,
+      "items": 55,
+      "mobs": 91,
+      "png": 376,
+      "blend": 1,
+      "embeddedClips": 0,
+      "embeddedSkins": 0,
+      "animationSource": "game/mobs/mob_animator.gd",
+      "animationMethod": "procedural rest-pose node transforms"
+    },
+    "unity": {
+      "files": 2166,
+      "fbx": 156,
+      "png": 325,
+      "blend": 1,
+      "animationMetadata": "pending"
+    },
+    "unreal": {
+      "files": 942,
+      "uasset": 746,
+      "blend": 1,
+      "assetTypes": "pending"
+    }
+  },
+  "next": "Inspect Unity FBX and Unreal asset types; inventory procedural animation and audio; then compare game mechanics."
+}

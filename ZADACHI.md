@@ -9,6 +9,7 @@
 
 Сторож проверил: 2026-11-17 06:54 UTC
 
+| взято | ASCII-P-arch-gallery | МГЛ | gpt-6ac2f9 | [work/ascii-forge/P-arch-gallery](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-gallery) | — | 2026-12-07 UTC | Крытые объёмные галереи, пять стилей |
 | взято | ASCII-P-arch-gargoyle | МГЛ | gpt-4b8e73 | [work/ascii-forge/P-arch-gargoyle](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-gargoyle) | — | 2026-12-06 UTC | Резные горгульи-водостоки |
 | взято | ASCII-P-arch-stair | МГЛ | gpt-7ca91d | [work/ascii-forge/P-arch-stair](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-stair) | — | 2026-12-06 UTC | Внутренние винтовые лестницы башен (не наружные марши) |
 | взято | ASCII-P-arch-stairs | МГЛ | gpt-c84f26 | [work/ascii-forge/P-arch-stairs](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-arch-stairs) | — | 2026-12-06 UTC | Внутренние винтовые лестницы |

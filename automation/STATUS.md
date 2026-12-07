@@ -1,10 +1,12 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-07T03:50:25.163Z | МГЛ: 56a64bd123d1453aa9d21d194703f26608ba2080 | МГ: e227f627781d8b129103eaa94353ba1f9f213464 | https://github.com/mpaykin1/meta6-lab/actions/runs/47744957782
+UTC: 2026-12-07T16:23:09.719Z | МГЛ: fc32196bf1df5fcf475e6868272abd2872855052 | МГ: e227f627781d8b129103eaa94353ba1f9f213464 | https://github.com/mpaykin1/meta6-lab/actions/runs/47865397190
 ## ПРОВЕРИТЬ CLAUDE
 - PR #486 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780: shared/modules/organic-ascii-terrain/test.mjs
 - PR #484 9132341d43b611b2507bac46fdad419793a121b7: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - ещё 51: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/47743698475 | Run node scripts/dispetcher/run.mjs
+- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/47858017067 | Run node scripts/dispetcher/run.mjs
+- МГЛ: BEZ PATTERNOV | https://github.com/mpaykin1/meta6-lab/actions/runs/47834618778 | Spectral pattern guard for catalog
+- МГЛ: ещё 2: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
 - ещё 7: https://github.com/mpaykin1/meta6-lab/blob/main/automation/SLIYANIE.md
@@ -32,12 +34,12 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 9 | конфликт: 5 | слито: 110 | закрыто: 202
+открыто: 8 | конфликт: 4 | слито: 110 | закрыто: 203
 #486 Organic ASCII Terrain — reusable GPU terrain module | 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780
 #484 ASCII-Кузница F-merge: сцена, словарь и пять эффектов | 9132341d43b611b2507bac46fdad419793a121b7
 ещё 108: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3763 коммитов | нет данных
+МГЛ: 3768 коммитов | нет данных
 МГ: 100 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

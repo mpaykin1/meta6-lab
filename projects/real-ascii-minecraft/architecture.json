@@ -1,0 +1,42 @@
+{
+  "baseline": "Godot",
+  "sourceCommit": "ba1dd531528a2aa4bed14d4dd3c18da5730264d2",
+  "target": "JavaScript ES modules / Three.js / WebGL2",
+  "canonical": {
+    "blockPacking": "12-bit ID + 4-bit state",
+    "simulationHz": 20,
+    "chunkWidth": 16,
+    "dimensions": [
+      "overworld",
+      "the_nether",
+      "the_end"
+    ],
+    "assetFormat": "GLB",
+    "animation": "rest-pose node transforms"
+  },
+  "donors": {
+    "unity": [
+      "crafting",
+      "structures",
+      "advancements",
+      "trading"
+    ],
+    "unreal": [
+      "biomes",
+      "aquifers",
+      "PBR material design",
+      "architecture"
+    ]
+  },
+  "mergePolicy": "Map features by semantic ID, never by numeric engine IDs; keep every upstream row pending until implementation and verification.",
+  "rendering": "Original scene + separate Real ASCII GPU postprocess, independent of simulation and collisions",
+  "storage": "Uint16Array for voxels, Uint8Array for lighting; native Godot save compatibility requires explicit conversion",
+  "modules": [
+    "runtime/voxel-core.mjs"
+  ],
+  "limits": [
+    "No native engine source is executed in browser",
+    "No renderer yet",
+    "No complete save compatibility yet"
+  ]
+}

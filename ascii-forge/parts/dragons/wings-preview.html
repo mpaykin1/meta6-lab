@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dragon wings · Real ASCII</title><style>body{margin:0;background:#111719;overflow:hidden}canvas{display:block}nav{position:fixed;bottom:24px;left:0;right:0;display:flex;justify-content:center;gap:12px}button{background:#253033;color:#e4c6a2;border:1px solid #766653;border-radius:50%;width:48px;height:48px;font-size:23px}</style><nav><button aria-label="Переключить вид" id="variant">↻</button><button aria-label="ASCII" id="ascii">▧</button></nav><script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js';
+import * as THREE from './vendor/three.module.min.js';
 import {createDragonWings,variants} from './wings.js';
-import {createAsciiConverter} from 'https://mpaykin1.github.io/skills/meta-assets/projects/real-ascii-converter/skills/real-ascii-converter/three-ascii.mjs';
+import {createAsciiConverter} from './vendor/three-ascii.mjs';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x111719);
 const camera=new THREE.PerspectiveCamera(40,1,.1,100);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(renderer.domElement);

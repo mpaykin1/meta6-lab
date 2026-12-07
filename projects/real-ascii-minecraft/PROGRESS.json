@@ -57,7 +57,7 @@
       "staticMeshesDocumented": 731
     }
   },
-  "next": "Port world/session and fixed 20 TPS simulation, then connect chunk generation and original registries.",
+  "next": "Extract original Godot block registry with exact IDs/properties and port terrain generator; connect lighting, shape and behavior adapters. Full gameplay port remains incomplete.",
   "mechanics": {
     "godot": {
       "entries": 86,
@@ -92,9 +92,20 @@
       "voxel block IDs and metadata",
       "chunk data storage and indexing",
       "heightmap and emitter derivation",
-      "dimension definitions and portal coordinate mapping"
+      "dimension definitions and portal coordinate mapping",
+      "world block access and mutations",
+      "scheduled/random tick dispatch",
+      "chunk stream coordinator and dirty sections",
+      "DDA selection raycast",
+      "20 TPS session, day/night and weather timers",
+      "active-dimension lifecycle"
     ],
-    "verification": "source reviewed and committed; browser runtime not executed",
-    "commit": "e61e0d76001cc6628a9fc882e4fdd7239bc61a85"
+    "verification": "source reviewed and committed; browser execution pending",
+    "commit": "e61e0d76001cc6628a9fc882e4fdd7239bc61a85",
+    "modules": [
+      "runtime/voxel-core.mjs",
+      "runtime/world.mjs",
+      "runtime/world-session.mjs"
+    ]
   }
 }

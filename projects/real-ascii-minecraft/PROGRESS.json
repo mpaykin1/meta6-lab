@@ -57,7 +57,7 @@
       "staticMeshesDocumented": 731
     }
   },
-  "next": "Extract original Godot block registry with exact IDs/properties and port terrain generator; connect lighting, shape and behavior adapters. Full gameplay port remains incomplete.",
+  "next": "Port original Overworld generator, biome registry and deterministic noise; connect generator to World. Lighting propagation, full movement physics and browser renderer remain unimplemented.",
   "mechanics": {
     "godot": {
       "entries": 86,
@@ -98,14 +98,30 @@
       "chunk stream coordinator and dirty sections",
       "DDA selection raycast",
       "20 TPS session, day/night and weather timers",
-      "active-dimension lifecycle"
+      "active-dimension lifecycle",
+      "941 original Godot block definitions with exact IDs",
+      "block metadata lookup tables and emission",
+      "face textures, rotation and tint rules",
+      "original collision and selection shapes"
     ],
-    "verification": "source reviewed and committed; browser execution pending",
+    "verification": "Original catalog executed in Godot 4.7; all 941 rows transferred in ID order; Node loaded exported rows and traversed all 15056 block-state combinations without exceptions. Browser/visual/gameplay parity still unverified.",
     "commit": "e61e0d76001cc6628a9fc882e4fdd7239bc61a85",
     "modules": [
       "runtime/voxel-core.mjs",
       "runtime/world.mjs",
-      "runtime/world-session.mjs"
-    ]
+      "runtime/world-session.mjs",
+      "runtime/block-registry.mjs",
+      "runtime/block-shapes.mjs",
+      "runtime/data/godot-blocks.json"
+    ],
+    "registry": {
+      "blocks": 941,
+      "states": 15056,
+      "textureNames": 995,
+      "modelKinds": 70,
+      "source": "Godot runtime export at pinned upstream commit",
+      "dataCommit": "f891cb8a79d56dc87f1b6339eeae4da4c1b4ef35",
+      "moduleCommit": "ab360f09f487175647165c3c130d3a61eb8374ac"
+    }
   }
 }

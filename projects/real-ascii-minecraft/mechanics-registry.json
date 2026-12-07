@@ -1,0 +1,2536 @@
+{
+  "upstream": "nvwrist/claude-opus-5.5-minecraft",
+  "ref": "ba1dd531528a2aa4bed14d4dd3c18da5730264d2",
+  "engines": {
+    "Godot Opus 5.5 Minecraft": {
+      "source": "Godot Opus 5.5 Minecraft/FEATURE_MATRIX.md",
+      "sha": "217b66301c4b27d2cb5fc2c163a5928240e78c35",
+      "features": [
+        {
+          "group": "Core",
+          "name": "Project opens / all scripts compile",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "`tools/lint.sh`: 126 scripts, 0 failures; registries build (941 blocks, 1348 items, 90 mobs)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core",
+          "name": "Chunked voxel world, streaming, threaded gen/mesh/light",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check: 81+ chunks lit in ~2.5 s; no per-block nodes (RenderingServer section meshes)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core",
+          "name": "Player physics, no falling through terrain",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check \"player lands on terrain\"",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core",
+          "name": "Smooth lighting, AO, day/night light curve",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "shots (morning daylight fixed to the Java curve)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core",
+          "name": "Save / load (level.json + per-dimension chunk files)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check: position, game mode, inventory, placed blocks, time, dragon state, live mobs restored",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core",
+          "name": "Autosave, save on quit",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "2-minute autosave; WorldScene saves on exit",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core",
+          "name": "Performance safeguards",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "worker threads, upload budget, mob caps, light-edit bursts no longer starve chunk lighting",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core",
+          "name": "Entity render interpolation (20 TPS ticks drawn on every frame)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "`motion_check`: bodies drawn between their last two tick positions, drawn path length equals the real one (no back-and-forth sweeps), heading blended, smoothing keeps mobs from zig-zagging",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core",
+          "name": "Windows export build",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "`GodotMinecraft.exe` (embedded PCK) exported with the official 4.7.2 templates; launched and verified",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Game modes and player",
+          "name": "Default launch in Creative",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check \"default game mode is Creative\"",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Game modes and player",
+          "name": "Creative flight (double-tap space), instant break, infinite blocks",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (flight holds altitude, obsidian breaks instantly, stack not consumed)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Game modes and player",
+          "name": "Creative inventory: 12 tabs, search, scroll, tooltips, destroy slot",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (E opens it, search, all 12 tabs populated, every item in a tab), shots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Game modes and player",
+          "name": "All items obtainable",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "all 1346 creative items in tabs (written book / filled map via crafting or /give, as in the original)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Game modes and player",
+          "name": "All mobs spawnable incl. bosses",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check: all 90 mobs spawn; /summon wither, /summon ender_dragon; 93 spawn eggs",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Game modes and player",
+          "name": "Hostile mobs ignore Creative players",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Game modes and player",
+          "name": "Survival: health, hunger, saturation, exhaustion, regeneration, starvation",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (damage, hunger drain, eating bread)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Game modes and player",
+          "name": "Survival: timed mining, tool tiers, durability, drops collected",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (stone ~15 ticks with wooden pickaxe, iron ore needs stone pickaxe)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Game modes and player",
+          "name": "Death, inventory drop, respawn",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (a death-handler bug was found and fixed)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Game modes and player",
+          "name": "Spectator mode, F4 mode cycling, difficulty",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "F4 / admin panel / /gamemode /difficulty",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Game modes and player",
+          "name": "Third-person views, player model with worn armour",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "shots (Blender player model and armour pieces)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Game modes and player",
+          "name": "Elytra gliding, firework boost",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (jump while falling opens wings, glides)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Game modes and player",
+          "name": "Status effects (speed, strength, regen, poison, wither, absorption, health boost…)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "periodic effects and HUD hearts work; blindness/nausea/darkness/invisibility have no visual/AI effect",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Blocks, crafting, items",
+          "name": "Block registry with original pixel-art textures",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "941 blocks, procedural atlas; shots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Blocks, crafting, items",
+          "name": "Placement rules (stairs, slabs, doors, torches, rails, redstone…)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "used throughout the tests",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Blocks, crafting, items",
+          "name": "Crafting 2x2 / 3x3 + recipe book",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check / test_runner recipes; recipe book UI",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Blocks, crafting, items",
+          "name": "Smelting: furnace, blast furnace (fixed), smoker, campfire",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "test_runner iron smelting; blast furnace kind bug fixed",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Blocks, crafting, items",
+          "name": "Stonecutter, smithing (netherite upgrade), anvil, grindstone",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "work; no armour trims, no anvil prior-work penalty / \"too expensive\"",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Blocks, crafting, items",
+          "name": "Tools, weapons, armour, shields, maces, tridents, bows, crossbows",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "melee, bow draw/release, trident sticks and returns with Loyalty",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Blocks, crafting, items",
+          "name": "Enchanting table + effects",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "table/lapis/bookshelves work; sharpness/efficiency/protection/fortune/silk touch/unbreaking/looting/fire aspect/knockback/power/infinity/mending/thorns/loyalty/channeling apply; depth strider, frost walker, soul speed, punch, multishot, piercing, impaling, binding have no effect",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Blocks, crafting, items",
+          "name": "Brewing and potions (drink, splash)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "all standard recipes; lingering potions behave like splash (no cloud)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Blocks, crafting, items",
+          "name": "Fishing",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (cast into water, reel in on a bite)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Blocks, crafting, items",
+          "name": "Name tags, leads, compass, clock, spyglass, chorus fruit, XP bottles, eggs, snowballs, wind charges",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check for name tag / lead / compass / chorus fruit",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Blocks, crafting, items",
+          "name": "Maps, bundles, books & quills, item frames, paintings, armour stands, signs",
+          "status": "missing",
+          "sourceStatus": "not implemented",
+          "notes": "items exist; decorative placeables drop as items",
+          "portStatus": "pending"
+        },
+        {
+          "group": "World generation",
+          "name": "Overworld terrain, biomes (41 surface + cave biomes), rivers, oceans",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "test_runner terrain per dimension; shots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "World generation",
+          "name": "Caves (cheese/spaghetti/noodle), ravines, ores, trees per biome",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "shots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "World generation",
+          "name": "Sulfur Caves (26.2 biome: bands, spikes, pools, geysers, sulfur cubes)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "biome and geysers work; sulfur cube AI is minimal (no block absorption)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "World generation",
+          "name": "Aquifers, dripstone behaviour, sculk spreading",
+          "status": "missing",
+          "sourceStatus": "not implemented",
+          "notes": "caves are dry",
+          "portStatus": "pending"
+        },
+        {
+          "group": "World generation",
+          "name": "Structures: village, mineshaft, stronghold (portal room), ruined portal",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "test_runner: every type builds and is locatable",
+          "portStatus": "pending"
+        },
+        {
+          "group": "World generation",
+          "name": "Desert/jungle temple, witch hut, igloo, outpost, mansion, monument, shipwreck, buried treasure, ocean ruin, ancient city",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "test_runner (simplified hand-coded layouts with loot chests)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "World generation",
+          "name": "Trail ruins, trial chambers, dungeons, desert wells, fossils",
+          "status": "missing",
+          "sourceStatus": "not implemented",
+          "notes": "",
+          "portStatus": "pending"
+        },
+        {
+          "group": "World generation",
+          "name": "Loot tables (chests, mob drops, looting)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "chest loot rolled on first open; blaze rods drop (gameplay_check)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Mobs",
+          "name": "90 mobs with Blender-authored articulated models",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "mob_check: 90/90 from GLB rigs; shots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Mobs",
+          "name": "Priority set: pig, cow, sheep, chicken, horse, wolf, iron golem, zombie, skeleton, creeper, spider, slime, witch, drowned, Nether and End mobs",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (zombies attack, skeleton arrows hit, creeper swells and explodes, blazes, piglin family, shulkers)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Mobs",
+          "name": "Villagers with professions and trading UI",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "13 professions + wandering trader, fixed emerald trades with daily restock; no levels, no workstation claiming, no gossip",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Mobs",
+          "name": "Natural spawning (light, biome, caps, despawn)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "hostile archetypes now correctly target players (creepers/spiders/slimes/ghasts/blazes were passive before)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Mobs",
+          "name": "Pathfinding, panic, enderman stare/teleport, undead burning in daylight, fall damage",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (zombies burn at noon); paths are straightened with the mob's footprint (motion_check)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Mobs",
+          "name": "Taming, pets follow/sit/defend",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (tamed wolf follows, sits)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Mobs",
+          "name": "Breeding and baby growth",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (two fed cows make a calf, cooldown)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Mobs",
+          "name": "Raids, piglin bartering, sniffer digging, axolotl play-dead",
+          "status": "missing",
+          "sourceStatus": "not implemented",
+          "notes": "",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Dimensions and progression",
+          "name": "Nether portal: build, ignite, travel, return, 1:8 mapping, linked portals",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check round trip, coordinates, inventory preserved",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Dimensions and progression",
+          "name": "Nether: 5 biomes, lava sea, fortress, bastion, blazes, piglins, hoglins, ghasts",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check; shots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Dimensions and progression",
+          "name": "Dimension state persists",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (block placed in the Nether still there on return)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Dimensions and progression",
+          "name": "Eyes of ender, stronghold locating, End portal activation",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (eye thrown, 12 filled frames open the portal)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Dimensions and progression",
+          "name": "The End: island, obsidian spikes, crystals, dragon fight, exit portal, egg",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (crystals heal, crystals destroyed, dragon defeated, portal opens); shots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Dimensions and progression",
+          "name": "End gateways to outer islands, return gateway",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (lands on an outer island >600 blocks out)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Dimensions and progression",
+          "name": "End cities, shulkers, elytra",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "test_runner / gameplay_check (end city locatable, shulkers spawn, elytra wearable & glides)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Dimensions and progression",
+          "name": "Wither: summoning, phases, skull attacks",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (Wither attacks with skulls)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Dimensions and progression",
+          "name": "Boss state across reloads",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "defeat is saved; a dragon fight interrupted by a reload restarts at full health",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Systems",
+          "name": "Redstone: dust, torches, repeaters, comparators, pistons (push entities), observers, lamps, doors, levers, buttons, pressure plates, daylight detectors, target blocks, hoppers, droppers, dispensers",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "core logic faithful; plates/daylight/target now trigger; repeater locking, slime-block piston contraptions, detector rails, tripwire, sculk sensors not implemented",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Systems",
+          "name": "TNT and explosions",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (terrain destroyed, entities damaged, creeper explosion); particles, shake, sound",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Systems",
+          "name": "Fluids: flow, sources, lava/water interactions, buckets, swimming/drowning",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "works; no waterlogging for regular blocks, no bubble columns, no currents pushing entities",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Systems",
+          "name": "Farming: crops, stems, cane, cactus, bamboo, berries, farmland, bone meal, composter",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "works; cocoa, torchflower/pitcher crops, farmland trampling missing",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Systems",
+          "name": "Day/night, sun/moon/stars sky",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "shots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Systems",
+          "name": "Weather: rain/snow visuals, thunder, lightning",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (lightning converts pigs); rain/snow respect roofs and cold biomes",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Systems",
+          "name": "Beds: sleep, skip night, spawn point, explode in Nether/End",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Systems",
+          "name": "Vehicles: boats (paddling, floating), minecarts on rails (curves, slopes, powered rails), TNT minecart",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (boat mount/paddle/dismount/break, L-track curve followed)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Systems",
+          "name": "Riding: horses (taming by riding, saddles), donkeys, mules, camels, pigs/striders with sticks",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (saddled horse steered)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Systems",
+          "name": "XP orbs, levels",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Systems",
+          "name": "Commands: gamemode, give, summon, time, weather, tp, locate, kill, difficulty, effect, gamerule, setblock, fill, clear, xp, enchant, spawnpoint, seed, say, heal, feed, dimension",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "test_runner command checks; used by the autotests",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Systems",
+          "name": "F7 admin panel",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "game mode, time, weather, difficulty, flight, re-mesh",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI and presentation",
+          "name": "Title screen, world list, create world (name, seed, mode, difficulty)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "shots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI and presentation",
+          "name": "HUD: crosshair + attack cooldown, hotbar, offhand, hearts (poison/wither/absorption), hunger, armour, air, XP, effects, boss bars, chat",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check HUD/hotbar; shots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI and presentation",
+          "name": "Inventory, containers, furnace, brewing, enchanting, anvil, grindstone, stonecutter, smithing, beacon, trading screens",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (tooltips, E screens)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI and presentation",
+          "name": "Pause menu pauses the game; options; game rules; death screen",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "gameplay_check (pause)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI and presentation",
+          "name": "Original pixel font and UI sprites (no Godot default styling)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "shots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI and presentation",
+          "name": "Audio: synthesized block sounds per material, footsteps, mobs, UI, explosions, rain, music",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "everything synthesized at runtime (no audio files); no cave/biome ambience, mob idle chatter limited",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "High-priority mobs are not primitive placeholders",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "articulated, textured Blender models for all 90 mobs (mob_check 90/90)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Held tools are not flat 2D sprites",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "55 Blender-extruded pixel models for tools/weapons in first person",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Visible blocks have pixel-art textures",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "procedural 16x16 original atlas",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Creative inventory has usable icons",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "block models and item sprites for every entry",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Nether and End have dimension-specific materials/assets",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "netherrack/nylium/basalt/blackstone/soul soil, end stone/obsidian spikes/purpur; per-dimension fog and sky",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Ender Dragon has a recognizable articulated model",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Blender rig with neck, head, jaw, spiked back, tail, legs and two-segment membrane wings (rebuilt and inspected in Blender this session)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Wither has a recognizable model",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "three heads, spine and ribs (Blender GLB)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "TNT has recognizable visuals and VFX",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "textured primed TNT flashing on its fuse, explosion particles, camera shake",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Portals have animated/distinct materials",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "animated Nether portal texture with particles; End portal/gateway starfield",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "HUD is not default Godot UI styling",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "custom pixel font, sprites and panels",
+          "portStatus": "pending"
+        }
+      ]
+    },
+    "Unity Opus 5.5 Minecraft": {
+      "source": "Unity Opus 5.5 Minecraft/FEATURE_MATRIX.md",
+      "sha": "dd03fba5391a8988cbc45be54e0be26ac799d2ab",
+      "features": [
+        {
+          "group": "FEATURE_MATRIX.md",
+          "name": "**Missing**",
+          "status": "missing",
+          "sourceStatus": "not implemented",
+          "notes": "NOT IMPLEMENTED",
+          "portStatus": "pending"
+        },
+        {
+          "group": "1. Engine and core loop",
+          "name": "Chunk storage + streaming",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`World/Chunk.cs`, `World/ChunkManager.cs` | 16³ sections; terrain → decorate → light → mesh stages; unload + save beyond render distance +5",
+          "portStatus": "pending"
+        },
+        {
+          "group": "1. Engine and core loop",
+          "name": "Chunk meshing (opaque / cutout / translucent)",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`World/ChunkMesher.cs`, `World/MeshCtx.cs` | hidden-face culling, per-biome tints, localized remesh on block change",
+          "portStatus": "pending"
+        },
+        {
+          "group": "1. Engine and core loop",
+          "name": "Lighting (sky + block, smooth lighting, AO)",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`World/Lighting.cs`, `World/MeshCtx.cs` | incremental relight on edits; smooth-lighting toggle in Options",
+          "portStatus": "pending"
+        },
+        {
+          "group": "1. Engine and core loop",
+          "name": "Worker threads",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`World/JobSystem.cs` | custom pool, `max(2, cores-2)` threads, 6 ms/frame upload budget",
+          "portStatus": "pending"
+        },
+        {
+          "group": "1. Engine and core loop",
+          "name": "Fixed 20 Hz tick",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/GameManager.cs` `TickWorld` | only the dimension the player is in ticks",
+          "portStatus": "pending"
+        },
+        {
+          "group": "1. Engine and core loop",
+          "name": "Day / night cycle",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/GameSession.cs` | 24000-tick day, `/time`, sleeping at night/thunder",
+          "portStatus": "pending"
+        },
+        {
+          "group": "1. Engine and core loop",
+          "name": "Weather",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Game/GameSession.cs` `TickWeather`, `Rendering/SkyRenderer.cs` | rain/thunder cycle, per-biome rain vs snow, fire extinguishing; **no natural lightning, no snow/ice build-up**",
+          "portStatus": "pending"
+        },
+        {
+          "group": "1. Engine and core loop",
+          "name": "Sky",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Rendering/SkyRenderer.cs` | square sun with glow and square moon on the correct east-west arc, 8 moon phases (one per day), 1500 stars, 3D cloud cells, orange dawn/dusk sky, Nether fog per biome, mottled End sky texture",
+          "portStatus": "pending"
+        },
+        {
+          "group": "1. Engine and core loop",
+          "name": "Colour, light and fog pipeline",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Shaders/MCRCommon.hlsl`, `Shaders/MCRChunk.shader`, `Shaders/MCREntity.shader`, `Rendering/WorldLighting.cs` | textures are tinted, shaded and lit in gamma space as in the original (the project is linear, which had washed colours out); cylindrical distance fog that blends into the horizon colour",
+          "portStatus": "pending"
+        },
+        {
+          "group": "1. Engine and core loop",
+          "name": "Game modes",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Entities/Player.cs` `SetGameMode` | Survival, Creative (default for new worlds), Spectator Full; Adventure Partial (tools still till/strip); **Hardcore Missing**",
+          "portStatus": "pending"
+        },
+        {
+          "group": "2. World generation",
+          "name": "Overworld terrain",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Gen/OverworldGenerator.cs` | continentalness/erosion/ridge noise, height splines, 3D density overhangs, rivers, y −64..320, deepslate blend",
+          "portStatus": "pending"
+        },
+        {
+          "group": "2. World generation",
+          "name": "Caves",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Gen/OverworldGenerator.cs` | cheese caverns + spaghetti tunnels; **no noodle caves, ravines or aquifers** (caves below sea level are dry); lava only below y −55",
+          "portStatus": "pending"
+        },
+        {
+          "group": "2. World generation",
+          "name": "Ores",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Gen/OverworldDecorator.cs` `Ores` | 14 ore + 6 stone/gravel/dirt blob specs, deepslate variants, emerald in mountains only; no large veins",
+          "portStatus": "pending"
+        },
+        {
+          "group": "2. World generation",
+          "name": "Biomes",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Gen/Biome.cs`, `OverworldGenerator.PickBiome` | **56** registered: 44 overworld surface, 4 cave (3D), 5 Nether, 3 End; 9 vanilla biomes absent (deep cold/frozen/lukewarm ocean, old-growth birch/pine, windswept forest/savanna, end midlands, small end islands)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "2. World generation",
+          "name": "Trees and vegetation",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Gen/TreeFeatures.cs`, `Gen/OverworldDecorator.cs` | 28 tree/feature types incl. mega trees, mangroves, cherry, pale oak, huge mushrooms, fungi; cave decoration for lush/dripstone/deep dark; bee nests, sea pickles, coral fans never generate",
+          "portStatus": "pending"
+        },
+        {
+          "group": "2. World generation",
+          "name": "Lakes, geodes, fossils, desert wells",
+          "status": "missing",
+          "sourceStatus": "missing",
+          "notes": "— | none generated",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "Village",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Structures/StructuresVillage.cs` | 5 styles, 15 house kinds with job blocks, farms, bell, golem, villagers, loot",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "Stronghold + End portal room",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Structures/StructuresStronghold.cs` | 128 on 8 rings, 10 piece types; portal room with 12 frames (10% pre-filled eyes), lava, silverfish spawner",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "Mineshaft, dungeon",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Structures/StructuresUnderground.cs` | rails, cobwebs, cave-spider spawners, chests",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "Desert pyramid, jungle temple, swamp hut, igloo, pillager outpost",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Structures/StructuresSurface.cs` | TNT trap, witch + cat, igloo basement, outpost tower",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "Shipwreck, ocean ruin, buried treasure",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Structures/StructuresWater.cs` | warm/cold ruins, beach treasure",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "Ruined portal, trail ruins",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Structures/StructuresRuins.cs` | overworld-land ruined portals only (no Nether/ocean variants)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "Woodland mansion, ancient city",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Structures/StructuresMansionCity.cs` | compact layouts (37×21 mansion, 64×64 city)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "Trial chambers",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Structures/StructuresTrial.cs` | atrium + 4 wings + trial spawners; no vaults or decorated pots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "Nether fortress",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Structures/StructuresNether.cs` | bridges, blaze spawners, nether wart, loot; fixed in the final pass (the structure never set `dim = DimensionId.Nether`, so it never generated) with a regression test; fortresses and bastions share a 27-chunk grid (`NetherComplex`) like the original; verified in-game by screenshot",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "Bastion remnant",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Structures/StructuresNether.cs` | same fix; skipped in basalt deltas; verified in-game by screenshot",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "End city + end ship",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Structures/StructuresEnd.cs` | outer islands 1000+ blocks out; elytra (in a chest), shulkers, loot",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "Ocean monument",
+          "status": "missing",
+          "sourceStatus": "missing",
+          "notes": "— | guardians exist but only via egg/command",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "`/locate`",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/Commands.cs`, `StructureManager.Locate` | every generated structure id, including `fortress` and `bastion_remnant` in the Nether",
+          "portStatus": "pending"
+        },
+        {
+          "group": "3. Structures (20 types registered in `Structures/StructuresCore.cs`)",
+          "name": "Loot tables",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/Loot.cs`, `Blocks/BlockEntities.cs` `UnpackLoot` | 32 tables, seeded per chest, filled on first open",
+          "portStatus": "pending"
+        },
+        {
+          "group": "4. Dimensions and portals",
+          "name": "Nether terrain, biomes, ores",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Dimensions/NetherGenerator.cs` | 128-high 3D density, lava sea at y 31, 5 biomes, glowstone, quartz/gold/ancient debris",
+          "portStatus": "pending"
+        },
+        {
+          "group": "4. Dimensions and portals",
+          "name": "Nether structures",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "see fortress/bastion above | ",
+          "portStatus": "pending"
+        },
+        {
+          "group": "4. Dimensions and portals",
+          "name": "Nether portal frame + ignition + travel",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/Portals.cs`, `Blocks/BlockTypes2.cs` `PortalBlock` | obsidian frames up to 21 interior, flint & steel / fire / dispenser; ÷8 / ×8 coordinates",
+          "portStatus": "pending"
+        },
+        {
+          "group": "4. Dimensions and portals",
+          "name": "Nether portal linking",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/Portals.cs`, `Game/SaveManager.cs` | known portals per dimension are saved in `level.txt` (`portals0..2`), so links survive a reload; arrival picks a safe spot (never lava) and builds the return portal; the purple screen overlay never appears",
+          "portStatus": "pending"
+        },
+        {
+          "group": "4. Dimensions and portals",
+          "name": "End portal (eyes of ender, activation, travel)",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Blocks/FunctionalBlocks.cs` `EndPortalFrameBlock`, `Game/Portals.cs`, `Items/ItemTypes2.cs` `EnderEyeItem` | thrown eye flies toward the nearest stronghold",
+          "portStatus": "pending"
+        },
+        {
+          "group": "4. Dimensions and portals",
+          "name": "End island, pillars, crystals, exit fountain, 20 gateways, outer islands, chorus",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Dimensions/NetherGenerator.cs` `EndGenerator`, `Mobs/Bosses.cs` `DragonFight` | ",
+          "portStatus": "pending"
+        },
+        {
+          "group": "4. Dimensions and portals",
+          "name": "Exit portal → credits → home",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Blocks/FunctionalBlocks.cs` `EndPortalBlock.OnEntityInside` → `DragonFight.OnExitPortalUsed` → `Portals.TravelEnd` | routed through the fight (only once the dragon is dead) as of this session; credits roll on every exit, not only the first",
+          "portStatus": "pending"
+        },
+        {
+          "group": "4. Dimensions and portals",
+          "name": "End gateways",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/Portals.cs` `UseGateway` | players only (thrown ender pearls don't trigger them)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "4. Dimensions and portals",
+          "name": "Per-dimension persistence",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/SaveManager.cs` | separate region folders `dim0/1/2`; inactive dimensions do not tick",
+          "portStatus": "pending"
+        },
+        {
+          "group": "5. Mining and building",
+          "name": "Mining",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/PlayerInteraction.cs`, `Blocks/Block.cs`, `Items/Item.cs` | hardness, 6 tool tiers, correct-tool drops, Efficiency/Haste/Fatigue, silk touch, fortune, ore XP, durability, crack overlay",
+          "portStatus": "pending"
+        },
+        {
+          "group": "5. Mining and building",
+          "name": "Creative instant break / infinite placement",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/PlayerInteraction.cs` | swords can't break blocks in creative",
+          "portStatus": "pending"
+        },
+        {
+          "group": "5. Mining and building",
+          "name": "Placement",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Items/ItemTypes.cs` `BlockItem.Place` | stairs shapes, slab merging, doors/beds (2 blocks), 6-way facing, chest joining",
+          "portStatus": "pending"
+        },
+        {
+          "group": "5. Mining and building",
+          "name": "Waterlogging",
+          "status": "missing",
+          "sourceStatus": "missing",
+          "notes": "— | ",
+          "portStatus": "pending"
+        },
+        {
+          "group": "5. Mining and building",
+          "name": "Signs, banners, cake, item frames, paintings, armour stands, leads",
+          "status": "missing",
+          "sourceStatus": "missing",
+          "notes": "— | referenced by recipes/trades/loot but not implemented (entries are skipped)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "2×2 and 3×3 crafting",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Inventory/Containers.cs` `InventoryMenu`, `CraftingTableMenu`; `Crafting/Recipes.cs` | shaped (any offset, mirrored), shapeless, tags, remainders, shift-craft up to 64",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Recipe volume",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Crafting/RecipesCore.cs`, `Recipes.cs`, `Tools/_out/validate.txt` | 908 = 783 crafting + 125 smelting (the number the game reports), plus 175 stonecutting and 10 smithing",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Recipe book",
+          "status": "missing",
+          "sourceStatus": "missing",
+          "notes": "`UI/UiAtlas.cs` (\"recipe book toggle omitted\") | known recipes are tracked and saved but have no UI",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Furnace, blast furnace, smoker",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Blocks/BlockEntities.cs` `FurnaceEntity` | fuel table, 2× speed variants, stored XP paid on output",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Campfire cooking",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Blocks/BlockEntities.cs` `CampfireEntity` | ",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Brewing",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/Alchemy.cs`, `Inventory/Menus.cs` `BrewingMenu` | 44 potion types, 56 mixes, blaze-powder fuel",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Splash / lingering / tipped",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Entities/Projectiles.cs` `ThrownPotion`, `AreaEffectCloud` | bottles can't be filled from water; dragon's breath can't be collected (no lingering in survival)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Enchanting table",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Inventory/Menus.cs` `EnchantMenu` | bookshelf power (≤15), 3 seeded offers, lapis + levels",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Enchantment effects",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Combat/CombatData.cs` + call sites | 38 of 43 enchantments do something; Swift Sneak, Soul Speed, Breach, Wind Burst, Binding do nothing; Thorns only one way",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Anvil",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Inventory/Menus.cs` `AnvilMenu` | rename, repair, combine, prior-work cost, \"Too Expensive\", damage states",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Grindstone / stonecutter",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Inventory/Menus.cs` | ",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Smithing table",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Inventory/Menus.cs` `SmithingMenu` | netherite upgrade only; the template has no survival source; no trims",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Loom",
+          "status": "missing",
+          "sourceStatus": "stub",
+          "notes": "`Inventory/Menus.cs` `LoomMenu` | logic works but banners don't exist",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Cartography table",
+          "status": "missing",
+          "sourceStatus": "missing",
+          "notes": "`Blocks/FunctionalBlocks.cs` | registered with no station",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Beacon",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Blocks/BlockEntities.cs` `BeaconEntity`, `Inventory/Menus.cs`, `Rendering/BlockEntityRenderer.cs` | pyramid levels, powers, range, animated light beam while the beacon sees the sky",
+          "portStatus": "pending"
+        },
+        {
+          "group": "6. Crafting and processing",
+          "name": "Villager trading",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Inventory/Trading.cs`, `Mobs/MobsPassive.cs` | 13 professions, 5 levels, restock on open; no reputation/discounts",
+          "portStatus": "pending"
+        },
+        {
+          "group": "7. Redstone",
+          "name": "Dust, torches, redstone block",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Redstone/Redstone.cs`, `Blocks/BlockTypes2.cs` | network search, strong/weak power, 2-tick torch delay",
+          "portStatus": "pending"
+        },
+        {
+          "group": "7. Redstone",
+          "name": "Repeater",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Redstone/Redstone.cs` `RepeaterBlock` | delays 1-4; **no locking**",
+          "portStatus": "pending"
+        },
+        {
+          "group": "7. Redstone",
+          "name": "Comparator",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Redstone/Redstone.cs` `ComparatorBlock` | compare/subtract, container reading",
+          "portStatus": "pending"
+        },
+        {
+          "group": "7. Redstone",
+          "name": "Levers, buttons, pressure plates",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Redstone/Redstone.cs` | arrows press wooden buttons",
+          "portStatus": "pending"
+        },
+        {
+          "group": "7. Redstone",
+          "name": "Pistons (normal + sticky)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Redstone/Redstone.cs` `Pistons` | push 12 / pull 1; **no slime/honey sticking, no animation**",
+          "portStatus": "pending"
+        },
+        {
+          "group": "7. Redstone",
+          "name": "Observer, hopper, dispenser/dropper, lamp, copper bulb, doors/trapdoors, note block, 4 rail types, daylight detector, target, trapped chest, bell",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Redstone/Redstone.cs`, `Blocks/FunctionalBlocks.cs`, `Game/Alchemy.cs` `Dispensing`/`Rails` | ",
+          "portStatus": "pending"
+        },
+        {
+          "group": "7. Redstone",
+          "name": "Sculk sensor",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Redstone/Redstone.cs` | triggered only by stepping on it",
+          "portStatus": "pending"
+        },
+        {
+          "group": "7. Redstone",
+          "name": "Lightning rod, crafter",
+          "status": "missing",
+          "sourceStatus": "stub",
+          "notes": "`Entities/SimpleEntities.cs`, `Blocks/FunctionalBlocks.cs` | decorative only",
+          "portStatus": "pending"
+        },
+        {
+          "group": "7. Redstone",
+          "name": "Tripwire",
+          "status": "missing",
+          "sourceStatus": "missing",
+          "notes": "— | ",
+          "portStatus": "pending"
+        },
+        {
+          "group": "7. Redstone",
+          "name": "Scheduled block ticks",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`World/World.cs` `ScheduleTick` | not saved across reloads",
+          "portStatus": "pending"
+        },
+        {
+          "group": "8. TNT and explosions",
+          "name": "TNT priming and blast",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Entities/SimpleEntities.cs` `PrimedTnt`, `Game/Explosion.cs` | 80-tick fuse, 1352-ray blast, blast resistance, chain priming, knockback + exposure damage",
+          "portStatus": "pending"
+        },
+        {
+          "group": "8. TNT and explosions",
+          "name": "Creeper, bed/anchor, end crystal, TNT cart, ghast fireball explosions",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Mobs/MobsHostile.cs`, `Blocks/FunctionalBlocks.cs`, `Entities/Vehicles.cs` | ",
+          "portStatus": "pending"
+        },
+        {
+          "group": "8. TNT and explosions",
+          "name": "Block drops from player-lit TNT",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Game/Explosion.cs:92` | 100% drops only when the source is the TNT entity itself; player-lit TNT passes the igniter, so only ~1/power of blocks drop",
+          "portStatus": "pending"
+        },
+        {
+          "group": "9. Vehicles",
+          "name": "Boats, chest boats, bamboo raft",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Entities/Vehicles.cs` `Boat` | 9 woods + raft, 2 seats, mobs board",
+          "portStatus": "pending"
+        },
+        {
+          "group": "9. Vehicles",
+          "name": "Minecarts (plain, chest, TNT, furnace, hopper)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Entities/Vehicles.cs` `Minecart` | rails, slopes, powered/activator rails; hopper cart only picks up items",
+          "portStatus": "pending"
+        },
+        {
+          "group": "9. Vehicles",
+          "name": "Pig / strider riding",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Mobs/MobsPassive.cs` | saddle + carrot / warped fungus on a stick",
+          "portStatus": "pending"
+        },
+        {
+          "group": "9. Vehicles",
+          "name": "Horse, donkey, mule",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Mobs/MobsPassive.cs` `HorseMob` | taming, saddle, charged jump; **no chest inventory UI, no horse armour**",
+          "portStatus": "pending"
+        },
+        {
+          "group": "9. Vehicles",
+          "name": "Llama, camel, happy ghast",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Mobs/MobsPassive.cs`, `Mobs/MobsOther.cs` | llamas not rideable; camel dash unused",
+          "portStatus": "pending"
+        },
+        {
+          "group": "9. Vehicles",
+          "name": "Leads",
+          "status": "missing",
+          "sourceStatus": "missing",
+          "notes": "— | ",
+          "portStatus": "pending"
+        },
+        {
+          "group": "10. Farming and food",
+          "name": "Crops, farmland, hoe, hydration, trampling",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Blocks/BlockTypes.cs` `CropBlock`, `FarmlandBlock` | ",
+          "portStatus": "pending"
+        },
+        {
+          "group": "10. Farming and food",
+          "name": "Bone meal",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Items/ItemTypes.cs` `BoneMealItem` | not on cocoa, sea pickles, flowers, cave vines",
+          "portStatus": "pending"
+        },
+        {
+          "group": "10. Farming and food",
+          "name": "Breeding",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Mobs/Mob.cs` `BreedGoal` | love mode, babies, XP",
+          "portStatus": "pending"
+        },
+        {
+          "group": "10. Farming and food",
+          "name": "Hunger, saturation, exhaustion, regeneration, starvation",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Entities/Player.cs` `HungerData` | vanilla exhaustion values",
+          "portStatus": "pending"
+        },
+        {
+          "group": "10. Farming and food",
+          "name": "Foods",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Items/ItemCatalog.cs` | 40 foods + milk; cake missing",
+          "portStatus": "pending"
+        },
+        {
+          "group": "11. Combat",
+          "name": "Melee",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Entities/Player.cs` `Attack` | attack cooldown, crits, sweeping, sprint knockback, mace smash",
+          "portStatus": "pending"
+        },
+        {
+          "group": "11. Combat",
+          "name": "Bow, crossbow, trident, spear",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Items/ItemTypes2.cs`, `Entities/Projectiles.cs` | charge, multishot, loyalty/riptide/channeling",
+          "portStatus": "pending"
+        },
+        {
+          "group": "11. Combat",
+          "name": "Shields and armour",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Entities/Entity.cs` `Hurt`, `ApplyArmor` | vanilla armour formula; axes don't disable shields; netherite knockback resistance unused",
+          "portStatus": "pending"
+        },
+        {
+          "group": "11. Combat",
+          "name": "Status effects",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Combat/CombatData.cs`, `Entities/Entity.cs` | 26 of 36 effects do something (Nausea, Glowing, Darkness, Bad Omen, ... do nothing)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "11. Combat",
+          "name": "XP orbs and levels, Totem of Undying",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Entities/SimpleEntities.cs` `XpOrb`, `Entities/Player.cs` | vanilla XP curve, Mending",
+          "portStatus": "pending"
+        },
+        {
+          "group": "12. Mobs (89 registered in `Mobs/MobRegistry.cs`; every one has its own articulated model)",
+          "name": "Passive (25)",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "pig, cow, mooshroom, sheep, chicken, rabbit, horse, donkey, mule, skeleton_horse, zombie_horse, camel, cat, ocelot, fox, goat, turtle, frog, armadillo, sniffer, allay, bat, parrot, happy_ghast, ghastling | breeding, taming (wolf/cat/horse), tempting",
+          "portStatus": "pending"
+        },
+        {
+          "group": "12. Mobs (89 registered in `Mobs/MobRegistry.cs`; every one has its own articulated model)",
+          "name": "Neutral (7)",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "wolf, llama, trader_llama, polar_bear, panda, bee, enderman | enderman stare-aggro, teleports, moves blocks — **carried block not drawn**",
+          "portStatus": "pending"
+        },
+        {
+          "group": "12. Mobs (89 registered in `Mobs/MobRegistry.cs`; every one has its own articulated model)",
+          "name": "Hostile, overworld (21)",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "zombie, husk, drowned, zombie_villager, skeleton, stray, bogged, parched, creeper, spider, cave_spider, slime, witch, silverfish, endermite, phantom, breeze, creaking, warden, sulfur_cube, camel_husk | A* pathfinding, bows, creeper swell, witch potions, phantom insomnia spawns",
+          "portStatus": "pending"
+        },
+        {
+          "group": "12. Mobs (89 registered in `Mobs/MobRegistry.cs`; every one has its own articulated model)",
+          "name": "Aquatic (13)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "cod, salmon, tropical_fish, pufferfish, squid, glow_squid, dolphin, axolotl, tadpole, nautilus, zombie_nautilus, guardian, elder_guardian | guardian laser beam is not drawn; guardians/tadpole/zombie_nautilus never spawn naturally (no monument)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "12. Mobs (89 registered in `Mobs/MobRegistry.cs`; every one has its own articulated model)",
+          "name": "Nether (10)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "ghast, blaze, piglin, piglin_brute, zombified_piglin, hoglin, zoglin, magma_cube, wither_skeleton, strider | behaviours Full (fireballs, bartering, zombification); blazes and wither skeletons now come from fortress spawners / fortress spawning; blaze rods render as one column",
+          "portStatus": "pending"
+        },
+        {
+          "group": "12. Mobs (89 registered in `Mobs/MobRegistry.cs`; every one has its own articulated model)",
+          "name": "End (1)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "shulker | homing bullets use a white-concrete cube placeholder",
+          "portStatus": "pending"
+        },
+        {
+          "group": "12. Mobs (89 registered in `Mobs/MobRegistry.cs`; every one has its own articulated model)",
+          "name": "Illagers (5)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "pillager, vindicator, evoker, vex, ravager | patrols yes; **raids missing**; evoker fangs are a dripstone placeholder; ravager has no roar/stun",
+          "portStatus": "pending"
+        },
+        {
+          "group": "12. Mobs (89 registered in `Mobs/MobRegistry.cs`; every one has its own articulated model)",
+          "name": "Golems and villagers (5)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "villager, wandering_trader, iron_golem, snow_golem, copper_golem | iron/snow golems can't be built from blocks; iron golem limbs don't animate",
+          "portStatus": "pending"
+        },
+        {
+          "group": "12. Mobs (89 registered in `Mobs/MobRegistry.cs`; every one has its own articulated model)",
+          "name": "Spawning",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Mobs/MobSpawner.cs` | per-category caps, light rules, biome tables, despawning, patrols, wandering trader",
+          "portStatus": "pending"
+        },
+        {
+          "group": "13. Bosses",
+          "name": "Ender Dragon",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Mobs/Bosses.cs` `EnderDragonMob`, `DragonFight` | 8 phases, perching + breath, crystal healing (beams), death climb, 12000/500 XP, egg, exit portal, gateways, respawn ritual; jaw never opens",
+          "portStatus": "pending"
+        },
+        {
+          "group": "13. Bosses",
+          "name": "Wither",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Mobs/Bosses.cs` `WitherSummon`, `WitherBoss` | soul sand/skull summoning, 3-head skull fire, half-health armour phase — **no armour visual**; 20-tick charge instead of 220",
+          "portStatus": "pending"
+        },
+        {
+          "group": "13. Bosses",
+          "name": "Elder Guardian",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Mobs/MobsOther.cs`, `Game/GameManager.cs` | Mining Fatigue curse as a title only; no natural spawn",
+          "portStatus": "pending"
+        },
+        {
+          "group": "13. Bosses",
+          "name": "Warden",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Mobs/MobsHostile.cs` `WardenMob` | emerge/dig, vibration + sniff anger, darkness pulse, sonic boom",
+          "portStatus": "pending"
+        },
+        {
+          "group": "13. Bosses",
+          "name": "Boss bar",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`UI/Hud.cs` `RenderBossBar` | dragon and wither; plain bars, atlas sprites unused",
+          "portStatus": "pending"
+        },
+        {
+          "group": "13. Bosses",
+          "name": "Raids",
+          "status": "missing",
+          "sourceStatus": "missing",
+          "notes": "— | ",
+          "portStatus": "pending"
+        },
+        {
+          "group": "14. Inventory and UI screens",
+          "name": "Survival HUD",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`UI/Hud.cs` `RenderHud` | hotbar, offhand, XP bar and level, hearts with dark containers, half hearts, hurt blink, low-health jitter, poison/wither/frozen/absorption variants, hunger with containers, armour row with empty slots, air, crosshair, attack indicator, fire overlay, advancement toasts",
+          "portStatus": "pending"
+        },
+        {
+          "group": "14. Inventory and UI screens",
+          "name": "Survival inventory (2×2 crafting, armour, offhand)",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Inventory/Containers.cs` `InventoryMenu`, `UI/ContainerScreen.cs` | armour/shield silhouettes fixed this session (`UI/GuiScreen.cs` `DrawEmptyIcon`)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "14. Inventory and UI screens",
+          "name": "Creative inventory",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`UI/CreativeScreen.cs` | 13 tabs in top/bottom strips with item icons, all reachable (previously only 4 of 12 were drawn); 1266 catalogue items (Building 360, Natural 191, Colored 166, Tools 104, Spawn Eggs 91, Functional 88, Ingredients 88, Redstone 75, Combat 60, Food 43 — `Tools/_out/validate.txt`); search with live count, scroll bar, clear-inventory button; the Operator tab has no items",
+          "portStatus": "pending"
+        },
+        {
+          "group": "14. Inventory and UI screens",
+          "name": "Creative \"Survival Inv.\" tab",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`UI/CreativeScreen.cs` `RenderSurvival` | the real `InventoryMenu` (2×2 crafting, armour, offhand, hotbar selection frame, preview box) with ContainerScreen's click protocol: pick up/place, right-click split, shift-click, double-click gather, drag distribution, 1-9/F/Q/middle-click; the cursor stack follows between tabs",
+          "portStatus": "pending"
+        },
+        {
+          "group": "14. Inventory and UI screens",
+          "name": "Container screens (16 menus)",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`UI/ContainerScreen.cs`, `UI/MenuWidgets.cs` | furnace/brewing progress, anvil name field, enchanting offers, stonecutter/loom pickers, beacon powers, merchant list",
+          "portStatus": "pending"
+        },
+        {
+          "group": "14. Inventory and UI screens",
+          "name": "Mouse clicks in every screen",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`UI/Hud.cs` `Input`/`Render`/`RenderUnderneath` | fixed this session: click edges were cleared before any screen drew, so buttons, tabs and slots never reacted to a real mouse; only the top screen now receives clicks, and the key that opens a screen (E) no longer closes it in the same frame",
+          "portStatus": "pending"
+        },
+        {
+          "group": "14. Inventory and UI screens",
+          "name": "Title, world list, pause, options, death, chat, loading, credits, game mode switcher, help",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`UI/Screens.cs`, `UI/MiscScreens.cs`, `UI/GameModeScreen.cs` | ",
+          "portStatus": "pending"
+        },
+        {
+          "group": "14. Inventory and UI screens",
+          "name": "Create world screen",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`UI/Screens.cs` `CreateWorldScreen` | name and seed boxes (click or Tab to switch); numeric seeds are used as typed, text seeds hashed like Java's `String.hashCode` (EditMode test); only Survival/Creative offered, no world types",
+          "portStatus": "pending"
+        },
+        {
+          "group": "14. Inventory and UI screens",
+          "name": "Advancements screen",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`UI/GameModeScreen.cs`, `UI/Hud.cs` `RenderToast` | flat list, no tree; \"Advancement Made!\" toasts slide in at the top right",
+          "portStatus": "pending"
+        },
+        {
+          "group": "14. Inventory and UI screens",
+          "name": "Inventory player preview",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`UI/ContainerScreen.cs`, `UI/PlayerPreview.cs` | the player model (with armour and held items) filmed by its own camera into a texture; body and head turn toward the mouse pointer",
+          "portStatus": "pending"
+        },
+        {
+          "group": "14. Inventory and UI screens",
+          "name": "Title screen",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`UI/Screens.cs` `TitleScreen`, `UI/TitleArt.cs` | rotating panorama cube (six faces captured from a generated world, `Assets/_Game/Generated/Resources/Panorama`), stone-block \"MINECRAFT\" lettering built from our own glyphs (not the official logo), pulsing splash text, menu music",
+          "portStatus": "pending"
+        },
+        {
+          "group": "14. Inventory and UI screens",
+          "name": "Recipe book",
+          "status": "missing",
+          "sourceStatus": "missing",
+          "notes": "— | ",
+          "portStatus": "pending"
+        },
+        {
+          "group": "14. Inventory and UI screens",
+          "name": "Bitmap font, UI atlas, item icons",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`UI/FontData.cs`, `UI/UiAtlas.cs`, `UI/ItemIcons.cs` | original 5×7 font and code-painted sprites; no UGUI widgets, no TextMeshPro, no OnGUI",
+          "portStatus": "pending"
+        },
+        {
+          "group": "15. Commands",
+          "name": "Command table",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/Commands.cs` | 26 commands (help, gamemode, difficulty, time, weather, tp, give, enchant, effect, summon, kill, clear, seed, gamerule, locate, setblock, fill, particle, spawnpoint, dimension, save, advancement, title, killall, debug, reload) + 9 aliases (gm, ?, day, night, fly, heal, god, xp, experience)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "15. Commands",
+          "name": "Tab completion",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/Commands.cs` `Complete`/`ArgumentPool`, `UI/Screens.cs` `ChatScreen` | added this session: command names, then per-argument ids (items for /give, mobs for /summon and /killall, blocks for /setblock and /fill, effects, enchantments, structures, advancements, game rules) and keywords; live suggestion box; Tab / Shift+Tab cycle; caret editing with Left/Right/Backspace/Delete",
+          "portStatus": "pending"
+        },
+        {
+          "group": "15. Commands",
+          "name": "Permission level",
+          "status": "missing",
+          "sourceStatus": "stub",
+          "notes": "`Game/Commands.cs` | `opOnly` is never enforced; \"Allow Cheats\" is ignored",
+          "portStatus": "pending"
+        },
+        {
+          "group": "15. Commands",
+          "name": "Command gaps",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Game/Commands.cs` | `~` / `~N` relative coordinates work (block coordinates for setblock/fill/spawnpoint/clone); `/dimension` arrives on a safe spot / the End platform; `/kill` has no effect on invulnerable (creative) players; `/advancement revoke` does nothing; `/weather` duration is ticks",
+          "portStatus": "pending"
+        },
+        {
+          "group": "16. Debug tools",
+          "name": "F3 overlay",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`UI/Hud.cs` `RenderDebug` | fps, position, chunk, facing, biome, light, time, dimension, seed, chunk/entity/particle counts, target",
+          "portStatus": "pending"
+        },
+        {
+          "group": "16. Debug tools",
+          "name": "F3 combos",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/GameInput.cs` | F3+B hitboxes, F3+G chunk borders, F3+A reload, F3+D clear chat, F3+N spectator, F3+T icon cache, F3+Q help, F3+F4 switcher; F3+H flag unused",
+          "portStatus": "pending"
+        },
+        {
+          "group": "16. Debug tools",
+          "name": "Frame-time chart",
+          "status": "missing",
+          "sourceStatus": "stub",
+          "notes": "`UI/Hud.cs` `RenderDebugCharts` | `debugCharts` is never set",
+          "portStatus": "pending"
+        },
+        {
+          "group": "16. Debug tools",
+          "name": "AutoTest harness",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/AutoTest.cs` | `-mcrNew/-mcrLoad/-mcrMode/-mcrTicks/-mcrScript/-mcrShot/-mcrReport/-mcrQuit`",
+          "portStatus": "pending"
+        },
+        {
+          "group": "16. Debug tools",
+          "name": "Editor tooling",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Assets/_Game/Editor/BatchTools.cs`, `Assets/_Game/Editor/ModelImporter.cs`, `Assets/_Game/Editor/ItemModelImporter.cs` | `Tools > Opus 5.5 Minecraft` menu (Rebuild Generated Assets imports the mob, prop and item FBX), batch build, registry validation",
+          "portStatus": "pending"
+        },
+        {
+          "group": "16. Debug tools",
+          "name": "EditMode tests",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Assets/_Game/Tests/EditMode/RegistryTests.cs` | 9 tests (registries, spawn eggs for every mob/boss, planks/crafting table/furnace/smelting recipes, item serialization, structure dimensions, fortress/bastion alternation, seed parsing, model definitions); 9/9 pass in batch mode",
+          "portStatus": "pending"
+        },
+        {
+          "group": "17. Audio",
+          "name": "Sound effects",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Audio/Sounds.cs` | all synthesized from the event name (no audio files): 38 block sound types, 74 creature voice profiles, 16 note-block instruments, ~190 literal event names",
+          "portStatus": "pending"
+        },
+        {
+          "group": "17. Audio",
+          "name": "Music",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Audio/Sounds.cs` `MusicGen`, `Game/GameManager.cs` | generated piano pieces for overworld/Nether/End/menu (the menu piece starts on the title screen), 17 discs",
+          "portStatus": "pending"
+        },
+        {
+          "group": "17. Audio",
+          "name": "Volume settings",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`UI/Screens.cs` `OptionsScreen`, `Game/GameManager.cs` | master + 8 category sliders, saved in PlayerPrefs with the other options",
+          "portStatus": "pending"
+        },
+        {
+          "group": "18. Save / load",
+          "name": "World + player save",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/SaveManager.cs`, `Entities/Player.cs` `SaveFull` | seed, time, weather, rules, spawn, dragon fight, player (position, mode, health, food, XP, inventory, ender chest, effects, recipes, advancements)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "18. Save / load",
+          "name": "Chunk deltas, block entities, entities",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/SaveManager.cs` | only changed blocks are stored; mobs, items, vehicles, crystals saved per chunk",
+          "portStatus": "pending"
+        },
+        {
+          "group": "18. Save / load",
+          "name": "Autosave",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/GameManager.cs` | every 60 s of play, on dimension change, pause menu, Ctrl+S, `/save`",
+          "portStatus": "pending"
+        },
+        {
+          "group": "18. Save / load",
+          "name": "Save on quit, portal links",
+          "status": "implemented",
+          "sourceStatus": "full",
+          "notes": "`Game/GameManager.cs` `OnApplicationQuit`, `Game/SaveManager.cs` | closing the window saves the running world; portal links are saved",
+          "portStatus": "pending"
+        },
+        {
+          "group": "18. Save / load",
+          "name": "Gaps",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "— | scheduled block ticks and in-flight projectiles aren't saved",
+          "portStatus": "pending"
+        },
+        {
+          "group": "19. Achievements (advancements)",
+          "name": "Advancement set",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "`Game/Achievements.cs` | 40 defined; 27 can be earned in play, 13 only via `/advancement grant` (e.g. smelt_iron, enchant, brew, trade, raid, iron_golem); toasts shown in the HUD; earned set not reset between worlds in one run",
+          "portStatus": "pending"
+        }
+      ]
+    },
+    "Unreal Opus 5.5 Minecraft": {
+      "source": "Unreal Opus 5.5 Minecraft/FEATURE_MATRIX.md",
+      "sha": "99514c539e6f64a473376f99ef626a6ce85f2b98",
+      "features": [
+        {
+          "group": "Core / engine",
+          "name": "Project builds (UE 5.8.2, editor + runtime modules)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Editor and standalone Game targets build (`Tools/build.sh Editor | Game`); content commandlet rebuild: 0 errors",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core / engine",
+          "name": "Standalone packaged game (Shipping, `Unreal_Minecraft.exe` in the project folder)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "UAT BuildCookRun: 1,292 packages cooked, 0 errors; started from the project folder it shows the title menu and creates a world; the full tour passes on the packaged build (38/38, average 180 fps)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core / engine",
+          "name": "Content pipeline (materials, map, 731 FBX meshes via commandlet)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "`Tools/content/build_content.py` rebuilds 12 materials, `L_Opus55World`, imports all Blender FBX",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core / engine",
+          "name": "World loads, chunk streaming, render distance 12",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Tour: 841 chunks loaded, pending meshes drains to 0, ~110–140 fps at 1280×720 on the development PC",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core / engine",
+          "name": "Voxel meshing, smooth light, AO, 7 material layers",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Terrain, water, lava, portal and end-portal layers seen in the tour",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core / engine",
+          "name": "Sky light / block light propagation",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Caves dark, torch/glowstone/lantern/sea-lantern/campfire light in the night scene",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core / engine",
+          "name": "Player collision (no falling through terrain)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Tour stands, walks into portal, lands in the Nether; no fall-through observed",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core / engine",
+          "name": "Save / load",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Tour saves 844 files; `-Opus55LoadCheck` reload restores dimension (Nether), exact position, Creative mode and held stack",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core / engine",
+          "name": "Performance",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Final tour average 119 fps (109–142 over the last runs); off-screen mob animation budget, rig parts excluded from ray tracing/DF",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Core / engine",
+          "name": "No console-error spam",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Game logs show no gameplay errors during tours (only engine/editor warnings from running via the editor binary)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Creative",
+          "name": "Default mode is Creative",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "New/auto-started worlds start in Creative (`mode 1` in the log, load check `mode=1`)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Creative",
+          "name": "Flight (double-tap Space)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Implemented; tour enables flight programmatically, the double-tap itself was not automated",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Creative",
+          "name": "Instant break, unlimited placement, pick block",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Implemented; not exercised by the automated tour",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Creative",
+          "name": "Creative inventory: tabs, icons, survival-inventory tab, destroy slot",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Screenshot 17 (Java-style tabs, 1261 item icons)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Creative",
+          "name": "Creative search",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Search tab and filter implemented; typing not automated",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Creative",
+          "name": "Any block/item obtainable",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "898 blocks / 1261 items in the catalogue and via `/give`",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Creative",
+          "name": "Any mob spawnable (`/summon`, spawn eggs)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Tour summons 36 mob types in six line-ups (hostile, passive, new, Nether, large, small); 89 types registered",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Creative",
+          "name": "Bosses test-spawnable",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Ender Dragon spawns with the End (boss bar seen); `/summon wither` supported but not captured this session",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Creative",
+          "name": "Game-mode switcher F3+F4",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Cycles Creative → Survival → Adventure → Spectator through the `/gamemode` path (that path is exercised by the tour)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Survival",
+          "name": "Creative catalogue replaced by survival inventory",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Screenshot 18 (2×2 crafting, armour, offhand)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Survival",
+          "name": "Survival HUD (hearts, hunger, armour, air, XP, hotbar)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Screenshot 19, Minecraft GUI-scale layout",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Survival",
+          "name": "Mining times, tool tiers, durability, drops",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Implemented (hardness × tool table, tier gating, durability); not exercised in an automated survival session",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Survival",
+          "name": "Hunger / saturation / regeneration / starvation",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Implemented; not verified in a long play session",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Survival",
+          "name": "Death and respawn",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Death screen and respawn implemented; not automated",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Survival",
+          "name": "Crafting (870 crafting, 186 smelting, 194 stonecutting, 30 brewing, 10 smithing)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Recipes registered and station screens open; recipe execution not automated this session",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Survival",
+          "name": "Mobs attack the survival player",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Hostile AI implemented; tour line-ups use NoAI mobs",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Portals and dimensions",
+          "name": "Build and ignite a Nether portal",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Tour 27b: obsidian frame + fire → 6/6 animated portal blocks",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Portals and dimensions",
+          "name": "Travel Overworld → Nether through the portal",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Tour 36: player enters portal, arrives in the Nether",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Portals and dimensions",
+          "name": "Coordinates map sensibly (÷8)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Portal at (−222, −326) → arrival (−21.5, −51.5) near (−27.8, −40.8) (linked/created portal)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Portals and dimensions",
+          "name": "Inventory preserved across dimensions",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Held stack `grass_block x64` before and after travel",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Portals and dimensions",
+          "name": "Return Nether → Overworld, portal persists",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Tour 35: back in the Overworld, test portal still lit 6/6",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Portals and dimensions",
+          "name": "Dimension state persists across save/load",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Reload puts the player back in the Nether",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Portals and dimensions",
+          "name": "End portal (frames + eyes of ender, activation, travel both ways)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Tour 37b/38/39: 12 frames on flat ground + eyes -> 3x3 portal at frame height; stepping onto an edge block -> End; the exit portal -> Overworld. Fixed this session: activation needed an empty layer under the ring, travel needed the exact centre block, and portals were ignored inside the End (no way home). Stronghold portal rooms generate but were not walked",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Portals and dimensions",
+          "name": "Only the player changes dimension",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Other entities are stopped at portals (by design in this build)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Overworld",
+          "name": "Terrain generation (climate noise, 55 Overworld biomes incl. 26.2 Sulfur Caves)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Plains/forest/village terrain, aerial view, Lush and Sulfur caves in screenshots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Overworld",
+          "name": "Caves, aquifers, ores, springs",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Cave scenes; aquifer barriers stop springs from flooding caves",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Overworld",
+          "name": "Trees and vegetation (sway)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Forest and flowers in screenshots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Overworld",
+          "name": "Villages",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Tour 28 (houses, farm, well, library, church, lamps)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Overworld",
+          "name": "Other structures (19 types: stronghold, mineshaft, temples, monument, mansion, trial chambers, ancient city, outposts, shipwrecks, ruins...)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Generated and `/locate`-able; only villages were visually checked this session; simplified layouts",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Overworld",
+          "name": "Day/night cycle, sun, moon phases, stars",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Night scene with stars and moonlight",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Overworld",
+          "name": "Weather (rain, thunder)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Rain scene (tour 27)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Overworld",
+          "name": "Fluids (water/lava flow, sources, infinite water rule)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Minecraft source rule; lava ocean in the Nether",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Overworld",
+          "name": "Farming (crops, growth, bonemeal, farmland)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Implemented; not exercised by the tour",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Overworld",
+          "name": "Redstone (power, wires, torches, repeaters, comparators, pistons, lamps, TNT)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Power → TNT priming verified (tour 27a); other components not exercised",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Nether",
+          "name": "Nether terrain and biomes (wastes, crimson, warped, soul sand valley, basalt deltas)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Screens 31/32: netherrack, lava ocean, glowstone, own material language",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Nether",
+          "name": "Lava",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Lava ocean with emissive/animated material",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Nether",
+          "name": "Nether mobs (piglin, hoglin, ghast, blaze, wither skeleton, zombified piglin, magma cube, strider...)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Natural spawns in the reload census (piglin, blaze, wither skeleton, hoglin, ghast, magma cube)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Nether",
+          "name": "Fortress / bastion",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Generated (blazes spawn); not visually inspected this session",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Nether",
+          "name": "Blaze rod obtainable",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Blaze loot table implemented; kill not automated",
+          "portStatus": "pending"
+        },
+        {
+          "group": "End",
+          "name": "End dimension, main island, obsidian pillars, crystal cages",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Screens 33/34 (own material language, 10 end crystals)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "End",
+          "name": "Ender Dragon exists (model, flight, boss bar)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "\"dragon present\" in the tour, boss bar visible",
+          "portStatus": "pending"
+        },
+        {
+          "group": "End",
+          "name": "Dragon can be defeated, crystals heal it, exit portal activates, egg",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Fight manager, crystal healing, death sequence and exit portal implemented; full fight not automated",
+          "portStatus": "pending"
+        },
+        {
+          "group": "End",
+          "name": "Outer islands and gateways",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Outer island generation and gateway spawning implemented; not travelled this session",
+          "portStatus": "pending"
+        },
+        {
+          "group": "End",
+          "name": "End cities, shulkers in cities, elytra loot",
+          "status": "missing",
+          "sourceStatus": "not implemented",
+          "notes": "Shulker mob and elytra item exist, but End cities are not generated",
+          "portStatus": "pending"
+        },
+        {
+          "group": "End",
+          "name": "Elytra flight",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Player elytra flight state and pose exist; not tested",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Combat, explosions, bosses",
+          "name": "Melee combat (cooldown, crits, knockback)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Implemented; not automated",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Combat, explosions, bosses",
+          "name": "Bow / crossbow / trident / spear / mace",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Projectiles and weapon logic implemented; held models authored in Blender; firing not automated",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Combat, explosions, bosses",
+          "name": "TNT damages terrain and entities",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Tour 27a: primed by redstone, detonated, crater 93/147 blocks, drops",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Combat, explosions, bosses",
+          "name": "Creeper explosion",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Uses the same explosion code as TNT; creeper swell/explode not automated",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Combat, explosions, bosses",
+          "name": "Wither (summon, boss bar, skull attacks)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Boss implemented with authored model; fight not automated",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Combat, explosions, bosses",
+          "name": "Status effects",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Fire resistance and effects applied in the tour (`/effect`, API)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Items, stations, progression",
+          "name": "Inventory model (hotbar, main, armour, offhand, stacking, drag distribution)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Inventory screens and hotbar in screenshots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Items, stations, progression",
+          "name": "Tooltips",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Implemented; not captured in the tour",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Items, stations, progression",
+          "name": "Crafting table, furnace, chest, enchanting table, brewing stand, anvil screens",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Screenshots 20–25 open and render correctly",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Items, stations, progression",
+          "name": "Other stations (blast furnace, smoker, grindstone, stonecutter, smithing, loom, cartography, beacon, hopper, dispenser, crafter, shulker box, villager trading)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Menus implemented; not captured this session",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Items, stations, progression",
+          "name": "Enchanting / XP / brewing logic",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Implemented; not exercised end-to-end",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Items, stations, progression",
+          "name": "Tool / armour tiers (wood, stone, copper, iron, gold, diamond, netherite)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Item stats and tiered held models; armour has no worn visual",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Items, stations, progression",
+          "name": "Transportation (boats, minecarts, rails, horses)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Boat and minecart Blender models spawn and render; riding not automated",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI, audio, VFX",
+          "name": "Title screen and starting a world from it",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "`-Opus55TitleShot`: title menu captured (Docs/Screenshots/00_title_screen), a world created from the title switches to the HUD with game input (00b_world_from_title); fixed this session: the menu was missing because the UI root waited for a player",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI, audio, VFX",
+          "name": "Options and pause menu (Save and Quit to Title)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Implemented; not captured by the automated tour",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI, audio, VFX",
+          "name": "HUD styling (Minecraft GUI scale, pixel-accurate hotbar/status layout)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Screenshots 16/19",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI, audio, VFX",
+          "name": "Chat and commands",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Tour drives the game through 20+ commands; chat shown bottom-left",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI, audio, VFX",
+          "name": "Debug overlay (F3)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Screenshot 04",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI, audio, VFX",
+          "name": "Cursor handling (no lock traps)",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Input mode switches per screen (UI vs game); only exercised through programmatic screen changes in the tour",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI, audio, VFX",
+          "name": "Procedural audio (blocks, mobs, UI, ambience)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Clips synthesised on demand (log); original, not Mojang sounds",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI, audio, VFX",
+          "name": "Particles (block break, explosion, portal, flames, weather)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Explosion debris/smoke and portal particles in screenshots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI, audio, VFX",
+          "name": "First-person held items (authored 3D tools, extruded sprites, block items)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Screenshots 15/16",
+          "portStatus": "pending"
+        },
+        {
+          "group": "UI, audio, VFX",
+          "name": "Third-person camera (F5)",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Screenshots 13/14",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Important mobs are not placeholder capsules/primitives",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "All 89 rigs use Blender-authored part meshes (731 meshes); line-up screenshots 06–11",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Held tools are not flat 2D placeholders",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "12 Blender props (pickaxe, axe, shovel, hoe, sword, spear, mace, trident, bow, crossbow, shield, fishing rod) with tier materials; other items are per-pixel extruded 3D sprites",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Important interactive blocks have authored visuals",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Chests, furnaces, stations, torches, lanterns, campfires, beds... are detailed voxel box models with procedural textures, not Blender meshes",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Terrain material families are visually distinct",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "657 procedural PBR layers (albedo/normal/roughness-AO-metal-emissive)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Nether has its own material language",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Netherrack, nylium, basalt, soul sand, glowstone, lava ocean; red fog",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "End has its own material language",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "End stone, obsidian pillars, purple void sky, end crystals",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Portals have strong animated visuals",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Animated swirl Nether portal (screenshot 27b), parallax star-field End portal/gateway",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Ender Dragon is a convincing detailed boss model",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "23-part Blender dragon (head, jaw, glowing eyes, 5 neck and 8 tail segments, wings, legs) animated in flight; blocky style, not a high-detail sculpt",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Wither is a convincing boss model",
+          "status": "partial",
+          "sourceStatus": "partial",
+          "notes": "Three-headed Blender model (body, 3 heads, tail); not visually re-checked in the final tour",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "TNT has convincing visuals/VFX",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Primed TNT entity (white flash, swell), explosion particles, crater (screenshot 27a)",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "HUD and inventory are styled, not raw default widgets",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "Minecraft-style bevelled panels, slots, glyphs, GUI scale",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "No default checker materials in shipping gameplay",
+          "status": "implemented",
+          "sourceStatus": "working",
+          "notes": "None observed in 38 tour screenshots",
+          "portStatus": "pending"
+        },
+        {
+          "group": "Asset completion gate",
+          "name": "Armour visuals on the player/mobs",
+          "status": "missing",
+          "sourceStatus": "not implemented",
+          "notes": "Armour works as items/stats only",
+          "portStatus": "pending"
+        }
+      ]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-// Replay the published-import preview with repository modules and no network requests.
+// Replay a wings preview without external network requests.
 const assert = require('node:assert/strict');
 const {mkdir, readFile} = require('node:fs/promises');
 const path = require('node:path');
@@ -11,14 +11,24 @@ const converter = new URL('https://mpaykin1.github.io/skills/meta-assets/project
 async function main() {
   const [input, output, ...engines] = process.argv.slice(2);
   assert(input && output, 'Usage: node check-wings-preview.cjs WINGS_PREVIEW.html SCREENSHOT_DIR [chromium] [webkit]');
+  const html = await readFile(input);
+  const inputDirectory = path.dirname(input);
+  const usesLocalModules = /['"]\.\/vendor\/three\.module\.min\.js['"]/.test(html.toString('utf8'));
   const files = new Map([
-    [preview.href, input],
-    [new URL('./wings.js', preview).href, path.join(path.dirname(input), 'wings.js')],
-    [three, path.join(__dirname, '../games/twilight-isles/lib/three.module.js')],
-    [converter.href, path.join(__dirname, 'vendor/three-ascii.mjs')],
-    [new URL('./surface.mjs', converter).href, path.join(__dirname, 'vendor/surface.mjs')],
+    [new URL('./wings.js', preview).href, path.join(inputDirectory, 'wings.js')],
   ]);
-  const bodies = new Map();
+  if (usesLocalModules) {
+    for (const module of ['three.module.min.js', 'three-ascii.mjs', 'surface.mjs']) {
+      const relativePath = 'vendor/' + module;
+      files.set(new URL(relativePath, preview).href, path.join(inputDirectory, relativePath));
+    }
+  } else {
+    // Keep replaying older snapshots that still reference the published modules.
+    files.set(three, path.join(__dirname, '../games/twilight-isles/lib/three.module.js'));
+    files.set(converter.href, path.join(__dirname, 'vendor/three-ascii.mjs'));
+    files.set(new URL('./surface.mjs', converter).href, path.join(__dirname, 'vendor/surface.mjs'));
+  }
+  const bodies = new Map([[preview.href, html]]);
   for (const [url, filename] of files) bodies.set(url, await readFile(filename));
 
   for (const engine of engines.length ? engines : ['chromium', 'webkit']) {

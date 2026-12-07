@@ -10,10 +10,12 @@
   "progress": {
     "total": 60,
     "completed": [
-      1
+      1,
+      2,
+      3
     ],
     "inProgress": [
-      2
+      4
     ]
   },
   "inventory": {
@@ -35,14 +37,44 @@
       "fbx": 156,
       "png": 325,
       "blend": 1,
-      "animationMetadata": "pending"
+      "animationMetadata": "pending",
+      "parsedFbx": 156,
+      "animationStacks": 0,
+      "animationCurves": 0,
+      "deformerModels": 0,
+      "mainModels": 105,
+      "itemModels": 45,
+      "propModels": 6
     },
     "unreal": {
       "files": 942,
       "uasset": 746,
       "blend": 1,
-      "assetTypes": "pending"
+      "assetTypes": "classified by paths and documentation; individual Unreal asset classes not decoded",
+      "validPackageHeaders": 746,
+      "staticMeshesDocumented": 731
     }
   },
-  "next": "Inspect Unity FBX and Unreal asset types; inventory procedural animation and audio; then compare game mechanics."
+  "next": "Compare architectural options and select base; create browser adapter; preserve distinct features in registry.",
+  "mechanics": {
+    "godot": {
+      "entries": 86,
+      "implemented": 71,
+      "partial": 11,
+      "missing": 4
+    },
+    "unity": {
+      "entries": 137,
+      "implemented": 92,
+      "partial": 30,
+      "missing": 15
+    },
+    "unreal": {
+      "entries": 91,
+      "implemented": 57,
+      "partial": 32,
+      "missing": 2
+    },
+    "source": "source feature matrices, not independent gameplay validation"
+  }
 }

@@ -106,8 +106,9 @@ export class World {
   const {cx,cz}=worldToChunk(Math.floor(focus.x),Math.floor(focus.z)),key=chunkKey(cx,cz)+':'+this.renderDistance;
   if(this.center!==key){this.center=key;const r=this.renderDistance+2;this.needed=[];
    for(let z=-r;z<=r;z++)for(let x=-r;x<=r;x++)if(x*x+z*z<=(r+.5)**2)this.needed.push({cx:cx+x,cz:cz+z,d:x*x+z*z});
-   this.needed.sort((a,b)=>a.d-b.d);this.evictFar(cx,cz);
+   this.needed.sort((a,b)=>a.d-b.d);
   }
+  this.evictFar(cx,cz);
   for(const p of this.needed){if(this.pending.size>=maxJobs)break;const k=chunkKey(p.cx,p.cz);if(!this.chunks.has(k))this.requestChunk(p.cx,p.cz);}
  }
  requestChunk(cx,cz){
@@ -119,7 +120,11 @@ export class World {
    if(this.disposed||this.chunks.get(k)!==c)return null;
    c.rebuildDerived(this.registry.lightOpacity,this.registry.lightEmit);c.state=S_GENERATED;
    if(this.light?.initializeChunk){await this.light.initializeChunk(this,c);if(this.disposed||this.chunks.get(k)!==c)return null;c.lit=true;c.state=S_LIT;}
-   for(let s=0;s<c.sections;s++)this.dirty.set(k+','+s,{cx,cz,section:s,urgent:false});
+   for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){
+    const nx=cx+dx,nz=cz+dz,nk=chunkKey(nx,nz),neighbor=this.chunks.get(nk);
+    if(!neighbor||neighbor.state<S_GENERATED)continue;
+    for(let s=0;s<neighbor.sections;s++)if(!this.dirty.has(nk+','+s))this.dirty.set(nk+','+s,{cx:nx,cz:nz,section:s,urgent:false});
+   }
    return c;
   }).catch(error=>{if(this.chunks.get(k)===c)this.chunks.delete(k);this.lastStreamError=error;return null;}).finally(()=>this.pending.delete(k));
   this.pending.set(k,job);return job;

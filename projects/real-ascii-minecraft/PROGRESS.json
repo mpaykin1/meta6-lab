@@ -12,10 +12,12 @@
     "completed": [
       1,
       2,
-      3
+      3,
+      4,
+      5
     ],
     "inProgress": [
-      4
+      6
     ]
   },
   "inventory": {
@@ -55,7 +57,7 @@
       "staticMeshesDocumented": 731
     }
   },
-  "next": "Compare architectural options and select base; create browser adapter; preserve distinct features in registry.",
+  "next": "Port world/session and fixed 20 TPS simulation, then connect chunk generation and original registries.",
   "mechanics": {
     "godot": {
       "entries": 86,
@@ -76,5 +78,23 @@
       "missing": 2
     },
     "source": "source feature matrices, not independent gameplay validation"
+  },
+  "architecture": {
+    "baseline": "Godot",
+    "donors": [
+      "Unity",
+      "Unreal"
+    ],
+    "target": "Three.js/WebGL2 ES modules",
+    "sandboxBranch": "lab/real-ascii-minecraft",
+    "voxelCore": "runtime/voxel-core.mjs",
+    "ported": [
+      "voxel block IDs and metadata",
+      "chunk data storage and indexing",
+      "heightmap and emitter derivation",
+      "dimension definitions and portal coordinate mapping"
+    ],
+    "verification": "source reviewed and committed; browser runtime not executed",
+    "commit": "e61e0d76001cc6628a9fc882e4fdd7239bc61a85"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T10:55:21.462Z",
+  "generated_at": "2026-12-08T23:33:23.037Z",
   "sources": [
     {
       "path": "ZADACHI.md",
@@ -2460,7 +2460,7 @@
       "title": "Готовность META GAMES — отчёт",
       "state": "open",
       "sha": null,
-      "updated_at": "2026-12-08T04:26:39Z"
+      "updated_at": "2026-12-08T18:34:38Z"
     },
     {
       "label": "automation-watchdog",
@@ -2793,10 +2793,10 @@
     },
     {
       "id": 43,
-      "date": "02.12.2026",
-      "problem": "GIF с рывками (шов цикла, «шаг-пауза», почти нет движения) проверялись только в папке Bullet Car; в Symphonia и других играх попадали без проверки — найдено 16 таких GIF",
-      "detection": "Проверка Claude скилом Grange (check_gif.py) по всем GIF МГЛ",
-      "trap": "[scripts/gif-motion/selftest.py](scripts/gif-motion/selftest.py) + 3 мутации [mutate.py](scripts/gif-motion/mutate.py); сторож [.github/workflows/gif-motion.yml](.github/workflows/gif-motion.yml) на каждый новый или изменённый GIF"
+      "date": "08.12.2026",
+      "problem": "Mayhem City: в круге с грузовиком пассажир не мог сесть (расстояние считали до центра машины, а не до борта) — задание не проходилось",
+      "detection": "Бот сюжета, круг 3, задание 5",
+      "trap": "Исправлено до публикации; [БОТ СЮЖЕТА](rules/06-rabota-ii-s-kodom/BOT_SYUZHETA.md) п. 7. АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ"
     }
   ],
   "warnings": [

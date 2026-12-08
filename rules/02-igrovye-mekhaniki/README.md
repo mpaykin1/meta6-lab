@@ -9,6 +9,7 @@
 - [DRAKON_I_LUCHNIK.md](DRAKON_I_LUCHNIK.md) — как делать боссов и боевые умения героя
 - [UNIVERSAL.md](UNIVERSAL.md) — универсальные улучшения U1–U6 для всех игр
 - [FIX_EKRAN.md](FIX_EKRAN.md) — экран телефона не должен тянуться (полный контракт — fix.md)
+- [UMNYE_KNOPKI.md](UMNYE_KNOPKI.md) — не больше трёх кнопок, одна кнопка — один смысл, без смахов
 - [UPRAVLENIE_TELEFON.md](UPRAVLENIE_TELEFON.md) — джойстик двигает героя, камера плавно следует, кнопки — иконки
 - [PROGRESSIVE_UNLOCK.md](PROGRESSIVE_UNLOCK.md) — ПОСТЕПЕННО — подробности и пример
 - [UNIVERSAL_UPGRADES.md](UNIVERSAL_UPGRADES.md) — каталог универсальных улучшений и атак

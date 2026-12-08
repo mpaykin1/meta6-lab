@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Один движок — три игры</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#0b1418;
+ color:#fff;font:17px/1.4 system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#zone{position:fixed;left:0;bottom:0;width:50%;height:60%}
+#stick{position:absolute;left:26px;bottom:34px;width:112px;height:112px;border-radius:50%;border:2px solid #fff8}
+#nub{position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:50%;background:#dfe9e0}
+button{border:0;color:#fff;font:inherit;cursor:pointer}
+#act{position:fixed;right:26px;bottom:40px;width:88px;height:88px;border-radius:50%;font-size:40px;
+ background:radial-gradient(circle at 35% 25%,#ff8a66,#8d1c16)}
+#menu{position:fixed;right:10px;top:10px;width:48px;height:48px;border-radius:12px;font-size:24px;background:#223038}
+#menu.glow{background:#ffc629;color:#2a1a00;animation:glow 1.4s infinite}
+@keyframes glow{50%{box-shadow:0 0 26px 10px #ffc629aa;transform:scale(1.08)}}
+#panel{position:fixed;inset:0;overflow:auto;padding:24px;background:#0b1418f2;touch-action:pan-y}
+#panel button{display:block;width:100%;max-width:420px;margin:10px 0;padding:14px;border-radius:12px;background:#26404a}
+#panel .go{background:#ffc629;color:#000;font-weight:bold}[hidden]{display:none!important}
+</style></head><body>
+<canvas id="view"></canvas><div id="zone"><div id="stick"><div id="nub"></div></div></div>
+<button id="act" aria-label="Действие" hidden></button><button id="menu" aria-label="Меню">☰</button>
+<div id="panel"></div>
+<script type="module">
+import { bindPress, moveStick, pickAction } from './knopki.mjs';
+import { Story } from './syuzhet.mjs';
+import { THEMES, makePlot } from './primer-tri-igry.mjs';
+import { Mir } from './mir.mjs';
+
+const $ = id => document.getElementById(id);
+const COLORS = { sea: ['#0d3b52', '#1f7a86'], forest: ['#1d3a22', '#4f7a35'], space: ['#12142c', '#4a4f86'] };
+let key = 'sea', world = null, story = null, paused = true;
+
+function line(text, tag = 'p') {
+  const e = document.createElement(tag);
+  e.textContent = text; $('panel').append(e); return e;
+}
+function button(text, run, main) { const b = line(text, 'button'); b.className = main ? 'go' : ''; b.onclick = run; }
+function play() { paused = false; $('panel').hidden = true; }
+function start(name) {
+  key = name; world = new Mir(31); story = new Story(makePlot(THEMES[key]), world);
+  story.tick(0); showMenu();
+}
+function showMenu() { // меню всегда ставит игру на паузу
+  paused = true; $('panel').hidden = false; $('panel').textContent = '';
+  if (story && story.final) {
+    const { text, traitor, lore } = story.final;
+    for (const part of [text, `Предатель этого круга: ${traitor}.`, lore]) line(part);
+    button(`Круг ${story.state.circle}`, () => { story.nextCircle(); play(); }, true);
+    return;
+  }
+  if (story) {
+    const { task, messages } = story.openMenu();
+    line(`${THEMES[key].title}. Круг ${story.state.circle}`, 'h3'); line(task);
+    for (const m of messages.filter(m => m.role !== 'task').slice(-2)) line(`${story.name(m.role)}: ${m.text}`);
+    button('Играть', play, true);
+  }
+  for (const name in THEMES) button(THEMES[name].title, () => start(name));
+}
+
+// Управление: джойстик под пальцем и одна умная кнопка
+const stick = { cx: 0, cy: 0, x: 0, y: 0 };
+const nub = () => { $('nub').style.transform = `translate(${stick.x * 34}px,${stick.y * 34}px)`; };
+const steer = e => { moveStick(stick, e.clientX, e.clientY); nub(); };
+bindPress($('zone'), {
+  down(e) { stick.cx = e.clientX; stick.cy = e.clientY; }, move: steer, up() { stick.x = stick.y = 0; nub(); },
+});
+const slots = [{ when: g => g.story.data && g.story.data.begs, icon: '✊', run: g => { g.world.input.hit = true; } }];
+const press = () => { const slot = pickAction(slots, { story, world }); if (slot) slot.run({ story, world }); };
+bindPress($('act'), { down: press });
+$('menu').onclick = showMenu;
+
+function draw() {
+  const c = $('view'), g = c.getContext('2d'), k = Math.min(devicePixelRatio, 1.5);
+  const W = Math.round(innerWidth * k), H = Math.round(innerHeight * k), size = 44 * k;
+  if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  g.fillStyle = COLORS[key][0]; g.fillRect(0, 0, W, H);
+  if (!world) return;
+  const X = x => W / 2 + (x - world.hero.x) * size, Y = y => H / 2 + (y - world.hero.y) * size;
+  g.fillStyle = COLORS[key][1];
+  for (let y = 0; y < world.height; y++) for (let x = 0; x < world.width; x++) {
+    if (!world.solid(x, y) || X(x) < -size || X(x) > W || Y(y) < -size || Y(y) > H) continue;
+    g.beginPath(); g.arc(X(x + 0.5), Y(y + 0.5), size * 0.56, 0, 7); g.fill();
+  }
+  g.font = `${size * 0.8}px system-ui`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#fff'; g.fillText(THEMES[key].hero, W / 2, H / 2);
+  for (const m of story.marks) { // цель за краем экрана видна у края
+    const x = Math.max(size, Math.min(W - size, X(m.x))), y = Math.max(size * 1.8, Math.min(H - size, Y(m.y)));
+    g.strokeStyle = m.choice === 'help' ? '#ff7ab8' : '#ffc629'; g.lineWidth = 3 * k;
+    g.beginPath(); g.arc(x, y, size * 0.6, 0, 7); g.stroke(); g.fillText(m.icon, x, y);
+  }
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!paused) {
+    world.input.x = stick.x; world.input.y = stick.y; world.speedFactor = story.has('slow') ? 0.75 : 1;
+    world.step(dt); story.tick(dt); world.input.hit = false;
+    const slot = pickAction(slots, { story, world });
+    $('act').hidden = !slot; if (slot) $('act').textContent = slot.icon;
+    $('menu').classList.toggle('glow', story.glow);
+    if (story.final) showMenu();
+  }
+  draw(); requestAnimationFrame(frame);
+}
+showMenu(); requestAnimationFrame(frame);
+</script></body></html>

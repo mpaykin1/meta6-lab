@@ -1,3 +1,9 @@
+## Живые поля и стаи — 30 живых миров (2026-12-08)
+
+**Открыть:** https://mpaykin1.github.io/meta6/zhivye-polya/ · [Весь проект](zhivye-polya/README.md) · [Исходники](rules/primery-koda/zhivye-massy/) · [Правило](rules/01-stil-i-grafika/ZHIVYE_MASSY.md). Решение владельца ожидается.
+
+---
+
 ## Observer World V7 — OWNER PASS / accepted mobile release (2026-10-16)
 
 **OWNER PASS = ACCEPTED 2026-10-16** · [Success record](docs/SUCCESS_OBSERVER_WORLD_V7_MOBILE_2026-10-16.md)

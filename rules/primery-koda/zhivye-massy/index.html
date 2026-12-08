@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Живые поля и стаи</title>
+<meta name="claude:search" content="Interactive living landscapes: endless fields of grass and flowers, bird flocks, fish schools, herds, traffic, asteroid belts and armies in thirty worlds, with endless cities. Drag to steer, hold to bend grass and scatter flocks.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#0b1418;
+ color:#fff;font:17px/1.4 "Trebuchet MS",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{position:fixed;inset:0}canvas[hidden]{display:none}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;color:#fff;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.round{position:fixed;width:54px;height:54px;border-radius:50%;background:#0b1418a8;border:1px solid #fff5;display:grid;place-items:center}
+.round svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#menu{z-index:2;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top))}
+#next{right:calc(12px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom))}
+#prev{left:calc(12px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom))}
+#panel{box-sizing:border-box;padding-top:calc(60px + env(safe-area-inset-top))!important;position:fixed;inset:0;overflow:auto;touch-action:pan-y;background:#07101488;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ padding:calc(20px + env(safe-area-inset-top)) 20px 20px;display:grid;align-content:start;justify-content:center;gap:8px;grid-template-columns:repeat(2,minmax(120px,210px))}
+#panel[hidden]{display:none}#panel button{padding:12px 8px;border-radius:14px;background:#16262ee0;border:1px solid #fff3}
+#panel p{grid-column:1/-1;margin:8px 0 0;text-align:center;color:#ffd27a;font-weight:bold}#panel .on{background:#e0a02c;color:#1a1000}
+#shade{position:fixed;inset:0;background:#0b1418;pointer-events:none;transition:opacity .5s}
+#error{position:fixed;inset:0;display:grid;place-items:center;padding:24px}#error:empty{display:none}
+</style></head><body><canvas id="view"></canvas><canvas id="express" hidden></canvas><div id="shade"></div>
+<button class="round" id="prev" aria-label="Прошлый мир"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="round" id="next" aria-label="Следующий мир"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="round" id="menu" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div id="panel" hidden></div><div id="error"></div>
+<script type="module">
+import { create, groundHeight } from './dvizhok.mjs';
+import { WORLDS } from './sceny.mjs';
+import { Sutki, PARTS } from './sutki.mjs';
+import { createExpress } from './ekspress.mjs';
+import { CITIES } from './goroda.mjs';
+
+const NAMES = { lavender: 'Лаванда', poppies: 'Маки', sunflowers: 'Подсолнухи', tulips: 'Тюльпаны', butterflies: 'Бабочки', sakura: 'Сакура', festival: 'Шары и салют', ocean: 'Киты',
+  meadow: 'Луг', shore: 'Берег', desert: 'Пустыня', express: 'Зима', winter: 'Зимнее озеро', sea: 'Под водой', city: 'Город под дождём', space: 'Космос', fire: 'Пекло' };
+for (const k in CITIES) NAMES[k] = CITIES[k][0];
+const TIMES = { sunrise: 'Восход', day: 'День', sunset: 'Закат', night: 'Ночь' };
+const $ = id => document.getElementById(id), canvas = $('view'), keys = Object.keys(WORLDS).flatMap(k => (k === 'winter' ? ['express', k] : [k]));
+let train = null; // «Зимний экспресс» владельца: свой рендер, своя камера, свой звук
+let engine = null, scene = null, key = keys[0], time = 20, last = 0, yaw = 0.5, turn = 0, tilt = 0, quality = matchMedia('(pointer: coarse)').matches ? 0.5 : 1, sharp = 1, slow = 16, frames = 0;
+let finger = null, power = 0, hero = [0, 0], focus = null, basis = null, busy = false, sutki = null, part = 'sunrise', idle = 9, shot = [0, 0, 0];
+const SHOTS = [[0, 0.02, 0], [3.5, -0.05, 0.25], [0.2, 0.1, -0.2], [6, -0.12, -0.3], [1, 0.16, 0.15], [0, 0, 0]]; // кинополёт из атласа: выше, ниже, в сторону
+const pos = [0, 4, 0], FLY = { auto: 'Сам летает', street: 'По улице', roofs: 'Над крышами' }; let fly = 'auto', cruise = 3.2, high = 0, trip = 0; // города: полёт и скорость
+function ground(x, z) { return Math.max(groundHeight(scene, x, z), scene.water ?? -99); }
+function open(name) {
+  key = name; focus = null; $('express').hidden = name !== 'express'; canvas.hidden = name === 'express'; if (train) train.stop();
+  if (name === 'express') { sutki = new Sutki({}); sutki.go('day', 0); train = train || createExpress($('express')); train.start(sutki); return; }
+  const was = scene; scene = WORLDS[name](); engine.load(scene); high = 0; trip = 0;
+  if (sutki) part = Object.keys(PARTS).find(k => sutki.clock < PARTS[k][1]);
+  let clock = sutki && sutki.clock; if (scene.town && (was ? !was.town : !location.hash)) { part = 'night'; clock = 0; } sutki = scene.cycle ? new Sutki(scene) : null;
+  pos[0] = (scene.cell || 24) / 2; pos[2] = scene.street ? 0 : 12; yaw = scene.street ? 0 : 0.5; turn = 0; tilt = 0;
+  const dry = () => [0, 8, 16, 24, 32].every(k => groundHeight(scene, pos[0] + k * Math.cos(yaw), pos[2] + k * Math.sin(yaw)) > (scene.water ?? -99) + 0.4);
+  for (let i = 0; i < 400 && !dry(); i++) { pos[0] = 5 + i * 1.7; pos[2] = 14 + i % 9 * 4; } // начинаем на суше
+  pos[1] = ground(pos[0], pos[2]) + scene.eyeHeight;
+  if (sutki) { sutki.go(part, yaw); if (clock) sutki.clock = clock; }
+}
+function go(name) {
+  if (busy) return; busy = true; $('panel').hidden = true; $('shade').style.opacity = 1;
+  setTimeout(() => { open(name); $('shade').style.opacity = 0; busy = false; }, 420);
+}
+const step = d => go(keys[(keys.indexOf(key) + d + keys.length) % keys.length]);
+$('next').onclick = () => step(1); $('prev').onclick = () => step(-1);
+$('menu').onclick = () => {
+  const p = $('panel'); p.hidden = !p.hidden; p.textContent = '';
+  const title = text => { const e = document.createElement('p'); e.textContent = text; p.append(e); };
+  const button = (text, on, run) => { const b = document.createElement('button'); b.textContent = text; b.className = on ? 'on' : ''; b.onclick = run; p.append(b); };
+  if (sutki) {
+    title('Время'); const now = Object.keys(PARTS).find(k => sutki.clock < PARTS[k][1]);
+    for (const k in TIMES) button(TIMES[k], k === now, () => { sutki.go(k, key === 'express' ? train.look() : yaw); p.hidden = true; });
+  }
+  if (scene && scene.town && key !== 'express') {
+    title('Полёт'); for (const k in FLY) button(FLY[k], k === fly, () => { fly = k; p.hidden = true; }); button(cruise > 5 ? 'Быстро' : 'Прогулка', cruise > 5, () => { cruise = cruise > 5 ? 3.2 : 14; p.hidden = true; });
+  }
+  title('Города'); for (const name of keys) if (CITIES[name]) button(NAMES[name], name === key, () => go(name));
+  title('Миры'); for (const name of keys) if (!CITIES[name]) button(NAMES[name], name === key, () => go(name));
+};
+canvas.addEventListener('pointerdown', e => { if (finger) return; finger = { id: e.pointerId, x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => {
+  if (!finger || e.pointerId !== finger.id) return;
+  idle = 0;  turn += (e.clientX - finger.x) * 0.0022; tilt = Math.max(-0.7, Math.min(scene && scene.town ? 1.1 : 0.6, tilt + (e.clientY - finger.y) * 0.002)); finger.x = e.clientX; finger.y = e.clientY;
+});
+for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type, e => { if (finger && e.pointerId === finger.id) finger = null; });
+addEventListener('keydown', e => { if (e.code === 'ArrowRight') step(1); if (e.code === 'ArrowLeft') step(-1); });
+document.addEventListener('touchmove', e => { if (!e.target.closest('#panel')) e.preventDefault(); }, { passive: false });
+
+function touchGround() { // куда на земле показывает палец
+  const x = (finger.x / innerWidth * 2 - 1) * innerWidth / innerHeight / basis.lens, y = (1 - finger.y / innerHeight * 2) / basis.lens;
+  const d = basis.f.map((f, i) => f + basis.r[i] * x + basis.u[i] * y), far = d[1] < -0.03 ? Math.min(45, (pos[1] - ground(pos[0], pos[2])) / -d[1]) : 45;
+  return [pos[0] + d[0] * far, pos[2] + d[2] * far];
+}
+function frame(now) {
+  requestAnimationFrame(frame); const dt = Math.min(0.1, (now - last) / 1000 || 0.016); last = now; if (document.hidden || key === 'express') return;
+  time += dt; slow += (dt * 1000 - slow) * 0.04;
+  if (++frames % 90 === 0) { // слабый телефон: меньше травинок и точек экрана, движения те же
+    if (slow > 24) { quality = Math.max(0.35, quality * 0.82); sharp = Math.max(0.6, sharp * 0.92); } else if (slow < 17.5) { quality = Math.min(1, quality * 1.06); sharp = Math.min(1, sharp * 1.03); }
+  }
+  const ratio = Math.min(devicePixelRatio || 1, 1.6) * sharp, W = Math.round(innerWidth * ratio), H = Math.round(innerHeight * ratio);
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  if (scene.street) yaw = turn + 0.12 * Math.sin(time * 0.13); else { yaw += dt * 0.035 * Math.sin(time * 0.09); yaw += turn * Math.min(1, dt * 5); turn *= 1 - Math.min(1, dt * 5); }
+  const move = scene.street ? 0 : yaw; const speed = scene.town ? cruise : 3.2; pos[0] += Math.cos(move) * dt * speed; pos[2] += scene.street ? 0 : Math.sin(move) * dt * speed;
+  if (scene.refresh && scene.refresh(pos[0], pos[2])) engine.refresh(scene);
+  if (scene.town) { trip += dt; const up = fly === 'roofs' || (fly === 'auto' && trip % 70 > 34) ? 1 : 0; high += Math.max(-0.11, Math.min(0.11, up - high)) * Math.min(1, dt * 1.1) * 1.2; } // 34 с по улице, потом над крышами
+  const want = Math.max(ground(pos[0], pos[2]), ground(pos[0] + Math.cos(move) * 6, pos[2] + Math.sin(move) * 6)) + scene.eyeHeight + 0.25 * Math.sin(time * 0.5);
+  pos[1] += (want - pos[1]) * Math.min(1, dt * 1.6);
+  const ahead = [pos[0] + Math.cos(yaw) * 30, pos[2] + Math.sin(yaw) * 30]; // стаи кружат перед камерой
+  focus = focus ? focus.map((f, i) => f + (ahead[i] - f) * Math.min(1, dt * 0.8)) : ahead;
+  power += ((finger ? 1 : 0) - power) * Math.min(1, dt * 5);
+  if (finger && basis) { const p = touchGround(); hero = hero.map((h, i) => h + (p[i] - h) * Math.min(1, dt * 10)); }
+  idle += dt; const n = time / 10, a = SHOTS[Math.floor(n) % SHOTS.length], b = SHOTS[(Math.floor(n) + 1) % SHOTS.length], q = n % 1, ease = q * q * (3 - 2 * q);
+  const free = idle > 6 && !scene.street ? 1 : 0; shot = shot.map((s, i) => s + ((a[i] + (b[i] - a[i]) * ease) * free - s) * Math.min(1, dt * 0.8));
+  const lift = scene.town ? high * high * (3 - 2 * high) : 0, eye = [pos[0], pos[1] + shot[0] + lift * 46, pos[2]], way = yaw + shot[2], target = [eye[0] + Math.cos(way) * 10, eye[1] + (tilt + shot[1] - lift * 0.42 + (scene.town ? 0.12 * (1 - lift) : 0)) * 10 + 0.9, eye[2] + Math.sin(way) * 10];
+  basis = engine.draw({ time, eye, target, sky: sutki && sutki.update(dt, yaw), hero: [hero[0], hero[1], 0.16, power], focus }, quality);
+}
+try {
+  engine = create(canvas); const [asked, when, plus] = location.hash.slice(1).split('-'); if (PARTS[when]) part = when; open(keys.includes(asked) ? asked : key); if (train && when) sutki.go(part, train.look()); if (sutki && plus) sutki.clock = PARTS[part][0] + Number(plus); $('shade').style.opacity = 0;
+  canvas.addEventListener('webglcontextlost', e => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => location.reload());
+  requestAnimationFrame(frame);
+} catch (e) { $('shade').style.opacity = 0; $('error').textContent = 'Этот телефон не показывает 3D. ' + e.message; }
+</script></body></html>

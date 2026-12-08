@@ -9,3 +9,4 @@
 - [graf.md](graf.md) — GRAF — полный стандарт графики и анимации
 - [weather.md](weather.md) — погода: принятая версия и как её переносить
 - [graf-mobile-follow-camera.md](graf-mobile-follow-camera.md) — камера на телефоне следует за героем
+- [ZHIVYE_MASSY.md](ZHIVYE_MASSY.md) — поля, стаи, потоки и толпы для любой игры, с готовым движком

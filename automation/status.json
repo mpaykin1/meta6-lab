@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-08T05:28:55.336Z",
+  "generated_at": "2026-12-08T19:08:24.630Z",
   "sha": {
-    "lab": "2dcf50eb37a3a6bf0815c6ced7a2b55f12bb7010",
-    "mg": "e227f627781d8b129103eaa94353ba1f9f213464"
+    "lab": "77e55cc90a1653ec0af1eb084dc659b9136f26a0",
+    "mg": "24436c1a2134ef9f3abb56ef0e8a7cabbccbf6a7"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/47994399768",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48138152491",
   "review": {
     "protected": [
       {
@@ -458,28 +458,23 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47992324280",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48134685090",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47945275963",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48080877701",
         "step": "Check published public URLs"
       },
       {
-        "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47944391747",
-        "step": "Diagnose URLs still failing"
+        "workflow": "META BOT",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48054459469",
+        "step": "Play all games"
       },
       {
         "workflow": "BEZ PATTERNOV",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47834618778",
         "step": "Spectral pattern guard for catalog"
-      },
-      {
-        "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47795199834",
-        "step": "Play all games"
       }
     ],
     "redMg": [],
@@ -630,7 +625,7 @@
   },
   "pr": {
     "open": 8,
-    "conflicts": 4,
+    "conflicts": 5,
     "merged": 110,
     "closed": 203,
     "mergedItems": [
@@ -1633,11 +1628,11 @@
   },
   "changes": {
     "lab": {
-      "count": 3770,
+      "count": 3774,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 100,
+      "count": 110,
       "folders": "нет данных"
     }
   },
@@ -1728,6 +1723,6 @@
     "| 40 | 01.12.2026 | «We are not from this planet» 1.0.0: Нажатие на растение или кучу издалека ничего не давало и ничего не объясняло | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 10 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
     "| 41 | 01.12.2026 | «We are not from this planet» 1.0.0: Текст «пират крадёт кредиты» не совпадал с поведением | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 11 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
     "| 42 | 01.12.2026 | «We are not from this planet» 1.0.0: В «Как играть» не было выхода наружу, растений, космоса и станции | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 12 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
-    "| 43 | 02.12.2026 | GIF с рывками (шов цикла, «шаг-пауза», почти нет движения) проверялись только в папке Bullet Car; в Symphonia и других играх попадали без проверки — найдено 16 таких GIF | Проверка Claude скилом Grange (check_gif.py) по всем GIF МГЛ | [scripts/gif-motion/selftest.py](scripts/gif-motion/selftest.py) + 3 мутации [mutate.py](scripts/gif-motion/mutate.py); сторож [.github/workflows/gif-motion.yml](.github/workflows/gif-motion.yml) на каждый новый или изменённый GIF |"
+    "| 43 | 08.12.2026 | Mayhem City: в круге с грузовиком пассажир не мог сесть (расстояние считали до центра машины, а не до борта) — задание не проходилось | Бот сюжета, круг 3, задание 5 | Исправлено до публикации; [БОТ СЮЖЕТА](rules/06-rabota-ii-s-kodom/BOT_SYUZHETA.md) п. 7. АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |"
   ]
 }

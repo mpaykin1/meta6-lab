@@ -1366,7 +1366,7 @@ function twelveCity(c){
   w.top=hex(style===8?'#624c62':'#101c36');
   w.wind=[1,.28,.2,.65];w.fog=.009+style%3*.001;w.ridge=style===9?4:2.4;
   // Keep original traffic, headlights, pedestrians, umbrellas, birds and weather where suitable.
-  w.groups=w.groups.filter(g=>!['windows','rune','portal','stone','cloth','flicker'].includes(g.lookName)||g.name==='smoke');
+  w.groups=w.groups.filter(g=>!['windows','rune','portal','stone','cloth','flicker'].includes(g.lookName)||g.name==='smoke'||(g.name==='herd'&&g.lookName==='rune'));
   if(![0,3,5,9,10,11].includes(style))w.groups=w.groups.filter(g=>g.name!=='rain');
   if([4,6,8,11].includes(style))w.groups=w.groups.filter(g=>!(g.name==='herd'&&g.lookName==='rune'));
   if(![0,2,5,7,9].includes(style))w.groups=w.groups.filter(g=>g.name!=='smoke');
@@ -1375,7 +1375,7 @@ function twelveCity(c){
     const cx=i*24+12,cz=j*24+12;
     for(let k=0;k<4;k++){
       const x=cx+(k&1?1:-1)*4.15,z=cz+(k&2?1:-1)*4.15,variant=(i*3+j*7+k+style)%3;
-      if((i*11+j*7+k*3+style)%([3,10,11].includes(style)?4:9)===0){parks.push([x,z]);continue;}
+      if((style===10&&k===0&&j%2===0)||(style===4&&i%3===1&&j%3===1)||(style===11&&((k===0&&i%2===0)||(k===3&&j%2===0)))||(i*11+j*7+k*3+style)%([3,10,11].includes(style)?4:9)===0){parks.push([x,z]);continue;}
       const height=r(.84,1.14),rot=[0,Math.PI/2,Math.PI,Math.PI*1.5][(i+j+k+style)%4];
       const q=item(x,0,z,height,rot);lots[variant].push(q);towers.push([x,z,H*(.69+variant*.17)*height,rot]);
     }
@@ -1396,7 +1396,7 @@ function twelveCity(c){
   if([0,2,5,7,9].includes(style)){
     const top=lights.filter((_,i)=>i%4===0);
     w.add(F.millArms(),'mill','metal',top,accent2,o);
-    w.add(F.ship(),'fleet','metal',Array.from({length:75},(_,i)=>item(r(-1,1),r(-.2,.2),r(-1,1),.6,0,5,1+(.22+style*.001))),[accent,accent2],{place:0,speed:.7});
+    w.add(F.ship(),'fleet','metal',Array.from({length:15},(_,i)=>item((i-7)*1.9,Math.max(18,H*.85),-Math.abs(i-7)*1.2,.85,0,0,1)),[accent,accent2],{place:0,speed:.7});
   }
   // Public plazas and attached vegetation, no grass spread across the roads.
   const tree=[],green=[],petal=[],lamps=[],waterlots=[];
@@ -1445,10 +1445,36 @@ function twelveCity(c){
   }
   if([0,5,8,11].includes(style)){
     const balloons=Array.from({length:20},()=>item(r(0,A),r(11,25),r(0,A),r(.8,1.4),0,.08,4));
-    w.add(F.balloon('envelope'),'rise','cloth',balloons,[accent,accent2],o);
+    w.add(F.balloon(),'cloud','cloth',balloons,[accent,accent2],o).add(F.balloon('basket'),'cloud','stone',balloons,'#785139',o);
   }
   if([6,8].includes(style))w.air('dust',240,'#cfb78b',{size:[.12,.25],y:[.2,2.2],area:65,place:0,glow:.15});
   if([1,3,5,7,9,10].includes(style))w.air('mist',70,'#8b9aaf',{size:[1.2,2.4],rate:[.05,.12],y:[.1,1.2],area:80,place:0,glow:.12});
+
+  if([0,3,5,6,8,10,11].includes(style))w.add(F.cloudShape(),'cloud','cloud',scatter(8,250,(x,z)=>item(x,r(43,60),z,r(3,5))),['#a7b7c9','#d6c8c4'],{area:250,place:0});
+  if([1,7].includes(style)){
+    w.air('snow',720,'#e3eaff',{size:[.07,.14],rate:[.07,.15],y:[3,15],area:65,place:0,glow:.7});
+  }
+  if([2,6,8,9,11].includes(style)){
+    const swirl=parks.filter((_,i)=>i%6===0).flatMap(([x,z])=>Array.from({length:35},()=>item(x,.15,z,r(.35,.7),0,r(.08,.18),3.8)));
+    w.add(F.petals(2,.12),'vortex',style===11?'leaf':'sand',swirl,style===11?'#e4bd8b':'#a68c6c',o);
+  }
+  if(style===10){
+    // A separate stationary canal strip in every other block, between two waterfront lots.
+    const canal=[],quay=[],boats=[],wake=[];
+    F.quad(canal,[-3.1,.12,-10],[-3.1,.12,10],[3.1,.12,10],[3.1,.12,-10]);
+    for(const x of [-3.3,3.3]){F.box(quay,x,0,0,.35,.34,20);for(const z of [-8,-4,0,4,8])F.tube(quay,[x,.3,z],[x,.9,z],.075,.075,5);}
+    const canals=[];
+    for(let i=0;i<7;i++)for(let j=0;j<7;j+=2){
+      const x=i*24+12,z=j*24+12;
+      canals.push(item(x,.05,z,1));boats.push(item(x,.38,z-3,.8,Math.PI/2,.5,.25,.4));
+      for(let k=0;k<8;k++)wake.push(item(x+r(-.2,.2),.24,z-3+r(-.25,.25),.42,0,.4,.3));
+    }
+    w.add(canal,'still','water',canals,['#145469','#073b53','#77c9d7'],o)
+      .add(quay,'still','stone',canals,'#aca58e',o)
+      .add(F.hull(),'hull','stone',boats,'#976645',o)
+      .add(F.sail(),'sail','cloth',boats,['#f2ddbd','#dd967a'],o)
+      .add(F.sprite(),'wake','soft',wake,'#d4f4f8',{...o,glow:.55});
+  }
   return w;
 }
 const WORLDS=Object.fromEntries(CITY_CONFIG.map(c=>[c[0],()=>twelveCity(c)]));

@@ -28,6 +28,7 @@
 
 - **Пять автозадач:** [MG_PYAT_AVTOZADACH.md](prompts/MG_PYAT_AVTOZADACH.md) — действующий общий текст, раздел «НЕДЕЛЯ БЕЗ CLAUDE» обязателен.
 - **Новый чат:** [CHAT_RABOTA.md](prompts/CHAT_RABOTA.md) — рабочий цикл МГЛ; не изменять МГ.
+- **Собрать игру по своду (проверка правил делом, 09.12.2026):** GPT — [SOBRAT_IGRU_PO_SVODU_GPT.md](prompts/SOBRAT_IGRU_PO_SVODU_GPT.md) (один шаг за запуск), Codex — [SOBRAT_IGRU_PO_SVODU_CODEX.md](prompts/SOBRAT_IGRU_PO_SVODU_CODEX.md) (вся сборка). Игра на новую тему только по своду META GAMES, без кода игры-источника; главный результат — журнал пробелов `games/svod-test/<тема>/PROBELY.md`.
 
 ## Развитие
 

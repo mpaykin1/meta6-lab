@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-09T05:06:14.604Z",
+  "generated_at": "2026-12-09T16:03:45.503Z",
   "sha": {
-    "lab": "38db573317155556ad601c79751ea4828d40f1d5",
-    "mg": "24436c1a2134ef9f3abb56ef0e8a7cabbccbf6a7"
+    "lab": "e836f20ddefb971a95eebf7ac6157226c5fc4d40",
+    "mg": "c2faa6e5aa77b8dc62f9b97a578ea585b41f17f5"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48233267754",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48343858802",
   "review": {
     "protected": [
       {
@@ -462,21 +462,6 @@
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
-        "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48191311101",
-        "step": "Check published public URLs"
-      },
-      {
-        "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48190475292",
-        "step": "Diagnose URLs still failing"
-      },
-      {
-        "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48054459469",
-        "step": "Play all games"
-      },
-      {
         "workflow": "BEZ PATTERNOV",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47834618778",
         "step": "Spectral pattern guard for catalog"
@@ -629,11 +614,16 @@
     }
   },
   "pr": {
-    "open": 8,
-    "conflicts": 5,
-    "merged": 110,
-    "closed": 203,
+    "open": 7,
+    "conflicts": "нет данных",
+    "merged": 111,
+    "closed": 204,
     "mergedItems": [
+      {
+        "number": 489,
+        "title": "Задания GPT/Codex: собрать игру по своду и найти пробелы",
+        "sha": "e836f20ddefb971a95eebf7ac6157226c5fc4d40"
+      },
       {
         "number": 486,
         "title": "Organic ASCII Terrain — reusable GPU terrain module",
@@ -1633,11 +1623,11 @@
   },
   "changes": {
     "lab": {
-      "count": 3776,
+      "count": 3782,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 110,
+      "count": 115,
       "folders": "нет данных"
     }
   },
@@ -1664,7 +1654,7 @@
     },
     {
       "name": "ostrov-aptekarya",
-      "bot": "не прошла",
+      "bot": "прошла",
       "storefront": "нет"
     },
     {

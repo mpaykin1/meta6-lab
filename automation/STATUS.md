@@ -1,12 +1,11 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-09T05:06:14.604Z | МГЛ: 38db573317155556ad601c79751ea4828d40f1d5 | МГ: 24436c1a2134ef9f3abb56ef0e8a7cabbccbf6a7 | https://github.com/mpaykin1/meta6-lab/actions/runs/48233267754
+UTC: 2026-12-09T16:03:45.503Z | МГЛ: e836f20ddefb971a95eebf7ac6157226c5fc4d40 | МГ: c2faa6e5aa77b8dc62f9b97a578ea585b41f17f5 | https://github.com/mpaykin1/meta6-lab/actions/runs/48343858802
 ## ПРОВЕРИТЬ CLAUDE
 - PR #486 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780: shared/modules/organic-ascii-terrain/test.mjs
 - PR #484 9132341d43b611b2507bac46fdad419793a121b7: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - ещё 51: https://github.com/mpaykin1/meta6-lab/pulls
 - МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/48231869316 | Run node scripts/dispetcher/run.mjs
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/48191311101 | Check published public URLs
-- МГЛ: ещё 3: https://github.com/mpaykin1/meta6-lab/actions
+- МГЛ: BEZ PATTERNOV | https://github.com/mpaykin1/meta6-lab/actions/runs/47834618778 | Spectral pattern guard for catalog
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
 - ещё 7: https://github.com/mpaykin1/meta6-lab/blob/main/automation/SLIYANIE.md
@@ -34,19 +33,19 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 8 | конфликт: 5 | слито: 110 | закрыто: 203
+открыто: 7 | конфликт: нет данных | слито: 111 | закрыто: 204
+#489 Задания GPT/Codex: собрать игру по своду и найти пробелы | e836f20ddefb971a95eebf7ac6157226c5fc4d40
 #486 Organic ASCII Terrain — reusable GPU terrain module | 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780
-#484 ASCII-Кузница F-merge: сцена, словарь и пять эффектов | 9132341d43b611b2507bac46fdad419793a121b7
-ещё 108: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
+ещё 109: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3776 коммитов | нет данных
-МГ: 110 коммитов | нет данных
+МГЛ: 3782 коммитов | нет данных
+МГ: 115 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да
 asqura-ilya-reference — не запускалась | витрина: нет
 broken-city — не запускалась | витрина: да
 broken-city-copy — не запускалась | витрина: нет
-ostrov-aptekarya — не прошла | витрина: нет
+ostrov-aptekarya — прошла | витрина: нет
 rainbow-acceleration — не запускалась | витрина: нет
 skin-trainer — не запускалась | витрина: нет
 sumerki-i-pepel-2 — не запускалась | витрина: да

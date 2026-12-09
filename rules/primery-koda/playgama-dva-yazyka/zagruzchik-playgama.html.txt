@@ -1,0 +1,56 @@
+<!-- Пример из Mayhem City (09.12.2026): загрузчик Playgama. В <head> первым: <script src="playgama-bridge.js"></script> (v2/stable).
+     Порядок: Bridge.initialize → язык из platform.language → чтение сохранения одним storage.get → загрузка game-ru.js / game-en.js → game_ready после заставки. -->
+<script>
+(function () {
+  var KEY = 'mayhem_city_save', B = window.bridge, cache = {}, PG = { ok: false };
+  var RU = {"Garage": "Гараж", "Chapters": "Главы", "Move": "Движение", "Hold – it fires by itself. Drag – you aim. Rockets and grenades fly when you let go": "Держи – стреляет сам. Потяни – целишься ты. Ракета и граната летят, когда отпустишь", "Diary": "Дневник", "MISSION FAILED": "ЗАДАНИЕ ПРОВАЛЕНО", "AGAIN": "ЗАНОВО", "Sound": "Звук", "PLAY": "ИГРАТЬ", "Weapon picture at the top left – switch weapon": "Картинка оружия слева вверху – сменить оружие", "Roll: bullets miss, barrels fly off. In a car – eject. In flight hold – cut the wing loose": "Кувырок: пули не ранят, бочка отлетает. В машине – катапульта. В полёте держи – отцепить крыло", "Car": "Машина", "Menu and jobs": "Меню и задания", "My story": "Моя история", "Start the story over": "Начать историю сначала", "Fire": "Огонь", "Skip dialogue": "Пропустить диалог", "Night City Radio": "Радио «Ночной город»", "Radio": "Радио", "Get in or out of a car, at speed – jump out": "Сесть в машину или выйти, на скорости – выпрыгнуть", "Switch weapon": "Сменить оружие", "Messages": "Сообщения", "Hero’s state": "Состояние героя", "Trick": "Трюк", "Drag: hero, car and glider move that way. Sharp turn – drift. Let go – brake": "Тяни: герой, машина и планер движутся туда. Резкий поворот – дрифт. Отпустил – тормоз", "Controls": "Управление"};
+  function translateStatic() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { var t = n.nodeValue.trim(); if (RU[t]) n.nodeValue = n.nodeValue.replace(t, RU[t]); }
+    document.querySelectorAll('[aria-label]').forEach(function (e) { var a = e.getAttribute('aria-label'); if (RU[a]) e.setAttribute('aria-label', RU[a]); });
+  }
+  function prog(v) { try { B.setGameLoadingProgress(Math.round(v)); } catch (_) {} }
+  async function boot() {
+    var lang = 'en';
+    try { await B.initialize(); PG.ok = true; } catch (e) {}
+    if (PG.ok) {
+      try { lang = String(B.platform.language || 'en').slice(0, 2).toLowerCase() === 'ru' ? 'ru' : 'en'; } catch (_) {}
+      try { var r = await B.storage.get([KEY]); var v = Array.isArray(r) ? r[0] : r; if (v != null) cache[KEY] = typeof v === 'string' ? v : JSON.stringify(v); } catch (_) {}
+    }
+    prog(15);
+    window.__LANG = lang;
+    window.__STORE = {
+      get: function (k) { return cache[k] == null ? null : cache[k]; },
+      set: function (k, v) { if (cache[k] === v) return; cache[k] = v; if (PG.ok) try { B.storage.set([k], [v]).catch(function () {}); } catch (_) {} },
+      del: function (k) { delete cache[k]; if (PG.ok) try { B.storage.delete([k]).catch(function () {}); } catch (_) {} }
+    };
+    window.__PG = {
+      event: function (n, d) { if (PG.ok) try { B.analytics.send(n, d || {}); } catch (_) {} },
+      interstitial: function () { if (PG.ok) try { Promise.resolve(B.advertisement.showInterstitial('game_over')).catch(function () {}); } catch (_) {} },
+      ready: function () {
+        prog(100);
+        setTimeout(function () {
+          if (window.__SPLASH_GO) window.__SPLASH_GO();
+          setTimeout(function () { if (PG.ok) try { B.platform.sendMessage('game_ready'); window.__gameReadySent = performance.now() | 0; } catch (_) {} }, 700);
+        }, 1600);
+      }
+    };
+    if (lang === 'ru') { document.documentElement.lang = 'ru'; translateStatic(); }
+    document.body.classList.remove('boot');
+    if (window.__SPLASH_INIT) window.__SPLASH_INIT();
+    var p0 = window.__PROG; window.__PROG = function (v) { if (p0) p0(v); prog(15 + v * 70); };
+    var s = document.createElement('script'); s.src = lang === 'ru' ? 'game-ru.js' : 'game-en.js';
+    s.onload = function () {
+      prog(90);
+      var G = window.__GAME;
+      if (PG.ok && G) {
+        try { if (B.platform.isAudioEnabled === false) G.mute(true); } catch (_) {}
+        try { B.platform.on(B.EVENT_NAME.AUDIO_STATE_CHANGED, function (on) { G.mute(!on); }); } catch (_) {}
+        try { B.platform.on(B.EVENT_NAME.PAUSE_STATE_CHANGED, function (p) { G.mute(!!p || (B.platform.isAudioEnabled === false)); if (p) G.pause(true); }); } catch (_) {}
+      }
+    };
+    document.body.appendChild(s);
+  }
+  boot();
+})();
+</script>

@@ -1,0 +1,1471 @@
+{
+ "opisanie": "Перенос трёх проб Mayhem City (маки, виадуки, «Прошёл год») в универсальные правила и код. Каждый пункт исходника → правило (метка — текст, который обязан быть в правиле) и код (модуль + экспорт, проверен тестом), либо «берётся из исходника как есть», либо служебное с причиной.",
+ "istochniki": [
+  "../pogonya-i-sezony/istochnik/maki.html",
+  "../pogonya-i-sezony/istochnik/viaduki.html",
+  "../pogonya-i-sezony/istochnik/proshel-god.html"
+ ],
+ "tablicy": [
+  "LEGEND",
+  "LIGHT",
+  "ITEM_NAMES",
+  "G.deeds"
+ ],
+ "pravila": {
+  "POG": "../../02-igrovye-mekhaniki/POGONYA_I_SEZONY.md",
+  "GIB": "../../01-stil-i-grafika/GIBRID_GPU_2D.md",
+  "PRZ": "../../04-syuzhet-i-scenarii/PREZENTACIYA_KRUGI.md"
+ },
+ "kod": "../pogonya-i-sezony",
+ "test": "../pogonya-i-sezony/test-pogonya.mjs",
+ "punkty": {
+  "функция:angDiff": {
+   "sluzhebnoe": "математика угла (−π..π), есть в каждом модуле кода"
+  },
+  "функция:hash": {
+   "pravilo": "GIB",
+   "metka": "Один хеш",
+   "kod": "gibrid.mjs",
+   "eksport": "ih"
+  },
+  "функция:rgb": {
+   "sluzhebnoe": "строка цвета для canvas"
+  },
+  "функция:rrect": {
+   "sluzhebnoe": "скруглённый прямоугольник canvas"
+  },
+  "функция:circle": {
+   "sluzhebnoe": "круг canvas"
+  },
+  "функция:ellipse": {
+   "sluzhebnoe": "эллипс canvas"
+  },
+  "функция:ih": {
+   "pravilo": "GIB",
+   "metka": "Один хеш",
+   "kod": "gibrid.mjs",
+   "eksport": "ih"
+  },
+  "функция:vnoise": {
+   "pravilo": "GIB",
+   "metka": "Один хеш",
+   "kod": "gibrid.mjs",
+   "eksport": "vnoise"
+  },
+  "функция:poppyMask": {
+   "pravilo": "GIB",
+   "metka": "маска поля",
+   "kod": "gibrid.mjs",
+   "eksport": "fieldMask"
+  },
+  "функция:cutAt": {
+   "pravilo": "GIB",
+   "metka": "cutAt",
+   "istochnik": true
+  },
+  "функция:cutStamp": {
+   "pravilo": "GIB",
+   "metka": "cutStamp",
+   "istochnik": true
+  },
+  "функция:makeType": {
+   "pravilo": "POG",
+   "metka": "makeType",
+   "istochnik": true
+  },
+  "функция:collideCars": {
+   "pravilo": "POG",
+   "metka": "collideCars",
+   "istochnik": true
+  },
+  "функция:drawPed": {
+   "pravilo": "GIB",
+   "metka": "drawPed",
+   "istochnik": true
+  },
+  "функция:drawCar": {
+   "pravilo": "GIB",
+   "metka": "drawCar",
+   "istochnik": true
+  },
+  "функция:compile": {
+   "pravilo": "GIB",
+   "metka": "compile",
+   "istochnik": true
+  },
+  "функция:prog": {
+   "pravilo": "GIB",
+   "metka": "prog",
+   "istochnik": true
+  },
+  "функция:makeTrailTex": {
+   "pravilo": "GIB",
+   "metka": "пинг-понг",
+   "kod": "gibrid.mjs",
+   "eksport": "FS_DECAY"
+  },
+  "функция:buildGL": {
+   "pravilo": "GIB",
+   "metka": "buildGL",
+   "istochnik": true
+  },
+  "функция:initGL": {
+   "pravilo": "GIB",
+   "metka": "Потерян контекст",
+   "kod": "gibrid.mjs",
+   "eksport": "chooseMode"
+  },
+  "функция:stamp": {
+   "pravilo": "POG",
+   "metka": "Буфер штампов",
+   "kod": "sledy.mjs",
+   "eksport": "createStamps"
+  },
+  "функция:mow": {
+   "pravilo": "POG",
+   "metka": "Буфер штампов",
+   "kod": "sledy.mjs",
+   "eksport": "TREAD"
+  },
+  "функция:burst": {
+   "pravilo": "GIB",
+   "metka": "burst",
+   "istochnik": true
+  },
+  "функция:explode": {
+   "pravilo": "POG",
+   "metka": "**Взрыв**",
+   "kod": "oruzhie.mjs",
+   "eksport": "explode"
+  },
+  "функция:scare": {
+   "pravilo": "POG",
+   "metka": "поднимает птиц",
+   "kod": "sledy.mjs",
+   "eksport": "scareFlocks"
+  },
+  "функция:reset": {
+   "pravilo": "POG",
+   "metka": "reset",
+   "istochnik": true
+  },
+  "функция:placeFlock": {
+   "pravilo": "GIB",
+   "metka": "placeFlock",
+   "istochnik": true
+  },
+  "функция:inView": {
+   "pravilo": "GIB",
+   "metka": "inView",
+   "istochnik": true
+  },
+  "функция:spawnWave": {
+   "pravilo": "POG",
+   "metka": "**Волны**",
+   "kod": "vragi.mjs",
+   "eksport": "waveSize"
+  },
+  "функция:bindPtr": {
+   "pravilo": "POG",
+   "metka": "bindPtr",
+   "istochnik": true
+  },
+  "функция:mv": {
+   "pravilo": "POG",
+   "metka": "bindPtr`, `mv",
+   "istochnik": true
+  },
+  "функция:keyStick": {
+   "pravilo": "POG",
+   "metka": "keyStick",
+   "istochnik": true
+  },
+  "функция:stickNow": {
+   "pravilo": "PRZ",
+   "metka": "Палец игрока главнее",
+   "kod": "rezhisser.mjs",
+   "eksport": "steer"
+  },
+  "функция:driveInput": {
+   "pravilo": "POG",
+   "metka": "driveInput",
+   "istochnik": true
+  },
+  "функция:hurt": {
+   "pravilo": "POG",
+   "metka": "От шальной пули не умирает",
+   "kod": "vragi.mjs",
+   "eksport": "companionHurt"
+  },
+  "функция:fireBullet": {
+   "pravilo": "POG",
+   "metka": "fireBullet",
+   "istochnik": true
+  },
+  "функция:heroVisibility": {
+   "pravilo": "POG",
+   "metka": "Видимость героя",
+   "kod": "sledy.mjs",
+   "eksport": "visibility"
+  },
+  "функция:canSee": {
+   "pravilo": "POG",
+   "metka": "Видимость героя",
+   "kod": "sledy.mjs",
+   "eksport": "visibility"
+  },
+  "функция:seekCar": {
+   "pravilo": "POG",
+   "metka": "Застряла 1,2 с",
+   "kod": "vragi.mjs",
+   "eksport": "seekCar"
+  },
+  "функция:update": {
+   "pravilo": "POG",
+   "metka": "update",
+   "istochnik": true
+  },
+  "функция:alertAll": {
+   "pravilo": "POG",
+   "metka": "кричит своим",
+   "kod": "vragi.mjs",
+   "eksport": "henchStep"
+  },
+  "функция:throwStone": {
+   "pravilo": "POG",
+   "metka": "throwStone",
+   "istochnik": true
+  },
+  "функция:toggleCar": {
+   "pravilo": "POG",
+   "metka": "toggleCar",
+   "istochnik": true
+  },
+  "функция:exitCar": {
+   "pravilo": "POG",
+   "metka": "exitCar",
+   "istochnik": true
+  },
+  "функция:updateGirl": {
+   "pravilo": "POG",
+   "metka": "**Спутница**",
+   "kod": "vragi.mjs",
+   "eksport": "companionStep"
+  },
+  "функция:enemyCarAI": {
+   "pravilo": "POG",
+   "metka": "**Машина врагов**",
+   "kod": "vragi.mjs",
+   "eksport": "enemyCarAI"
+  },
+  "функция:henchAI": {
+   "pravilo": "POG",
+   "metka": "**Бандит**",
+   "kod": "vragi.mjs",
+   "eksport": "henchStep"
+  },
+  "функция:scream": {
+   "pravilo": "POG",
+   "metka": "scream",
+   "istochnik": true
+  },
+  "функция:checkEnd": {
+   "pravilo": "POG",
+   "metka": "checkEnd",
+   "istochnik": true
+  },
+  "функция:end": {
+   "pravilo": "POG",
+   "metka": "end",
+   "istochnik": true
+  },
+  "функция:resize": {
+   "pravilo": "GIB",
+   "metka": "не ниже 75%",
+   "kod": "gibrid.mjs",
+   "eksport": "layerScale"
+  },
+  "функция:camXY": {
+   "pravilo": "GIB",
+   "metka": "camXY",
+   "istochnik": true
+  },
+  "функция:drawGL": {
+   "pravilo": "GIB",
+   "metka": "drawGL",
+   "istochnik": true
+  },
+  "функция:sprPush": {
+   "pravilo": "GIB",
+   "metka": "12 float на экземпляр",
+   "kod": "gibrid.mjs",
+   "eksport": "SPRITE_FLOATS"
+  },
+  "функция:sprOffset": {
+   "pravilo": "GIB",
+   "metka": "sprOffset",
+   "istochnik": true
+  },
+  "функция:drawSpritesGL": {
+   "pravilo": "GIB",
+   "metka": "12 float на экземпляр",
+   "kod": "gibrid.mjs",
+   "eksport": "SPRITE_MAX"
+  },
+  "функция:groundTile": {
+   "pravilo": "GIB",
+   "metka": "groundTile",
+   "istochnik": true
+  },
+  "функция:draw2D": {
+   "pravilo": "GIB",
+   "metka": "Порядок отрисовки",
+   "kod": "gorod-svet.mjs",
+   "eksport": "LIGHT_ORDER"
+  },
+  "функция:drawHUD": {
+   "pravilo": "GIB",
+   "metka": "drawHUD",
+   "istochnik": true
+  },
+  "функция:setMode": {
+   "pravilo": "GIB",
+   "metka": "**A**",
+   "kod": "gibrid.mjs",
+   "eksport": "chooseMode"
+  },
+  "функция:frameStat": {
+   "pravilo": "GIB",
+   "metka": "frameStat",
+   "istochnik": true
+  },
+  "функция:statText": {
+   "pravilo": "GIB",
+   "metka": "statText",
+   "istochnik": true
+  },
+  "функция:adapt": {
+   "pravilo": "GIB",
+   "metka": "Адаптивное качество",
+   "kod": "gibrid.mjs",
+   "eksport": "createAdapt"
+  },
+  "функция:setPaused": {
+   "pravilo": "PRZ",
+   "metka": "setPaused",
+   "istochnik": true
+  },
+  "функция:frame": {
+   "pravilo": "POG",
+   "metka": "Замедление ×0,5",
+   "kod": "vremya.mjs",
+   "eksport": "createSlowMo"
+  },
+  "таблица:TAU": {
+   "sluzhebnoe": "константа 2π"
+  },
+  "таблица:OFS": {
+   "pravilo": "GIB",
+   "metka": "Один хеш",
+   "kod": "gibrid.mjs",
+   "eksport": "OFS"
+  },
+  "таблица:CUT": {
+   "pravilo": "GIB",
+   "metka": "CUT",
+   "istochnik": true
+  },
+  "таблица:TYPES": {
+   "pravilo": "POG",
+   "metka": "TYPES",
+   "istochnik": true
+  },
+  "таблица:SKINS": {
+   "pravilo": "GIB",
+   "metka": "SKINS",
+   "istochnik": true
+  },
+  "таблица:Snd": {
+   "pravilo": "POG",
+   "metka": "Snd",
+   "istochnik": true
+  },
+  "таблица:TRAIL": {
+   "pravilo": "GIB",
+   "metka": "512²",
+   "kod": "gibrid.mjs",
+   "eksport": "TRAIL"
+  },
+  "таблица:VS_FULL": {
+   "pravilo": "GIB",
+   "metka": "VS_FULL",
+   "istochnik": true
+  },
+  "таблица:COMMON": {
+   "pravilo": "GIB",
+   "metka": "Один хеш",
+   "kod": "gibrid.mjs",
+   "eksport": "GLSL_NOISE"
+  },
+  "таблица:VS_GROUND": {
+   "pravilo": "GIB",
+   "metka": "VS_GROUND",
+   "istochnik": true
+  },
+  "таблица:FS_GROUND": {
+   "pravilo": "GIB",
+   "metka": "FS_GROUND",
+   "istochnik": true
+  },
+  "таблица:VS_FLOWER": {
+   "pravilo": "GIB",
+   "metka": "VS_FLOWER",
+   "istochnik": true
+  },
+  "таблица:FS_FLOWER": {
+   "pravilo": "GIB",
+   "metka": "FS_FLOWER",
+   "istochnik": true
+  },
+  "таблица:FS_DECAY": {
+   "pravilo": "GIB",
+   "metka": "FS_DECAY",
+   "kod": "gibrid.mjs",
+   "eksport": "FS_DECAY"
+  },
+  "таблица:VS_STAMP": {
+   "pravilo": "GIB",
+   "metka": "VS_STAMP",
+   "kod": "gibrid.mjs",
+   "eksport": "VS_STAMP"
+  },
+  "таблица:FS_STAMP": {
+   "pravilo": "GIB",
+   "metka": "FS_STAMP",
+   "kod": "gibrid.mjs",
+   "eksport": "FS_STAMP"
+  },
+  "таблица:VS_BIRD": {
+   "pravilo": "GIB",
+   "metka": "VS_BIRD",
+   "istochnik": true
+  },
+  "таблица:FS_BIRD": {
+   "pravilo": "GIB",
+   "metka": "FS_BIRD",
+   "istochnik": true
+  },
+  "таблица:VS_PETAL": {
+   "pravilo": "GIB",
+   "metka": "VS_PETAL",
+   "istochnik": true
+  },
+  "таблица:FS_PETAL": {
+   "pravilo": "GIB",
+   "metka": "FS_PETAL",
+   "istochnik": true
+  },
+  "таблица:VS_SPR": {
+   "pravilo": "GIB",
+   "metka": "VS_SPR",
+   "istochnik": true
+  },
+  "таблица:FS_SPR": {
+   "pravilo": "GIB",
+   "metka": "FS_SPR",
+   "istochnik": true
+  },
+  "таблица:ATLAS": {
+   "pravilo": "GIB",
+   "metka": "ATLAS",
+   "istochnik": true
+  },
+  "таблица:STAMP": {
+   "pravilo": "POG",
+   "metka": "Буфер штампов",
+   "kod": "sledy.mjs",
+   "eksport": "createStamps"
+  },
+  "таблица:CARP": {
+   "pravilo": "POG",
+   "metka": "CARP",
+   "istochnik": true
+  },
+  "таблица:ICO": {
+   "pravilo": "POG",
+   "metka": "ICO",
+   "istochnik": true
+  },
+  "таблица:FL32": {
+   "pravilo": "GIB",
+   "metka": "12 float на экземпляр",
+   "kod": "gibrid.mjs",
+   "eksport": "SPRITE_FLOATS"
+  },
+  "таблица:SPR2": {
+   "pravilo": "GIB",
+   "metka": "SPR2",
+   "istochnik": true
+  },
+  "класс:Car": {
+   "pravilo": "POG",
+   "metka": "Car",
+   "istochnik": true
+  },
+  "класс:Ped": {
+   "pravilo": "POG",
+   "metka": "Ped",
+   "istochnik": true
+  },
+  "функция:forestMask": {
+   "pravilo": "GIB",
+   "metka": "маска поля",
+   "kod": "gibrid.mjs",
+   "eksport": "fieldMask"
+  },
+  "функция:firAt": {
+   "pravilo": "GIB",
+   "metka": "firAt",
+   "istochnik": true
+  },
+  "функция:firCalc": {
+   "pravilo": "GIB",
+   "metka": "firCalc",
+   "istochnik": true
+  },
+  "функция:firsNear": {
+   "pravilo": "GIB",
+   "metka": "firsNear",
+   "istochnik": true
+  },
+  "функция:pillar": {
+   "pravilo": "POG",
+   "metka": "pillar",
+   "istochnik": true
+  },
+  "функция:gapAt": {
+   "pravilo": "POG",
+   "metka": "дыра в мосту",
+   "kod": "poezda.mjs",
+   "eksport": "updateTrain"
+  },
+  "функция:pillarsNear": {
+   "pravilo": "POG",
+   "metka": "pillarsNear",
+   "istochnik": true
+  },
+  "функция:drawWagon": {
+   "pravilo": "GIB",
+   "metka": "drawWagon",
+   "istochnik": true
+  },
+  "функция:drawWolf": {
+   "pravilo": "GIB",
+   "metka": "drawWolf",
+   "istochnik": true
+  },
+  "функция:puff": {
+   "pravilo": "GIB",
+   "metka": "puff",
+   "istochnik": true
+  },
+  "функция:footprint": {
+   "pravilo": "POG",
+   "metka": "Следы ног",
+   "kod": "sledy.mjs",
+   "eksport": "createPrints"
+  },
+  "функция:trackPrint": {
+   "pravilo": "POG",
+   "metka": "самый свежий",
+   "kod": "sledy.mjs",
+   "eksport": "createPrints"
+  },
+  "функция:pushOut": {
+   "pravilo": "POG",
+   "metka": "pushOut",
+   "istochnik": true
+  },
+  "функция:bounce": {
+   "pravilo": "POG",
+   "metka": "bounce",
+   "istochnik": true
+  },
+  "функция:carWorld": {
+   "pravilo": "POG",
+   "metka": "carWorld",
+   "istochnik": true
+  },
+  "функция:bulletWorld": {
+   "pravilo": "POG",
+   "metka": "bulletWorld",
+   "istochnik": true
+  },
+  "функция:wagonPos": {
+   "pravilo": "POG",
+   "metka": "Состав",
+   "kod": "poezda.mjs",
+   "eksport": "wagonPos"
+  },
+  "функция:updateTrains": {
+   "pravilo": "POG",
+   "metka": "понятная причина",
+   "kod": "poezda.mjs",
+   "eksport": "updateTrain"
+  },
+  "функция:fall": {
+   "pravilo": "POG",
+   "metka": "Всё за точкой схода падает",
+   "kod": "poezda.mjs",
+   "eksport": "fallWagon"
+  },
+  "функция:derailFrom": {
+   "pravilo": "POG",
+   "metka": "подорвана **цистерна**",
+   "kod": "poezda.mjs",
+   "eksport": "derailFrom"
+  },
+  "функция:addPack": {
+   "pravilo": "POG",
+   "metka": "Вожак",
+   "kod": "volki.mjs",
+   "eksport": "addPack"
+  },
+  "функция:updateWolves": {
+   "pravilo": "POG",
+   "metka": "**веером**",
+   "kod": "volki.mjs",
+   "eksport": "updateWolves"
+  },
+  "функция:updateWeather": {
+   "pravilo": "GIB",
+   "metka": "в метель 0,3",
+   "kod": "gibrid.mjs",
+   "eksport": "decayK"
+  },
+  "функция:worldItems": {
+   "pravilo": "GIB",
+   "metka": "worldItems",
+   "istochnik": true
+  },
+  "функция:worldLights": {
+   "pravilo": "GIB",
+   "metka": "worldLights",
+   "istochnik": true
+  },
+  "функция:blit": {
+   "pravilo": "GIB",
+   "metka": "blit",
+   "istochnik": true
+  },
+  "таблица:FCELL": {
+   "pravilo": "GIB",
+   "metka": "FCELL",
+   "istochnik": true
+  },
+  "таблица:FIRC": {
+   "pravilo": "GIB",
+   "metka": "FIRC",
+   "istochnik": true
+  },
+  "таблица:LINE": {
+   "pravilo": "POG",
+   "metka": "LINE",
+   "istochnik": true
+  },
+  "таблица:PILLARS": {
+   "pravilo": "POG",
+   "metka": "PILLARS",
+   "istochnik": true
+  },
+  "таблица:WOLF_COLS": {
+   "pravilo": "GIB",
+   "metka": "WOLF_COLS",
+   "istochnik": true
+  },
+  "таблица:VS_SNOW": {
+   "pravilo": "GIB",
+   "metka": "VS_SNOW",
+   "istochnik": true
+  },
+  "таблица:FS_SNOW": {
+   "pravilo": "GIB",
+   "metka": "FS_SNOW",
+   "istochnik": true
+  },
+  "функция:setSeason": {
+   "pravilo": "POG",
+   "metka": "Сезоны — вектор весов",
+   "kod": "vremya.mjs",
+   "eksport": "createSeasons"
+  },
+  "функция:updateTime": {
+   "pravilo": "POG",
+   "metka": "**Сутки**",
+   "kod": "vremya.mjs",
+   "eksport": "createDay"
+  },
+  "функция:deepWater": {
+   "pravilo": "POG",
+   "metka": "Глубокая вода",
+   "kod": "lyod.mjs",
+   "eksport": "deepWater"
+  },
+  "функция:addHole": {
+   "pravilo": "POG",
+   "metka": "**Прорубь**",
+   "kod": "lyod.mjs",
+   "eksport": "addHole"
+  },
+  "функция:sinkCar": {
+   "pravilo": "POG",
+   "metka": "Машина тонет 3 с",
+   "kod": "lyod.mjs",
+   "eksport": "sink"
+  },
+  "функция:updateWater": {
+   "pravilo": "POG",
+   "metka": "Машина тонет 3 с",
+   "kod": "lyod.mjs",
+   "eksport": "updateSinking"
+  },
+  "функция:addWhale": {
+   "pravilo": "POG",
+   "metka": "Касатка",
+   "kod": "lyod.mjs",
+   "eksport": "makeWhale"
+  },
+  "функция:updateWhales": {
+   "pravilo": "POG",
+   "metka": "засада ВПЕРЕДИ",
+   "kod": "lyod.mjs",
+   "eksport": "updateWhale"
+  },
+  "функция:drawWhale": {
+   "pravilo": "GIB",
+   "metka": "drawWhale",
+   "istochnik": true
+  },
+  "функция:makeFloe": {
+   "pravilo": "POG",
+   "metka": "14 точек по шуму",
+   "kod": "lyod.mjs",
+   "eksport": "makeFloe"
+  },
+  "функция:floeLocal": {
+   "pravilo": "POG",
+   "metka": "14 точек по шуму",
+   "kod": "lyod.mjs",
+   "eksport": "floeLocal"
+  },
+  "функция:inPoly": {
+   "pravilo": "POG",
+   "metka": "14 точек по шуму",
+   "kod": "lyod.mjs",
+   "eksport": "inPoly"
+  },
+  "функция:floeAt": {
+   "pravilo": "POG",
+   "metka": "14 точек по шуму",
+   "kod": "lyod.mjs",
+   "eksport": "floeAt"
+  },
+  "функция:updateFloes": {
+   "pravilo": "POG",
+   "metka": "**Крен**",
+   "kod": "lyod.mjs",
+   "eksport": "updateFloes"
+  },
+  "функция:carAir": {
+   "pravilo": "POG",
+   "metka": "**прыжок**",
+   "kod": "lyod.mjs",
+   "eksport": "carOnFloes"
+  },
+  "функция:drawFloes": {
+   "pravilo": "GIB",
+   "metka": "drawFloes",
+   "istochnik": true
+  },
+  "функция:makeTown": {
+   "pravilo": "POG",
+   "metka": "Кварталы **неровные**",
+   "kod": "gorod-svet.mjs",
+   "eksport": "makeTown"
+  },
+  "функция:flashSprite": {
+   "pravilo": "GIB",
+   "metka": "flashSprite",
+   "istochnik": true
+  },
+  "функция:inLight": {
+   "pravilo": "POG",
+   "metka": "**Свет — часть игры**",
+   "kod": "gorod-svet.mjs",
+   "eksport": "inLight"
+  },
+  "функция:drawTownLightsGround": {
+   "pravilo": "GIB",
+   "metka": "destination-over",
+   "kod": "gorod-svet.mjs",
+   "eksport": "lampBright"
+  },
+  "функция:townGlow": {
+   "pravilo": "GIB",
+   "metka": "после затемнения",
+   "kod": "gorod-svet.mjs",
+   "eksport": "lampOn"
+  },
+  "функция:drawTownLamps": {
+   "pravilo": "GIB",
+   "metka": "drawTownLamps",
+   "istochnik": true
+  },
+  "функция:inHouse": {
+   "pravilo": "GIB",
+   "metka": "рамка города",
+   "kod": "gorod-svet.mjs",
+   "eksport": "inHouse"
+  },
+  "функция:houseCollide": {
+   "pravilo": "POG",
+   "metka": "houseCollide",
+   "istochnik": true
+  },
+  "функция:icicles": {
+   "pravilo": "GIB",
+   "metka": "icicles",
+   "istochnik": true
+  },
+  "функция:drawTown": {
+   "pravilo": "GIB",
+   "metka": "drawTown",
+   "istochnik": true
+  },
+  "функция:dropItems": {
+   "pravilo": "POG",
+   "metka": "**выбивают**",
+   "kod": "oruzhie.mjs",
+   "eksport": "dropItems"
+  },
+  "функция:updateItems": {
+   "pravilo": "POG",
+   "metka": "подбирается через 0,4 с",
+   "kod": "oruzhie.mjs",
+   "eksport": "updateItems"
+  },
+  "функция:fireWeapon": {
+   "pravilo": "POG",
+   "metka": "таблица `WEAPONS`",
+   "kod": "oruzhie.mjs",
+   "eksport": "fire"
+  },
+  "функция:addFire": {
+   "pravilo": "POG",
+   "metka": "**Огонь**",
+   "kod": "oruzhie.mjs",
+   "eksport": "addFire"
+  },
+  "функция:updateFires": {
+   "pravilo": "POG",
+   "metka": "стена огня",
+   "kod": "oruzhie.mjs",
+   "eksport": "updateFires"
+  },
+  "функция:updateRockets": {
+   "pravilo": "POG",
+   "metka": "**Ракета в льдину**",
+   "kod": "oruzhie.mjs",
+   "eksport": "fire"
+  },
+  "функция:splitFloeNear": {
+   "pravilo": "POG",
+   "metka": "**Ракета в льдину**",
+   "kod": "lyod.mjs",
+   "eksport": "splitFloe"
+  },
+  "функция:setFireIcon": {
+   "pravilo": "POG",
+   "metka": "setFireIcon",
+   "istochnik": true
+  },
+  "функция:drawItems": {
+   "pravilo": "GIB",
+   "metka": "drawItems",
+   "istochnik": true
+  },
+  "функция:talk": {
+   "pravilo": "PRZ",
+   "metka": "мир стоит на паузе",
+   "kod": "rezhisser.mjs",
+   "eksport": "createTalk"
+  },
+  "функция:nextLine": {
+   "pravilo": "PRZ",
+   "metka": "тап — следующая реплика",
+   "kod": "rezhisser.mjs",
+   "eksport": "createTalk"
+  },
+  "функция:talkPos": {
+   "pravilo": "PRZ",
+   "metka": "talkPos",
+   "istochnik": true
+  },
+  "функция:talkTap": {
+   "pravilo": "PRZ",
+   "metka": "не раньше 260 мс",
+   "kod": "rezhisser.mjs",
+   "eksport": "createTalk"
+  },
+  "функция:say": {
+   "pravilo": "PRZ",
+   "metka": "мир стоит на паузе",
+   "kod": "rezhisser.mjs",
+   "eksport": "worldStep"
+  },
+  "функция:updateSay": {
+   "pravilo": "PRZ",
+   "metka": "updateSay",
+   "istochnik": true
+  },
+  "функция:speakerPos": {
+   "pravilo": "PRZ",
+   "metka": "speakerPos",
+   "istochnik": true
+  },
+  "функция:doAct": {
+   "pravilo": "PRZ",
+   "metka": "короткое действие",
+   "kod": "rezhisser.mjs",
+   "eksport": "splitChunks"
+  },
+  "функция:caption": {
+   "pravilo": "PRZ",
+   "metka": "табличка-подпись",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "функция:clearScene": {
+   "pravilo": "PRZ",
+   "metka": "clearScene",
+   "istochnik": true
+  },
+  "функция:placeHeroCar": {
+   "pravilo": "PRZ",
+   "metka": "placeHeroCar",
+   "istochnik": true
+  },
+  "функция:heroOnFoot": {
+   "pravilo": "PRZ",
+   "metka": "heroOnFoot",
+   "istochnik": true
+  },
+  "функция:enemyCar": {
+   "pravilo": "PRZ",
+   "metka": "enemyCar",
+   "istochnik": true
+  },
+  "функция:pathPilot": {
+   "pravilo": "PRZ",
+   "metka": "pathPilot",
+   "kod": "rezhisser.mjs",
+   "eksport": "pathPilot"
+  },
+  "функция:roadPath": {
+   "pravilo": "PRZ",
+   "metka": "roadPath",
+   "istochnik": true
+  },
+  "функция:legend": {
+   "pravilo": "PRZ",
+   "metka": "**Легенда",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "функция:splitChunks": {
+   "pravilo": "PRZ",
+   "metka": "ждёт события",
+   "kod": "rezhisser.mjs",
+   "eksport": "splitChunks"
+  },
+  "функция:runChunk": {
+   "pravilo": "PRZ",
+   "metka": "12 с экшена",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "функция:startScene": {
+   "pravilo": "PRZ",
+   "metka": "Круг c",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "функция:updateDirector": {
+   "pravilo": "PRZ",
+   "metka": "12 с экшена",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "таблица:VS_POPPY": {
+   "pravilo": "GIB",
+   "metka": "VS_POPPY",
+   "istochnik": true
+  },
+  "таблица:FS_POPPY": {
+   "pravilo": "GIB",
+   "metka": "FS_POPPY",
+   "istochnik": true
+  },
+  "таблица:SEASONS": {
+   "pravilo": "POG",
+   "metka": "Сезоны — вектор весов",
+   "kod": "vremya.mjs",
+   "eksport": "createSeasons"
+  },
+  "таблица:LIGHT": {
+   "pravilo": "GIB",
+   "metka": "таблица `LIGHT`",
+   "kod": "gorod-svet.mjs",
+   "eksport": "LIGHT"
+  },
+  "таблица:POOL": {
+   "pravilo": "GIB",
+   "metka": "poolSprites",
+   "kod": "gorod-svet.mjs",
+   "eksport": "poolSprites"
+  },
+  "таблица:WIN": {
+   "pravilo": "GIB",
+   "metka": "WIN",
+   "istochnik": true
+  },
+  "таблица:ITEM_NAMES": {
+   "pravilo": "POG",
+   "metka": "таблица `WEAPONS`",
+   "kod": "oruzhie.mjs",
+   "eksport": "WEAPONS"
+  },
+  "таблица:FIRE_ICO": {
+   "pravilo": "POG",
+   "metka": "FIRE_ICO",
+   "istochnik": true
+  },
+  "таблица:TALK": {
+   "pravilo": "PRZ",
+   "metka": "мир стоит на паузе",
+   "kod": "rezhisser.mjs",
+   "eksport": "createTalk"
+  },
+  "таблица:STYLE": {
+   "pravilo": "PRZ",
+   "metka": "Комикс-пузырь",
+   "kod": "rezhisser.mjs",
+   "eksport": "bubbleClass"
+  },
+  "таблица:WHO": {
+   "pravilo": "PRZ",
+   "metka": "WHO",
+   "istochnik": true
+  },
+  "таблица:DIALOG": {
+   "pravilo": "PRZ",
+   "metka": "DIALOG",
+   "istochnik": true
+  },
+  "таблица:LEGEND": {
+   "pravilo": "PRZ",
+   "metka": "**Легенда",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "таблица:TOWN0": {
+   "pravilo": "PRZ",
+   "metka": "TOWN0",
+   "istochnik": true
+  },
+  "таблица:C_": {
+   "pravilo": "PRZ",
+   "metka": "Круг c",
+   "kod": "rezhisser.mjs",
+   "eksport": "variant"
+  },
+  "таблица:SCENES": {
+   "pravilo": "PRZ",
+   "metka": "Каталог сцен",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "таблица:ACTION_LEN": {
+   "pravilo": "PRZ",
+   "metka": "12 с экшена",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "сцена:Лето. Маки и закат": {
+   "pravilo": "PRZ",
+   "metka": "Лето. Поле и закат",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "сцена:Прошёл год": {
+   "pravilo": "PRZ",
+   "metka": "| Прошёл год |",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "сцена:Зимний город": {
+   "pravilo": "PRZ",
+   "metka": "Зимний город",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "сцена:Новый хозяин бара": {
+   "pravilo": "PRZ",
+   "metka": "Новый хозяин бара",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "сцена:Старая машина": {
+   "pravilo": "PRZ",
+   "metka": "Старая машина",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "сцена:Погоня по зимнему лесу": {
+   "pravilo": "PRZ",
+   "metka": "Погоня по зимнему лесу",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "сцена:Виадук: поезд падает": {
+   "pravilo": "PRZ",
+   "metka": "Виадук: поезд падает",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "сцена:Оружие из обломков": {
+   "pravilo": "PRZ",
+   "metka": "Оружие из обломков",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "сцена:Погоня по льду. Киты": {
+   "pravilo": "PRZ",
+   "metka": "Погоня по льду. Киты",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "сцена:Весна. Льдины и Лаура": {
+   "pravilo": "PRZ",
+   "metka": "Весна. Льдины",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "сцена:Воссоединение": {
+   "pravilo": "PRZ",
+   "metka": "Воссоединение",
+   "kod": "rezhisser.mjs",
+   "eksport": "createDirector"
+  },
+  "действие:shootWolves": {
+   "pravilo": "PRZ",
+   "metka": "стрельба по волкам",
+   "kod": "rezhisser.mjs",
+   "eksport": "splitChunks"
+  },
+  "действие:kiss": {
+   "pravilo": "PRZ",
+   "metka": "поцелуй",
+   "kod": "rezhisser.mjs",
+   "eksport": "splitChunks"
+  },
+  "действие:hand": {
+   "pravilo": "PRZ",
+   "metka": "«дай руку»",
+   "kod": "rezhisser.mjs",
+   "eksport": "splitChunks"
+  },
+  "ключ LEGEND:bad": {
+   "pravilo": "PRZ",
+   "metka": "сестра была в поезде",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ LEGEND:good": {
+   "pravilo": "PRZ",
+   "metka": "спас племянника",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ LEGEND:fear": {
+   "pravilo": "PRZ",
+   "metka": "забирай бутылку",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ LEGEND:none": {
+   "pravilo": "PRZ",
+   "metka": "ты кто такой",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ LEGEND:bad2": {
+   "pravilo": "PRZ",
+   "metka": "говорят, три",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ LEGEND:good2": {
+   "pravilo": "PRZ",
+   "metka": "говорят, сорок",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ LIGHT:gas": {
+   "pravilo": "GIB",
+   "metka": "газ тёплый",
+   "kod": "gorod-svet.mjs",
+   "eksport": "LIGHT.gas"
+  },
+  "ключ LIGHT:sodium": {
+   "pravilo": "GIB",
+   "metka": "натрий оранжевый",
+   "kod": "gorod-svet.mjs",
+   "eksport": "LIGHT.sodium"
+  },
+  "ключ LIGHT:mercury": {
+   "pravilo": "GIB",
+   "metka": "ртуть холодная",
+   "kod": "gorod-svet.mjs",
+   "eksport": "LIGHT.mercury"
+  },
+  "ключ LIGHT:neon": {
+   "pravilo": "GIB",
+   "metka": "неон мигает",
+   "kod": "gorod-svet.mjs",
+   "eksport": "LIGHT.neon"
+  },
+  "ключ LIGHT:neon2": {
+   "pravilo": "GIB",
+   "metka": "неон мигает двумя цветами",
+   "kod": "gorod-svet.mjs",
+   "eksport": "LIGHT.neon2"
+  },
+  "ключ LIGHT:fire": {
+   "pravilo": "GIB",
+   "metka": "огонь бочек",
+   "kod": "gorod-svet.mjs",
+   "eksport": "LIGHT.fire"
+  },
+  "ключ LIGHT:shop": {
+   "pravilo": "GIB",
+   "metka": "витрины тёплые",
+   "kod": "gorod-svet.mjs",
+   "eksport": "LIGHT.shop"
+  },
+  "ключ ITEM_NAMES:rocket": {
+   "pravilo": "POG",
+   "metka": "ракета",
+   "kod": "oruzhie.mjs",
+   "eksport": "WEAPONS.rocket"
+  },
+  "ключ ITEM_NAMES:grenade": {
+   "pravilo": "POG",
+   "metka": "граната",
+   "kod": "oruzhie.mjs",
+   "eksport": "WEAPONS.grenade"
+  },
+  "ключ ITEM_NAMES:flame": {
+   "pravilo": "POG",
+   "metka": "огнемёт",
+   "kod": "oruzhie.mjs",
+   "eksport": "WEAPONS.flame"
+  },
+  "ключ ITEM_NAMES:molotov": {
+   "pravilo": "POG",
+   "metka": "коктейль",
+   "kod": "oruzhie.mjs",
+   "eksport": "WEAPONS.molotov"
+  },
+  "ключ ITEM_NAMES:money": {
+   "pravilo": "POG",
+   "metka": "деньги",
+   "kod": "oruzhie.mjs",
+   "eksport": "pickUp"
+  },
+  "ключ ITEM_NAMES:med": {
+   "pravilo": "POG",
+   "metka": "аптечка",
+   "kod": "oruzhie.mjs",
+   "eksport": "pickUp"
+  },
+  "ключ ITEM_NAMES:docs": {
+   "pravilo": "POG",
+   "metka": "компромат",
+   "kod": "oruzhie.mjs",
+   "eksport": "pickUp"
+  },
+  "ключ ITEM_NAMES:fuel": {
+   "pravilo": "POG",
+   "metka": "горючее",
+   "kod": "oruzhie.mjs",
+   "eksport": "pickUp"
+  },
+  "ключ G.deeds:passengers": {
+   "pravilo": "PRZ",
+   "metka": "сбросил пассажирский поезд",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ G.deeds:cargo": {
+   "pravilo": "PRZ",
+   "metka": "сбросил груз",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ G.deeds:sunk": {
+   "pravilo": "PRZ",
+   "metka": "утопил бандитов",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ G.deeds:saved": {
+   "pravilo": "PRZ",
+   "metka": "спас",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ G.deeds:left": {
+   "pravilo": "PRZ",
+   "metka": "бросил",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ G.deeds:spared": {
+   "pravilo": "PRZ",
+   "metka": "пощадил",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ G.deeds:wolves": {
+   "pravilo": "PRZ",
+   "metka": "отогнал волков",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ G.deeds:kidCar": {
+   "pravilo": "PRZ",
+   "metka": "отдал машину мальчишке",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  },
+  "ключ G.deeds:gave": {
+   "pravilo": "PRZ",
+   "metka": "отдать (хороший поступок)",
+   "kod": "rezhisser.mjs",
+   "eksport": "legend"
+  }
+ },
+ "trebovaniya": [
+  {
+   "tekst": "свет из окон поезда и фонаря паровоза оранжевый, ярче вдвое",
+   "pravilo": "GIB",
+   "metka": "вдвое ярче обычного"
+  },
+  {
+   "tekst": "волчьи стаи больше и чаще",
+   "pravilo": "POG",
+   "metka": "стаи по 6–9 **каждые 6 с**"
+  },
+  {
+   "tekst": "красивые детали из исходника: лёд реки, сосульки",
+   "pravilo": "GIB",
+   "metka": "сосульки падают от взрыва"
+  },
+  {
+   "tekst": "смена дня и ночи",
+   "pravilo": "POG",
+   "metka": "**Сутки**"
+  },
+  {
+   "tekst": "замедление ×2, когда на экране падает поезд",
+   "pravilo": "POG",
+   "metka": "Замедление ×0,5"
+  },
+  {
+   "tekst": "киты под льдом",
+   "pravilo": "POG",
+   "metka": "**Кит — засада ВПЕРЕДИ машины**"
+  },
+  {
+   "tekst": "гранаты, ракеты, огнемёты; выпадают из подбитых машин и поезда",
+   "pravilo": "POG",
+   "metka": "**выбивают**"
+  },
+  {
+   "tekst": "машины прыгают по льдинам с достоверной физикой",
+   "pravilo": "POG",
+   "metka": "**прыжок**"
+  },
+  {
+   "tekst": "даже если девушка пропала, герой её ищет — любовная линия всегда",
+   "pravilo": "PRZ",
+   "metka": "Любовная линия — всегда"
+  },
+  {
+   "tekst": "новый хозяин слышал легенды; от чего зависит легенда",
+   "pravilo": "PRZ",
+   "metka": "**У бара новый хозяин уже слышал о тебе**"
+  },
+  {
+   "tekst": "зачем искать старую ржавую машину",
+   "pravilo": "PRZ",
+   "metka": "**Зачем искать старую машину**"
+  },
+  {
+   "tekst": "презентация: по 15 секунд геймплея на идею, диалоги раскрывают лор",
+   "pravilo": "PRZ",
+   "metka": "сцена целиком ≥ 15 с игры"
+  },
+  {
+   "tekst": "на каждом круге новые нюансы идеи",
+   "pravilo": "PRZ",
+   "metka": "Круги: та же сцена — новые подробности"
+  },
+  {
+   "tekst": "огни разнообразные и улучшают картинку, не примитивные",
+   "pravilo": "GIB",
+   "metka": "Никаких одинаковых кругов по сетке"
+  },
+  {
+   "tekst": "фонари влияют на игру",
+   "pravilo": "GIB",
+   "metka": "Свет **влияет на игру**"
+  },
+  {
+   "tekst": "во время диалога игра на паузе, оформление как в основной игре",
+   "pravilo": "PRZ",
+   "metka": "мир стоит на паузе"
+  },
+  {
+   "tekst": "чередование: диалог на повороте, потом экшен",
+   "pravilo": "PRZ",
+   "metka": "Сцена = разговор → экшен"
+  },
+  {
+   "tekst": "управление как в Mayhem City",
+   "pravilo": "POG",
+   "metka": "Управление как в Mayhem City"
+  },
+  {
+   "tekst": "оптимизация без потери графики (60 FPS на телефоне)",
+   "pravilo": "GIB",
+   "metka": "не ниже 75%"
+  },
+  {
+   "tekst": "летнее поле горит от огня",
+   "pravilo": "POG",
+   "metka": "стена огня"
+  }
+ ]
+}

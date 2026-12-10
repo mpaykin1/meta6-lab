@@ -1,0 +1,54 @@
+{
+ "opisanie": "Учебный пример сверки: маленькая «игра», правило и код.",
+ "istochniki": [
+  "igra.html"
+ ],
+ "tablicy": [],
+ "pravila": {
+  "P": "pravilo.md"
+ },
+ "kod": ".",
+ "test": "test.mjs",
+ "punkty": {
+  "таблица:SPEED": {
+   "pravilo": "P",
+   "metka": "скорость вверх",
+   "kod": "kod.mjs",
+   "eksport": "SPEED"
+  },
+  "функция:jump": {
+   "pravilo": "P",
+   "metka": "Прыжок",
+   "kod": "kod.mjs",
+   "eksport": "jump"
+  },
+  "функция:swim": {
+   "pravilo": "P",
+   "metka": "Плавание",
+   "kod": "kod.mjs",
+   "eksport": "swim"
+  },
+  "функция:rgb": {
+   "sluzhebnoe": "строка цвета для canvas, логики нет"
+  },
+  "таблица:SCENES": {
+   "pravilo": "P",
+   "metka": "Сцена «Берег»",
+   "kod": "kod.mjs",
+   "eksport": "scenes"
+  },
+  "сцена:Берег": {
+   "pravilo": "P",
+   "metka": "Берег",
+   "kod": "kod.mjs",
+   "eksport": "scenes"
+  }
+ },
+ "trebovaniya": [
+  {
+   "tekst": "прыжок вверх",
+   "pravilo": "P",
+   "metka": "скорость вверх"
+  }
+ ]
+}

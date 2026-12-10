@@ -1,11 +1,11 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-09T21:46:36.325Z | МГЛ: cca74690477f9e20bb0080395a46e42ae89a82b8 | МГ: 6399961b84baf6303b4d8bb2d18736e28fd863cb | https://github.com/mpaykin1/meta6-lab/actions/runs/48412574865
+UTC: 2026-12-10T10:52:01.072Z | МГЛ: 901a33bc75e3b34d7e51219330f304b37ad7283e | МГ: f69974da20a8518a86052e60f8da597a4f2cd071 | https://github.com/mpaykin1/meta6-lab/actions/runs/48529188639
 ## ПРОВЕРИТЬ CLAUDE
 - PR #486 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780: shared/modules/organic-ascii-terrain/test.mjs
 - PR #484 9132341d43b611b2507bac46fdad419793a121b7: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - ещё 51: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/48408669529 | Run node scripts/dispetcher/run.mjs
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/48352186177 | Check published public URLs
+- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/48525895518 | Run node scripts/dispetcher/run.mjs
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/48467854501 | Check published public URLs
 - МГЛ: ещё 1: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
@@ -39,8 +39,8 @@ L4 — не готов: НЕТ в таблице FINISH
 #486 Organic ASCII Terrain — reusable GPU terrain module | 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780
 ещё 109: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3783 коммитов | нет данных
-МГ: 118 коммитов | нет данных
+МГЛ: 3786 коммитов | нет данных
+МГ: 121 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да
 asqura-ilya-reference — не запускалась | витрина: нет

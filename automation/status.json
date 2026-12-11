@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-11T06:12:38.398Z",
+  "generated_at": "2026-12-11T23:57:53.129Z",
   "sha": {
-    "lab": "8a9962121ab1e5742261c445eed6c841dac1ce6c",
+    "lab": "101bc458ec6e5246248e84dacd576df8db9e2404",
     "mg": "f69974da20a8518a86052e60f8da597a4f2cd071"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48726335698",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48901945100",
   "review": {
     "protected": [
       {
@@ -458,22 +458,17 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48724729672",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48900383356",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48624517603",
-        "step": "Check published public URLs"
-      },
-      {
-        "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48623417756",
-        "step": "Diagnose URLs still failing"
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48858966697",
+        "step": "Build sandbox site (main + all lab/** previews)"
       },
       {
         "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48580621174",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48826294370",
         "step": "Play all games"
       }
     ],
@@ -1633,7 +1628,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3790,
+      "count": 3793,
       "folders": "нет данных"
     },
     "mg": {
@@ -1699,12 +1694,12 @@
     },
     {
       "name": "veil-terraces",
-      "bot": "прошла",
+      "bot": "не прошла",
       "storefront": "да"
     },
     {
       "name": "wild-train-prologue",
-      "bot": "не прошла",
+      "bot": "прошла",
       "storefront": "да"
     }
   ],

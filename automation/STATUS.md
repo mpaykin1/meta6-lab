@@ -1,12 +1,12 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-10T10:52:01.072Z | МГЛ: 901a33bc75e3b34d7e51219330f304b37ad7283e | МГ: f69974da20a8518a86052e60f8da597a4f2cd071 | https://github.com/mpaykin1/meta6-lab/actions/runs/48529188639
+UTC: 2026-12-11T06:12:38.398Z | МГЛ: 8a9962121ab1e5742261c445eed6c841dac1ce6c | МГ: f69974da20a8518a86052e60f8da597a4f2cd071 | https://github.com/mpaykin1/meta6-lab/actions/runs/48726335698
 ## ПРОВЕРИТЬ CLAUDE
 - PR #486 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780: shared/modules/organic-ascii-terrain/test.mjs
 - PR #484 9132341d43b611b2507bac46fdad419793a121b7: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - ещё 51: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/48525895518 | Run node scripts/dispetcher/run.mjs
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/48467854501 | Check published public URLs
-- МГЛ: ещё 1: https://github.com/mpaykin1/meta6-lab/actions
+- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/48724729672 | Run node scripts/dispetcher/run.mjs
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/48624517603 | Check published public URLs
+- МГЛ: ещё 2: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
 - ещё 7: https://github.com/mpaykin1/meta6-lab/blob/main/automation/SLIYANIE.md
@@ -34,19 +34,19 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 7 | конфликт: 5 | слито: 111 | закрыто: 204
+открыто: 6 | конфликт: 4 | слито: 111 | закрыто: 205
 #489 Задания GPT/Codex: собрать игру по своду и найти пробелы | e836f20ddefb971a95eebf7ac6157226c5fc4d40
 #486 Organic ASCII Terrain — reusable GPU terrain module | 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780
 ещё 109: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3786 коммитов | нет данных
+МГЛ: 3790 коммитов | нет данных
 МГ: 121 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да
 asqura-ilya-reference — не запускалась | витрина: нет
 broken-city — не запускалась | витрина: да
 broken-city-copy — не запускалась | витрина: нет
-ostrov-aptekarya — прошла | витрина: нет
+ostrov-aptekarya — не прошла | витрина: нет
 rainbow-acceleration — не запускалась | витрина: нет
 skin-trainer — не запускалась | витрина: нет
 sumerki-i-pepel-2 — не запускалась | витрина: да
@@ -58,4 +58,4 @@ wild-train-prologue — не прошла | витрина: да
 ## НОВЫЕ ОШИБКИ
 | 24 | 24.11.2026 | Bullet Car 1.2 на Playgama тормозил на телефонах: 18 ламп (7 выключенных), зеркало перерисовывало весь мир, ~270 отрисовок, ~600 КБ геометрии и большая текстура каждый кадр | Замер Claude 24.11 | [scripts/telefon-bez-tormozov-selftest.sh](s… (сокращено)
 | 25 | 24.11.2026 | «Адажио»: на небе вертикальные полосы-потёки (полосы были в самой картинке неба) и прямые швы на стыке повторов; кольцо дальнего леса (полупрозрачное) рисовалось поверх фасада тёмной горизонтальной полосой | Владелец, скриншот с iPhone | ЛО… (сокращено)
-ещё 18: https://github.com/mpaykin1/meta6-lab/blob/main/OSHIBKI.md
+ещё 20: https://github.com/mpaykin1/meta6-lab/blob/main/OSHIBKI.md

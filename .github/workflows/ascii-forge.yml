@@ -28,15 +28,27 @@ jobs:
           node-version: 22
       - run: node scripts/ascii-forge/mutate-cleanup.mjs
       - run: node ascii-forge/assembler.test.mjs
+      - name: Voxel stamp assembly and growth contracts
+        run: node --test ascii-forge/voxel/assembly.test.mjs ascii-forge/voxel/cathedral.test.mjs
       - run: node scripts/ascii-forge/mutate-artifacts.mjs
       - run: node ascii-forge/check-phrase-artifacts.test.mjs
       - run: node ascii-forge/parser.test.mjs
+      - run: node ascii-forge/voxel/parts.test.mjs
       - run: node ascii-forge/build-offline.mjs
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium webkit
       - run: node ascii-forge/browser.test.cjs
         env:
           FORGE_SCREENSHOTS: ${{ runner.temp }}/forge-screenshots
+      - name: Voxel Forge real phrase input and three seeded scenes
+        run: node ascii-forge/voxel/browser.test.cjs
+        env:
+          FORGE_SCREENSHOTS: ${{ runner.temp }}/voxel-screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voxel-forge-cathedrals
+          path: ${{ runner.temp }}/voxel-screenshots
       - run: node ascii-forge/check-phrase-artifacts.mjs "${{ runner.temp }}/forge-screenshots"
       - uses: actions/upload-artifact@v4
         if: always()

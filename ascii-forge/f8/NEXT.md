@@ -312,3 +312,20 @@ F10 PR498 теперь4e3397b: original Island host port, Chromium GPU PASS,
 Следующее: новый CI и оба artifact набора, затем движение/устойчивость глифов,
 long-frame/resize-allocation/leak profile и физический телефон. Не выдавать
 portrait/landscape/rotation PASS за полный performance gate. PR497 остаётся draft.
+
+
+## Optional GPU command timing, 2026-12-12
+QA-only gpu-timer.mjs and FORGE_GPU_TIMING=1 in both CI orientations.
+Six unit cases PASS: asynchronous queries, disjoint/invalid/pending clocks,
+foreign query ownership, unsupported extensions and resource cleanup.
+Spec: https://registry.khronos.org/webgl/extensions/EXT_disjoint_timer_query_webgl2/
+Chromium final portrait + landscape: 8 creations and 2 rotations PASS, errors[].
+First cathedral mean58.064/53.152ms, p95 65.333/59.873ms, VALID with pending0.
+Command windows may include queue idle; no pure shader-busy or phone FPS claim.
+WebKit portrait 4 creations + rotation PASS; extension UNAVAILABLE, durations null.
+Reports ../f8-gpu-final-portrait and ../f8-gpu-final-landscape.
+Landscape WebKit resumed separately: 4 creations + rotation PASS, errors[],
+UNAVAILABLE timing with null durations. Full matrix: 16 creations + 4 rotations.
+No game runtime/HTML changes.
+Next: remaining WebKit report, CI artifacts, resize/long-frame allocation and
+motion/glyph stability. Physical-phone gate remains UNVERIFIED; PR497 draft.

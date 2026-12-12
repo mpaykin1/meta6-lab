@@ -1,15 +1,18 @@
 const assert = require('node:assert/strict');
 
 // Count source RAF callbacks which actually submit GL draws. Browser polling
-// callbacks have no draws and are excluded. This is submission timing, not GPU
-// duration or a physical-device FPS verdict. Restore every temporary hook.
+// callbacks have no draws and are excluded. Optional GPU command-window timing
+// is reported separately and can include queue idle; no physical-device FPS verdict.
+// Restore every temporary hook.
 async function sampleRenderedFrames(page, milliseconds = 1500, action) {
   assert.ok(Number.isInteger(milliseconds) && milliseconds >= 1000 && milliseconds <= 10000);
-  await page.evaluate(async () => {
+  await page.evaluate(async ({gpuEnabled}) => {
     if(window.__forgeFrameSample)throw Error('Frame sample already installed');
     const canvas=document.querySelector('#c'),gl=canvas.getContext('webgl2');
     const raf=window.requestAnimationFrame, original={}, wrappers={}, descriptors={};
     const {createTransferCounter}=await import('/ascii-forge/voxel/transfer-bytes.mjs');
+    const {createGPUTimer}=await import('/ascii-forge/voxel/gpu-timer.mjs');
+    const gpu=createGPUTimer(gl,{enabled:gpuEnabled});
     const transfer=createTransferCounter(gl);
     const state={start:performance.now(),draws:0,triangles:0,buffer:0,texture:0,allocation:0,unknown:0,frames:[],active:true};
     const triangles=(mode,n,instances)=>mode===gl.TRIANGLES?n/3*instances:
@@ -39,7 +42,8 @@ async function sampleRenderedFrames(page, milliseconds = 1500, action) {
     const lastTransfer={buffer:0,texture:0,allocation:0,unknown:0};
     const wrappedRAF=callback=>raf.call(window,time=>{
       const draws=state.draws,tris=state.triangles;
-      callback(time);
+      const query=state.active?gpu.begin():null;
+      try{callback(time);}finally{gpu.end(query,state.active&&state.draws>draws);}
       if(state.active&&state.draws>draws){
         // Include uploads made by input/event handlers between rendered frames.
         const frame={time:performance.now(),draws:state.draws-draws,triangles:state.triangles-tris};
@@ -48,8 +52,12 @@ async function sampleRenderedFrames(page, milliseconds = 1500, action) {
       }
     });
     window.requestAnimationFrame=wrappedRAF;
-    window.__forgeFrameSample={state,restore(){
+    window.__forgeFrameSample={state,async finish(){
+      state.active=false;const end=performance.now(),gpuTiming=await gpu.collect();
+      return {...state,end,gpuTiming};
+    },restore(){
       state.active=false;
+      gpu.dispose();
       if(window.requestAnimationFrame!==wrappedRAF)throw Error('RAF sample ownership changed');
       window.requestAnimationFrame=raf;
       for(const name of Object.keys(original)){
@@ -60,7 +68,7 @@ async function sampleRenderedFrames(page, milliseconds = 1500, action) {
       }
       delete window.__forgeFrameSample;
     }};
-  });
+  },{gpuEnabled:process.env.FORGE_GPU_TIMING==='1'});
   let sample;
   try {
     // The already-queued source RAF predates our wrapper. Wait for its next
@@ -69,7 +77,7 @@ async function sampleRenderedFrames(page, milliseconds = 1500, action) {
     if(action)await action();
     await page.waitForTimeout(milliseconds);
     await page.waitForFunction(()=>window.__forgeFrameSample.state.frames.length>=3,null,{polling:100,timeout:30000});
-    sample=await page.evaluate(()=>({...window.__forgeFrameSample.state,end:performance.now()}));
+    sample=await page.evaluate(()=>window.__forgeFrameSample.finish());
   } finally {await page.evaluate(()=>window.__forgeFrameSample.restore());}
   assert.ok(sample.frames.length>=3 && sample.draws>=sample.frames.length);
   const intervals=sample.frames.slice(1).map((frame,i)=>frame.time-sample.frames[i].time).sort((a,b)=>a-b);
@@ -87,7 +95,8 @@ async function sampleRenderedFrames(page, milliseconds = 1500, action) {
     transferAccounting:'logical upload bytes; bufferData/texImage allocation reported separately',
     unknownUploads:sample.unknown,
     samplePhase:action?'creation-and-settled':'settled',
-    hooksRestored:true,gpuDurationMs:null,physicalPhoneGate:'UNVERIFIED'};
+    hooksRestored:true,gpuTiming:sample.gpuTiming,
+    gpuDurationMs:sample.gpuTiming.valid?sample.gpuTiming.meanMs:null,physicalPhoneGate:'UNVERIFIED'};
 }
 
 module.exports={sampleRenderedFrames};

@@ -39,6 +39,7 @@ jobs:
       - run: node --test ascii-forge/voxel/camera-fit.test.mjs
       - run: node --test ascii-forge/voxel/transfer-bytes.test.mjs
       - run: node --test ascii-forge/voxel/light-parity.test.mjs
+      - run: node --test ascii-forge/voxel/gpu-timer.test.mjs
       - run: node ascii-forge/build-offline.mjs
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium webkit
@@ -54,6 +55,7 @@ jobs:
           FORGE_INITIAL_SEED: '36961'
           FORGE_GLYPH_DETAILS: '1'
           FORGE_ROTATE: '1'
+          FORGE_GPU_TIMING: '1'
       - name: Voxel Forge landscape and first-frame rotation
         run: node ascii-forge/voxel/browser.test.cjs
         env:
@@ -64,6 +66,7 @@ jobs:
           FORGE_INITIAL_SEED: '36961'
           FORGE_GLYPH_DETAILS: '1'
           FORGE_ROTATE: '1'
+          FORGE_GPU_TIMING: '1'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

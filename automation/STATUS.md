@@ -1,5 +1,5 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-12T08:13:48.264Z | МГЛ: f8525724899a03d7eaaa4fe8946de9e1fde90d9e | МГ: f69974da20a8518a86052e60f8da597a4f2cd071 | https://github.com/mpaykin1/meta6-lab/actions/runs/48950987039
+UTC: 2026-12-12T08:27:08.622Z | МГЛ: d38c2e5b04a7fafbdacd962ca440b1d0bb880b1e | МГ: f3ef43d24820ad43b41e212c163ed7656897eb3a | https://github.com/mpaykin1/meta6-lab/actions/runs/48952215800
 ## ПРОВЕРИТЬ CLAUDE
 - PR #486 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780: shared/modules/organic-ascii-terrain/test.mjs
 - PR #484 9132341d43b611b2507bac46fdad419793a121b7: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
@@ -19,7 +19,7 @@ Actions M2: не подтверждено (https://api.github.com/repos/mpaykin1
 Actions M3: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42656155211): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
 Actions M4: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42647105211): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
 Actions M5: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42656155211): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
-Actions B1: подтверждено (https://github.com/mpaykin1/meta6-lab/actions/runs/47617741413)
+Actions B1: подтверждено (https://github.com/mpaykin1/meta6-lab/actions/runs/48950986998)
 Actions P1: не подтверждено (https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42644769308): нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-… (сокращено)
 M6 — не готов: НЕТ в таблице FINISH
 B2 — не готов: НЕТ в таблице FINISH
@@ -33,13 +33,13 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 6 | конфликт: 4 | слито: 112 | закрыто: 205
+открыто: 8 | конфликт: 4 | слито: 113 | закрыто: 205
+#492 Промпт GPT: общие скилы с Claude (OBSHCHIE_SKILY_GPT.md) | d38c2e5b04a7fafbdacd962ca440b1d0bb880b1e
 #490 Кузница: рендер ВОКСЕЛЬНЫЙ ЛУЧ (Atlas × Lithium) | f8525724899a03d7eaaa4fe8946de9e1fde90d9e
-#489 Задания GPT/Codex: собрать игру по своду и найти пробелы | e836f20ddefb971a95eebf7ac6157226c5fc4d40
-ещё 110: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
+ещё 111: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3796 коммитов | нет данных
-МГ: 121 коммитов | нет данных
+МГЛ: 3798 коммитов | нет данных
+МГ: 122 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да
 asqura-ilya-reference — не запускалась | витрина: нет

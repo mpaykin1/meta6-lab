@@ -9,6 +9,7 @@ INK-эталоны и как делать новые 3D-модели — [ink.md
 |---|---|---|---|---|---|
 | `abyss-glow-2026-11-09` | abyss-glow-2026-11-09 | — | [МГЛ](https://mpaykin1.github.io/meta6-lab/reference/abyss-glow-2026-11-09/) | — | — |
 | `asqura-office` | ASQURA Office | — | [МГЛ](https://mpaykin1.github.io/meta6-lab/reference/asqura-office/) | — | — |
+| `atlas-lithium-3` | Эталон · Atlas × Lithium 3 (принят владельцем 12.12.2026) | — | [МГЛ](https://mpaykin1.github.io/meta6-lab/reference/atlas-lithium-3/) | — | [README](reference/atlas-lithium-3/README.md) |
 | `broken-city-2026-11-09` | broken-city-2026-11-09 | — | [МГЛ](https://mpaykin1.github.io/meta6-lab/reference/broken-city-2026-11-09/) | — | — |
 | `capsule-illustrated` | «Капсула над планетой» — рисованная сцена владельца (основа «We are not from this planet») | — | [МГЛ](https://mpaykin1.github.io/meta6-lab/reference/capsule-illustrated/capsule-illustrated-v2.html) | — | — |
 | `graf-offline` | graf-offline | — | — | есть в МГ | — |
@@ -31,4 +32,4 @@ INK-эталоны и как делать новые 3D-модели — [ink.md
 | `twilight-isles-2026-11-09` | twilight-isles-2026-11-09 | — | [МГЛ](https://mpaykin1.github.io/meta6-lab/reference/twilight-isles-2026-11-09/) | — | — |
 | `vorona-v-tumane` | Эталон «Ворона в тумане» — рисунки владельца (только читать) | — | — | — | [README](reference/vorona-v-tumane/README.md) |
 
-Всего папок: 22.
+Всего папок: 23.

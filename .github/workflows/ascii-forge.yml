@@ -41,6 +41,20 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - name: F10 integer volume textures and sparse GPU readback
         run: node ascii-forge/f10/volume-browser.test.cjs
+      - name: Fetch pinned accepted Island without modifying it
+        run: curl --fail --silent --show-error --location 'https://raw.githubusercontent.com/mpaykin1/skills/a13d3a71611b294fbb043567decc996ba065dca0/real-ascii-converter/ascii.html' --output "$RUNNER_TEMP/f10-accepted-ascii.html"
+      - name: F10 original Island renderer and sparse uploads
+        run: |
+          node --test ascii-forge/f10/island-host.test.mjs
+          node ascii-forge/f10/island-host-browser.test.cjs
+        env:
+          F10_ISLAND_HTML: ${{ runner.temp }}/f10-accepted-ascii.html
+          F10_SCREENSHOTS: ${{ runner.temp }}/f10-host-screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f10-original-island-host
+          path: ${{ runner.temp }}/f10-host-screenshots
       - run: node ascii-forge/browser.test.cjs
         env:
           FORGE_SCREENSHOTS: ${{ runner.temp }}/forge-screenshots

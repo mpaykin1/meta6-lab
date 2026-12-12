@@ -1,0 +1,136 @@
+const assert=require('node:assert/strict');
+const {readFile,mkdir,writeFile}=require('node:fs/promises');
+const {createHash}=require('node:crypto');
+const {createServer}=require('node:http');
+const path=require('node:path');
+const {chromium,webkit}=require(process.env.F10_PLAYWRIGHT||'playwright');
+const root=path.resolve(__dirname,'../..');
+
+async function frame(page){
+  await page.evaluate(()=>{
+    const original=window.requestAnimationFrame,descriptor=Object.getOwnPropertyDescriptor(window,'requestAnimationFrame');
+    const state={png:null,error:null},wrapper=callback=>original.call(window,time=>{
+      callback(time);if(state.png||state.error)return;
+      try{
+        const renderer=window.__isle.forgeHost.renderer,gl=renderer.getContext();
+        if(gl.isContextLost()||gl.getParameter(gl.FRAMEBUFFER_BINDING)!==null)throw Error('No completed host canvas frame');
+        gl.finish();state.png=renderer.domElement.toDataURL('image/png');
+      }catch(e){state.error=e.message;}
+    });
+    window.requestAnimationFrame=wrapper;
+    window.__f10Capture={state,restore(){
+      if(window.requestAnimationFrame!==wrapper)throw Error('Host frame hook ownership changed');
+      if(descriptor)Object.defineProperty(window,'requestAnimationFrame',descriptor);else delete window.requestAnimationFrame;
+      if(window.requestAnimationFrame!==original)throw Error('Host frame hook restoration failed');delete window.__f10Capture;
+    }};
+  });
+  let state;
+  try{
+    await page.waitForFunction(()=>window.__f10Capture.state.png||window.__f10Capture.state.error,null,{polling:100,timeout:90000});
+    state=await page.evaluate(()=>window.__f10Capture.state);
+  }finally{await page.evaluate(()=>window.__f10Capture.restore());}
+  assert.equal(state.error,null);return Buffer.from(state.png.split(',')[1],'base64');
+}
+async function worldColors(page,png){
+  return page.evaluate(async encoded=>{
+    const image=new Image();image.src='data:image/png;base64,'+encoded;await image.decode();
+    const c=document.createElement('canvas');c.width=image.width;c.height=image.height;
+    const context=c.getContext('2d');context.drawImage(image,0,0);
+    // Diagnostic readback of the central world only, excluding the HUD edges.
+    const data=context.getImageData(Math.floor(c.width*.15),Math.floor(c.height*.2),Math.floor(c.width*.7),Math.floor(c.height*.6)).data;
+    const colors=new Set();for(let i=0;i<data.length;i+=16)colors.add((data[i]>>4)*256+(data[i+1]>>4)*16+(data[i+2]>>4));return colors.size;
+  },png.toString('base64'));
+}
+async function main(){
+  assert.ok(process.env.F10_ISLAND_HTML,'F10_ISLAND_HTML must name the pinned accepted ASCII distribution');
+  const {attachIslandForgeHost,acceptedIsland}=await import('./island-host.mjs');
+  const source=await readFile(process.env.F10_ISLAND_HTML),modified=attachIslandForgeHost(source);
+  // Explicit diagnostic control, never used by the full CI integration gate.
+  const baseline=process.argv.includes('--baseline-boot'),candidate=baseline?source:modified;
+  const output=process.env.F10_SCREENSHOTS||path.resolve(root,'../f10-host-captures');await mkdir(output,{recursive:true});
+  const server=createServer(async(req,res)=>{
+    if(req.url==='/island')return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(candidate);
+    if(req.url==='/favicon.ico')return res.writeHead(204).end();
+    const filename=path.resolve(root,'.'+req.url.split('?')[0]);
+    if(!filename.startsWith(root+path.sep))return res.writeHead(403).end();
+    try{res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8'}).end(await readFile(filename));}catch{res.writeHead(404).end();}
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  try{
+    for(const engine of (process.env.F10_BROWSERS||'chromium,webkit').split(',')){
+      const browser=await ({chromium,webkit}[engine]).launch({headless:true,
+        ...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+      let page;const errors=[],external=[];
+      try{
+        page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+        page.on('pageerror',e=>{errors.push(e.message);console.error(JSON.stringify({engine,pageError:e.message}));});
+        page.on('console',m=>{if(m.type()==='error'){errors.push(m.text());console.error(JSON.stringify({engine,consoleError:m.text().slice(0,1200)}));}});
+        await page.route(/^https?:/,route=>{
+          if(new URL(route.request().url()).hostname==='127.0.0.1')return route.continue();
+          external.push(route.request().url());return route.abort();
+        });
+        await page.addInitScript(()=>{
+          for(const key of ['t','P','g','W','H'])window[key]='occupied-'+key;
+          const state={lost:false,error:null},lost=()=>state.lost=true,error=e=>state.error=e.message;
+          document.addEventListener('webglcontextlost',lost,true);window.addEventListener('error',error);
+          window.__f10Boot={state,restore(){document.removeEventListener('webglcontextlost',lost,true);window.removeEventListener('error',error);delete window.__f10Boot;}};
+        });
+        try{await page.goto(`http://127.0.0.1:${server.address().port}/island`,{waitUntil:'domcontentloaded',timeout:120000});}
+        catch(error){console.error(JSON.stringify({engine,errors,external}));throw error;}
+        try{
+          await page.waitForFunction(baseline=>(baseline?window.__isle:window.__isle?.forgeHost)||window.__f10Boot.state.lost||window.__f10Boot.state.error,baseline,{polling:100,timeout:90000});
+          assert.deepEqual(await page.evaluate(()=>window.__f10Boot.state),{lost:false,error:null},'Original host boot failed');
+        }finally{await page.evaluate(()=>window.__f10Boot.restore());}
+        if(baseline){assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log(JSON.stringify({engine,unchangedAccepted:true,baselineBootOnly:true}));continue;}
+        await page.locator('#btnStart').tap({timeout:90000});
+        await page.getByRole('button',{name:'Пропустить заставку',exact:true}).tap({timeout:90000});
+        await page.waitForFunction(()=>window.__isle.G.state==='play',null,{timeout:90000});
+        const before=await frame(page);await writeFile(path.join(output,engine+'-before.native.png'),before);
+        const result=await page.evaluate(async()=>{
+          const {forgeHost:host}=window.__isle,THREE=host.THREE,renderer=host.renderer,gl=renderer.getContext();
+          const {build}=await import('/ascii-forge/voxel/parts.js');
+          const {createForgeVolume}=await import('/ascii-forge/f10/volume.mjs');
+          const {createForgeUploader}=await import('/ascii-forge/f10/upload.mjs');
+          const check=(ok,message)=>{if(!ok)throw Error(message);};
+          check(THREE.REVISION==='160'&&host.scene===window.__isle.scene&&host.camera===window.__isle.camera,'Wrong original host bindings');
+          check(host.composer.renderer===renderer,'Uploader is not using the original composer renderer');
+          const count=renderer.info.memory.textures,zone={cx:48,cz:39,y0:20,w:26,d:28,h:43};
+          const cells=build('city',[],'build',12,zone).cells;
+          const volume=createForgeVolume(THREE,cells,{sourceOrigin:[48,20,39],anchor:window.__isle.player.pos.toArray()});
+          const uploader=createForgeUploader(THREE,renderer,volume);
+          const sourceCell=cells[0],at=sourceCell.slice(0,3).map((v,i)=>v-volume.sourceMinimum[i]),material=sourceCell[3]%20+1;
+          const read=gl.getParameter(gl.READ_FRAMEBUFFER_BINDING),draw=gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING),fb=gl.createFramebuffer();
+          try{
+            volume.put(...at,material);check(uploader.flush()===1,'Real host sparse edit did not upload');
+            // renderer.properties is used only by this independent GPU readback.
+            const handle=renderer.properties.get(volume.textures.cells).__webglTexture;
+            gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,handle,0,at[2]);
+            check(gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE,'Host integer texture layer incomplete');
+            const value=new Uint8Array(1);gl.readPixels(at[0],at[1],1,1,gl.RED_INTEGER,gl.UNSIGNED_BYTE,value);
+            check(value[0]===material,'Host GPU material mismatch');check(gl.getError()===gl.NO_ERROR,'Real host GL error');
+          }finally{
+            gl.bindFramebuffer(gl.READ_FRAMEBUFFER,read);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,draw);gl.deleteFramebuffer(fb);
+            uploader.dispose();volume.dispose();
+          }
+          check(renderer.info.memory.textures===count,'F10 host textures leaked');
+          check(['t','P','g','W','H'].every(k=>window[k]==='occupied-'+k),'Occupied global collision');
+          return {threeRevision:THREE.REVISION,originalRenderer:true,originalScene:true,originalComposer:true,
+            sourceCells:cells.length,hostGPUReadback:true,texturesReleased:true};
+        });
+        const after=await frame(page);await writeFile(path.join(output,engine+'-after.native.png'),after);
+        const screenshot=await page.screenshot({path:path.join(output,engine+'-page.png')});
+        result.worldColors={before:await worldColors(page,before),after:await worldColors(page,after),page:await worldColors(page,screenshot)};
+        assert.ok(Object.values(result.worldColors).every(n=>n>=8),'Original host world must remain visible');
+        assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+        await writeFile(path.join(output,engine+'-report.json'),JSON.stringify({engine,...result,errors,external},null,2));
+        console.log(JSON.stringify({engine,...result,errors,external}));
+      }catch(error){
+        console.error(JSON.stringify({engine,errors,external}));
+        if(page)try{await page.screenshot({path:path.join(output,engine+'-failure.png'),timeout:5000});}catch{}
+        throw error;
+      }finally{await browser.close();}
+    }
+  }finally{await new Promise(resolve=>server.close(resolve));}
+  assert.equal(createHash('sha256').update(await readFile(process.env.F10_ISLAND_HTML)).digest('hex'),acceptedIsland.sha256,'Accepted source was modified');
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

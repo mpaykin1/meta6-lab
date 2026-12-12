@@ -5,6 +5,7 @@ const path = require('node:path');
 const {chromium, webkit} = require(process.env.FORGE_PLAYWRIGHT || 'playwright');
 const root = path.resolve(__dirname, '../..');
 const {sampleRenderedFrames} = require('./frame-sample.cjs');
+const {captureVisibleForgeMask} = require('./visible-mask.cjs');
 
 async function completedFrame(page) {
   await page.evaluate(() => {
@@ -48,6 +49,7 @@ async function worldColors(page,png) {
 }
 
 async function main() {
+  if(process.env.FORGE_REQUIRE_OBJECT_AREA==='1')assert.equal(process.env.FORGE_VISIBLE_MASK,'1','area gate requires a real GPU mask');
   const server = createServer(async (req, res) => {
     const relative = decodeURIComponent(req.url.split('?')[0]);
     const filename = path.resolve(root, '.' + relative);
@@ -74,19 +76,52 @@ async function main() {
         await page.addInitScript(() => {
           for (const key of ['t','P','g','W','H']) globalThis[key] = 'occupied-' + key;
         });
+        if(process.env.FORGE_INITIAL_SEED){
+          const seed=Number(process.env.FORGE_INITIAL_SEED);
+          assert.ok(Number.isInteger(seed)&&seed>0&&seed<100000&&seed%2===1);
+          const source=await readFile(path.join(__dirname,'index.html'),'utf8');
+          assert.equal(source.split('Date.now()').length,2,'Pinned runtime must use Date.now only for its initial seed');
+          await page.addInitScript(seed=>{
+            const original=Date.now;Date.now=()=>seed;
+            window.__forgeSeedClockRestore=()=>{Date.now=original;delete window.__forgeSeedClockRestore;};
+          },seed);
+        }
         await page.goto(`http://127.0.0.1:${server.address().port}/ascii-forge/voxel/index.html`);
+        if(process.env.FORGE_INITIAL_SEED)await page.waitForFunction(()=>window.Forge);
+        await page.evaluate(()=>window.__forgeSeedClockRestore?.());
         // Реальный ввод через меню ☰: собор, дракон, лес и второй вариант той же фразы (БЕЗ ПОВТОРОВ).
         await page.waitForFunction(() => window.Forge && !window.Forge.busy() && window.Forge.state().seed, null, {timeout:90000});
         const reports = [], seen = new Map();
         for (const [variant, phrase] of ['построили готический собор','прилетел огненный дракон','вырос лес','построили готический собор'].entries()) {
           await page.locator('#forgeMenu').click();
-          await page.locator('#forgePhrase').fill(phrase);
+          await page.locator('#forgePhrase').fill('');
+          await page.locator('#forgePhrase').pressSequentially(phrase);
+          assert.equal(await page.locator('#forgePhrase').inputValue(),phrase,'real typing must preserve spaces and letters');
           await page.getByRole('button', {name:'Создать',exact:true}).click();
           assert.equal(await page.locator('#forgePanel').isHidden(), true, 'меню закрывается после создания');
           await page.waitForFunction(() => !window.Forge.busy(), null, {timeout:90000});
           const frameSample = await sampleRenderedFrames(page);
           const report = {phrase, ...(await page.evaluate(() => window.Forge.state()))};
           report.frameSample = frameSample;
+          if(process.env.FORGE_VISIBLE_MASK==='1'){
+            const entity=phrase.includes('дракон')?'dragon':phrase.includes('лес')?'forest':'city';
+            const creation={entity:report.entity||entity,properties:report.properties||(entity==='dragon'?['fire']:[]),
+              action:entity==='dragon'?'fly':'build',seed:report.seed,variant:report.variant};
+            const depthStorageHint=name==='webkit'?'depth24':'depth24-stencil8';
+            if(variant===0){
+              const empty=await captureVisibleForgeMask(page,creation,{emptyOwnership:true,depthStorageHint});
+              assert.equal(empty.visiblePixels,0,'empty ownership must reject the colored world');
+              const hidden=await captureVisibleForgeMask(page,creation,{occlusionControl:true,depthStorageHint});
+              assert.equal(hidden.visiblePixels,0,'depth occlusion control must reject the owned object');
+              report.maskNegativeControls={emptyPixels:empty.visiblePixels,occludedPixels:hidden.visiblePixels};
+            }
+            const mask=await captureVisibleForgeMask(page,creation,{depthStorageHint}),{png,...metrics}=mask;
+            await writeFile(path.join(output,`${name}-scene-${variant}.mask.png`),png);
+            const required=process.env.FORGE_REQUIRE_OBJECT_AREA==='1';
+            report.visibleObjectMask={...metrics,minimumFraction:.15,meetsMinimum:metrics.areaFraction>=.15,diagnosticOnly:!required};
+            assert.ok(metrics.visiblePixels>0,'actual creation must have visible pixels');
+            if(required){assert.ok(metrics.areaFraction>=.15,`actual visible object below15%: ${JSON.stringify(report.visibleObjectMask)}`);assert.equal(metrics.edgePixels,0,'object mask touches a frame edge');}
+          }
           assert.ok(frameSample.maxDraws <= 150, `Draw budget exceeded: ${JSON.stringify(frameSample)}`);
           assert.ok(frameSample.maxTriangles <= 150000, `Triangle budget exceeded: ${JSON.stringify(frameSample)}`);
           assert.equal(await page.locator('#error').isVisible(), false);

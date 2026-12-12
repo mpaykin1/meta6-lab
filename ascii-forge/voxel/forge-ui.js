@@ -20,12 +20,20 @@
  document.body.append(panel,menuBtn);
  const openMenu=(open)=>{panel.hidden=!open;menuBtn.setAttribute('aria-label',open?'Закрыть меню':'Кузница: меню');};
  menuBtn.onclick=()=>openMenu(panel.hidden);
+ let forgeFitCells=null,forgeFitEntity=null;
+ function frameCreation(cells){
+  const aspect=canvas.clientWidth/canvas.clientHeight,framing=fitForgeCamera(cells,{aspect,entity:forgeFitEntity});
+  // toWorld() accepts cell centres and adds .5; the fit target is a corner-space point.
+  forgeTarget=lithium.toWorld(...framing.target.map(n=>n-.5));forgeDir=framing.direction;
+  // render() already applies Atlas's 1.23 portrait distance multiplier.
+  forgeDist=framing.distance/(aspect<1?1.23:1);
+ }
+ addEventListener('resize',()=>{if(forgeFitCells)frameCreation(forgeFitCells);});
  function forgeMake(text,seed){const p=parsePhrase(String(text||''));if(!p.entity){menuBtn.animate([{background:'#7a2b22'},{background:'#142522c9'}],{duration:900});return false;}
   const props=p.properties.filter(x=>WORKS.includes(x)),mode=p.action==='fly'?'fly':p.action==='collapse'?'collapse':'build';
   forgeSeed=seed===undefined?(forgeSeed*48271+7919)%2147483647:seed;
   const r=forgeBuild(p.entity,props,p.action,forgeSeed,lithium.zone);if(!r.cells.length)return false;
-  let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(const c of r.cells)for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],c[i]);hi[i]=Math.max(hi[i],c[i]);}
-  forgeTarget=lithium.toWorld((lo[0]+hi[0])/2,lo[1]+(hi[1]-lo[1])*.45,(lo[2]+hi[2])/2);forgeDist=Math.max(9,Math.min(30,Math.max(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2])*.16*1.55));
+  forgeFitCells=r.cells;forgeFitEntity=p.entity;frameCreation(forgeFitCells);
   stopTravel();flight=false;buttons[14].classList.remove('active');autoIntro=false;overview=false;focus=true;editMode=0;az=0;tilt=0;zoom=1;
   lithium.forge(r.cells,mode,props);return {entity:p.entity,properties:props,mode,cells:r.cells.length,parts:r.parts,seed:forgeSeed};}
  panel.querySelector('#forgeForm').onsubmit=e=>{e.preventDefault();const v=panel.querySelector('#forgePhrase').value;if(forgeMake(v))openMenu(false);};

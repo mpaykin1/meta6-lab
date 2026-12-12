@@ -34,6 +34,7 @@ jobs:
       - run: node ascii-forge/check-phrase-artifacts.test.mjs
       - run: node ascii-forge/parser.test.mjs
       - run: node ascii-forge/voxel/parts.test.mjs
+      - run: node --test ascii-forge/voxel/camera-fit.test.mjs
       - run: node ascii-forge/build-offline.mjs
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium webkit
@@ -44,6 +45,9 @@ jobs:
         run: node ascii-forge/voxel/browser.test.cjs
         env:
           FORGE_SCREENSHOTS: ${{ runner.temp }}/voxel-screenshots
+          FORGE_VISIBLE_MASK: '1'
+          FORGE_REQUIRE_OBJECT_AREA: '1'
+          FORGE_INITIAL_SEED: '36961'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

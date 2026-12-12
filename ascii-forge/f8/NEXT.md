@@ -63,3 +63,51 @@ hooksRestored=true. WebKit26,01–43,71 submission/s (40–67 callbacks/1520–1
 Это измерение текущего desktop browser backend, не GPU duration и не телефон.
 Remote expected head перед записью:04c5cd1cce9c20aca16a0efbfdb37ac2fbd19ffc,
 проверен git ls-remote; push только fast-forward, без force.
+
+## 12.12.2026 · продолжение F8 · видимая площадь и настоящий набор
+
+- Новые правила сверены на GitHub: ASCII_CODEX 01bab59, DOSKA 7bcdbad,
+  VOKSELNYY_LUCH a8f2e25; cathedral-вариант отдельно в PR499, здесь его не заменять.
+- Подтверждён RED: pressSequentially вместо fill терял пробелы, поскольку исходный
+  глобальный keydown обрабатывал Space внутри input. build.py теперь пропускает
+  editable targets; эталон не изменён. Тест вводит все четыре фразы клавишами,
+  сравнивает целое значение и нажимает настоящую кнопку Создать.
+- visible-mask.cjs строит R8UI ownership из реальных parts.build/seed, использует
+  исходные GPU trace/project и текущие cells/bricks/coarse, копирует Atlas depth
+  того же кадра перед композицией и считает только видимый объект. Мировые цветные
+  пиксели не являются маской. Пустая ownership и полностью закрывающая depth дают0.
+  Chromium требует DEPTH24_STENCIL8, локальный WebKit DEPTH_COMPONENT24; hint явный,
+  неверная глубина/GL error приводят к FAIL, ошибок ради PASS не скрываем.
+- Старое положение камеры давало примерно2,8–10% и честно не проходило15%.
+  camera-fit.mjs решает фрустум по всем углам занятых клеток, для дракона выбирает
+  ракурс по геометрии открытых граней. Модель, материалы и порог15% не изменены;
+  тест независимо проецирует все8 углов всех клеток в portrait/landscape.
+  Камера пересчитывается только при создании/resize, не в горячем цикле рендера.
+- Воспроизводимость: FORGE_INITIAL_SEED=36961 временно закрепляет единственный
+  Date.now при старте RNG и затем восстанавливает его; performance/RAF не подменены.
+  Seed дракона308413800, остальных133915481/1085906715/2022191708. Это не поиск
+  случайного зелёного прогона: известный красный дракон исправлялся на том же seed.
+- Команда: FORGE_BROWSERS=chromium,webkit FORGE_VISIBLE_MASK=1
+  FORGE_REQUIRE_OBJECT_AREA=1 FORGE_INITIAL_SEED=36961 node
+  ascii-forge/voxel/browser.test.cjs. Локальный FORGE_PLAYWRIGHT указывает на
+  ../skills-c06/meta-assets/projects/real-ascii-converter/skills/real-ascii-converter/node_modules/playwright-core;
+  CHROMIUM_PATH на chromium-1248. Артефакты work/f8-strict-visible-final вне git.
+- Chromium4/4: площадь21,025/15,162/20,372/21,694%; WebKit4/4:
+  21,046/15,132/20,372/21,694%; edgePixels0 во всех восьми сценах, errors[].
+  Оба отрицательных контроля0, hooksRestored=true. Native/page кадры непустые;
+  снимки дракона и маски, собора просмотрены. Не объявляем desktop физическим iPhone.
+  Max54 draws/143636 triangles; submission/s20,50–37,75 Chromium,
+  27,06–41,26 WebKit; GPU duration=null, physicalPhoneGate=UNVERIFIED.
+- CI теперь требует реальную маску≥15%, отсутствие обрезания, этот regression seed
+  и тест фрустума. node --test camera-fit.test.mjs PASS; повтор python build.py
+  побайтно воспроизводим. SHA256 эталона a1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f.
+- Размеры raw UTF-8: index.html122805байт (122,805КБ), было121545, +1,260КБ;
+  отдельный игровой camera-fit3630байт (+3,630КБ), суммарная прибавка runtime4,890КБ.
+  visible-mask13443байт (13,443КБ) — только QA, в игру не импортируется.
+
+Следующее: проверить Actions PR497 на новом SHA и артефакты Linux обоих движков
+(формат default depth должен быть совместим; любой blit error исправить, не заглушать).
+После этого соединить с PR499, сохранив его variant/report/parts imports и этот
+camera/input fix, повторить маску для настоящего cathedral-варианта. Глифы×3,
+измеренные uploads и физический телефон остаются открыты; весь F8 не принят,
+PR497 оставлять draft. NEXT сохранять до полной сдачи; принятые игры не менять.

@@ -11,9 +11,11 @@ def sub(old, new, count=1):
     s = s.replace(old, new)
 
 sub('<title>HYBRID · Atlas × Lithium 3</title>', '<title>Кузница · Воксельный луч</title><link rel="icon" href="data:,">')
+# Global world shortcuts must not consume Space/letters while entering a phrase.
+sub("addEventListener('keydown',e=>{held.add(e.code);", "addEventListener('keydown',e=>{if(e.target instanceof Element&&(e.target.isContentEditable||e.target.closest('input,textarea,select')))return;held.add(e.code);")
 # 1. Модуль: словарь Кузницы и детали-штампы; код игры остаётся в своей функции-области.
 sub("<script>(()=>{'use strict';",
-    "<script type=\"module\">import {createParser} from '../parser.js';import {build as forgeBuild} from './parts.js';"
+    "<script type=\"module\">import {createParser} from '../parser.js';import {build as forgeBuild} from './parts.js';import {fitForgeCamera} from './camera-fit.mjs';"
     "const forgeLexicon=await fetch(new URL('../lexicon.json',import.meta.url)).then(r=>r.json());(()=>{'use strict';")
 # 2. Площадка вместо храма: храм, башни, контрфорсы и лампы убраны, террасы, родник и роща остались.
 a = s.index('for(let z=14;z<=59;z++)'); b = s.index(' // Separate spring basin')

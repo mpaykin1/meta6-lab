@@ -1,5 +1,11 @@
 # Итоги недели без Claude
 
+## 2026-12-12
+- Слито за последние 24 часа: 5 ([#495](https://github.com/mpaykin1/meta6-lab/pull/495), [#491](https://github.com/mpaykin1/meta6-lab/pull/491), [#493](https://github.com/mpaykin1/meta6-lab/pull/493), [#492](https://github.com/mpaykin1/meta6-lab/pull/492), [#490](https://github.com/mpaykin1/meta6-lab/pull/490))
+- Бот: за последние 24 часа нет подтверждённого PASS на main.
+- В DLYA_CLAUDE.md: 127 записей, PR #267, #277, #247, #248, #370, #404, #417, #418, #419, #421, #423, #242, #245, #192, #218
+- Открытых живых PR: 1; зависших: 0.
+
 ## 2026-12-11
 - Слито за последние 24 часа: 0
 - Бот: за последние 24 часа нет подтверждённого PASS на main.

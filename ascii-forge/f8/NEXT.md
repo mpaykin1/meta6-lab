@@ -494,3 +494,62 @@ F10 сохраняется отдельно в PR498/27b1dcb, его camera brid
 Следующее: remaining resize stalls/driver+JS memory profile и moving glyph
 continuity; physical phone UNVERIFIED. Не объявлять12.5% storage экономии
 общим FPS или полной приёмкой. PR497 draft, новый CI/artifacts перед сдачей.
+
+
+## 13.12.2026 · ascii-codex-1 · native JS heap / DOM observation
+
+- Fresh prompt01bab59/DOSKA7bcdbad/owner9c8964f/rulea8f2e25 и NEXT перечитаны;
+  catalog/index проверен. PLAN GATE F8-heap1: native counters в существующем
+ 180s profile без forced GC, явный unsupported, cleanup +реальный replay, PASS.
+  Beads store отсутствует, NEXT используется. Patch anymove — не profiler,
+  ничего не импортировано. Base/head перед работой778bc2d, runtime не меняется.
+- heap-probe.cjs создаёт собственную Chromium CDP session, Performance.enable;
+  baseline +6samples читают Performance.getMetrics (JSHeapUsedSize/TotalSize)
+  и обычный Memory.getDOMCounters. Поля/единицы/целые диапазоны проверяются,
+  пропуск/ошибка Chromium не превращаются в0. Close disable+detach в finally,
+  включая setup/cleanup failure; WebKit не пытается CDP, UNAVAILABLE/null.
+- Прочитаны первичные protocol definitions (не JS redirect viewer):
+  https://github.com/ChromeDevTools/devtools-protocol/blob/master/pdl/domains/Performance.pdl
+  https://github.com/ChromeDevTools/devtools-protocol/blob/master/pdl/domains/Memory.pdl
+  Не вызываются GC, memory pressure, prepareForLeakDetection или getDOMCountersForLeakDetection.
+  Последние меняли бы renderer/делали GC. Summary — raw range/delta/decreases/DOM,
+  statusOBSERVED вместе с leakVerdictUNVERIFIED; includesDiagnosticAllocations=true.
+  Это не вся RAM процесса, не driver VRAM и не physical-phone memory gate.
+- node --test ascii-forge/voxel/heap-probe.test.cjs:3/3PASS. Native command
+  sequence без GC, отсутствующие metrics FAIL, setup/disable failures всё равно
+  detach, idempotent close, WebKit no-CDP и null values; summary не выдаёт leak PASS.
+  Unit mock numbers — только unit, ниже настоящие данные отдельного browser run.
+- Финальная команда: strict env прежний +FORGE_RESIZE_PROFILE=1,
+  FORGE_BROWSERS=chromium,webkit FORGE_VIEWPORT=390x844
+  FORGE_SCREENSHOTS=../f8-heap-final node ascii-forge/voxel/browser.test.cjs.
+  ФлагиVISIBLE_MASK1/REQUIRE_OBJECT_AREA1/INITIAL_SEED36961/GLYPH_DETAILS1/
+  ROTATE1/GPU_TIMING1; absolute playwright-core skills-c06 +chromium1248.
+- Chromium180295.6ms/6rotations/7memory samples: used sequence bytes
+  [28070176,3231440,4509764,5428096,6035988,6166636,7254236].
+  Range3.231–28.070МБ, final7.254МБ, delta -20815940bytes, observed decrease1.
+  Documents1 всё время, listeners59 всё время; nodes112/111/113/115/111/113/115.
+  После стартового уменьшения used heap растёт между sampled points: это
+  наблюдение, НЕ доказательство retained leak или её отсутствия. QA/native PNG
+  readbacks также создают временные объекты. ForcedGC=false, session detached.
+- WebKit180292.2ms/6rotations: memory.statusUNAVAILABLE, used/total/DOM null,
+  observed sampleCount0; no CDP attempted, probeClosed=true/sessionDetached=false
+  поскольку session не создавалась. Это не WebKit memory PASS.
+- Оба resource profiles по63textures/36FBO создали/удалили; live14/4, остальные
+  classes stable/failed0. Затем8actual input scenes +2first-frame mask rotations
+  PASS/errors[], masks>=15%, edge0, hooksRestored=true. Minareas15.1304%Chrome
+  /15.1338%WebKit. Source clocks/quality/input и rendering не подменялись.
+  Cold landscape/pool exact GPU gate из778bc2d не повторялся без runtime change.
+- CI получил heap unit и расширенный уже существующий portrait profile, без
+  добавления180s сверх прежнего gate. Base778bc2d KONTUR49025722718/49025618742
+  и telefon49025618618 success, ASCII Forge49025618651 ещё in_progress при чтении.
+  Новый SHA CI проверять отдельно.
+- QA прирост6492bytes(6.492КБ): heap3086 +unit2769 +browserdelta637.
+  Runtime/HTML+0bytes: HTML123024/closure165375bytes; protected files не менялись.
+  Shared guard PR225 native observation/no forced-GC recipe, SHA
+  bc49eb6b5f3f0c91710882802a61ba9d23e4092e; Skill package check49026565331 SUCCESS.
+
+Далее F8-retainers1: если рост после warmup воспроизводится, изучить retained
+objects/retainers или более длинные steady windows; не называть sampled used
+heap retained bytes. Наблюдение F8-heap1 закончено, без новых причин не повторять
+тот же180s замер. Driver memory/remaining resize stalls, moving glyph continuity
+и физический телефон остаются открыты. PR497 draft, новый CI/artifacts проверить.

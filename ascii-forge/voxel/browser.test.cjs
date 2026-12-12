@@ -8,6 +8,7 @@ const {sampleRenderedFrames} = require('./frame-sample.cjs');
 const {captureVisibleForgeMask} = require('./visible-mask.cjs');
 const {glyphDetail} = require('./glyph-detail.cjs');
 const {installResourceProbe} = require('./resource-probe.cjs');
+const {createHeapProbe,summarizeHeapSamples} = require('./heap-probe.cjs');
 
 async function completedFrame(page) {
   await page.evaluate(() => {
@@ -51,17 +52,24 @@ async function worldColors(page,png) {
 }
 
 async function resizeResourceProfile(page,viewport,name,output){
+  const memory=await createHeapProbe(page,name);let result;
+  try{result=await resizeResources(page,viewport,name,output,memory);}finally{await memory.close();}
+  result.memory.probeClosed=true;result.memory.cdpSessionDetached=memory.supported;return result;
+}
+async function resizeResources(page,viewport,name,output,memory){
   // The API exposes an initial seed before its scheduled first creation starts.
   // Profile an actual completed object, not that pre-creation boot interval.
   await page.waitForFunction(()=>window.Forge.state().entity&&window.Forge.state().cells>0&&!window.Forge.busy(),null,{timeout:90000});
   const durationMs=180000,rounds=6,start=performance.now();
   const snapshot=()=>page.evaluate(()=>window.__forgeResources.snapshot());
   const baseline=await snapshot(),initial=await page.evaluate(()=>window.Forge.state()),samples=[];
+  const baselineMemory=await memory.snapshot();
   assert.equal(baseline.length,1,'Profile must observe the actual single world WebGL2 context');
   for(let i=0;i<rounds;i++){
     const to=i%2===0?{width:viewport.height,height:viewport.width}:viewport;
     await page.setViewportSize(to);
     await page.waitForTimeout(Math.max(0,start+durationMs*(i+1)/rounds-performance.now()));
+    const memorySample=await memory.snapshot();
     const native=await completedFrame(page),colors=await worldColors(page,native);
     assert.ok(colors>=8,'Resize profile world blank');
     if(i===0||i===rounds-1)await writeFile(path.join(output,`${name}-resource-${i}.native.png`),native);
@@ -73,7 +81,7 @@ async function resizeResourceProfile(page,viewport,name,output){
       for(const [kind,before] of Object.entries(baseline[c].kinds))
         assert.equal(current[c].kinds[kind].live,before.live,`Undeleted ${kind} handles changed after resize ${i}`);
     }
-    samples.push({viewport:to,elapsedMs:performance.now()-start,resources:current,nativeWorldColors:colors});
+    samples.push({viewport:to,elapsedMs:performance.now()-start,resources:current,nativeWorldColors:colors,memory:memorySample});
     console.log(JSON.stringify({browser:name,resourceRound:i+1,elapsedMs:Math.round(performance.now()-start),
       textures:current[0].kinds.Texture.live,framebuffers:current[0].kinds.Framebuffer.live}));
   }
@@ -83,6 +91,7 @@ async function resizeResourceProfile(page,viewport,name,output){
   assert.ok(texturesCreated>0&&framebuffersCreated>0,'Resize target replacements were not exercised');
   assert.ok(performance.now()-start>=durationMs,'Three-minute profile incomplete');
   return {durationMs:performance.now()-start,rotations:rounds,baseline,samples,texturesCreated,framebuffersCreated,
+    memory:{baseline:baselineMemory,summary:summarizeHeapSamples(baselineMemory,samples.map(sample=>sample.memory))},
     logicalHandleGate:'PASS',driverMemoryGate:'UNVERIFIED',jsHeapGate:'UNVERIFIED',physicalPhoneGate:'UNVERIFIED'};
 }
 

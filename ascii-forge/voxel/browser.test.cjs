@@ -97,10 +97,11 @@ async function main() {
           await page.locator('#forgePhrase').fill('');
           await page.locator('#forgePhrase').pressSequentially(phrase);
           assert.equal(await page.locator('#forgePhrase').inputValue(),phrase,'real typing must preserve spaces and letters');
-          await page.getByRole('button', {name:'Создать',exact:true}).click();
-          assert.equal(await page.locator('#forgePanel').isHidden(), true, 'меню закрывается после создания');
-          await page.waitForFunction(() => !window.Forge.busy(), null, {timeout:90000});
-          const frameSample = await sampleRenderedFrames(page);
+          const frameSample = await sampleRenderedFrames(page,1500,async()=>{
+            await page.getByRole('button', {name:'Создать',exact:true}).click();
+            assert.equal(await page.locator('#forgePanel').isHidden(), true, 'меню закрывается после создания');
+            await page.waitForFunction(() => !window.Forge.busy(), null, {timeout:90000});
+          });
           const report = {phrase, ...(await page.evaluate(() => window.Forge.state()))};
           report.frameSample = frameSample;
           if(process.env.FORGE_VISIBLE_MASK==='1'){
@@ -124,6 +125,9 @@ async function main() {
           }
           assert.ok(frameSample.maxDraws <= 150, `Draw budget exceeded: ${JSON.stringify(frameSample)}`);
           assert.ok(frameSample.maxTriangles <= 150000, `Triangle budget exceeded: ${JSON.stringify(frameSample)}`);
+          assert.equal(frameSample.unknownUploads,0,'Unsupported upload signature must not silently pass');
+          assert.ok(frameSample.maxBufferUploadBytes<=64000,`Geometry upload budget exceeded: ${JSON.stringify(frameSample)}`);
+          assert.ok(frameSample.maxTextureUploadBytes<=128000,`Texture upload budget exceeded: ${JSON.stringify(frameSample)}`);
           if(phrase.includes('собор')){
             assert.equal(report.entity,'city');assert.equal(report.variant,'cathedral');
             assert.deepEqual(report.parts,['cathedral-foundation','cathedral-nave','cathedral-crown']);

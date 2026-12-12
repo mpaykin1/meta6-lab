@@ -3,13 +3,15 @@ const assert = require('node:assert/strict');
 // Count source RAF callbacks which actually submit GL draws. Browser polling
 // callbacks have no draws and are excluded. This is submission timing, not GPU
 // duration or a physical-device FPS verdict. Restore every temporary hook.
-async function sampleRenderedFrames(page, milliseconds = 1500) {
+async function sampleRenderedFrames(page, milliseconds = 1500, action) {
   assert.ok(Number.isInteger(milliseconds) && milliseconds >= 1000 && milliseconds <= 10000);
-  await page.evaluate(() => {
+  await page.evaluate(async () => {
     if(window.__forgeFrameSample)throw Error('Frame sample already installed');
     const canvas=document.querySelector('#c'),gl=canvas.getContext('webgl2');
     const raf=window.requestAnimationFrame, original={}, wrappers={}, descriptors={};
-    const state={start:performance.now(),draws:0,triangles:0,frames:[],active:true};
+    const {createTransferCounter}=await import('/ascii-forge/voxel/transfer-bytes.mjs');
+    const transfer=createTransferCounter(gl);
+    const state={start:performance.now(),draws:0,triangles:0,buffer:0,texture:0,allocation:0,unknown:0,frames:[],active:true};
     const triangles=(mode,n,instances)=>mode===gl.TRIANGLES?n/3*instances:
       mode===gl.TRIANGLE_STRIP||mode===gl.TRIANGLE_FAN?Math.max(0,n-2)*instances:0;
     for(const name of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']) {
@@ -25,10 +27,25 @@ async function sampleRenderedFrames(page, milliseconds = 1500) {
       };
       gl[name]=wrappers[name];
     }
+    for(const name of ['bufferData','bufferSubData','texImage2D','texSubImage2D','texImage3D','texSubImage3D',
+      'compressedTexImage2D','compressedTexSubImage2D','compressedTexImage3D','compressedTexSubImage3D']) {
+      original[name]=gl[name];descriptors[name]=Object.getOwnPropertyDescriptor(gl,name);
+      wrappers[name]=function(...args){
+        if(state.active){const bytes=transfer(name,args);for(const key of ['buffer','texture','allocation','unknown'])state[key]+=bytes[key];}
+        return original[name].apply(this,args);
+      };
+      gl[name]=wrappers[name];
+    }
+    const lastTransfer={buffer:0,texture:0,allocation:0,unknown:0};
     const wrappedRAF=callback=>raf.call(window,time=>{
       const draws=state.draws,tris=state.triangles;
       callback(time);
-      if(state.active&&state.draws>draws)state.frames.push({time:performance.now(),draws:state.draws-draws,triangles:state.triangles-tris});
+      if(state.active&&state.draws>draws){
+        // Include uploads made by input/event handlers between rendered frames.
+        const frame={time:performance.now(),draws:state.draws-draws,triangles:state.triangles-tris};
+        for(const key of ['buffer','texture','allocation','unknown']){frame[key]=state[key]-lastTransfer[key];lastTransfer[key]=state[key];}
+        state.frames.push(frame);
+      }
     });
     window.requestAnimationFrame=wrappedRAF;
     window.__forgeFrameSample={state,restore(){
@@ -46,6 +63,10 @@ async function sampleRenderedFrames(page, milliseconds = 1500) {
   });
   let sample;
   try {
+    // The already-queued source RAF predates our wrapper. Wait for its next
+    // wrapped render before clicking, so the first creation frame is covered.
+    await page.waitForFunction(()=>window.__forgeFrameSample.state.frames.length>=1,null,{polling:100,timeout:30000});
+    if(action)await action();
     await page.waitForTimeout(milliseconds);
     await page.waitForFunction(()=>window.__forgeFrameSample.state.frames.length>=3,null,{polling:100,timeout:30000});
     sample=await page.evaluate(()=>({...window.__forgeFrameSample.state,end:performance.now()}));
@@ -60,6 +81,12 @@ async function sampleRenderedFrames(page, milliseconds = 1500) {
     frameIntervalP95Ms:intervals[Math.min(intervals.length-1,Math.floor(intervals.length*.95))],
     maxDraws:Math.max(...sample.frames.map(frame=>frame.draws)),
     maxTriangles:Math.max(...sample.frames.map(frame=>frame.triangles)),
+    maxBufferUploadBytes:Math.max(...sample.frames.map(frame=>frame.buffer)),
+    maxTextureUploadBytes:Math.max(...sample.frames.map(frame=>frame.texture)),
+    maxUploadAllocationBytes:Math.max(...sample.frames.map(frame=>frame.allocation)),
+    transferAccounting:'logical upload bytes; bufferData/texImage allocation reported separately',
+    unknownUploads:sample.unknown,
+    samplePhase:action?'creation-and-settled':'settled',
     hooksRestored:true,gpuDurationMs:null,physicalPhoneGate:'UNVERIFIED'};
 }
 

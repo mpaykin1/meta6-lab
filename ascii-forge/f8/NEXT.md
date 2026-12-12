@@ -146,3 +146,48 @@ PR497 оставлять draft. NEXT сохранять до полной сда
 не совпадёт — исправить совместимость, сохранив depth test и отрицательный контроль.
 Добавить/просмотреть glyph×3, закончить замеры uploads и телефонный gate. В F10
 PR498 независимый public uploader abc6037, не потерять его при поздней интеграции.
+
+## 12.12.2026 · ascii-codex-3 · uploads во время создания
+
+- Свежие prompt01bab59/DOSKA7bcdbad/AGENTS245493f/Voxel rulea8f2e25 прочитаны;
+  PR497 head66f2f64 перед работой. Patch toolbox не дал совместимого byte probe;
+  переиспользован свой frame-sample и подход scripts/telefon-bez-tormozov.mjs,
+  дополненный 3D/ranges/форматами и явным unknown вместо скрытого нуля.
+- transfer-bytes.mjs — только QA: bufferData/SubData с sourceOffset/length,
+  texImage/SubImage2D/3D с настоящими extents/format/type, packed formats и DOM
+  sources. Большой backing TypedArray не означает большую отправленную область.
+  Null texImage/числовой bufferData — выделение памяти, отдельная метрика,
+  не CPU→GPU payload. Compressed/неизвестный upload делает unknown>0 и FAIL.
+- Frame sampler подключает hooks до настоящего нажатия Создать, ждёт первый
+  обёрнутый source RAF (раньше уже поставленный RAF мог скрыть первый кадр).
+  Меряет рост/прилёт/пожар и1500мс после busy=false. Загрузки между callbacks,
+  в том числе из обработчиков ввода, относятся к следующему настоящему кадру.
+  Все hook descriptors/ownership восстанавливаются; игровой renderer не менялся.
+- browser.test.cjs требует unknownUploads0, maxBufferUploadBytes<=64000,
+  maxTextureUploadBytes<=128000. прежние150draws/150ktri, маска15%, edge0,
+  реальный набор и cathedral assertions сохранены. maxUploadAllocationBytes
+  отдельно показывает bufferData/texImage allocations; это не полный memory meter.
+- Unit counter2/2PASS: диапазоны Float32, 3D R8UI, RGBA float/DOM/null/packed,
+  неизвестный формат/call и неверный диапазон отвергнуты. Добавлен в CI.
+  Финальная команда строгого replay прежняя, work/f8-upload-frame-final;
+  не использовать ранний work/f8-upload-frame-gate как финальный после доработок.
+- Chromium4/4PASS, errors[], unknown0, geometry0байт;
+  texture maxima37644/81496/63609/88420байт, allocation максимум7962432байта.
+  WebKit4/4PASS, errors[], unknown0, geometry0байт,
+  texture maxima66494/81496/63609/88420байт. Max54draws/143636tri в обоих.
+  Все маски>=15%, edge0; native кадры собора/дракона просмотрены. Это instrumented desktop
+  submission measurement, не GPU duration/physical-phone PASS. При росте есть
+  длинные кадры и переразмещение render targets; release performance остаётся
+  непроверенным, payload budget не скрывает эти ограничения.
+- Chromium17,02–35,15 submission/s, p95до186,5мс;
+  WebKit19,49–36,10 submission/s, p95до214мс во время создания.
+  QA committed bytes: frame-sample5608 (+1852), counter3011, tests1957;
+  суммарный прирост этих QA модулей6820байт (6,820КБ), runtime+0байт.
+- Игровые HTML/модели/генераторы +0байт; все изменения только в QA и CI.
+  KONTUR и telefon-bez-tormozov на предыдущем66f2f64 прошли; ASCII Forge
+  run48992922639 ещё in_progress во время работы, успех не заявлять заранее.
+
+Дальше: проверить новый Actions и counters Linux обоих движков. Затем glyph×3
+и фактические long-frame/allocation/утечки на профиле телефона и физическом
+устройстве; не выдавать desktop submissionFps или перенос threshold за принятую
+производительность. PR497 остаётся draft, NEXT сохранять до полной сдачи.

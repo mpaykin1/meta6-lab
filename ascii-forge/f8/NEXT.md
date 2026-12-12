@@ -191,3 +191,41 @@ PR498 независимый public uploader abc6037, не потерять ег
 и фактические long-frame/allocation/утечки на профиле телефона и физическом
 устройстве; не выдавать desktop submissionFps или перенос threshold за принятую
 производительность. PR497 остаётся draft, NEXT сохранять до полной сдачи.
+
+## 12.12.2026 · ascii-codex-1 · пересчёт световых проб
+
+- GitHub prompt01bab59/DOSKA7bcdbad/AGENTS245493f/rulea8f2e25 и NEXT сверены,
+  PR497 head21bce05. Patch toolbox проверен; чужой renderer не импортирован.
+- Добавлен опциональный FORGE_CPU_PROFILE=1: Chromium CDP Profiler снимает
+  настоящий ввод/создание первого собора, останавливается до GPU mask diagnostic,
+  пишет chromium-creation.cpuprofile в FORGE_SCREENSHOTS, отключает сессию.
+  Это CPU sample, не GPU time; WebKit не выдаётся за CDP profile. В обычном CI
+  профиль не включён, все browser gates остаются включены.
+- Baseline work/f8-light-profile-before: CPU self bakeLight105,822мс;
+  с дочерними вызовами119,119мс в окне первого создания. resize207,452мс.
+  Найдена вложенная direction array, заново создававшаяся для каждой пробы
+  каждого из5 проходов диффузии. В build.py заменено на прямые обращения к тем
+  же6 соседям в прежнем порядке и4 соседям sky smoothing. Порядок арифметики,
+  количество проходов, разрешение/частота/все материалы/свет не меняются.
+- light-parity.test.mjs извлекает настоящую bakeLight из неизменённого эталона
+  и generated candidate, выполняет на реальных cathedral/dragon/forest cells с
+  дополнительными граничными emissive/opaque пробами. Все lightBytes, occ, emit,
+  skyVis, lightA, lightB побайтово совпали. PASS, добавлено в CI. Это parity gate,
+  не тест с искусственно пониженным разрешением и не сравнением функции с собой.
+- Финальный replay work/f8-light-profile-after, прежний strict env + CPU_PROFILE1:
+  Chromium4/4 и WebKit4/4PASS/errors[], max54draws/143636tri, max88420textureBytes,
+  geometry0, unknown0; min object area15,161%/15,165%, edge0 во всех сценах.
+  Chromium16,99–35,23 submission/s, p95до174,3мс;
+  WebKit14,63–36,78 submission/s, p95до231мс. Полная плавность НЕ принята.
+- После CPU self bakeLight67,670мс, inclusive78,293мс; resize196,309мс.
+  Это суммарные sampled CPU окна до/после, не гарантированный % общего FPS и
+  не распределение отдельных bake calls. Источники профилей находятся только
+  в work/, evidence blobs в репозиторий не добавляются.
+- index.html122623байта (122,623КБ), runtime+156байт (0,156КБ) к21bce05.
+  Повтор build.py побайтно тот же; reference SHA256a1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f
+  сохранён. Ранее принятые игры не изменялись.
+
+Следующее: новый CI/артефакты, затем изучить GPU/resize allocation stalls отдельным
+контролируемым профилем. Не объявлять long frames исправленными по одному CPU
+ускорению; сохранить исходную детализацию/адаптацию и полный кадр. Glyph×3 и
+физический телефон остаются обязательными до сдачи F8/релиза. Не сливать draft.

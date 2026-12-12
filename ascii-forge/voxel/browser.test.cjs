@@ -91,6 +91,8 @@ async function main() {
         await page.evaluate(()=>window.__forgeSeedClockRestore?.());
         // Реальный ввод через меню ☰: собор, дракон, лес и второй вариант той же фразы (БЕЗ ПОВТОРОВ).
         await page.waitForFunction(() => window.Forge && !window.Forge.busy() && window.Forge.state().seed, null, {timeout:90000});
+        const profiler=process.env.FORGE_CPU_PROFILE==='1'&&name==='chromium'?await page.context().newCDPSession(page):null;
+        if(profiler){await profiler.send('Profiler.enable');await profiler.send('Profiler.setSamplingInterval',{interval:1000});await profiler.send('Profiler.start');}
         const reports = [], seen = new Map();let lastCathedralSeed=null;
         for (const [variant, phrase] of ['построили готический собор','прилетел огненный дракон','вырос лес','построили готический собор'].entries()) {
           await page.locator('#forgeMenu').click();
@@ -102,6 +104,11 @@ async function main() {
             assert.equal(await page.locator('#forgePanel').isHidden(), true, 'меню закрывается после создания');
             await page.waitForFunction(() => !window.Forge.busy(), null, {timeout:90000});
           });
+          if(profiler&&variant===0){
+            const {profile}=await profiler.send('Profiler.stop');
+            await writeFile(path.join(output,`${name}-creation.cpuprofile`),JSON.stringify(profile));
+            await profiler.detach();
+          }
           const report = {phrase, ...(await page.evaluate(() => window.Forge.state()))};
           report.frameSample = frameSample;
           if(process.env.FORGE_VISIBLE_MASK==='1'){

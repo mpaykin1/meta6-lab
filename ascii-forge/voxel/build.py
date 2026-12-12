@@ -34,6 +34,12 @@ sub('function update(t){if(t<next||(!water.length&&!fire.length&&!fall.length&&!
     'function update(t){if(t<next||(!forgeQ&&!water.length&&!fire.length&&!fall.length&&!grow.length&&!lava.length&&!bodies.length))return;')
 sub('next=t+.14;tick++;updateBodies();', 'next=t+.14;tick++;updateBodies();if(forgeQ)stepForge();')
 sub('if(lightDirty&&time-lastLight>.40)', 'if(lightDirty&&time-lastLight>(forgeQ?1.2:.40))')
+# Same light propagation, in the same neighbour order, without allocating a
+# nested direction array/iterator for every probe in every diffusion pass.
+sub('for(let [dx,dy,dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){let X=x+dx,Y=y+dy,Z=z+dz;if(X>=0&&Y>=0&&Z>=0&&X<LX&&Y<LY&&Z<LZ){let j=li(X,Y,Z);v=Math.max(v,lightA[j]*.69*(1-.75*occ[k]));}}',
+    'const transmission=1-.75*occ[k];if(x+1<LX)v=Math.max(v,lightA[k+1]*.69*transmission);if(x>0)v=Math.max(v,lightA[k-1]*.69*transmission);if(y+1<LY)v=Math.max(v,lightA[k+LX]*.69*transmission);if(y>0)v=Math.max(v,lightA[k-LX]*.69*transmission);if(z+1<LZ)v=Math.max(v,lightA[k+LX*LY]*.69*transmission);if(z>0)v=Math.max(v,lightA[k-LX*LY]*.69*transmission);')
+sub('for(let [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){let X=x+dx,Z=z+dz;if(X>=0&&Z>=0&&X<LX&&Z<LZ){a+=skyVis[li(X,y,Z)];n++;}}',
+    'if(x+1<LX){a+=skyVis[k+1];n++;}if(x>0){a+=skyVis[k-1];n++;}if(z+1<LZ){a+=skyVis[k+LX*LY];n++;}if(z>0){a+=skyVis[k-LX*LY];n++;}')
 forge = r'''
  const FZ={cx:48,cz:39,y0:floor+1,w:26,d:28,h:H-2-floor};let forgeQ=null;
  function clearZone(){for(let z=FZ.cz-FZ.d;z<=FZ.cz+FZ.d;z++)for(let y=FZ.y0;y<H;y++)for(let x=FZ.cx-FZ.w;x<=FZ.cx+FZ.w;x++)if(get(x,y,z))put(x,y,z,0);}

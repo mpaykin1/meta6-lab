@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-12T10:26:39.005Z",
+  "generated_at": "2026-12-12T15:07:13.246Z",
   "sha": {
-    "lab": "6ee427745c58a8e6e0a9566d7802df82c15c44f1",
+    "lab": "e030c2e9fdfd6eaf0a7641c04384c56fcb51dc2f",
     "mg": "f3ef43d24820ad43b41e212c163ed7656897eb3a"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48963056692",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48989345597",
   "review": {
     "protected": [
       {
@@ -486,7 +486,18 @@
         ]
       }
     ],
-    "redLab": [],
+    "redLab": [
+      {
+        "workflow": "MG Dispatcher",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48988315180",
+        "step": "Run node scripts/dispetcher/run.mjs"
+      },
+      {
+        "workflow": "LAB Pages",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48985471570",
+        "step": "Check published public URLs"
+      }
+    ],
     "redMg": [],
     "sliyanie": [
       "| PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |",
@@ -624,7 +635,7 @@
       },
       "B1": {
         "value": "подтверждено",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48959306847"
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48963056647"
       },
       "P1": {
         "value": "не подтверждено",
@@ -634,7 +645,7 @@
     }
   },
   "pr": {
-    "open": 6,
+    "open": 9,
     "conflicts": 4,
     "merged": 117,
     "closed": 206,
@@ -1704,7 +1715,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3811,
+      "count": 3813,
       "folders": "нет данных"
     },
     "mg": {

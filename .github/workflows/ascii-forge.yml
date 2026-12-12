@@ -39,6 +39,15 @@ jobs:
       - run: node ascii-forge/browser.test.cjs
         env:
           FORGE_SCREENSHOTS: ${{ runner.temp }}/forge-screenshots
+      - name: Voxel Forge real phrase input and three seeded scenes
+        run: node ascii-forge/voxel/browser.test.cjs
+        env:
+          FORGE_SCREENSHOTS: ${{ runner.temp }}/voxel-screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voxel-forge-cathedrals
+          path: ${{ runner.temp }}/voxel-screenshots
       - run: node ascii-forge/check-phrase-artifacts.mjs "${{ runner.temp }}/forge-screenshots"
       - uses: actions/upload-artifact@v4
         if: always()

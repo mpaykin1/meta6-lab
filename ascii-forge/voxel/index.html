@@ -1,4 +1,12 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>HYBRID · Atlas × Lithium 3</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#111a20}canvas{position:fixed;inset:0;width:100%;height:100dvh;display:block;touch-action:none}#error{position:fixed;inset:0;display:none;place-items:center;color:#ddd;font:15px monospace;padding:20px}#controls{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;max-width:98vw;z-index:2}#controls{flex-wrap:wrap;justify-content:center;width:min(750px,98vw)}#controls button{appearance:none;border:1px solid #93a49b65;background:#142522c9;color:#dce5ce;font:22px system-ui;width:44px;height:44px;min-width:36px;border-radius:10px;padding:0;touch-action:manipulation;box-shadow:0 2px 10px #0018}#controls button.active{background:#6d5130;border-color:#e5c98f}@media(max-width:345px){#controls{gap:2px}#controls button{width:42px;min-width:0}} </style><canvas id="c"></canvas><div id="error"></div><script>(()=>{'use strict';
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Кузница · Воксельный луч</title><link rel=icon href=data:,><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#111a20}canvas{position:fixed;inset:0;width:100%;height:100dvh;display:block;touch-action:none}#error{position:fixed;inset:0;display:none;place-items:center;color:#ddd;font:15px monospace;padding:20px}#controls{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;max-width:98vw;z-index:2}#controls{flex-wrap:wrap;justify-content:center;width:min(750px,98vw)}#controls button{appearance:none;border:1px solid #93a49b65;background:#142522c9;color:#dce5ce;font:22px system-ui;width:44px;height:44px;min-width:36px;border-radius:10px;padding:0;touch-action:manipulation;box-shadow:0 2px 10px #0018}#controls button.active{background:#6d5130;border-color:#e5c98f}@media(max-width:345px){#controls{gap:2px}#controls button{width:42px;min-width:0}} </style><canvas id="c"></canvas><div id="error"></div><script type="module">
+import * as ForgeMath from '../../games/twilight-isles/lib/three.module.js';
+import {assembleVoxels,createLayerGrowth} from './assembly.mjs';
+import {cathedralStamps,cathedralRecipe} from './cathedral.mjs';
+import {createVoxelParser} from './phrase.mjs';
+const lexiconResponse=await fetch('../lexicon.json');
+if(!lexiconResponse.ok)throw Error('Forge vocabulary unavailable');
+const parseForgePhrase=createVoxelParser(await lexiconResponse.json());
+(()=>{'use strict';
 // One-time periodic Voronoi atlas, two independent fields packed in RG.
 function makeCausticAtlas(size=128, cells=7, seed=31971){
   if(!Number.isInteger(size)||size<8||size>512||!Number.isInteger(cells)||cells<2||cells>32)throw new RangeError('atlas size/cells');
@@ -283,47 +291,13 @@ function createLithiumLayer(){
  const put=(x,y,z,m)=>{if(!inside(x,y,z))return;let i=idx(x,y,z);if(data[i]===m)return;data[i]=m;if(track)pending.add((x>>3)+BW*((y>>3)+BH*(z>>3)));}, get=(x,y,z)=>inside(x,y,z)?data[idx(x,y,z)]:1;
  const hash=(x,y,z)=>((Math.imul(x+11,73856093)^Math.imul(y+27,19349663)^Math.imul(z+7,83492791))>>>0)/4294967296;
  const ground=(x,z)=>Math.floor((globalHeight(base[0]+(x+.5)*S,base[2]+(z+.5)*S)-base[1])/S);
- // Weathered sanctuary: terraced foundations, hollow nave, pointed arches,
- // ribbed vault, tracery, octagonal spires, living garden and spring.
- const floor=19, cx=48, cz=39;
+ // Preserve the reference landscape; the cathedral itself comes only from F3.
+ const floor=18,cx=48,cz=40;
  for(let z=3;z<D-3;z++)for(let x=3;x<W-3;x++){
-  let dx=(x-cx)/42,dz=(z-cz)/33,r=Math.hypot(dx,dz),h=Math.round(floor-5+(1-r)*4+2*Math.sin(x*.16)*Math.cos(z*.2));
+  let r=Math.hypot((x-cx)/42,(z-cz)/33),h=Math.round(floor-5+(1-r)*4+2*Math.sin(x*.16)*Math.cos(z*.2));
   if(r<1.05)for(let y=Math.max(0,ground(x,z)-1);y<=h;y++)put(x,y,z,hash(x,y,z)>.17?2:1);
-  if(Math.abs(x-cx)<27&&Math.abs(z-cz)<25)for(let y=Math.max(0,ground(x,z)-1);y<=floor;y++)put(x,y,z,y===floor?1:2);
-  if(z>=64&&z<77&&Math.abs(x-cx)<(77-z)*1.4+9){let top=floor-Math.floor((z-64)*.65);for(let y=Math.max(0,ground(x,z)-1);y<=top;y++)put(x,y,z,y===top?1:2)}
+  if(Math.abs(x-cx)<=34&&Math.abs(z-cz)<=26)for(let y=Math.max(0,ground(x,z)-1);y<=floor;y++)put(x,y,z,y===floor?1:2);
  }
- const stone=(x,y,z)=>hash(Math.floor(x/3),Math.floor(y/2),Math.floor(z/3))>.20?1:2;
- for(let z=14;z<=59;z++)for(let x=25;x<=71;x++)for(let y=floor+1;y<51;y++){
-  let u=Math.abs(x-cx), v=y-floor, end=z<17||z>56, side=u>=21, rib=(z-14)%9<2;
-  let roof=31-Math.floor(u*.68);let solid=false,m=stone(x,y,z);
-  if(end&&v<=roof){solid=true;let door=u<7&&v<15+Math.max(0,7-u)*.8;if(door)solid=false;
-   let rose=Math.hypot(x-cx,v-24);if(rose<4.6){solid=(u<=.8||Math.abs(v-24)<=.8||Math.abs(u-Math.abs(v-24))<.75);m=3;if(!solid&&hash(x,y,z)>.18){solid=true;m=6;}}
-  }
-  if(side&&v<17){solid=true;let q=Math.abs(((z-16)%10+10)%10-5);if(q<2.6&&v>4&&v<13+(2.6-q)*1.2){solid=false;if(q<.6){solid=true;m=3}else if((z+y)%4!==0){solid=true;m=6}}}
-  if(v>=roof-1&&v<=roof&&v>15){solid=true;m=2;if(rib)m=3;}
-  if(rib&&u>=18&&v<=19){solid=true;m=1;}
-  if(solid)put(x,y,z,m);
- }
- for(let z of [20,52])for(let x of [20,76])for(let j=0;j<24;j++){
-  const r=j<14?4.7:Math.max(.7,5.7-(j-14)*.49), y=floor+j+1;
-  for(let dz=-6;dz<=6;dz++)for(let dx=-6;dx<=6;dx++){
-   const dist=Math.max(Math.abs(dx),Math.abs(dz),(.72*(Math.abs(dx)+Math.abs(dz))));
-   if(dist<=r&&(j>=14||dist>r-1.7||j%7===0))put(x+dx,y,z+dz,j>=14?2:stone(x+dx,y,z+dz));
-  }put(x,y,z,j>21?3:4);
- }
- // Buttresses and illuminated tracery along the nave.
- for(let z=18;z<59;z+=9)for(let side of [-1,1])for(let y=floor+1;y<floor+16;y++){
-  let a=cx+side*(28-Math.floor((y-floor)*.42));for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++)put(a+dx,y,z+dz,1);
- }
- // Separate spring basin with a low dam; source released by the drop button.
- for(let z=30;z<48;z++)for(let x=6;x<19;x++){
-  let g=Math.max(floor-3,ground(x,z));for(let y=Math.max(0,ground(x,z)-1);y<=g;y++)put(x,y,z,2);
-  if(x===6||x===18||z===30||z===47)for(let y=g+1;y<g+4;y++)put(x,y,z,1);else if(g+1<H)put(x,g+1,z,5);
- }
- // A wooden grove at the side (combustible cells for the active heat demo).
- for(let [x,z] of [[10,54],[13,60],[82,48],[83,57],[9,19]]){let y=Math.max(ground(x,z)+1,floor-3);for(let k=0;k<11;k++)put(x,y+k,z,7);
- for(let dz=-5;dz<=5;dz++)for(let dx=-5;dx<=5;dx++)for(let k=-3;k<=5;k++)if(dx*dx+dz*dz+k*k*1.5<25&&hash(x+dx,y+k,z+dz)>.17&&get(x+dx,y+9+k,z+dz)===0)put(x+dx,y+9+k,z+dz,8);}
- for(let z=19;z<59;z+=8)for(let x of [31,65]){put(x,floor+1,z,3);put(x,floor+2,z,4);}
  const original=data.slice();let dirty=true;
  function rebuild(){bricks.fill(0);for(let z=0;z<D;z++)for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(data[idx(x,y,z)])bricks[(x>>3)+BW*((y>>3)+BH*(z>>3))]=1;}
  function volume(unit,w,h,d,arr){gl.activeTexture(gl.TEXTURE0+unit);let tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,tex);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage3D(gl.TEXTURE_3D,0,gl.R8UI,w,h,d,0,gl.RED_INTEGER,gl.UNSIGNED_BYTE,arr);for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R])gl.texParameteri(gl.TEXTURE_3D,p,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);return tex;}
@@ -434,6 +408,21 @@ function createLithiumLayer(){
  if(tick%3===0){let active=[];for(let [x,y,z,age] of lava){if(get(x,y,z)!==13)continue;let wet=false;for(let d of dirs){let a=x+d[0],b=y+d[1],c=z+d[2],m=get(a,b,c);if(m===5)wet=true;if(m===12){put(a,b,c,5);water.push([a,b,c]);wet=true;}if(m===7||m===8||m===11){put(a,b,c,9);fire.push([a,b,c,0]);}}
  if(wet||age>60){put(x,y,z,14);continue;}let dest=null;if(y>0&&get(x,y-1,z)===0&&y-1>ground(x,z))dest=[x,y-1,z];else for(let j=0;j<4;j++){let d=dirs[[0,1,4,5][(j+tick)%4]],a=x+d[0],c=z+d[2];if(inside(a,y,c)&&get(a,y,c)===0&&get(a,y-1,c)===0&&y>ground(a,c)){dest=[a,y,c];break;}}if(dest){put(x,y,z,0);put(...dest,13);active.push([...dest,0]);}else active.push([x,y,z,age+1]);}lava=active;}
  }
+ let forgeAssembly=null,forgeGrowth=null,forgeSeed=0;
+ function forgePhrase(phrase,seed){
+  const parsed=parseForgePhrase(phrase);
+  if(parsed.entity!=='cathedral'||parsed.action!=='build'||!parsed.properties.includes('gothic')||parsed.unknown.length){
+   throw Error('Попробуйте: построили готический собор');
+  }
+  const next=assembleVoxels(ForgeMath,cathedralRecipe,cathedralStamps,{seed,properties:parsed.properties,origin:[cx,floor+1,cz],size:[W,H,D]});
+  if(forgeGrowth)forgeGrowth.stop();
+  if(forgeAssembly){const cells=forgeAssembly.cells;for(let i=0;i<cells.length;i+=4)put(cells[i],cells[i+1],cells[i+2],original[idx(cells[i],cells[i+1],cells[i+2])]);forgeAssembly.dispose();}
+  water=[];fire=[];fall=[];grow=[];lava=[];bodies=[];undo.length=redo.length=0;
+  forgeAssembly=next;forgeSeed=seed;
+  forgeGrowth=createLayerGrowth(next.cells,put);
+ }
+ function forgeState(){return {seed:forgeSeed,parts:forgeAssembly?.object.children.length||0,cells:(forgeAssembly?.cells.length||0)/4,complete:forgeGrowth?.complete||false,layers:forgeGrowth?.completedLayers||0,totalLayers:forgeGrowth?.layerCount||0};}
+ function advanceForge(dt){if(forgeGrowth)forgeGrowth.advance(dt);}
  function draw(E,F,R,U,lens,scale){camera={E,F,R,U,lens};update(time);upload();if(lightDirty&&time-lastLight>.40){bakeLight();revision++;}let corners=[];for(let i=0;i<8;i++){let p=[base[0]+(i&1?W*S:0),base[1]+(i&2?H*S:0),base[2]+(i&4?D*S:0)];let d=sub(p,E),z=d.reduce((s,v,j)=>s+v*F[j],0);if(z<=.1){corners=null;break;}let dot=a=>d.reduce((s,v,j)=>s+v*a[j],0);corners.push([canvas.width*.5+dot(R)*lens*canvas.height/(2*z),canvas.height*.5+dot(U)*lens*canvas.height/(2*z)]);}
  let sc=null;if(corners){let x=Math.max(0,Math.floor(Math.min(...corners.map(p=>p[0])))),y=Math.max(0,Math.floor(Math.min(...corners.map(p=>p[1])))),X=Math.min(canvas.width,Math.ceil(Math.max(...corners.map(p=>p[0])))),Y=Math.min(canvas.height,Math.ceil(Math.max(...corners.map(p=>p[1]))));if(X<=x||Y<=y)return;sc=[x,y,X-x,Y-y];}
  let filtered=filterEnabled&&scale>.64&&allocTargets();if(filtered){gl.disable(gl.DEPTH_TEST);gl.bindFramebuffer(gl.FRAMEBUFFER,targets.raw.fb);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);}else prev=null;if(sc){gl.enable(gl.SCISSOR_TEST);gl.scissor(...sc);}uniforms(program,0,E,F,R,U,lens);gl.uniform1i(loc(program,'filterMode'),filtered?1:0);gl.uniform1i(loc(program,'lightProbes'),6);gl.uniform3fv(loc(program,'vBase'),base);gl.uniform1f(loc(program,'voxelSize'),S);gl.uniform1i(loc(program,'cells'),3);gl.uniform1i(loc(program,'brickMask'),4);gl.uniform1i(loc(program,'coarseCells'),5);gl.uniform1i(loc(program,'farLOD'),E[1]>40?1:0);gl.uniform1i(loc(program,'quality'),scale>.7?1:0);gl.bindVertexArray(empty);gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.SCISSOR_TEST);if(filtered)postprocess(E,F,R,U,lens);}
@@ -445,7 +434,7 @@ function createLithiumLayer(){
  function thermal(){command(()=>{for(let z=36;z<42;z++)for(let x=9;x<13;x++){let y=floor-2;while(y<floor+5&&get(x,y,z)!==0&&get(x,y,z)!==5)y++;if(inside(x,y,z))put(x,y,z,12);}
  for(let z=35;z<43;z++)for(let x=13;x<17;x++){let y=floor+3;if(get(x,y,z)===0){put(x,y,z,13);lava.push([x,y,z,0]);}}});}
  function cycleBrush(){brush=(brush+1)%4;return ['◉','▧','⬡','▱'][brush];}
- return {draw,dig:(x,y)=>edit(x,y,false),build:(x,y)=>edit(x,y,true),release,ignite,reset,back,forward,save,load,cycleBrush,thermal,cutThrow,surfaceAt,blocked,toggleFilter:()=>{filterEnabled=!filterEnabled;prev=null;return filterEnabled;}};
+ return {forgePhrase,forgeState,advanceForge,draw,dig:(x,y)=>edit(x,y,false),build:(x,y)=>edit(x,y,true),release,ignite,reset,back,forward,save,load,cycleBrush,thermal,cutThrow,surfaceAt,blocked,toggleFilter:()=>{filterEnabled=!filterEnabled;prev=null;return filterEnabled;}};
 }
 
 // Atlas terrain streaming: six discrete LODs, nearest-first, bounded work and GPU eviction.
@@ -465,12 +454,12 @@ const stream=(()=>{const L=48,cache=new Map(),maxTiles=121;let cx=0,cz=0;
 const mapMesh=landMap(),linkMesh=riverLink(),ocean=oceanMesh();
 let lithium;try{lithium=createLithiumLayer()}catch(e){fail("Lithium: "+e.message);return;}
 const worlds=Array.from({length:5},(_,i)=>makeScene(i));verts=[];dust=[];
-let time=0,last=0,drag=false,px=0,py=0,az=0,tilt=0,raf=0,scale=1,ema=16,frameCount=0,overview=false,manual=0,zoom=1,focus=true,editMode=false,autoIntro=true,flight=false,flightPos=[0,18,20],flightYaw=-.2,flightSpeed=12,travelMode=0,walkPos=[0,2.3,7],walkYaw=0,walkPitch=-.06,verticalSpeed=0,stickX=0,stickY=0;const held=new Set();
+let time=0,last=0,drag=false,px=0,py=0,az=0,tilt=0,raf=0,scale=1,ema=16,frameCount=0,overview=false,manual=0,zoom=1,focus=true,editMode=false,autoIntro=false,flight=false,flightPos=[0,18,20],flightYaw=-.2,flightSpeed=12,travelMode=0,walkPos=[0,2.3,7],walkYaw=0,walkPitch=-.06,verticalSpeed=0,stickX=0,stickY=0;const held=new Set();
 const empty=gl.createVertexArray();
 function resize(){let d=Math.min(devicePixelRatio||1,1.4)*scale;canvas.width=Math.max(1,Math.round(canvas.clientWidth*d));canvas.height=Math.max(1,Math.round(canvas.clientHeight*d));gl.viewport(0,0,canvas.width,canvas.height)}resize();addEventListener('resize',resize);
 let downAt=0,moved=false,lastTap=0;canvas.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;downAt=performance.now();moved=false;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag){let dx=e.clientX-px,dy=e.clientY-py;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;if(travelMode){walkYaw+=dx*.006;walkPitch=Math.max(-.7,Math.min(.7,walkPitch-dy*.004));}else if(flight)flightYaw+=dx*.006;else az+=dx*.006;tilt=Math.max(-6,Math.min(18,tilt+dy*.04));px=e.clientX;py=e.clientY}});canvas.addEventListener('pointerup',()=>{drag=false;if(!moved&&performance.now()-downAt<350){if(editMode){(editMode===3?lithium.cutThrow:editMode===2?lithium.build:lithium.dig)(px,py);return;}let n=performance.now();if(n-lastTap<330){overview=!overview;focus=false;lastTap=0}else lastTap=n}});canvas.addEventListener('pointercancel',()=>drag=false);
 canvas.addEventListener('wheel',e=>{zoom=Math.max(.65,Math.min(2.8,zoom*Math.exp(e.deltaY*.001)));e.preventDefault()},{passive:false});
-addEventListener('keyup',e=>held.delete(e.code));addEventListener('blur',()=>held.clear());addEventListener('keydown',e=>{held.add(e.code);if((flight||travelMode)&&['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','ShiftLeft'].includes(e.code)){e.preventDefault();return;}if(e.code==='Space'||e.code==='KeyM'){focus=false;overview=!overview;e.preventDefault()}if(e.code==='ArrowRight'){manual+=1;overview=false;focus=false;}if(e.code==='ArrowLeft'){manual-=1;overview=false;focus=false;}});
+addEventListener('keyup',e=>held.delete(e.code));addEventListener('blur',()=>held.clear());addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea'))return;held.add(e.code);if((flight||travelMode)&&['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','ShiftLeft'].includes(e.code)){e.preventDefault();return;}if(e.code==='Space'||e.code==='KeyM'){focus=false;overview=!overview;e.preventDefault()}if(e.code==='ArrowRight'){manual+=1;overview=false;focus=false;}if(e.code==='ArrowLeft'){manual-=1;overview=false;focus=false;}});
 function loc(o,k){return k in o.u?o.u[k]:(o.u[k]=gl.getUniformLocation(o.p,k))}
 function uniforms(o,s,eye,fw,rt,up,lens,org=[0,0]){gl.useProgram(o.p);gl.uniform1f(loc(o,'t'),time);gl.uniform1i(loc(o,'scene'),s);gl.uniform2f(loc(o,'res'),canvas.width,canvas.height);gl.uniform1f(loc(o,'lens'),lens);gl.uniform1f(loc(o,'fade'),0);gl.uniform2fv(loc(o,'origin'),org);gl.uniform3fv(loc(o,'eye'),eye);gl.uniform3fv(loc(o,'fw'),fw);gl.uniform3fv(loc(o,'rt'),rt);gl.uniform3fv(loc(o,'up'),up);gl.uniform1i(loc(o,'uCausticAtlas'),0);gl.uniform1i(loc(o,'glyphs'),1);gl.uniform1i(loc(o,'windGlyphs'),2);}
 const shots=[
@@ -490,7 +479,7 @@ let delta=sub(E,target),dist=Math.hypot(...delta);if(portrait){let fac=dist>60?1
  function dot3(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
  for(let i=0;i<5;i++)if(visible(centers[i],21)){uniforms(world,i,E,F,Rt,Up,lens,centers[i]);drawMesh(worlds[i].mesh)}
  if(visible([0,0],37)){uniforms(windP,0,E,F,Rt,Up,lens);gl.uniform2f(loc(windP,'touch'),3,7);gl.uniform1f(loc(windP,'touchPower'),drag?.8:0);for(const b of windBatches){gl.uniform1i(loc(windP,'matId'),b.m);gl.uniform1i(loc(windP,'mode'),b.mode);gl.bindVertexArray(b.vao);let cnt=b.count;if(b.mode===1&&cnt>1000)cnt=Math.floor(cnt*(high?.20:scale<.8?.65:1));gl.drawArraysInstanced(gl.TRIANGLES,0,b.n,cnt)}}
- if(Math.hypot(E[0]+14,E[2]+12)<190)lithium.draw(E,F,Rt,Up,lens,scale);updateAudio(E,F,Up);
+ lithium.advanceForge(stepTime);updateForgeStatus();if(Math.hypot(E[0]+14,E[2]+12)<190)lithium.draw(E,F,Rt,Up,lens,scale);updateAudio(E,F,Up);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);for(let i=0;i<5;i++)if(visible(centers[i],22)){uniforms(particles,i,E,F,Rt,Up,lens,centers[i]);let obj=worlds[i].points;gl.bindVertexArray(obj.vao);gl.drawArrays(gl.POINTS,0,obj.n)}gl.depthMask(true);raf=requestAnimationFrame(render);
 }
 const controls=document.createElement('div');controls.id='controls';controls.innerHTML=`<button title="Храм Lithium" aria-label="Храм Lithium">♜</button><button title="Облёт всех миров Atlas" aria-label="Облёт всех миров Atlas">◈</button><button title="Карта" aria-label="Карта">⌖</button><button title="Разрушение: коснитесь храма" aria-label="Разрушение">⛏</button><button title="Открыть плотину" aria-label="Открыть плотину">≈</button><button title="Поджечь дерево" aria-label="Поджечь дерево">♨</button><button title="Восстановить" aria-label="Восстановить">↺</button><button title="Строить: коснитесь объекта" aria-label="Строить">✚</button><button title="Форма кисти" aria-label="Форма кисти">◉</button><button title="Отменить" aria-label="Отменить">↶</button><button title="Повторить" aria-label="Повторить">↷</button><button title="Сохранить мир" aria-label="Сохранить мир">↓</button><button title="Загрузить мир" aria-label="Загрузить мир">↑</button><button title="Звук" aria-label="Звук">♫</button><button title="Полёт над бесконечными островами (вращение пальцем)" aria-label="Полёт">➶</button><button title="Тепловые реакции: лава, лёд, вода" aria-label="Тепловые реакции">♨︎</button><button title="Временно-пространственное сглаживание света" aria-label="Сглаживание света">◐</button><button title="Отделить и бросить фрагмент" aria-label="Бросить фрагмент">✦</button><button title="Ходьба, плавание, планирование" aria-label="Передвижение">♟</button>`;document.body.appendChild(controls);const buttons=[...controls.children],travelBtn=buttons[18];const stick=document.createElement('div');stick.id='travelStick';stick.style.cssText='display:none;position:fixed;left:12px;bottom:145px;width:88px;height:88px;border:1px solid #aec2b67a;border-radius:50%;background:#14252296;z-index:3;touch-action:none';let nub=document.createElement('div');nub.style.cssText='position:absolute;left:28px;top:28px;width:30px;height:30px;border-radius:50%;background:#c4c9a9aa;pointer-events:none';stick.appendChild(nub);document.body.appendChild(stick);function joy(e){let b=stick.getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/32,y=(e.clientY-b.top-b.height/2)/32,l=Math.max(1,Math.hypot(x,y));stickX=x/l;stickY=y/l;nub.style.transform=`translate(${stickX*28}px,${stickY*28}px)`;}let joyID=null;stick.addEventListener('pointerdown',e=>{joyID=e.pointerId;stick.setPointerCapture(joyID);joy(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===joyID)joy(e)});function releaseJoy(){joyID=null;stickX=stickY=0;nub.style.transform='';}stick.addEventListener('pointerup',releaseJoy);stick.addEventListener('pointercancel',releaseJoy);function stopTravel(){travelMode=0;stick.style.display='none';travelBtn.classList.remove('active');travelBtn.textContent='♟';releaseJoy();}travelBtn.onclick=()=>{if(!travelMode){flight=false;buttons[14].classList.remove('active');focus=overview=autoIntro=false;editMode=0;walkPos=[0,globalHeight(0,7)+1.52,7];walkYaw=0;walkPitch=-.06;travelMode=1;stick.style.display='block';travelBtn.classList.add('active');travelBtn.textContent='♟';}else if(travelMode===1){travelMode=2;walkPos[1]+=15;travelBtn.textContent='➴';}else stopTravel();};const frameFocus=()=>{stopTravel();flight=false;buttons[14].classList.remove('active');autoIntro=false;focus=true;overview=false;az=0;tilt=0;zoom=1;};buttons[0].onclick=()=>{frameFocus();editMode=false;};buttons[1].onclick=()=>{stopTravel();flight=false;buttons[14].classList.remove('active');autoIntro=false;focus=false;overview=false;editMode=false;manual=1-time/10;az=0;tilt=0;zoom=1;};buttons[2].onclick=()=>{stopTravel();flight=false;buttons[14].classList.remove('active');autoIntro=false;focus=false;overview=!overview;editMode=false;};buttons[3].onclick=()=>{frameFocus();editMode=editMode===1?0:1;buttons[3].classList.toggle('active',editMode===1);buttons[7].classList.remove('active');};buttons[4].onclick=()=>{frameFocus();lithium.release();};buttons[5].onclick=()=>{frameFocus();lithium.ignite();};buttons[6].onclick=()=>{lithium.reset();editMode=false;buttons[3].classList.remove('active');};
@@ -499,6 +488,19 @@ buttons[7].onclick=()=>{frameFocus();editMode=editMode===2?0:2;buttons[7].classL
  // Procedural positional ambience: wind, river, crackling fire; no downloaded audio.
  let audio=null;function audioStart(){if(audio){audio.ctx.state==='running'?audio.ctx.suspend():audio.ctx.resume();return;}let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let ctx=new C(),buf=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),d=buf.getChannelData(0),r=6317;for(let i=0;i<d.length;i++){r=(Math.imul(r,1664525)+1013904223)>>>0;d[i]=r/2147483648-1;}let out=ctx.createGain();out.gain.value=.32;out.connect(ctx.destination);let voices=[];for(let [pos,f,g] of [[[0,4,0],300,.09],[[-19,3,-13],1100,.22],[[-20,3,-10],2400,.045]]){let src=ctx.createBufferSource(),fil=ctx.createBiquadFilter(),gain=ctx.createGain(),pan=ctx.createPanner();src.buffer=buf;src.loop=true;fil.type='lowpass';fil.frequency.value=f;gain.gain.value=g;pan.distanceModel='inverse';pan.refDistance=5;pan.rolloffFactor=.8;pan.setPosition(...pos);src.connect(fil).connect(gain).connect(pan).connect(out);src.start();voices.push({gain,pos,g});}audio={ctx,voices};ctx.resume();}
  buttons[17].onclick=()=>{frameFocus();editMode=editMode===3?0:3;buttons[17].classList.toggle("active",editMode===3);buttons[3].classList.remove("active");buttons[7].classList.remove("active");};buttons[16].classList.add("active");buttons[16].onclick=()=>buttons[16].classList.toggle("active",lithium.toggleFilter());buttons[15].onclick=()=>{frameFocus();lithium.thermal();};buttons[14].onclick=()=>{stopTravel();flight=!flight;autoIntro=false;focus=false;overview=false;editMode=false;tilt=0;buttons[14].classList.toggle('active',flight);};buttons[13].onclick=()=>{audioStart();buttons[13].classList.toggle('active');};function updateAudio(E,F,U){if(!audio||audio.ctx.state!=='running')return;let l=audio.ctx.listener;l.setPosition(...E);l.setOrientation(...F,...U);}
+ // The phrase UI owns only the new Forge page. Its buttons use real DOM input.
+ const forgeForm=document.createElement('form');forgeForm.id='forgeForm';
+ forgeForm.style.cssText='position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;z-index:4;display:flex;flex-wrap:wrap;gap:5px;background:#142522e8;padding:8px;border-radius:10px;color:#dce5ce;font:14px system-ui';
+ forgeForm.innerHTML='<input id="forgePhrase" aria-label="Фраза" value="построили готический собор" maxlength="140" style="min-width:0;flex:1 1 100%;font:16px system-ui;padding:9px;border:1px solid #93a49b65;border-radius:6px"><button type="submit" style="min-height:44px">Построить</button><button id="forgeVariant" type="button" style="min-height:44px">Другой вариант</button><output id="forgeStatus" aria-live="polite" style="flex:1 1 100%"></output>';
+ document.body.appendChild(forgeForm);let forgeVariant=0,forgeError='';
+ const forgeInput=forgeForm.querySelector('input'),forgeStatus=forgeForm.querySelector('output');
+ function updateForgeStatus(){const state=lithium.forgeState();forgeForm.dataset.complete=String(state.complete);forgeForm.dataset.seed=String(state.seed);forgeForm.dataset.layers=String(state.layers);forgeForm.dataset.cells=String(state.cells);const label=forgeError||(state.complete?'Собор готов · вариант '+(state.seed+1):'Строим · '+state.layers+' / '+state.totalLayers); if(forgeStatus.textContent!==label)forgeStatus.textContent=label;}
+ function buildFromPhrase(){try{lithium.forgePhrase(forgeInput.value,forgeVariant);forgeError='';frameFocus();updateForgeStatus();}catch(error){forgeError=error.message;updateForgeStatus();}}
+ forgeForm.onsubmit=e=>{e.preventDefault();buildFromPhrase();};
+ forgeForm.querySelector('#forgeVariant').onclick=()=>{forgeVariant++;buildFromPhrase();};
+ buttons.forEach((button,index)=>{if(![0,1,2,6,13,16].includes(index))button.hidden=true;});
+ buttons[6].onclick=buildFromPhrase;
+ buildFromPhrase();
  function resume(){cancelAnimationFrame(raf);last=0;if(!document.hidden)raf=requestAnimationFrame(render)}document.addEventListener('visibilitychange',resume);canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);fail('WebGL context lost')});canvas.addEventListener('webglcontextrestored',()=>location.reload());resume();
 })();</script>
 <!-- Lithium attribution and license (browser adaptation; original native engine not bundled):

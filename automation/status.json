@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-12T08:13:48.264Z",
+  "generated_at": "2026-12-12T08:27:08.622Z",
   "sha": {
-    "lab": "f8525724899a03d7eaaa4fe8946de9e1fde90d9e",
-    "mg": "f69974da20a8518a86052e60f8da597a4f2cd071"
+    "lab": "d38c2e5b04a7fafbdacd962ca440b1d0bb880b1e",
+    "mg": "f3ef43d24820ad43b41e212c163ed7656897eb3a"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48950987039",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48952215800",
   "review": {
     "protected": [
       {
@@ -604,7 +604,7 @@
       },
       "B1": {
         "value": "подтверждено",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/47617741413"
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48950986998"
       },
       "P1": {
         "value": "не подтверждено",
@@ -614,11 +614,16 @@
     }
   },
   "pr": {
-    "open": 6,
+    "open": 8,
     "conflicts": 4,
-    "merged": 112,
+    "merged": 113,
     "closed": 205,
     "mergedItems": [
+      {
+        "number": 492,
+        "title": "Промпт GPT: общие скилы с Claude (OBSHCHIE_SKILY_GPT.md)",
+        "sha": "d38c2e5b04a7fafbdacd962ca440b1d0bb880b1e"
+      },
       {
         "number": 490,
         "title": "Кузница: рендер ВОКСЕЛЬНЫЙ ЛУЧ (Atlas × Lithium)",
@@ -1628,11 +1633,11 @@
   },
   "changes": {
     "lab": {
-      "count": 3796,
+      "count": 3798,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 121,
+      "count": 122,
       "folders": "нет данных"
     }
   },

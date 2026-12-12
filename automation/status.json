@@ -1,16 +1,31 @@
 {
-  "generated_at": "2026-12-12T08:36:23.984Z",
+  "generated_at": "2026-12-12T10:26:39.005Z",
   "sha": {
-    "lab": "4ddf3a1be415fab75dcfebe68274250e0bc56bd6",
+    "lab": "6ee427745c58a8e6e0a9566d7802df82c15c44f1",
     "mg": "f3ef43d24820ad43b41e212c163ed7656897eb3a"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48953054542",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48963056692",
   "review": {
     "protected": [
+      {
+        "number": 494,
+        "sha": "6ee427745c58a8e6e0a9566d7802df82c15c44f1",
+        "paths": [
+          ".github/workflows/ascii-forge.yml",
+          ".github/workflows/telefon-bez-tormozov.yml"
+        ]
+      },
+      {
+        "number": 495,
+        "sha": "1ab9c49275b589922575c468d8d1b9bdd7d035fc",
+        "paths": [
+          "scripts/ascii-forge/mutate-voxel-upload.mjs"
+        ]
+      },
       {
         "number": 491,
         "sha": "4ddf3a1be415fab75dcfebe68274250e0bc56bd6",
@@ -471,23 +486,7 @@
         ]
       }
     ],
-    "redLab": [
-      {
-        "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48952637278",
-        "step": "Build sandbox site (main + all lab/** previews)"
-      },
-      {
-        "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48900383356",
-        "step": "Run node scripts/dispetcher/run.mjs"
-      },
-      {
-        "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48826294370",
-        "step": "Play all games"
-      }
-    ],
+    "redLab": [],
     "redMg": [],
     "sliyanie": [
       "| PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |",
@@ -625,7 +624,7 @@
       },
       "B1": {
         "value": "подтверждено",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48952579333"
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48959306847"
       },
       "P1": {
         "value": "не подтверждено",
@@ -637,9 +636,19 @@
   "pr": {
     "open": 6,
     "conflicts": 4,
-    "merged": 115,
-    "closed": 205,
+    "merged": 117,
+    "closed": 206,
     "mergedItems": [
+      {
+        "number": 494,
+        "title": "F-voxel: start Forge voxel-ray renderer migration",
+        "sha": "6ee427745c58a8e6e0a9566d7802df82c15c44f1"
+      },
+      {
+        "number": 495,
+        "title": "F8 voxel: verify sparse texture patches and brick masks",
+        "sha": "1ab9c49275b589922575c468d8d1b9bdd7d035fc"
+      },
       {
         "number": 491,
         "title": "LAB Pages: сайт не публиковался с 12.12 06:19",
@@ -1218,6 +1227,21 @@
     ],
     "protectedItems": [
       {
+        "number": 494,
+        "sha": "6ee427745c58a8e6e0a9566d7802df82c15c44f1",
+        "paths": [
+          ".github/workflows/ascii-forge.yml",
+          ".github/workflows/telefon-bez-tormozov.yml"
+        ]
+      },
+      {
+        "number": 495,
+        "sha": "1ab9c49275b589922575c468d8d1b9bdd7d035fc",
+        "paths": [
+          "scripts/ascii-forge/mutate-voxel-upload.mjs"
+        ]
+      },
+      {
         "number": 491,
         "sha": "4ddf3a1be415fab75dcfebe68274250e0bc56bd6",
         "paths": [
@@ -1680,7 +1704,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3802,
+      "count": 3811,
       "folders": "нет данных"
     },
     "mg": {

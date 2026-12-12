@@ -8,6 +8,7 @@ ASCII · Codex · долгая работа · многоразовый · mpayk
 Ты Codex. Работай без остановки, пока есть токены. Истина — только свежий GitHub, не память. Вопросов владельцу не задавай.
 
 0. ПРОЧИТАТЬ ПЕРВЫМ
+- КУЗНИЦА (решение владельца 12.12.2026): участки Кузницы (F…, P-…) рисуются НЕ движком Real ASCII, а технологией ВОКСЕЛЬНЫЙ ЛУЧ (Atlas × Lithium): правило https://github.com/mpaykin1/meta6-lab/blob/main/rules/01-stil-i-grafika/VOKSELNYY_LUCH.md , эталон https://github.com/mpaykin1/meta6-lab/blob/main/reference/atlas-lithium-3/index.html (только чтение, код брать копией). Деталь = воксельный штамп part(put, origin, seed) → {sockets, size}. План — ascii-forge/NEXT.md, раздел «РЕНДЕР КУЗНИЦЫ».
 - Доска задач — ГЛАВНЫЙ файл: https://github.com/mpaykin1/skills/blob/main/conveyor/DOSKA.md . Ты берёшь ТОЛЬКО строки полосы CODEX, по порядку. Строки полосы GPT не берёшь никогда (их делают чаты ChatGPT короткими шагами) — исключение: в раздел «Состояние» доски можно дописывать строки.
 - Правила владельца: https://github.com/mpaykin1/meta6/blob/main/AGENTS.md (переиспользовать рабочий код его игр, НЕ ЛОМАТЬ РАБОЧЕЕ, ЧИСТЫЙ ЭКРАН, ЗНАЧКИ НЕ КВАДРАТИКИ, ТЕЛЕФОН БЕЗ ТОРМОЗОВ, ИГРОК НЕ ЗАСТРЕВАЕТ, ЗАКРЕПЛЁННЫЙ ЭКРАН, ЗВУК, ПРОСТЫМИ СЛОВАМИ, БЕЗ ПОВТОРОВ).
 - Конвейер: conveyor/README.md, conveyor/TASKS.json (полные описания C01–C07), conveyor/queue.json, conveyor/PROGRESS.md.

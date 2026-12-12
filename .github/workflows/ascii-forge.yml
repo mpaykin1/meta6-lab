@@ -30,6 +30,8 @@ jobs:
       - run: node ascii-forge/assembler.test.mjs
       - name: Voxel stamp assembly and growth contracts
         run: node --test ascii-forge/voxel/assembly.test.mjs ascii-forge/voxel/cathedral.test.mjs
+      - name: Cathedral phrase vocabulary matches the live UI
+        run: node --test ascii-forge/voxel/cathedral-phrase.test.mjs
       - run: node scripts/ascii-forge/mutate-artifacts.mjs
       - run: node ascii-forge/check-phrase-artifacts.test.mjs
       - run: node ascii-forge/parser.test.mjs

@@ -8,7 +8,8 @@ EXCL=(--exclude='.git/' --exclude='.github/' --exclude='node_modules/' --exclude
 rewrite() { # абсолютные ссылки meta6 -> meta6-lab
   grep -rlI --include='*.html' --include='*.js' --include='*.mjs' --include='*.json' --include='*.css' --include='*.xml' --include='*.webmanifest' \
     -e 'mpaykin1.github.io/meta6/' -e '/meta6/' "$1" 2>/dev/null | while read -r f; do
-    sed -i -e 's#mpaykin1\.github\.io/meta6/#mpaykin1.github.io/meta6-lab/#g' -e 's#\([\"'"'"'(]\)/meta6/#\1/meta6-lab/#g' "$f"; done
+    sed -i -e 's#mpaykin1\.github\.io/meta6/#mpaykin1.github.io/meta6-lab/#g' -e 's#\([\"'"'"'(]\)/meta6/#\1/meta6-lab/#g' "$f"; done || true
+  # grep без совпадений = код 1; при pipefail он ронял весь сайт (12.12.2026: ветка из одного HTML без ссылок meta6)
 }
 rsync -a "${EXCL[@]}" ./ "$OUT"/
 rewrite "$OUT"
@@ -44,7 +45,7 @@ for ref in $(git for-each-ref --format='%(refname:strip=3)' 'refs/remotes/origin
   for t in $tops; do [ -e "$wt/$t" ] && rsync -a "${EXCL[@]}" "$wt/$t" "$dest/"; done
   git diff --name-only "$base" "origin/$ref" | awk -F/ 'NF==1' | while read -r f; do [ -f "$wt/$f" ] && cp "$wt/$f" "$dest/" || true; done
   rewrite "$dest"
-  grep -rlI 'mpaykin1.github.io/meta6-lab/' "$dest" 2>/dev/null | xargs -r sed -i "s#mpaykin1\.github\.io/meta6-lab/#mpaykin1.github.io/meta6-lab/preview/$safe/#g"
+  grep -rlI 'mpaykin1.github.io/meta6-lab/' "$dest" 2>/dev/null | xargs -r sed -i "s#mpaykin1\.github\.io/meta6-lab/#mpaykin1.github.io/meta6-lab/preview/$safe/#g" || true
   git worktree remove --force "$wt"
   echo "$safe" >> "$OUT/.lab-previews"
   if [[ -n "${PREVIEW_CACHE:-}" ]]; then rm -rf "$PREVIEW_CACHE/$safe"; mkdir -p "$PREVIEW_CACHE/$safe"; rsync -a "$dest/" "$PREVIEW_CACHE/$safe/"; echo "$key" > "$PREVIEW_CACHE/$safe/.key"; fi

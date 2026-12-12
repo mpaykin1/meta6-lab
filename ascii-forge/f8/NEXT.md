@@ -21,3 +21,45 @@
 - 07.12.2026 UTC: [check-wings-preview.cjs](https://github.com/mpaykin1/meta6-lab/commit/bf32e7f9f445f6510a90ea12b6e3789a8f006e7b) загружает исходные HTML и wings.js с заданного checkout. Playwright отдаёт фиксированные URL модулей из файлов Кузницы, блокируя остальные запросы. Three.js из репозитория побайтно совпал с Three.js 0.160.1 с jsDelivr. Команда: `node ascii-forge/check-wings-preview.cjs /tmp/wing-artifact/wings-preview.html /tmp/wing-frames chromium webkit`; рядом с HTML положить wings.js с тем же SHA. Chromium на неизменённом `2b59dd1` получил все пять ресурсов, отрисовал анимацию и затем отклонил нажатие: canvas перехватывает `#variant`. Одного z-index для nav недостаточно. Во временной копии `canvas{display:block;position:fixed;inset:0;pointer-events:none}` и `nav{position:fixed;z-index:1;…}` дали три кадра вариантов и один оригинальный кадр после настоящих касаний. Это диагностика изменённой копии, исходный SHA не принят. WebKit локально не запустился: отсутствуют libgtk-4.so.1, libgraphene-1.0.so.0, libharfbuzz-icu.so.0, libmanette-0.2.so.0, libhyphen.so.0 и libGLESv2.so.2. Следующее: запустить новый HTML после исправления на обоих движках, проверить кадры силуэтов и крепления с реальными деталями и подключить проверку к F8 после появления деталей в main. Опубликованный HTML +0 байт. [Сетевой блокер](https://github.com/mpaykin1/meta6-lab/pull/485#issuecomment-7471028527).
 
 - 07.12.2026 UTC: офлайн-проверка берёт Three.js, Real ASCII и surface из `vendor/` рядом с входным HTML, если тот импортирует локальную сборку Three.js. Старые снимки с внешними URL по-прежнему проигрываются из закреплённых файлов репозитория. Chromium сохранил три варианта и кадр после переключения ASCII для обеих временных копий с исправленным CSS. Точный [HEAD P-dragon-wings b11876d](https://github.com/mpaykin1/meta6-lab/commit/b11876d7d3134ad8c5eb24de07d28d06dda3a75a) загрузил локальные модули и отрисовал анимацию, но касание `#variant` всё ещё блокирует canvas. Вызов прежний: `node ascii-forge/check-wings-preview.cjs /tmp/wing-artifact/wings-preview.html /tmp/wing-frames chromium webkit`. Для новой версии рядом с HTML нужны `wings.js` и оригинальная папка `vendor/` из того же SHA. Следующий шаг: повторить Chromium и WebKit на исправленном GPT SHA, затем подключить сценарий F8 после появления деталей в main. Опубликованный HTML +0 байт.
+
+## F8-voxel-browser · ascii-codex-3 · 12.12.2026
+
+- Свежая доска: F-voxel уже main, PR494 merge6ee4277; main checkout04c5cd1.
+  M-engine в этом запуске не менялся. Созданы claim/work ascii-forge/F8-voxel-browser.
+- Реальный неизменённый browser.test.cjs main прошёл Chromium: меню, собор,
+  огненный дракон, лес, повтор собора, 0 ошибок. Ошибку не выдумывали.
+- frame-sample.cjs считает только source RAF callbacks с реальными GL draws,
+  исключает polling callbacks, сохраняет elapsed/submissionFps/p50/p95,
+  maxDraws/maxTriangles. GL-методы, наличие собственных свойств и RAF возвращаются
+  с проверкой ownership; отложенные callbacks после остановки ничего не считают.
+  GPU duration=null, physicalPhoneGate=UNVERIFIED: это не физический телефон.
+- browser.test.cjs теперь записывает frameSample для каждой из четырёх настоящих
+  сцен и отвергает >150 draws / >150000 triangles. Остальные page/native PNG,
+  occupied globals, реальный ввод, чистый экран и смена seed не ослаблены.
+- Локальная команда из корня: FORGE_BROWSERS=chromium,webkit node
+  ascii-forge/voxel/browser.test.cjs; FORGE_PLAYWRIGHT локально указывает на уже
+  установленный playwright-core, CHROMIUM_PATH на chromium-1248. В CI эти env
+  overrides не нужны, штатный workflow уже вызывает этот browser.test.cjs.
+- Ранние прогоны обоих движков прошли 4/4 сцены, ошибки0, max54draws/138490tri;
+  окончательный прогон после проверки property-descriptor restoration повторён.
+  Chromium: 27,03–35,11 submission/s, 41–53 завершённых кадров на1508–1517мс,
+  hooksRestored=true. Итог WebKit проверить перед push и сохранить здесь.
+- Новый QA helper3756байт (3,756КБ); игровые runtime/HTML +0байт.
+  Ни renderer, ни parts.js, ни build.py, ни эталоны этим шагом не меняются.
+- Регистрация одной строки ZADACHI.md в main через CAS была отклонена automatic
+  approval review: прямое изменение default-ветки без отдельного разрешения.
+  Это действие не повторялось через shell. Более безопасная регистрация подготовлена
+  одной строкой в этой рабочей ветке для PR; остальной реестр сохранён.
+
+Следующее: проверить новый CI и артефакт voxel-forge-cathedrals; затем F8 должен
+доказать ≥15% настоящей видимой маски объекта, глифы×3 и реальное разнообразие
+геометрии (другой seed один этого не доказывает). Buffer/texture uploads и FPS
+физического телефона этим счётчиком не принимаются. F10 и вариант cathedral.mjs
+делают по свежим claim/work, не пересекаться с активными файлами другого запуска.
+
+Окончательный повтор с restoration собственных GL descriptors завершён:
+Chromium4/4 и WebKit4/4, errors[], max54draws/138490tri, page/native world>=8,
+hooksRestored=true. WebKit26,01–43,71 submission/s (40–67 callbacks/1520–1538мс).
+Это измерение текущего desktop browser backend, не GPU duration и не телефон.
+Remote expected head перед записью:04c5cd1cce9c20aca16a0efbfdb37ac2fbd19ffc,
+проверен git ls-remote; push только fast-forward, без force.

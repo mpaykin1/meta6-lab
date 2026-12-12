@@ -73,6 +73,7 @@
 
 | Статус | Задача | Проект | Кто | Ветка | PR | Взято (UTC) | Последний коммит (UTC) |
 |---|---|---|---|---|---|---|---|
+| взято | ASCII-F8-voxel-browser | МГЛ | Codex ascii-codex-3 | [work/ascii-forge/F8-voxel-browser](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/F8-voxel-browser) | — | 2026-12-12 UTC | Реальный browser replay и frame submission stats; renderer/детали не меняются |
 | взято | ASCII-F-voxel | МГЛ | Codex ascii-codex-2 | [work/ascii-forge/F-voxel](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/F-voxel) | — | 2026-12-12 UTC | — |
 | взято | ASCII-P-gun-receiver | МГЛ | gpt-8c4e21 | [work/ascii-forge/P-gun-receiver](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-gun-receiver) | — | 2026-12-04 21:06 UTC | Художественные корпуса игрового реквизита |
 | взято | ASCII-P-dragon-body | МГЛ | gpt-a83d6e | [work/ascii-forge/P-dragon-body](https://github.com/mpaykin1/meta6-lab/tree/work/ascii-forge/P-dragon-body) | — | 2026-12-04 14:07 UTC | Туловище дракона: пять форм, дыхание, сокеты |

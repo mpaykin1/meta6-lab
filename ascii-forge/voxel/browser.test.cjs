@@ -4,6 +4,7 @@ const {createServer} = require('node:http');
 const path = require('node:path');
 const {chromium, webkit} = require(process.env.FORGE_PLAYWRIGHT || 'playwright');
 const root = path.resolve(__dirname, '../..');
+const {sampleRenderedFrames} = require('./frame-sample.cjs');
 
 async function completedFrame(page) {
   await page.evaluate(() => {
@@ -83,8 +84,11 @@ async function main() {
           await page.getByRole('button', {name:'Создать',exact:true}).click();
           assert.equal(await page.locator('#forgePanel').isHidden(), true, 'меню закрывается после создания');
           await page.waitForFunction(() => !window.Forge.busy(), null, {timeout:90000});
-          await page.waitForTimeout(1500);
+          const frameSample = await sampleRenderedFrames(page);
           const report = {phrase, ...(await page.evaluate(() => window.Forge.state()))};
+          report.frameSample = frameSample;
+          assert.ok(frameSample.maxDraws <= 150, `Draw budget exceeded: ${JSON.stringify(frameSample)}`);
+          assert.ok(frameSample.maxTriangles <= 150000, `Triangle budget exceeded: ${JSON.stringify(frameSample)}`);
           assert.equal(await page.locator('#error').isVisible(), false);
           assert.deepEqual(await page.evaluate(() => ['t','P','g','W','H'].map(k => globalThis[k])), ['t','P','g','W','H'].map(k => 'occupied-' + k));
           const visibleText = await page.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.offsetParent && !e.children.length && e.textContent.trim() && !e.closest('#forgePanel') && !e.closest('#controls') && e.id !== 'forgeMenu').length);

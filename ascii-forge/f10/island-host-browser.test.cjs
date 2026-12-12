@@ -91,12 +91,21 @@ async function main(){
           const {build}=await import('/ascii-forge/voxel/parts.js');
           const {createForgeVolume}=await import('/ascii-forge/f10/volume.mjs');
           const {createForgeUploader}=await import('/ascii-forge/f10/upload.mjs');
+          const {createForgeView}=await import('/ascii-forge/f10/view.mjs');
           const check=(ok,message)=>{if(!ok)throw Error(message);};
           check(THREE.REVISION==='160'&&host.scene===window.__isle.scene&&host.camera===window.__isle.camera,'Wrong original host bindings');
           check(host.composer.renderer===renderer,'Uploader is not using the original composer renderer');
           const count=renderer.info.memory.textures,zone={cx:48,cz:39,y0:20,w:26,d:28,h:43};
           const cells=build('city',[],'build',12,zone).cells;
           const volume=createForgeVolume(THREE,cells,{sourceOrigin:[48,20,39],anchor:window.__isle.player.pos.toArray()});
+          const view=createForgeView(THREE,volume),viewport=new THREE.Vector4().fromArray(gl.getParameter(gl.VIEWPORT));
+          const cameraBefore=host.camera.matrixWorld.clone(),projectionBefore=host.camera.projectionMatrix.clone();
+          view.update(host.camera,viewport);
+          const caster=new THREE.Raycaster();caster.setFromCamera(new THREE.Vector2(.3,-.2),host.camera);
+          const point=caster.ray.at(12,new THREE.Vector3()),expected=point.clone().project(host.camera);
+          const clip=new THREE.Vector4(point.x,point.y,point.z,1).applyMatrix4(view.uniforms.f10ViewProjection.value);
+          check(Math.abs(clip.z/clip.w-expected.z)<1e-10&&Math.abs(clip.x/clip.w-.3)<1e-10&&Math.abs(clip.y/clip.w+.2)<1e-10,'Original host projection mismatch');
+          check(cameraBefore.equals(host.camera.matrixWorld)&&projectionBefore.equals(host.camera.projectionMatrix),'Forge mutated host camera');
           const uploader=createForgeUploader(THREE,renderer,volume);
           const sourceCell=cells[0],at=sourceCell.slice(0,3).map((v,i)=>v-volume.sourceMinimum[i]),material=sourceCell[3]%20+1;
           const read=gl.getParameter(gl.READ_FRAMEBUFFER_BINDING),draw=gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING),fb=gl.createFramebuffer();
@@ -115,7 +124,7 @@ async function main(){
           check(renderer.info.memory.textures===count,'F10 host textures leaked');
           check(['t','P','g','W','H'].every(k=>window[k]==='occupied-'+k),'Occupied global collision');
           return {threeRevision:THREE.REVISION,originalRenderer:true,originalScene:true,originalComposer:true,
-            sourceCells:cells.length,hostGPUReadback:true,texturesReleased:true};
+            sourceCells:cells.length,hostGPUReadback:true,texturesReleased:true,originalCameraProjection:true};
         });
         const after=await frame(page);await writeFile(path.join(output,engine+'-after.native.png'),after);
         const screenshot=await page.screenshot({path:path.join(output,engine+'-page.png')});

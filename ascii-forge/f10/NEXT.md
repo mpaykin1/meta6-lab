@@ -153,3 +153,48 @@ baseline control там же), не объявлять интеграцию го
 существующий scene RenderPass и использовать original camera matrices/порт,
 без второго мира/цикла. Реальный ввод Кузницы, опора/коллизии/разрушение/storage,
 видимая площадь/glyph×3/performance и физический телефон остаются открыты.
+
+
+## 12.12.2026 · ascii-codex-2 · original camera / near-plane contract
+
+- PLAN GATE восстановлен из этого NEXT: атом F10-view1 снимает обязательный
+  блокер совместимости луча/depth с original PerspectiveCamera; PASS. Beads
+  store в checkout отсутствует, используется существующий NEXT без новой базы.
+  Prompt01bab59, DOSKA7bcdbad, owner/meta6 AGENTS9c8964f и ray rulea8f2e25
+  перечитаны. catalog/index + ascii-microglyph-guard и meta-finish-fast прочитаны.
+  Patch toolbox: tiny-voxel/voxel-destruction другие движки, не импортировались.
+- Предыдущий Linux CI48996225254 SUCCESS, включая все три F10 шага
+  (data contracts, integer readback, original Island host replay обоих engines).
+  Это не устраняет локальный Windows WebKit context loss и не phone PASS.
+- view.mjs переносит настоящие projection/world/inverse matrices и eye в
+  переиспользуемые uniforms; GLSL f10Ray/f10Project использует actual viewport
+  offset/size, zoom/view offset и host near/far, не Atlas hardcoded project.
+  Ни renderer, ни сцены, ни pass/RAF/камеры не создаёт, camera не мутирует.
+  Screen scissor включает пересечения 12 рёбер AABB с near-plane, не только
+  8 углов: объём не обрезается при подходе/входе камеры внутрь. Учитывает
+  framebuffer viewport offset; outside/behind/far culled. Без per-update arrays.
+- node --test ascii-forge/f10/view.test.mjs ascii-forge/f10/volume.test.mjs:
+  6/6 PASS. Rays сравнены с настоящим THREE.Raycaster, depth с Vector3.project;
+  portrait/landscape, zoom/view offset, parent transform; near-plane crossings,
+  inside volume и сетка видимых world points, culling, immutable camera/uniform
+  identities. Это математический контракт, не GPU shader/depth occlusion PASS.
+- Browser host test теперь использует view с настоящей камерой Острова.
+  F10_ISLAND_HTML=../f10-host-source/pinned-ascii.html F10_BROWSERS=chromium,webkit
+  F10_SCREENSHOTS=../f10-view-host node ascii-forge/f10/island-host-browser.test.cjs
+  (F10_PLAYWRIGHT абсолютный skills-c06 playwright-core, CHROMIUM_PATH1248).
+  Chromium PASS: originalCameraProjection=true, GPU sparse readback/release,
+  world colors10/27/103, errors[], external[]. Native after просмотрен.
+  WebKit Windows2248 FAIL до host ready: context lost + исходный shaderInfoLog
+  null.trim, как прежний unchanged-baseline control; не маскировался. Новый Linux
+  CI нужен для нового SHA; старый зелёный run не доказательство новой версии.
+- Игровая копия по-прежнему1311477байт (+79), accepted hash неизменён.
+  Новый view runtime и QA размеры см. ниже; view пока не подключает отрисовку
+  нового объекта. Shader compilation, actual gl_FragDepth occlusion/scissor-state
+  restoration и отсутствие доп.прохода проверять следующим интеграционным срезом.
+
+Следующее: встроить исходный ray shader/NOTICE в оригинальный scene RenderPass
+с view uniforms, проверить actual mesh/voxel взаимное перекрытие и одну scene
+submission. Не подменять это отдельным миром. Затем настоящий ввод/опора/коллизии/
+разрушение/storage, маска≥15%, glyph×3, budgets/physical phone. PR498 draft.
+
+Размеры LF: view runtime3587байт (3.587КБ); F10 runtime volume+upload+view12916байт (12.916КБ). Новый view QA4051байт.

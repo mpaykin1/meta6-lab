@@ -44,6 +44,8 @@ async function worldColors(page,png){
 async function main(){
   assert.ok(process.env.F10_ISLAND_HTML,'F10_ISLAND_HTML must name the pinned accepted ASCII distribution');
   const {attachIslandForgeHost,acceptedIsland}=await import('./island-host.mjs');
+  const {extractForgeRayShader}=await import('./ray-shader.mjs');
+  const rayShader=extractForgeRayShader(await readFile(path.join(root,'ascii-forge/voxel/index.html'),'utf8'));
   const source=await readFile(process.env.F10_ISLAND_HTML),modified=attachIslandForgeHost(source);
   // Explicit diagnostic control, never used by the full CI integration gate.
   const baseline=process.argv.includes('--baseline-boot'),candidate=baseline?source:modified;
@@ -51,6 +53,7 @@ async function main(){
   const server=createServer(async(req,res)=>{
     if(req.url==='/island')return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(candidate);
     if(req.url==='/favicon.ico')return res.writeHead(204).end();
+    if(req.url==='/forge-ray.json')return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(rayShader));
     const filename=path.resolve(root,'.'+req.url.split('?')[0]);
     if(!filename.startsWith(root+path.sep))return res.writeHead(403).end();
     try{res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8'}).end(await readFile(filename));}catch{res.writeHead(404).end();}
@@ -93,6 +96,27 @@ async function main(){
           const {createForgeUploader}=await import('/ascii-forge/f10/upload.mjs');
           const {createForgeView}=await import('/ascii-forge/f10/view.mjs');
           const check=(ok,message)=>{if(!ok)throw Error(message);};
+          const shader=await fetch('/forge-ray.json').then(r=>r.json());
+          const ownedShaders=[],program=gl.createProgram();
+          let linkedUniforms;
+          try{
+            for(const [type,source] of [[gl.VERTEX_SHADER,shader.vertex],[gl.FRAGMENT_SHADER,shader.fragment]]){
+              const handle=gl.createShader(type);ownedShaders.push(handle);
+              gl.shaderSource(handle,'#version 300 es\n'+source);gl.compileShader(handle);
+              check(gl.getShaderParameter(handle,gl.COMPILE_STATUS),'Forge source GLSL compile: '+gl.getShaderInfoLog(handle));
+              gl.attachShader(program,handle);
+            }
+            gl.linkProgram(program);check(gl.getProgramParameter(program,gl.LINK_STATUS),'Forge source GLSL link: '+gl.getProgramInfoLog(program));
+            linkedUniforms=[];
+            for(let i=0;i<gl.getProgramParameter(program,gl.ACTIVE_UNIFORMS);i++)linkedUniforms.push(gl.getActiveUniform(program,i).name);
+            for(const name of ['cells','brickMask','coarseCells','lightProbes','glyphs','dims','f10ViewProjection','f10InverseProjection','f10CameraWorld','f10Viewport'])
+              check(linkedUniforms.includes(name),'Missing source ray uniform '+name);
+          }finally{
+            for(const handle of ownedShaders){gl.detachShader(program,handle);gl.deleteShader(handle);}
+            gl.deleteProgram(program);
+          }
+          check(!gl.isProgram(program)&&ownedShaders.every(handle=>!gl.isShader(handle)),'Source shader resources leaked');
+          check(gl.getError()===gl.NO_ERROR,'Source ray compile generated GL error');
           check(THREE.REVISION==='160'&&host.scene===window.__isle.scene&&host.camera===window.__isle.camera,'Wrong original host bindings');
           check(host.composer.renderer===renderer,'Uploader is not using the original composer renderer');
           const count=renderer.info.memory.textures,zone={cx:48,cz:39,y0:20,w:26,d:28,h:43};
@@ -124,7 +148,8 @@ async function main(){
           check(renderer.info.memory.textures===count,'F10 host textures leaked');
           check(['t','P','g','W','H'].every(k=>window[k]==='occupied-'+k),'Occupied global collision');
           return {threeRevision:THREE.REVISION,originalRenderer:true,originalScene:true,originalComposer:true,
-            sourceCells:cells.length,hostGPUReadback:true,texturesReleased:true,originalCameraProjection:true};
+            sourceCells:cells.length,hostGPUReadback:true,texturesReleased:true,originalCameraProjection:true,
+            sourceRayLinked:true,linkedUniforms,shaderResourcesReleased:true,raySourceSHA256:shader.sourceSHA256};
         });
         const after=await frame(page);await writeFile(path.join(output,engine+'-after.native.png'),after);
         const screenshot=await page.screenshot({path:path.join(output,engine+'-page.png')});

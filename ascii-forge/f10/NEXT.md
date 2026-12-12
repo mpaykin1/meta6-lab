@@ -198,3 +198,58 @@ submission. Не подменять это отдельным миром. Зат
 разрушение/storage, маска≥15%, glyph×3, budgets/physical phone. PR498 draft.
 
 Размеры LF: view runtime3587байт (3.587КБ); F10 runtime volume+upload+view12916байт (12.916КБ). Новый view QA4051байт.
+
+
+## 12.12.2026 · ascii-codex-2 · source ray GPU link / KONTUR trap
+
+- Fresh prompt01bab59/DOSKA7bcdbad/owner9c8964f/rulea8f2e25 и этот NEXT
+  перечитаны; branch head27b1dcb до работы. Patch voxel-destruction не подходит
+  выбранному source ray, не импортирован. PLAN GATE: F10-ray1 пересмотрен до
+  конечного атома «оригинальный shader линкуется в настоящем host context».
+  Полный visible-object срез требует ещё source light/atlas binding и scene node;
+  импорт/compile не объявлять готовой отрисовкой. Старые camera/volume шаги не повторены.
+- ray-shader.mjs — build-time extraction из настоящего voxel/index.html:
+  common/living-surfaces/source frag, исходный brick/coarse traversal, материалы,
+  тени/отражение/пробы/glyph ink/gl_FragDepth сохраняются. Меняются только host
+  project/ray через view uniforms, dynamic dims и ненужный MRT metadata output
+  в local value для single-color original RenderPass. Код игры не исполняется;
+  eval только выбранных shader literals доверенного repository source. LF
+  нормализуется для Windows; missing/drift anchors явно отклоняются.
+  Полный Lithium/Sam Berkebile NOTICE/LICENSE перенесён комментарием в builder
+  и возвращается в bundle.notice для будущей сборки. Original file не менялся.
+- Unit contracts теперь9/9PASS: island-host +view +volume +ray-shader. Source
+  trace сравнивается буквально, shader ink/depth/host project/ray/dims и полный
+  NOTICE проверяются; плохая projection/source drift отклоняется.
+- Host browser harness до прежнего sparse readback компилирует/линкует настоящие
+  vertex/fragment через original host gl, проверяет20active uniforms (cells,
+  brick/coarse/light/glyph/caustic +dynamic dims +camera matrices), удаляет все
+  собственные shaders/program и проверяет isShader/isProgram=false/GL_NO_ERROR.
+  Никаких draw/pass/renderer/RAF для теста не добавлено; current program не меняется.
+  Это GPU compile/link gate, не GPU depth occlusion/изображение нового объекта.
+- Команда прежняя: F10_ISLAND_HTML=../f10-host-source/pinned-ascii.html
+  F10_BROWSERS=chromium,webkit F10_SCREENSHOTS=../f10-ray-link-host
+  node ascii-forge/f10/island-host-browser.test.cjs (playwright-core skills-c06,
+  chromium1248). Chromium PASS: sourceRayLinked=true, cleanup=true, original
+  camera projection +GPU sparse readback/release, colors12/37/120, errors[],
+  external[]. Native after просмотрен. WebKit Windows2248 FAIL до host ready:
+  original context lost +shaderInfoLog null.trim, как прежний unchanged baseline;
+  не маскируется. Новый Linux CI должен проверить оба engines, старый27b1dcb
+  ASCII Forge49020426678 success не доказывает новый код.
+- Подтверждён красный KONTUR49020466478: К3 — repair в PR body, нет изменённой
+  строки OSHIBKI с concrete trap. Добавлена строка49 и постоянный
+  scripts/ascii-forge/mutate-f10-ray.mjs: wrong-projection/wrong-ray/fixed-volume
+  все3убиты настоящим ray-shader.test.mjs, baseline PASS. Checker/порог не ослаблен.
+  Фикстуры только во временной каталоге work и удаляются; никаких правок source
+  рабочей игры. Новый CI должен подтвердить К3+permanent mutations.
+- Build-time ray module14967bytes (14.967КБ, включая полный NOTICE/LICENSE),
+  новый ray QA1648bytes, host browser QA13409bytes. Runtime volume+upload+view
+  по-прежнему12916bytes (12.916КБ), игровая копия1311477bytes (+79bytes port).
+  Accepted SHA2560fbe7dafab4df74eae51e0317a9e0afdf6826704b3a0a02b94a6d50d04bc8d5e
+  подтверждён island-host unit; protected accepted/reference files не менялись.
+
+Следующее: source light-probe bake +glyph/caustic textures подключить к уже
+линкуемому ray program через один RawShaderMaterial mesh в original scene
+RenderPass; before/after ownership scissor restoration, original camera/time.
+Затем реальное mesh/voxel occlusion в обе стороны, native visible object/mask,
+настоящий ввод и gameplay/storage/performance. Shader compile не считать этим
+результатом. Физический телефон UNVERIFIED, PR498 draft, новый CI проверить.

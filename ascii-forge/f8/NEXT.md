@@ -432,3 +432,65 @@ F10 сохраняется отдельно в PR498/27b1dcb, его camera brid
 изображения, driver/JS heap/leak measurements и moving glyph stability; физический
 телефон остаётся внешне непроверенным. Не повторять законченный180s handle gate
 без новых изменений. PR497 draft; новый CI/artifacts перед полной приёмкой.
+
+
+## 12.12.2026 · ascii-codex-1 · seven-texture postprocess pool
+
+- Fresh prompt01bab59/DOSKA7bcdbad/owner9c8964f/rulea8f2e25 и NEXT перечитаны;
+  Patch toolbox starfall-vale — другой рендер, не импортирован. PLAN GATE
+  F8-pool1: reuse after last read +exact GPU bytes +actual cold/warm replay and
+  resize profile, PASS. Повтор180s обоснован изменённым runtime/resource lifetime.
+- После temporal старый history-color уже прочитан. Первый atrous pass теперь
+  пишет в него, второй — в один spatial target; next history остаётся нетронутой.
+  drawBuffers(colorOnly) защищает old geometry, colorAndGeo восстанавливается
+  перед следующим temporal destination. Два reused arrays создаются один раз;
+  добавлены2state calls за filtered frame, число draw/pass не изменено.
+  allocation pool8textures/5FBO→7/4; unchanged shaders/materials/models/clock.
+- Новый filter-pool.test.cjs извлекает actual immutable allocation/postprocess
+  и actual candidate functions. Оба исполняются с одинаковыми текущими shader
+  kernels на GPU diagnostic MRT pattern (не game/world screenshot).24frames
+  с цветом/всеми material/face/depth bands, history resets, revision changes и
+  camera motion побайтно RGBA одинаковы в Chromium и WebKit. Неверное MRT
+  восстановление — negative-control FAIL в обоих; performance limits7/4 и
+  обязательное выполнение negative control явно assert. Реальные texImage2D
+  format/extents/null-storage args посчитаны, каждый readback GL_NO_ERROR.
+  При64×96 bytes196608→172032: ровно12.5% RGBA8 target storage, не driver VRAM.
+  Первый baseline harness8/5→8/5 прошёл до изменения, финальный7/4 проверен
+  после добавления storage/readback assertions, не использовать ранние результаты.
+- Evaluated shader bundle до/после буквально одинаков, SHA256
+  2cabfadb1fbe5db3c242747004bef232ecc60ec37482941ae9896143873f4679.
+  history-parity1/1PASS по camera uniforms и draw/submission order240frames,
+ 960slice→0 сохраняется. Raw target IDs/drawBuffers намеренно другие; вместо
+  бессмысленного равенства IDs они проверяются новым GPU byte/negative gate.
+  Marker ПРОВЕРКА ИЗМЕНЕНА добавить в PR, не представлять как прежний all-command gate.
+- Финальная команда filter-pool: node ascii-forge/voxel/filter-pool.test.cjs
+  (FORGE_PLAYWRIGHT абсолютный skills-c06 playwright-core, CHROMIUM_PATH1248).
+  Main replay: прежний strict env VISIBLE_MASK1/REQUIRE_OBJECT_AREA1/INITIAL_SEED36961/
+  GLYPH_DETAILS1/ROTATE1/GPU_TIMING1, BROWSERSchromium,webkit; portrait390x844
+  RESIZE_PROFILE1 outputs ../f8-pool-portrait, затем landscape844x390 PROFILE0
+  outputs ../f8-pool-landscape. Все16scenes+4first-frame mask rotations PASS,
+  errors[], edge0, masks>=15%. Portrait8scenes после warmup, landscape8cold.
+  Minarea portrait15.1338%Chrome/15.1329%WebKit; landscape15.6351/15.6125%.
+  Native WebKit cold scene0 просмотрен, объект/фактура на месте; own review.
+- New resource profiles: Chromium180343.3ms/WebKit180285.8ms, по6реальных
+  viewport rotations. В обоих63textures/36FBO созданы/удалены (9batches7/4),
+  live14textures/4FBO, все прочие классы равны baseline, failed0, hooksRestored.
+  Старый15/5 был другим pool. Число batches зависит от adaptive timing, не
+  сравнивать суммарные63 с прежними64/72 как процент FPS/memory improvement.
+- Cold landscape actual counter у ОБОИХ peak allocation6967128bytes вместо
+  прежних7962432bytes (старые ../f8-history-landscape, runtime81bd64a=09db695).
+  Одинаковые339×734 RGBA8 targets: минус995304bytes,12.5% logical allocation.
+  Это не устранение allocations:6.967МБ всё ещё выделяется при resize.
+  Warm portrait allocation0 как прежде, не выдавать warmup за новый cold fix.
+  p95max75.5/121ms warm и140.2/215ms cold: общего FPS gain/phone PASS нет.
+- Runtime HTML123024bytes (+177=0.177КБ), closure165375bytes(165.375КБ).
+  New QA9425bytes +history test delta317=9742bytes(9.742КБ). Повтор build.py
+  байт-в-байт тот же; reference SHA256 a1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f.
+  Protected accepted games не менялись. CI получил GPU pool test после install.
+- Shared guard PR225 обновлён lifetime/MRT/byte-parity правилом, canonical и
+  compatibility copy identical. SHA7f68d379cd57bbef862c2e77564e6a67491cf176,
+  Skill package check49024436730 SUCCESS. Новый Forge SHA CI проверить.
+
+Следующее: remaining resize stalls/driver+JS memory profile и moving glyph
+continuity; physical phone UNVERIFIED. Не объявлять12.5% storage экономии
+общим FPS или полной приёмкой. PR497 draft, новый CI/artifacts перед сдачей.

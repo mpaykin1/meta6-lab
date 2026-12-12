@@ -42,9 +42,17 @@ sub('grid=v/max(.055,d*.004)', 'grid=v/max(.08,d*.004)')
 # Temporal camera history owns stable storage; uniforms consume values before
 # the current camera is copied. Keep null invalidation on resize/direct draws.
 sub('let targets=null,prev=null,historyIndex=0,filterEnabled=true;',
-    'let targets=null,prev=null,historyIndex=0,filterEnabled=true;const previousFrame={E:[0,0,0],F:[0,0,0],R:[0,0,0],U:[0,0,0],lens:0,revision:0};')
+    'let targets=null,prev=null,historyIndex=0,filterEnabled=true;const previousFrame={E:[0,0,0],F:[0,0,0],R:[0,0,0],U:[0,0,0],lens:0,revision:0};const colorOnly=[gl.COLOR_ATTACHMENT0],colorAndGeo=[gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1];')
 sub('prev={E:E.slice(),F:F.slice(),R:R.slice(),U:U.slice(),lens,revision};',
     'for(let j=0;j<3;j++){previousFrame.E[j]=E[j];previousFrame.F[j]=F[j];previousFrame.R[j]=R[j];previousFrame.U[j]=U[j];}previousFrame.lens=lens;previousFrame.revision=revision;prev=previousFrame;')
+# Temporal has consumed the old history before spatial filtering. Reuse its
+# color attachment for the first spatial pass; next history remains untouched.
+# Restore both draw buffers before this history slot is a temporal destination.
+sub('spatial=[make(1),make(1)]', 'spatial=[make(1)]')
+sub('for(let i=0;i<2;i++){startPass(atrous,targets.spatial[i],E,F,R,U,lens);',
+    'for(let i=0;i<2;i++){const target=i===0?old:targets.spatial[0];startPass(atrous,target,E,F,R,U,lens);if(i===0)gl.drawBuffers(colorOnly);')
+sub('gl.drawArrays(gl.TRIANGLES,0,3);input=targets.spatial[i].tex[0];}',
+    'gl.drawArrays(gl.TRIANGLES,0,3);if(i===0)gl.drawBuffers(colorAndGeo);input=target.tex[0];}')
 # Same light propagation, in the same neighbour order, without allocating a
 # nested direction array/iterator for every probe in every diffusion pass.
 sub('for(let [dx,dy,dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){let X=x+dx,Y=y+dy,Z=z+dz;if(X>=0&&Y>=0&&Z>=0&&X<LX&&Y<LY&&Z<LZ){let j=li(X,Y,Z);v=Math.max(v,lightA[j]*.69*(1-.75*occ[k]));}}',

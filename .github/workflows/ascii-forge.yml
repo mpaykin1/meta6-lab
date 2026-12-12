@@ -26,11 +26,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node scripts/ascii-forge/mutate-cleanup.mjs
+      - run: node ascii-forge/assembler.test.mjs
+      - run: node scripts/ascii-forge/mutate-artifacts.mjs
+      - run: node ascii-forge/check-phrase-artifacts.test.mjs
       - run: node ascii-forge/parser.test.mjs
       - run: node ascii-forge/build-offline.mjs
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium webkit
       - run: node ascii-forge/browser.test.cjs
+        env:
+          FORGE_SCREENSHOTS: ${{ runner.temp }}/forge-screenshots
+      - run: node ascii-forge/check-phrase-artifacts.mjs "${{ runner.temp }}/forge-screenshots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ascii-forge-phrases
+          path: ${{ runner.temp }}/forge-screenshots
       - uses: actions/upload-artifact@v4
         with:
           name: ascii-forge-offline

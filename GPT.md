@@ -3,6 +3,8 @@
 Владелец даёт тебе только ссылку — на этот файл или на карточку задачи. Ты сам читаешь этот файл и выполняешь его целиком.
 Файл многоразовый: его присылают снова без изменений — после зависания, через час, в новом чате. Каждый запуск продолжает с первого несделанного шага.
 
+**Общие скилы с Claude (12.12.2026):** перед любой работой прочитай раздел `index` в https://raw.githubusercontent.com/mpaykin1/skills/main/catalog.json и примени подходящий SKILL.md; новое, что пригодится снова, записывай туда же — порядок в [automation/prompts/OBSHCHIE_SKILY_GPT.md](automation/prompts/OBSHCHIE_SKILY_GPT.md).
+
 Список ссылок на все задачи: [automation/zadachi/README.md](automation/zadachi/README.md) · Все эталоны: [ETALONY.md](ETALONY.md)
 
 Ссылки: https://github.com/mpaykin1/meta6-lab/blob/main/GPT.md · сырой текст: https://raw.githubusercontent.com/mpaykin1/meta6-lab/main/GPT.md

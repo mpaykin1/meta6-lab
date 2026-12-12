@@ -1,9 +1,9 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-12T08:27:08.622Z | МГЛ: d38c2e5b04a7fafbdacd962ca440b1d0bb880b1e | МГ: f3ef43d24820ad43b41e212c163ed7656897eb3a | https://github.com/mpaykin1/meta6-lab/actions/runs/48952215800
+UTC: 2026-12-12T08:31:21.173Z | МГЛ: 86da7eeb94b2e53d4600900f727baacb0e86e91a | МГ: f3ef43d24820ad43b41e212c163ed7656897eb3a | https://github.com/mpaykin1/meta6-lab/actions/runs/48952579395
 ## ПРОВЕРИТЬ CLAUDE
+- PR #493 86da7eeb94b2e53d4600900f727baacb0e86e91a: .github/workflows/ascii-forge.yml, scripts/ascii-forge/mutate-artifacts.mjs, scripts/ascii-forge/mutate-cleanup.mjs
 - PR #486 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780: shared/modules/organic-ascii-terrain/test.mjs
-- PR #484 9132341d43b611b2507bac46fdad419793a121b7: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
-- ещё 51: https://github.com/mpaykin1/meta6-lab/pulls
+- ещё 52: https://github.com/mpaykin1/meta6-lab/pulls
 - МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/48900383356 | Run node scripts/dispetcher/run.mjs
 - МГЛ: META BOT | https://github.com/mpaykin1/meta6-lab/actions/runs/48826294370 | Play all games
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
@@ -33,12 +33,12 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 8 | конфликт: 4 | слито: 113 | закрыто: 205
+открыто: 7 | конфликт: 4 | слито: 114 | закрыто: 205
+#493 ASCII-Кузница F3/F8: сборщик сокетов и бот 30 сцен | 86da7eeb94b2e53d4600900f727baacb0e86e91a
 #492 Промпт GPT: общие скилы с Claude (OBSHCHIE_SKILY_GPT.md) | d38c2e5b04a7fafbdacd962ca440b1d0bb880b1e
-#490 Кузница: рендер ВОКСЕЛЬНЫЙ ЛУЧ (Atlas × Lithium) | f8525724899a03d7eaaa4fe8946de9e1fde90d9e
-ещё 111: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
+ещё 112: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3798 коммитов | нет данных
+МГЛ: 3800 коммитов | нет данных
 МГ: 122 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да
@@ -57,4 +57,4 @@ wild-train-prologue — прошла | витрина: да
 ## НОВЫЕ ОШИБКИ
 | 24 | 24.11.2026 | Bullet Car 1.2 на Playgama тормозил на телефонах: 18 ламп (7 выключенных), зеркало перерисовывало весь мир, ~270 отрисовок, ~600 КБ геометрии и большая текстура каждый кадр | Замер Claude 24.11 | [scripts/telefon-bez-tormozov-selftest.sh](s… (сокращено)
 | 25 | 24.11.2026 | «Адажио»: на небе вертикальные полосы-потёки (полосы были в самой картинке неба) и прямые швы на стыке повторов; кольцо дальнего леса (полупрозрачное) рисовалось поверх фасада тёмной горизонтальной полосой | Владелец, скриншот с iPhone | ЛО… (сокращено)
-ещё 20: https://github.com/mpaykin1/meta6-lab/blob/main/OSHIBKI.md
+ещё 22: https://github.com/mpaykin1/meta6-lab/blob/main/OSHIBKI.md

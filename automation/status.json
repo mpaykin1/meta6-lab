@@ -1,16 +1,25 @@
 {
-  "generated_at": "2026-12-12T08:27:08.622Z",
+  "generated_at": "2026-12-12T08:31:21.173Z",
   "sha": {
-    "lab": "d38c2e5b04a7fafbdacd962ca440b1d0bb880b1e",
+    "lab": "86da7eeb94b2e53d4600900f727baacb0e86e91a",
     "mg": "f3ef43d24820ad43b41e212c163ed7656897eb3a"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48952215800",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48952579395",
   "review": {
     "protected": [
+      {
+        "number": 493,
+        "sha": "86da7eeb94b2e53d4600900f727baacb0e86e91a",
+        "paths": [
+          ".github/workflows/ascii-forge.yml",
+          "scripts/ascii-forge/mutate-artifacts.mjs",
+          "scripts/ascii-forge/mutate-cleanup.mjs"
+        ]
+      },
       {
         "number": 486,
         "sha": "0440c1935f1c3d5e442f0ac5cf08539a1f9d2780",
@@ -614,11 +623,16 @@
     }
   },
   "pr": {
-    "open": 8,
+    "open": 7,
     "conflicts": 4,
-    "merged": 113,
+    "merged": 114,
     "closed": 205,
     "mergedItems": [
+      {
+        "number": 493,
+        "title": "ASCII-Кузница F3/F8: сборщик сокетов и бот 30 сцен",
+        "sha": "86da7eeb94b2e53d4600900f727baacb0e86e91a"
+      },
       {
         "number": 492,
         "title": "Промпт GPT: общие скилы с Claude (OBSHCHIE_SKILY_GPT.md)",
@@ -1187,6 +1201,15 @@
     ],
     "protectedItems": [
       {
+        "number": 493,
+        "sha": "86da7eeb94b2e53d4600900f727baacb0e86e91a",
+        "paths": [
+          ".github/workflows/ascii-forge.yml",
+          "scripts/ascii-forge/mutate-artifacts.mjs",
+          "scripts/ascii-forge/mutate-cleanup.mjs"
+        ]
+      },
+      {
         "number": 486,
         "sha": "0440c1935f1c3d5e442f0ac5cf08539a1f9d2780",
         "paths": [
@@ -1633,7 +1656,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3798,
+      "count": 3800,
       "folders": "нет данных"
     },
     "mg": {
@@ -1730,6 +1753,8 @@
     "| 42 | 01.12.2026 | «We are not from this planet» 1.0.0: В «Как играть» не было выхода наружу, растений, космоса и станции | Проверка Claude: бот-круг Chromium + WebKit iPhone, снимки iPhone SE | Исправлено в 1.0.1; [ИГРОК НЕ ЗАСТРЕВАЕТ](rules/02-igrovye-mekhaniki/IGROK_NE_ZASTREVAET.md) правило 12 + пункт «Проверка перед сдачей». АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
     "| 43 | 08.12.2026 | Mayhem City: в круге с грузовиком пассажир не мог сесть (расстояние считали до центра машины, а не до борта) — задание не проходилось | Бот сюжета, круг 3, задание 5 | Исправлено до публикации; [БОТ СЮЖЕТА](rules/06-rabota-ii-s-kodom/BOT_SYUZHETA.md) п. 7. АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
     "| 44 | 10.12.2026 | Перенос механик игры в правила: Claude проверял полноту «на глаз», владелец переспрашивал одно и то же около 6 раз | Владелец | Ловушка: [perenos/sverka.mjs](rules/primery-koda/perenos/sverka.mjs) — список пунктов берётся из исходника скриптом, три проверки (полнота, правило, код + тест); [test-sverka.mjs](rules/primery-koda/perenos/test-sverka.mjs) и [mutate-perenos.mjs](rules/primery-koda/perenos/mutate-perenos.mjs) в CI svod-tests; правило [ПЕРЕНОС В ПРАВИЛА](rules/06-rabota-ii-s-kodom/PERENOS_V_PRAVILA.md) |",
-    "| 45 | 10.12.2026 | Mayhem «Прошёл год»: льдина никогда не переворачивалась — формула крена давала меньше порога при любом грузе (обещанная «достоверная физика» не работала) | Claude при переносе в код: тест «машина на краю — переворот» упал | Исправлено в пробе и в [lyod.mjs](rules/primery-koda/pogonya-i-sezony/lyod.mjs) (крен = 2,5·момент/(R·cap)); ловушки: тесты «переворот» и «большая держит» в test-pogonya.mjs + мутация «льдина-не-кренится» |"
+    "| 45 | 10.12.2026 | Mayhem «Прошёл год»: льдина никогда не переворачивалась — формула крена давала меньше порога при любом грузе (обещанная «достоверная физика» не работала) | Claude при переносе в код: тест «машина на краю — переворот» упал | Исправлено в пробе и в [lyod.mjs](rules/primery-koda/pogonya-i-sezony/lyod.mjs) (крен = 2,5·момент/(R·cap)); ловушки: тесты «переворот» и «большая держит» в test-pogonya.mjs + мутация «льдина-не-кренится» |",
+    "| 46 | 06.12.2026 | ASCII-Кузница F3: исключение dispose одной детали прерывало освобождение остальных и скрывало исходную ошибку сборки | Регрессионный сценарий с двумя деталями, одна выбрасывает broken part cleanup; исправный сборщик освобождает обе и сохраняет причины | `scripts/ascii-forge/mutate-cleanup.mjs` — возврат прерывания очистки обязан падать на реальном assembler.test.mjs |",
+    "| 47 | 06.12.2026 | ASCII-Кузница F8: непустой повреждённый PNG или одинаковые списки с неверными фразами проходили проверку артефактов | Сценарии с не-PNG, обрезанным файлом, битой CRC, неполными строками и подменёнными фразами теперь отклоняются | `scripts/ascii-forge/mutate-artifacts.mjs` — отключение PNG-проверки или сопоставления фразы обязано падать на check-phrase-artifacts.test.mjs |"
   ]
 }

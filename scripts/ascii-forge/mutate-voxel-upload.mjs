@@ -108,6 +108,15 @@ function verify(source) {
   assert(erased[0].bytes.every(m => m === 0));
   assert(erased[2].bytes.every(m => m === 0));
   assert.equal(a.coarse[a.coarseIdx(0, 1, 1)], 0);
+  const limit = Number(/m<0\|\|m>(\d+)/.exec(source)?.[1]);
+  assert(Number.isInteger(limit) && limit > 0, 'Renderer must declare its valid material range');
+  for (let material = 2; material <= limit; material++) {
+    for (let i = 0; i < 8; i++) {
+      put(24 + (i & 1), 24 + ((i >> 1) & 1), 24 + (i >> 2), i < 3 ? 1 : material);
+    }
+    drain(1);
+    assert.equal(a.coarse[a.coarseIdx(12, 12, 12)], material, 'Coarse material majority must cover every valid ID');
+  }
   drain(0);
 }
 
@@ -121,6 +130,10 @@ for (const path of paths) {
     ['erased brick stays occupied', 'mask[0]=bricks[k]=used?1:0', 'mask[0]=bricks[k]=1', /Erased brick must be marked empty/],
     ['full texture upload', 'gl.texSubImage3D(gl.TEXTURE_3D,0,X,Y,Z,8,8,8', 'gl.texImage3D(gl.TEXTURE_3D,0,X,Y,Z,8,8,8', /Full volume upload is forbidden/]
   ];
+  if (source.includes('const counts=new Uint8Array(21);')) {
+    mutations.push(['truncated material palette', 'const counts=new Uint8Array(21);',
+      'const counts=new Uint8Array(16);', /Coarse material majority/]);
+  }
   for (const [name, before, after, expected] of mutations) {
     assert(source.includes(before), 'Mutation must target real code: ' + name);
     assert.throws(() => verify(source.replace(before, after)), expected, name + ' must be rejected');

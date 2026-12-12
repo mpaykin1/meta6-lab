@@ -111,3 +111,38 @@ Remote expected head перед записью:04c5cd1cce9c20aca16a0efbfdb37ac2f
 camera/input fix, повторить маску для настоящего cathedral-варианта. Глифы×3,
 измеренные uploads и физический телефон остаются открыты; весь F8 не принят,
 PR497 оставлять draft. NEXT сохранять до полной сдачи; принятые игры не менять.
+
+## 12.12.2026 · ascii-codex-1 · cathedral + F8 вместе
+
+- Свежие prompt01bab59/доска7bcdbad/правилоa8f2e25 не изменили решение.
+  В F8 head8dbae91 объединён точный PR499 head e275c3b, после его простоя >60мин;
+  исходная ветка PR499 не переписывалась. Учитывать: главный совместный кандидат
+  теперь PR497; до его сдачи PR499 отдельно не закрывать и не объявлять готовым.
+- Сохранены обе стороны конфликтов: architectureVariant и fitForgeCamera imports,
+  выбор variant/seed%3, report/parts/cells, camera fit и настоящий key typing,
+  frame sample и GPU маска вместе с cathedral assertions. index.html пересобран
+  из build.py, руками конфликтный generated HTML не выбирался. Coarse21материал,
+  palette0–20,6mutation traps, словоформы и старые city/dragon/forest сохранены.
+- В partial clone обычный merge запросил отсутствующий blob вне нужных файлов;
+  git -c merge.renames=false merge --no-commit объединил ветки, затем конфликты
+  разрешены по исходникам. Это не ours/theirs whole-file overwrite.
+- Команда строгого браузерного прогона прежняя, seed36961, каталог артефактов
+  work/f8-cathedral-integrated. Chromium4/4 и WebKit4/4, errors[], отрицательные
+  mask controls0, все edgePixels0. Chromium площадь25,756/15,162/20,373/25,106%;
+  WebKit25,756/15,164/20,372/25,098%. Собор5891→5730клеток, seed133915481→2022191709,
+  три настоящие детали cathedral-foundation/nave/crown; native кадры/маски просмотрены.
+- Camera unit расширен на все3 cathedral-варианта и обе ориентации, все углы
+  занятых вокселей в допустимом frustum. Вместе с cathedral phrase/variant7/7PASS.
+  mutate-voxel-upload: reference5/Forge6мутантов отклонены, reference SHA неизменён.
+  Повтор build.py побайтно тот же HTML; parts196 PASS.
+- Max53draws/138217tri; submission/s19,04–38,40 Chromium,13,18–46,56 WebKit.
+  HTML122467байт (122,467КБ) в git с LF; новый build.py из PR499 явно сохраняет LF.
+  Предыдущая запись122805 считала локальные CRLF, в коммите8dbae91 было122039байт.
+  Не сравнивать эти форматы как прирост runtime: объединение HTML +428байт к8dbae91.
+- Это desktop submission measurement; physicalPhoneGate=UNVERIFIED и gpuDuration=null
+  остаются. Снимок и цветной мир не принимаются за glyph×3 или физический телефон.
+
+Дальше: CI нового объединённого SHA PR497 и его артефакты; если Linux depth format
+не совпадёт — исправить совместимость, сохранив depth test и отрицательный контроль.
+Добавить/просмотреть glyph×3, закончить замеры uploads и телефонный gate. В F10
+PR498 независимый public uploader abc6037, не потерять его при поздней интеграции.

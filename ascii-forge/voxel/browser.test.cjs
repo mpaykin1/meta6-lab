@@ -91,7 +91,7 @@ async function main() {
         await page.evaluate(()=>window.__forgeSeedClockRestore?.());
         // Реальный ввод через меню ☰: собор, дракон, лес и второй вариант той же фразы (БЕЗ ПОВТОРОВ).
         await page.waitForFunction(() => window.Forge && !window.Forge.busy() && window.Forge.state().seed, null, {timeout:90000});
-        const reports = [], seen = new Map();
+        const reports = [], seen = new Map();let lastCathedralSeed=null;
         for (const [variant, phrase] of ['построили готический собор','прилетел огненный дракон','вырос лес','построили готический собор'].entries()) {
           await page.locator('#forgeMenu').click();
           await page.locator('#forgePhrase').fill('');
@@ -124,6 +124,13 @@ async function main() {
           }
           assert.ok(frameSample.maxDraws <= 150, `Draw budget exceeded: ${JSON.stringify(frameSample)}`);
           assert.ok(frameSample.maxTriangles <= 150000, `Triangle budget exceeded: ${JSON.stringify(frameSample)}`);
+          if(phrase.includes('собор')){
+            assert.equal(report.entity,'city');assert.equal(report.variant,'cathedral');
+            assert.deepEqual(report.parts,['cathedral-foundation','cathedral-nave','cathedral-crown']);
+            assert.ok(report.cells>500,'UI must build the actual stamp volume');
+            if(lastCathedralSeed!==null)assert.notEqual(report.seed%3,lastCathedralSeed%3,'repeat cathedral must change a geometry variant, not only seed');
+            lastCathedralSeed=report.seed;
+          }
           assert.equal(await page.locator('#error').isVisible(), false);
           assert.deepEqual(await page.evaluate(() => ['t','P','g','W','H'].map(k => globalThis[k])), ['t','P','g','W','H'].map(k => 'occupied-' + k));
           const visibleText = await page.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.offsetParent && !e.children.length && e.textContent.trim() && !e.closest('#forgePanel') && !e.closest('#controls') && e.id !== 'forgeMenu').length);

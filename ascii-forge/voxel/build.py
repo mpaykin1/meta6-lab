@@ -15,7 +15,7 @@ sub('<title>HYBRID · Atlas × Lithium 3</title>', '<title>Кузница · В�
 sub("addEventListener('keydown',e=>{held.add(e.code);", "addEventListener('keydown',e=>{if(e.target instanceof Element&&(e.target.isContentEditable||e.target.closest('input,textarea,select')))return;held.add(e.code);")
 # 1. Модуль: словарь Кузницы и детали-штампы; код игры остаётся в своей функции-области.
 sub("<script>(()=>{'use strict';",
-    "<script type=\"module\">import {createParser} from '../parser.js';import {build as forgeBuild} from './parts.js';import {fitForgeCamera} from './camera-fit.mjs';"
+    "<script type=\"module\">import {createParser} from '../parser.js';import {build as forgeBuild} from './parts.js';import {fitForgeCamera} from './camera-fit.mjs';import {architectureVariant} from './cathedral-variant.mjs';"
     "const forgeLexicon=await fetch(new URL('../lexicon.json',import.meta.url)).then(r=>r.json());(()=>{'use strict';")
 # 2. Площадка вместо храма: храм, башни, контрфорсы и лампы убраны, террасы, родник и роща остались.
 a = s.index('for(let z=14;z<=59;z++)'); b = s.index(' // Separate spring basin')
@@ -27,6 +27,7 @@ sub('if(Math.abs(x)<7&&z<0||Math.abs(x+1)<2)continue;', 'if(Math.abs(x)<7&&z<0||
 sub('if(m==14)return vec3(.11,.12,.15);', 'if(m==14)return vec3(.11,.12,.15);if(m==15)return vec3(.46,.14,.09);if(m==16)return vec3(.40,.12,.14);if(m==17)return vec3(.86,.80,.64);if(m==18)return vec3(.21,.25,.33);if(m==19)return vec3(.86,.85,.80);if(m==20)return vec3(.09,.30,.19);')
 sub('m<0||m>14', 'm<0||m>20')
 sub('c[3]<1||c[3]>14', 'c[3]<1||c[3]>20')
+sub('const counts=new Uint8Array(16);function reduceCell(', 'const counts=new Uint8Array(21);function reduceCell(')
 sub('[1,2,3,7,8,10,11,14].includes(m)', '[1,2,3,7,8,10,11,14,15,16,17,18,19,20].includes(m)')
 # 4. Очередь Кузницы внутри Lithium: рост слоями, прилёт сверху, обрушение, поджог.
 sub('function update(t){if(t<next||(!water.length&&!fire.length&&!fall.length&&!grow.length&&!lava.length&&!bodies.length))return;',
@@ -66,5 +67,5 @@ sub('let F=norm(sub(target,E)),', 'if(!flight&&!travelMode){if(!camE){camE=E.sli
 glue = (root / 'ascii-forge/voxel/forge-ui.js').read_text(encoding='utf-8')
 sub(' function resume(){', glue + '\n function resume(){')
 s = s.replace('focus=true,editMode', 'focus=true,editMode', 1)
-(root / 'ascii-forge/voxel/index.html').write_text(s, encoding='utf-8')
+(root / 'ascii-forge/voxel/index.html').write_text(s, encoding='utf-8', newline='\n')
 print('index.html', len(s.encode()), 'bytes')

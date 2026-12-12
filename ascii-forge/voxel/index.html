@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Кузница · Воксельный луч</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#111a20}canvas{position:fixed;inset:0;width:100%;height:100dvh;display:block;touch-action:none}#error{position:fixed;inset:0;display:none;place-items:center;color:#ddd;font:15px monospace;padding:20px}#controls{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;max-width:98vw;z-index:2}#controls{flex-wrap:wrap;justify-content:center;width:min(750px,98vw)}#controls button{appearance:none;border:1px solid #93a49b65;background:#142522c9;color:#dce5ce;font:22px system-ui;width:44px;height:44px;min-width:36px;border-radius:10px;padding:0;touch-action:manipulation;box-shadow:0 2px 10px #0018}#controls button.active{background:#6d5130;border-color:#e5c98f}@media(max-width:345px){#controls{gap:2px}#controls button{width:42px;min-width:0}} </style><canvas id="c"></canvas><div id="error"></div><script type="module">import {createParser} from '../parser.js';import {build as forgeBuild} from './parts.js';import {fitForgeCamera} from './camera-fit.mjs';const forgeLexicon=await fetch(new URL('../lexicon.json',import.meta.url)).then(r=>r.json());(()=>{'use strict';
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Кузница · Воксельный луч</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#111a20}canvas{position:fixed;inset:0;width:100%;height:100dvh;display:block;touch-action:none}#error{position:fixed;inset:0;display:none;place-items:center;color:#ddd;font:15px monospace;padding:20px}#controls{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;max-width:98vw;z-index:2}#controls{flex-wrap:wrap;justify-content:center;width:min(750px,98vw)}#controls button{appearance:none;border:1px solid #93a49b65;background:#142522c9;color:#dce5ce;font:22px system-ui;width:44px;height:44px;min-width:36px;border-radius:10px;padding:0;touch-action:manipulation;box-shadow:0 2px 10px #0018}#controls button.active{background:#6d5130;border-color:#e5c98f}@media(max-width:345px){#controls{gap:2px}#controls button{width:42px;min-width:0}} </style><canvas id="c"></canvas><div id="error"></div><script type="module">import {createParser} from '../parser.js';import {build as forgeBuild} from './parts.js';import {fitForgeCamera} from './camera-fit.mjs';import {architectureVariant} from './cathedral-variant.mjs';const forgeLexicon=await fetch(new URL('../lexicon.json',import.meta.url)).then(r=>r.json());(()=>{'use strict';
 // One-time periodic Voronoi atlas, two independent fields packed in RG.
 function makeCausticAtlas(size=128, cells=7, seed=31971){
   if(!Number.isInteger(size)||size<8||size>512||!Number.isInteger(cells)||cells<2||cells>32)throw new RangeError('atlas size/cells');
@@ -309,7 +309,7 @@ function createLithiumLayer(){
  rebuild();const tex=volume(3,W,H,D,data), bt=volume(4,BW,BH,BD,bricks);
  // 2x coarse material grid, derived from fine bricks, with an unchanged fine near field.
  const CW=W/2,CH=H/2,CD=D/2,coarse=new Uint8Array(CW*CH*CD),coarseIdx=(x,y,z)=>x+CW*(y+CH*z);
- const counts=new Uint8Array(16);function reduceCell(x,y,z){let n=counts;n.fill(0);let best=0;for(let k=0;k<2;k++)for(let j=0;j<2;j++)for(let i=0;i<2;i++){let m=get(x*2+i,y*2+j,z*2+k);n[m]++;if(m&&(!best||n[m]>n[best]))best=m;}return n[0]>=7?0:best;}
+ const counts=new Uint8Array(21);function reduceCell(x,y,z){let n=counts;n.fill(0);let best=0;for(let k=0;k<2;k++)for(let j=0;j<2;j++)for(let i=0;i<2;i++){let m=get(x*2+i,y*2+j,z*2+k);n[m]++;if(m&&(!best||n[m]>n[best]))best=m;}return n[0]>=7?0:best;}
  for(let z=0;z<CD;z++)for(let y=0;y<CH;y++)for(let x=0;x<CW;x++)coarse[coarseIdx(x,y,z)]=reduceCell(x,y,z);
  const ct=volume(5,CW,CH,CD,coarse);dirty=false;track=true;
  // Light pages adaptation: compact irradiance probes, rebuilt after edits, sampled in world space.
@@ -490,7 +490,7 @@ buttons[7].onclick=()=>{frameFocus();editMode=editMode===2?0:2;buttons[7].classL
  [0,1,2,4,5,8,10,11,12,14,15,16].forEach(i=>{buttons[i].hidden=true;});
  const lex=JSON.parse(JSON.stringify(forgeLexicon)),known=new Set(Object.values(lex.entities).flat().concat(Object.values(lex.properties).flat(),Object.values(lex.actions).flat()));
  const addForms=(id,forms)=>{for(const f of forms)if(!known.has(f)){lex.entities[id].push(f);known.add(f);}};
- addForms('city',['собор','собора','собору','собором','соборе','соборы','соборов','замок','замка','замку','замком','крепость','крепости']);
+ addForms('city',['собор','собора','собору','собором','соборе','соборы','соборов','cathedral','замок','замка','замку','замком','крепость','крепости']);
  addForms('forest',['дерево','дерева','деревья','деревьев','роща','рощу','рощи','рощей']);
  const parsePhrase=createParser(lex),WORKS=['giant','small','fire','ice','shadow','ruined','ancient'];
  const menuBtn=document.createElement('button');menuBtn.id='forgeMenu';menuBtn.setAttribute('aria-label','Кузница: меню');menuBtn.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
@@ -519,13 +519,16 @@ buttons[7].onclick=()=>{frameFocus();editMode=editMode===2?0:2;buttons[7].classL
  function forgeMake(text,seed){const p=parsePhrase(String(text||''));if(!p.entity){menuBtn.animate([{background:'#7a2b22'},{background:'#142522c9'}],{duration:900});return false;}
   const props=p.properties.filter(x=>WORKS.includes(x)),mode=p.action==='fly'?'fly':p.action==='collapse'?'collapse':'build';
   forgeSeed=seed===undefined?(forgeSeed*48271+7919)%2147483647:seed;
-  const r=forgeBuild(p.entity,props,p.action,forgeSeed,lithium.zone);if(!r.cells.length)return false;
+  const variant=p.entity==='city'?architectureVariant(text):undefined;
+  if(variant==='cathedral'){if(seed===undefined&&forgeCathedralSeed!==null&&forgeSeed%3===forgeCathedralSeed%3)forgeSeed=forgeSeed%2147483646+1;forgeCathedralSeed=forgeSeed;}
+  const r=forgeBuild(p.entity,props,p.action,forgeSeed,lithium.zone,{variant});if(!r.cells.length)return false;
   forgeFitCells=r.cells;forgeFitEntity=p.entity;frameCreation(forgeFitCells);
   stopTravel();flight=false;buttons[14].classList.remove('active');autoIntro=false;overview=false;focus=true;editMode=0;az=0;tilt=0;zoom=1;
-  lithium.forge(r.cells,mode,props);return {entity:p.entity,properties:props,mode,cells:r.cells.length,parts:r.parts,seed:forgeSeed};}
+  lithium.forge(r.cells,mode,props);forgeLast={entity:p.entity,properties:props,mode,cells:r.cells.length,parts:r.parts,variant:variant||null,seed:forgeSeed};return forgeLast;}
  panel.querySelector('#forgeForm').onsubmit=e=>{e.preventDefault();const v=panel.querySelector('#forgePhrase').value;if(forgeMake(v))openMenu(false);};
  panel.querySelectorAll('.fx').forEach(b=>b.onclick=()=>{if(forgeMake(b.textContent))openMenu(false);});
- window.Forge=Object.freeze({make:forgeMake,setDir:(d)=>{forgeDir=d;},busy:()=>lithium.forgeBusy(),state:()=>({target:forgeTarget,dist:forgeDist,seed:forgeSeed})});
+ let forgeLast=null,forgeCathedralSeed=null;
+ window.Forge=Object.freeze({make:forgeMake,setDir:(d)=>{forgeDir=d;},busy:()=>lithium.forgeBusy(),state:()=>({...forgeLast,target:forgeTarget,dist:forgeDist,seed:forgeSeed})});
  setTimeout(()=>forgeMake('построили готический собор'),400);
 
  function resume(){cancelAnimationFrame(raf);last=0;if(!document.hidden)raf=requestAnimationFrame(render)}document.addEventListener('visibilitychange',resume);canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);fail('WebGL context lost')});canvas.addEventListener('webglcontextrestored',()=>location.reload());resume();

@@ -3,7 +3,7 @@
  [0,1,2,4,5,8,10,11,12,14,15,16].forEach(i=>{buttons[i].hidden=true;});
  const lex=JSON.parse(JSON.stringify(forgeLexicon)),known=new Set(Object.values(lex.entities).flat().concat(Object.values(lex.properties).flat(),Object.values(lex.actions).flat()));
  const addForms=(id,forms)=>{for(const f of forms)if(!known.has(f)){lex.entities[id].push(f);known.add(f);}};
- addForms('city',['собор','собора','собору','собором','соборе','соборы','соборов','замок','замка','замку','замком','крепость','крепости']);
+ addForms('city',['собор','собора','собору','собором','соборе','соборы','соборов','cathedral','замок','замка','замку','замком','крепость','крепости']);
  addForms('forest',['дерево','дерева','деревья','деревьев','роща','рощу','рощи','рощей']);
  const parsePhrase=createParser(lex),WORKS=['giant','small','fire','ice','shadow','ruined','ancient'];
  const menuBtn=document.createElement('button');menuBtn.id='forgeMenu';menuBtn.setAttribute('aria-label','Кузница: меню');menuBtn.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
@@ -32,11 +32,14 @@
  function forgeMake(text,seed){const p=parsePhrase(String(text||''));if(!p.entity){menuBtn.animate([{background:'#7a2b22'},{background:'#142522c9'}],{duration:900});return false;}
   const props=p.properties.filter(x=>WORKS.includes(x)),mode=p.action==='fly'?'fly':p.action==='collapse'?'collapse':'build';
   forgeSeed=seed===undefined?(forgeSeed*48271+7919)%2147483647:seed;
-  const r=forgeBuild(p.entity,props,p.action,forgeSeed,lithium.zone);if(!r.cells.length)return false;
+  const variant=p.entity==='city'?architectureVariant(text):undefined;
+  if(variant==='cathedral'){if(seed===undefined&&forgeCathedralSeed!==null&&forgeSeed%3===forgeCathedralSeed%3)forgeSeed=forgeSeed%2147483646+1;forgeCathedralSeed=forgeSeed;}
+  const r=forgeBuild(p.entity,props,p.action,forgeSeed,lithium.zone,{variant});if(!r.cells.length)return false;
   forgeFitCells=r.cells;forgeFitEntity=p.entity;frameCreation(forgeFitCells);
   stopTravel();flight=false;buttons[14].classList.remove('active');autoIntro=false;overview=false;focus=true;editMode=0;az=0;tilt=0;zoom=1;
-  lithium.forge(r.cells,mode,props);return {entity:p.entity,properties:props,mode,cells:r.cells.length,parts:r.parts,seed:forgeSeed};}
+  lithium.forge(r.cells,mode,props);forgeLast={entity:p.entity,properties:props,mode,cells:r.cells.length,parts:r.parts,variant:variant||null,seed:forgeSeed};return forgeLast;}
  panel.querySelector('#forgeForm').onsubmit=e=>{e.preventDefault();const v=panel.querySelector('#forgePhrase').value;if(forgeMake(v))openMenu(false);};
  panel.querySelectorAll('.fx').forEach(b=>b.onclick=()=>{if(forgeMake(b.textContent))openMenu(false);});
- window.Forge=Object.freeze({make:forgeMake,setDir:(d)=>{forgeDir=d;},busy:()=>lithium.forgeBusy(),state:()=>({target:forgeTarget,dist:forgeDist,seed:forgeSeed})});
+ let forgeLast=null,forgeCathedralSeed=null;
+ window.Forge=Object.freeze({make:forgeMake,setDir:(d)=>{forgeDir=d;},busy:()=>lithium.forgeBusy(),state:()=>({...forgeLast,target:forgeTarget,dist:forgeDist,seed:forgeSeed})});
  setTimeout(()=>forgeMake('построили готический собор'),400);

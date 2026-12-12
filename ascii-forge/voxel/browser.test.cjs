@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, '../..');
 const {sampleRenderedFrames} = require('./frame-sample.cjs');
 const {captureVisibleForgeMask} = require('./visible-mask.cjs');
 const {glyphDetail} = require('./glyph-detail.cjs');
+const {installResourceProbe} = require('./resource-probe.cjs');
 
 async function completedFrame(page) {
   await page.evaluate(() => {
@@ -49,6 +50,42 @@ async function worldColors(page,png) {
   },png.toString('base64'));
 }
 
+async function resizeResourceProfile(page,viewport,name,output){
+  // The API exposes an initial seed before its scheduled first creation starts.
+  // Profile an actual completed object, not that pre-creation boot interval.
+  await page.waitForFunction(()=>window.Forge.state().entity&&window.Forge.state().cells>0&&!window.Forge.busy(),null,{timeout:90000});
+  const durationMs=180000,rounds=6,start=performance.now();
+  const snapshot=()=>page.evaluate(()=>window.__forgeResources.snapshot());
+  const baseline=await snapshot(),initial=await page.evaluate(()=>window.Forge.state()),samples=[];
+  assert.equal(baseline.length,1,'Profile must observe the actual single world WebGL2 context');
+  for(let i=0;i<rounds;i++){
+    const to=i%2===0?{width:viewport.height,height:viewport.width}:viewport;
+    await page.setViewportSize(to);
+    await page.waitForTimeout(Math.max(0,start+durationMs*(i+1)/rounds-performance.now()));
+    const native=await completedFrame(page),colors=await worldColors(page,native);
+    assert.ok(colors>=8,'Resize profile world blank');
+    if(i===0||i===rounds-1)await writeFile(path.join(output,`${name}-resource-${i}.native.png`),native);
+    const current=await snapshot();assert.equal(current.length,baseline.length,'Unexpected additional WebGL world context');
+    const state=await page.evaluate(()=>window.Forge.state());
+    for(const key of ['entity','properties','variant','mode','seed','cells','parts'])assert.deepEqual(state[key],initial[key],`Resource profile changed ${key}`);
+    for(let c=0;c<current.length;c++){
+      assert.equal(current[c].failedCreations,0,'WebGL resource allocation failed');
+      for(const [kind,before] of Object.entries(baseline[c].kinds))
+        assert.equal(current[c].kinds[kind].live,before.live,`Undeleted ${kind} handles changed after resize ${i}`);
+    }
+    samples.push({viewport:to,elapsedMs:performance.now()-start,resources:current,nativeWorldColors:colors});
+    console.log(JSON.stringify({browser:name,resourceRound:i+1,elapsedMs:Math.round(performance.now()-start),
+      textures:current[0].kinds.Texture.live,framebuffers:current[0].kinds.Framebuffer.live}));
+  }
+  const last=samples.at(-1).resources[0],first=baseline[0];
+  const texturesCreated=last.kinds.Texture.created-first.kinds.Texture.created,
+    framebuffersCreated=last.kinds.Framebuffer.created-first.kinds.Framebuffer.created;
+  assert.ok(texturesCreated>0&&framebuffersCreated>0,'Resize target replacements were not exercised');
+  assert.ok(performance.now()-start>=durationMs,'Three-minute profile incomplete');
+  return {durationMs:performance.now()-start,rotations:rounds,baseline,samples,texturesCreated,framebuffersCreated,
+    logicalHandleGate:'PASS',driverMemoryGate:'UNVERIFIED',jsHeapGate:'UNVERIFIED',physicalPhoneGate:'UNVERIFIED'};
+}
+
 async function main() {
   const viewport={'390x844':{width:390,height:844},'844x390':{width:844,height:390}}[process.env.FORGE_VIEWPORT||'390x844'];
   assert.ok(viewport,'FORGE_VIEWPORT must be 390x844 or 844x390');
@@ -72,8 +109,10 @@ async function main() {
     for (const name of (process.env.FORGE_BROWSERS || 'chromium,webkit').split(',')) {
       const browser = await ({chromium,webkit}[name]).launch({headless:true,
         ...(name === 'chromium' && process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {})});
+      let page;
       try {
-        const page = await browser.newPage({viewport,deviceScaleFactor:1,isMobile:true,hasTouch:true});
+        page = await browser.newPage({viewport,deviceScaleFactor:1,isMobile:true,hasTouch:true});
+        if(process.env.FORGE_RESIZE_PROFILE==='1')await page.addInitScript(installResourceProbe);
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
@@ -96,6 +135,8 @@ async function main() {
         await page.evaluate(()=>window.__forgeSeedClockRestore?.());
         // Реальный ввод через меню ☰: собор, дракон, лес и второй вариант той же фразы (БЕЗ ПОВТОРОВ).
         await page.waitForFunction(() => window.Forge && !window.Forge.busy() && window.Forge.state().seed, null, {timeout:90000});
+        const resources=process.env.FORGE_RESIZE_PROFILE==='1'?await resizeResourceProfile(page,viewport,name,output):null;
+        if(resources)await writeFile(path.join(output,`${name}-resources.json`),JSON.stringify(resources,null,2));
         const profiler=process.env.FORGE_CPU_PROFILE==='1'&&name==='chromium'?await page.context().newCDPSession(page):null;
         if(profiler){await profiler.send('Profiler.enable');await profiler.send('Profiler.setSamplingInterval',{interval:1000});await profiler.send('Profiler.start');}
         const reports = [], seen = new Map();let lastCathedralSeed=null;
@@ -190,9 +231,11 @@ async function main() {
           }
         }
         assert.equal(errors.length, 0, errors.join('\n'));
-        await writeFile(path.join(output, `${name}-report.json`), JSON.stringify({viewport,reports,rotation,errors},null,2));
+        await page.evaluate(()=>window.__forgeResources?.restore());
+        if(resources)resources.hooksRestored=true;
+        await writeFile(path.join(output, `${name}-report.json`), JSON.stringify({viewport,reports,rotation,resources,errors},null,2));
         console.log(JSON.stringify({browser:name,viewport,variants:reports,rotation,errors}));
-      } finally { await browser.close(); }
+      } finally {try{if(page)await page.evaluate(()=>window.__forgeResources?.restore());}finally{await browser.close();}}
     }
   } finally { await new Promise(resolve => server.close(resolve)); }
 }

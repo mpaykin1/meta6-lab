@@ -20,7 +20,7 @@ permissions:
 jobs:
   forge:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,6 +41,7 @@ jobs:
       - run: node --test ascii-forge/voxel/light-parity.test.mjs
       - run: node --test ascii-forge/voxel/history-parity.test.mjs
       - run: node --test ascii-forge/voxel/gpu-timer.test.mjs
+      - run: node --test ascii-forge/voxel/resource-probe.test.cjs
       - run: node ascii-forge/build-offline.mjs
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium webkit
@@ -57,6 +58,7 @@ jobs:
           FORGE_GLYPH_DETAILS: '1'
           FORGE_ROTATE: '1'
           FORGE_GPU_TIMING: '1'
+          FORGE_RESIZE_PROFILE: '1'
       - name: Voxel Forge landscape and first-frame rotation
         run: node ascii-forge/voxel/browser.test.cjs
         env:

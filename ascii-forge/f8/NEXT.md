@@ -376,3 +376,59 @@ motion/glyph stability. Physical-phone gate remains UNVERIFIED; PR497 draft.
 Следующее: новый CI и artifacts; resize GPU allocations/leaks, реальные moving
 frames/glyph stability, physical phone. Полную F8 приёмку/merge пока не заявлять.
 F10 сохраняется отдельно в PR498/27b1dcb, его camera bridge не трогался здесь.
+
+
+## 12.12.2026 · ascii-codex-1 · real three-minute resize handle profile
+
+- Fresh prompt01bab59/DOSKA7bcdbad/owner9c8964f/rulea8f2e25 и NEXT сверены;
+  catalog/index прочитан. PLAN GATE F8-resources1: reproduce real target
+  replacement and logical handle balance for180s×2engines with6rotations, PASS.
+  Beads store отсутствует; существующий NEXT используется без отдельного трекера.
+  Patch toolbox particle-physics — другой модуль, не импортировался.
+- resource-probe.cjs ставится addInitScript до getContext: оборачивает actual
+  create/delete Texture/FBO/RBO/Buffer/VAO/Shader/Program/Query/Sampler/TF/Sync
+  каждого настоящего WebGL2 context, возвращает native values/exceptions,
+  считает created/deleted/live/peak/failed. Snapshot только числа; deleted handles
+  не удерживаются. Restore проверяет ownership/descriptors, не удаляет world.
+  Resource unit2/2PASS; совместный запуск с gpu-timer cases8/8PASS.
+- FORGE_RESIZE_PROFILE=1 выполняет6настоящих setViewportSize, ждёт реальные
+  source frames, проверяет native world>=8цветов, исходные entity/properties/
+  mode/seed/cells/parts и live counts всех классов. Baseline один WebGL world
+  context. Требует actual Texture/FBO creation>0 и180000ms, не no-op «PASS».
+  Первый запуск нашёл раннюю QA готовность: API/seed уже был, scheduled initial
+  creation ещё не стартовала. Теперь профиль ждёт actual entity/cells и !busy;
+  game clock/состояние не подменяются. Первый прерванный запуск не финальный.
+- Финальная команда: прежний strict env +FORGE_RESIZE_PROFILE=1,
+  FORGE_BROWSERS=chromium,webkit FORGE_VIEWPORT=390x844
+  FORGE_SCREENSHOTS=../f8-resources-final node ascii-forge/voxel/browser.test.cjs.
+  Остальные флаги: VISIBLE_MASK1/REQUIRE_OBJECT_AREA1/INITIAL_SEED36961/
+  GLYPH_DETAILS1/ROTATE1/GPU_TIMING1; playwright-core skills-c06 и chromium1248.
+- Chromium180318.9ms/6rotations:64textures +40FBO созданы и столько же удалены;
+  live15textures/5FBO. WebKit180287.9ms/6:72textures +45FBO, тот же баланс и
+  live15/5. Все классы live равны baseline на каждом completed-frame sample,
+  failedCreations0, один context. LogicalHandleGate PASS, driverMemory/JSHeap/
+  physicalPhone UNVERIFIED. Это6sample points, не непрерывный VRAM/GC/FPS meter.
+- Затем в обоих engines4real-input scenes +first-frame rotation PASS: errors[],
+  всеobject masks>=15%, edge0, hooksRestored=true. Minarea15.1355% Chrome /
+  15.1329%WebKit. Native WebKit resource-5 просмотрен. Это8scene replays и
+  2additional rotations после профиля, не16cold scenes. Seed sequence сохранена.
+- Warm replay p95max75.3/120ms; allocation counter0 после180s adaptive warmup.
+  Это НЕ исправление прежнего cold/resize peak7962432bytes: runtime unchanged.
+  Cold landscape CI step остаётся отдельно без resource profile. GPU timer
+  instrumentation как раньше optional; не выдавать submission FPS за phone gate.
+- В CI180s×2 включено только в portrait step, artifact folder уже включает
+  *resources.json и first/last native PNG. Timeout15→25min для нового6min gate,
+  расписания/роли автозадач не менялись. Новый SHA CI проверить отдельно.
+  Предыдущий81bd64a: KONTUR49021240188/49021175205/49021132261 и telefon
+  49021132208 success; ASCII Forge49021132227 был in_progress при чтении.
+- QA прирост8223bytes(8.223КБ): probe2532 +unit2265 +browserdelta3426.
+  Runtime/HTML+0bytes: HTML122847/closure165198bytes остаются прежними;
+  protected reference и принятые игры не менялись.
+- Shared library PR225 дополнен границами logical handles/warm-cold;
+  canonical и существующая compatibility copy идентичны. SHA222da5b9323d4a2b
+  5101920edf0daf59a7ffa10f; Skill package check49023084728 SUCCESS (R1–R6/S1–S9).
+
+Следующее: actual cold resize target allocation optimization с сохранением
+изображения, driver/JS heap/leak measurements и moving glyph stability; физический
+телефон остаётся внешне непроверенным. Не повторять законченный180s handle gate
+без новых изменений. PR497 draft; новый CI/artifacts перед полной приёмкой.

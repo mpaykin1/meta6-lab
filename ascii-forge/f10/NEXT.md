@@ -46,3 +46,50 @@ F-voxel-cathedral занят отдельной claim/work от 04c5cd1, F8 brow
    опору/коллизии/разрушение и сохранения без изменения прежней игры/управления.
 4. Chromium/WebKit, реальные действия, объект≥15%, glyph×3, draw/tri/buffer/texture
    budgets и новый CI. Выпустить на Patch, когда игра готова, рекомендовать публикацию.
+
+## 12.12.2026 · ascii-codex-2 · публичный host uploader
+
+- Правила/доска прочитаны заново: ASCII_CODEX01bab59, DOSKA7bcdbad,
+  VOKSELNYY_LUCHa8f2e25; F10 разрешён после F-voxel. Patch toolbox проверен,
+  совместимого готового uploader не найдено, ничего чужого не импортировано.
+- PR498 head перед работой b3bfcd48fa57e5a724e9fbd147cca2bb7d97a170.
+  Checkout work/meta6-lab-forge оставлен без изменений: у cathedral есть локальный
+  index.html, git switch отказал, stash/reset не делались. Для F10 использован
+  чистый work/meta6-lab-f8, после fetch переключён на work/ascii-forge/F10.
+  F8 ветка8dbae91 уже сохранена и отправлена; её файлы в этом шаге не меняются.
+- Новый upload.mjs использует публичные initTexture/copyTextureToTexture3D
+  закреплённого Three.js r160; исходник API прочитан в games/twilight-isles/lib.
+  renderer.properties не используется в runtime; это остаётся только в QA для
+  получения handles при независимом GPU readback. На других версиях host API
+  адаптер явно отклоняется, не угадывает сигнатуру.
+- Вызывать между host render/composer submissions, без своего RAF/draw/renderer.
+  Первично создаёт три GPU textures, затем только fine8³/mask1³/coarse4³.
+  Ничего не делает с Texture.needsUpdate после редактирования. Reused descriptors,
+  Box3/Vector3 и packet, без новых массивов на каждый flush; source descriptors
+  не имеют GPU allocations. Caller сохраняет ownership volume/textures.
+- Сохраняет и временно нормализует UNPACK alignment/flip/premultiply/row/image/
+  skips и PIXEL_UNPACK_BUFFER; восстанавливает в finally, в том числе при ошибке.
+  Three public API ведёт свой texture binding cache; raw texture bindings и
+  renderer.resetState не используются. FBO/program/render target не переключает.
+  GL error/context loss отклоняется; ошибка копирования сохраняет pending edits.
+- Обновлён существующий volume-browser.test.cjs, уже вызываемый CI. В реальных
+  Chromium и WebKit390×844 с occupied t/P/g/W/H: errors[], sourcecity4769cells,
+  одна правка3texSubImage3D=512+1+64=577байт; clean flush0 команд;
+  две разные dirty bricks1154байта и readback обеих позиций. Полных texImage3D/
+  texStorage3D после init нет. Прерывание после первой из трёх копий сохраняет
+  dirty и повтор проходит; sentinel unpack/PBO/FBO сохранены. Dispose uploader
+  не удаляет volume, dispose volume удаляет3GPU handles, memory textures ровно3.
+- Команды: node --test ascii-forge/f10/volume.test.mjs (3/3 PASS);
+  F10_BROWSERS=chromium,webkit node ascii-forge/f10/volume-browser.test.cjs (оба PASS).
+  Локальный F10_PLAYWRIGHT — абсолютный путь к playwright-core из skills-c06,
+  CHROMIUM_PATH — chromium-1248; первый запуск с относительным require не прошёл,
+  исправлен env; sandbox EPERM потребовал разрешённый запуск браузеров вне sandbox.
+- upload.mjs3394байта (3,394КБ) нового runtime; volume5935байт из прежнего шага,
+  оба модуля9,329КБ. Игровые HTML+0байт, принятые версии не затронуты.
+
+Далее: шаг1 выше (точный accepted Island0.7.7 и его renderer/camera/compositor)
+остаётся первым перед внедрением. Затем подключить этот public uploader в host
+и исходный voxel shader с правильным depth, без второго мира. Это GPU data test,
+не изображение/ввод/коллизии/FPS интегрированной игры и не физический iPhone PASS.
+F8/PR497 и cathedral/PR499 продолжаются отдельно; интегрировать их без потерь,
+не объявлять весь F10 готовым по успешному readback. Проверить Actions PR498.

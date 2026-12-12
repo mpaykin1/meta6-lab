@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-11T23:57:53.129Z",
+  "generated_at": "2026-12-12T08:13:48.264Z",
   "sha": {
-    "lab": "101bc458ec6e5246248e84dacd576df8db9e2404",
+    "lab": "f8525724899a03d7eaaa4fe8946de9e1fde90d9e",
     "mg": "f69974da20a8518a86052e60f8da597a4f2cd071"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48901945100",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48950987039",
   "review": {
     "protected": [
       {
@@ -462,11 +462,6 @@
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
-        "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48858966697",
-        "step": "Build sandbox site (main + all lab/** previews)"
-      },
-      {
         "workflow": "META BOT",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48826294370",
         "step": "Play all games"
@@ -621,9 +616,14 @@
   "pr": {
     "open": 6,
     "conflicts": 4,
-    "merged": 111,
+    "merged": 112,
     "closed": 205,
     "mergedItems": [
+      {
+        "number": 490,
+        "title": "Кузница: рендер ВОКСЕЛЬНЫЙ ЛУЧ (Atlas × Lithium)",
+        "sha": "f8525724899a03d7eaaa4fe8946de9e1fde90d9e"
+      },
       {
         "number": 489,
         "title": "Задания GPT/Codex: собрать игру по своду и найти пробелы",
@@ -1628,7 +1628,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3793,
+      "count": 3796,
       "folders": "нет данных"
     },
     "mg": {

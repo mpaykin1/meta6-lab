@@ -1,12 +1,11 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-11T23:57:53.129Z | МГЛ: 101bc458ec6e5246248e84dacd576df8db9e2404 | МГ: f69974da20a8518a86052e60f8da597a4f2cd071 | https://github.com/mpaykin1/meta6-lab/actions/runs/48901945100
+UTC: 2026-12-12T08:13:48.264Z | МГЛ: f8525724899a03d7eaaa4fe8946de9e1fde90d9e | МГ: f69974da20a8518a86052e60f8da597a4f2cd071 | https://github.com/mpaykin1/meta6-lab/actions/runs/48950987039
 ## ПРОВЕРИТЬ CLAUDE
 - PR #486 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780: shared/modules/organic-ascii-terrain/test.mjs
 - PR #484 9132341d43b611b2507bac46fdad419793a121b7: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - ещё 51: https://github.com/mpaykin1/meta6-lab/pulls
 - МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/48900383356 | Run node scripts/dispetcher/run.mjs
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/48858966697 | Build sandbox site (main + all lab/** previews)
-- МГЛ: ещё 1: https://github.com/mpaykin1/meta6-lab/actions
+- МГЛ: META BOT | https://github.com/mpaykin1/meta6-lab/actions/runs/48826294370 | Play all games
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
 - ещё 7: https://github.com/mpaykin1/meta6-lab/blob/main/automation/SLIYANIE.md
@@ -34,12 +33,12 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 6 | конфликт: 4 | слито: 111 | закрыто: 205
+открыто: 6 | конфликт: 4 | слито: 112 | закрыто: 205
+#490 Кузница: рендер ВОКСЕЛЬНЫЙ ЛУЧ (Atlas × Lithium) | f8525724899a03d7eaaa4fe8946de9e1fde90d9e
 #489 Задания GPT/Codex: собрать игру по своду и найти пробелы | e836f20ddefb971a95eebf7ac6157226c5fc4d40
-#486 Organic ASCII Terrain — reusable GPU terrain module | 0440c1935f1c3d5e442f0ac5cf08539a1f9d2780
-ещё 109: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
+ещё 110: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3793 коммитов | нет данных
+МГЛ: 3796 коммитов | нет данных
 МГ: 121 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

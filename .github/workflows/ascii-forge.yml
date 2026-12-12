@@ -53,6 +53,22 @@ jobs:
           FORGE_REQUIRE_OBJECT_AREA: '1'
           FORGE_INITIAL_SEED: '36961'
           FORGE_GLYPH_DETAILS: '1'
+          FORGE_ROTATE: '1'
+      - name: Voxel Forge landscape and first-frame rotation
+        run: node ascii-forge/voxel/browser.test.cjs
+        env:
+          FORGE_SCREENSHOTS: ${{ runner.temp }}/voxel-landscape-screenshots
+          FORGE_VIEWPORT: '844x390'
+          FORGE_VISIBLE_MASK: '1'
+          FORGE_REQUIRE_OBJECT_AREA: '1'
+          FORGE_INITIAL_SEED: '36961'
+          FORGE_GLYPH_DETAILS: '1'
+          FORGE_ROTATE: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voxel-forge-landscape
+          path: ${{ runner.temp }}/voxel-landscape-screenshots
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -269,3 +269,46 @@ PR498 независимый public uploader abc6037, не потерять ег
 F10 PR498 теперь4e3397b: original Island host port, Chromium GPU PASS,
 локальный WebKit context loss повторяется и на unchanged accepted HTML;
 его CI/совместимость не смешивать с успешным WebKit этого voxel Forge replay.
+
+## 12.12.2026 · ascii-codex-1 · landscape и настоящий поворот
+
+- Свежие prompt01bab59/DOSKA7bcdbad/rulea8f2e25/AGENTS9c8964f сверены;
+  catalog35bfa84, применён прежний microglyph guard. Patch toolbox проверен,
+  чужой renderer не импортирован. Перед работой PR497 headb271564.
+  На этом SHA ASCII Forge48997319928, KONTUR48997322298/48997319736,
+  telefon48997319775 success; это не результат нового SHA.
+- Добавлен FORGE_VIEWPORT=390x844|844x390. Первый landscape RED: собор14,9948%
+  при неизменном пороге15%. Причина: generic camera всегда ставила длинную
+  ось вертикально, даже на широком экране. В landscape ось теперь горизонтальна.
+  Лес затем дал11,093%; для landscape forest использован существующий геометрический
+  подбор ракурса по открытым граням/полному фрустуму, как у dragon. Клетки/материалы,
+  порог/модель/контраст не менялись. Portrait composition сохранена.
+- Новый live rotation RED: landscape→portrait дал202edgePixels, объект обрезался
+  старой сглаженной позицией. Resize теперь пересчитывает fit и сбрасывает только
+  camE/camT; инерция при обычном создании сохраняется, player/model не перемещаются.
+- FORGE_ROTATE=1 ставит GPU mask hook ДО setViewportSize, игнорирует старый размер
+  и снимает первый подходящий source GPU pass в новом viewport. Не ждёт easing.
+  Проверяет15%/edge0 и сохранение entity/properties/variant/mode/seed/cells/parts,
+  native world>=8цветов, сохраняет rotation mask/native/glyph3.
+- Финальный код проверен последовательными командами обоих движков:
+  FORGE_VIEWPORT=844x390 FORGE_ROTATE=1 (work/f8-landscape-armed-final),
+  затем390x844/ROTATE1 (work/f8-portrait-armed-final); остальные strict env прежние:
+  FORGE_VISIBLE_MASK1/REQUIRE_OBJECT_AREA1/INITIAL_SEED36961/GLYPH_DETAILS1.
+  Всего16/16сцен и4/4поворота PASS, errors[], все edge0. Live rotation — собор,
+  cold scenes — собор/dragon/forest/повтор собора. Это эмуляция viewport, не телефон.
+- Landscape areas Chromium21,398/15,637/29,481/21,230%;
+  WebKit21,398/15,635/29,481/21,230%. Поворот в portrait25,106/25,098%.
+  Portrait Chromium25,756/15,162/20,372/25,106%; WebKit25,756/15,165/20,372/25,106%.
+  Поворот в landscape21,230% у обоих. Native forest/cathedral/rotation и glyph3
+  просмотрены, модель целиком в кадре, world и низкоконтрастная фактура сохранены.
+- Max56draws/149483tri, texture88420bytes/frame, geometry0, unknown0;
+  performance/physical-phone PASS не заявляется. Camera corner/light parity unit
+  PASS; повтор build.py побайтно тот же, reference SHA256a1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f.
+- CI теперь требует обе ориентации и оба направления поворота, отдельный artifact
+  voxel-forge-landscape. HTML122643байта (+22), camera-fit3900 (+270), runtime
+  прирост292байта (0,292КБ). Полная статическая closure HTML+imports+lexicon
+  164994байта (164,994КБ), без QA; прочие runtime файлы не менялись.
+
+Следующее: новый CI и оба artifact набора, затем движение/устойчивость глифов,
+long-frame/resize-allocation/leak profile и физический телефон. Не выдавать
+portrait/landscape/rotation PASS за полный performance gate. PR497 остаётся draft.

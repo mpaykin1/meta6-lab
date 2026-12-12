@@ -3,9 +3,9 @@ const assert=require('node:assert/strict');
 // Diagnostic-only pass. Reuse the actual source trace()/project(), actual cell
 // textures and same-frame Atlas depth. ID=1 only at this seeded creation's cells;
 // original terrain, terrace, trees and unrelated raster models never get IDs.
-async function captureVisibleForgeMask(page,creation,{emptyOwnership=false,occlusionControl=false,depthStorageHint}={}){
+async function captureVisibleForgeMask(page,creation,{emptyOwnership=false,occlusionControl=false,depthStorageHint,waitForViewport=null,onInstalled}={}){
   assert.ok(['depth24','depth24-stencil8'].includes(depthStorageHint),'Explicit tested backend depth storage required');
-  await page.evaluate(async({creation,emptyOwnership,occlusionControl,depthStorageHint})=>{
+  await page.evaluate(async({creation,emptyOwnership,occlusionControl,depthStorageHint,waitForViewport})=>{
     if(window.__forgeVisibleMask)throw Error('Mask capture already installed');
     const {build}=await import('/ascii-forge/voxel/parts.js');
     const zone={cx:48,cz:39,y0:20,w:26,d:28,h:43};
@@ -140,7 +140,9 @@ vec4 clip=project(p);if(clip.w<=0.)discard;gl_FragDepth=clamp(.5+.5*clip.z/clip.
       if(!state.result&&!state.error)try{
         const program=gl.getParameter(gl.CURRENT_PROGRAM),info=inspect(program),onscreen=gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING)===null;
         if(info.kind==='volume')primary={program,info};
-        if(onscreen&&(info.kind==='volume'||info.kind==='compose')&&primary)state.result=measure(primary.program,primary.info);
+        const ready=!waitForViewport||(innerWidth===waitForViewport.width&&innerHeight===waitForViewport.height&&
+          canvas.clientWidth===waitForViewport.width&&canvas.clientHeight===waitForViewport.height);
+        if(ready&&onscreen&&(info.kind==='volume'||info.kind==='compose')&&primary)state.result=measure(primary.program,primary.info);
       }catch(error){state.error=error.message;}
       return original.apply(this,args);
     };
@@ -150,9 +152,10 @@ vec4 clip=project(p);if(clip.w<=0.)discard;gl_FragDepth=clamp(.5+.5*clip.z/clip.
       if(descriptor)Object.defineProperty(gl,'drawArrays',descriptor);else delete gl.drawArrays;
       if(gl.drawArrays!==original)throw Error('Mask hook restoration failed');delete window.__forgeVisibleMask;
     }};
-  },{creation,emptyOwnership,occlusionControl,depthStorageHint});
+  },{creation,emptyOwnership,occlusionControl,depthStorageHint,waitForViewport});
   let state;
   try{
+    if(onInstalled)await onInstalled();
     await page.waitForFunction(()=>window.__forgeVisibleMask.state.result||window.__forgeVisibleMask.state.error,null,{polling:100,timeout:30000});
     state=await page.evaluate(()=>window.__forgeVisibleMask.state);
   }finally{await page.evaluate(()=>window.__forgeVisibleMask.restore());}

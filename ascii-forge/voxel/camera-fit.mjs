@@ -11,14 +11,17 @@ export function fitForgeCamera(cells,{aspect,voxelSize=.16,entity,margin=entity=
   const target=low.map((n,i)=>(n+high[i])*.5),span=high.map((n,i)=>n-low[i]);
   // In portrait put the longer ground dimension along the vertical screen
   // direction, instead of presenting an elongated dragon sideways.
-  let directions=[span[0]>span[2]?[.50,.82,.15]:[.15,.82,.50]],surface=null;
-  if(entity==='dragon'){
+  // In landscape the long ground axis belongs horizontally, rather than using
+  // the portrait composition and leaving most of the wide frame empty.
+  const viewAlongX=(span[0]>span[2])===(aspect<1);
+  let directions=[viewAlongX?[.50,.82,.15]:[.15,.82,.50]],surface=null;
+  if(entity==='dragon'||entity==='forest'&&aspect>=1){
     let mx=0,mz=0;for(const c of cells){mx+=c[0]+.5;mz+=c[2]+.5;}mx/=cells.length;mz/=cells.length;
     let xx=0,zz=0,xz=0;for(const c of cells){const x=c[0]+.5-mx,z=c[2]+.5-mz;xx+=x*x;zz+=z*z;xz+=x*z;}
     const angle=.5*Math.atan2(2*xz,xx-zz);directions=[];
-    // Cross-shaped wings leave empty corners in an axis-aligned box. Select
+    // Spread-out wings/crowns leave empty corners in an axis-aligned box. Select
     // the yaw with the tightest full-geometry fit, never by cropping pixels.
-    for(const degrees of [25,40,55,70,82])for(let i=0;i<8;i++){
+    for(const degrees of entity==='forest'?[18,25,40,55,70,82]:[25,40,55,70,82])for(let i=0;i<8;i++){
       let x=Math.cos(angle+i*Math.PI/8),z=Math.sin(angle+i*Math.PI/8);if(z<0){x=-x;z=-z;}
       const pitch=degrees*Math.PI/180;directions.push([x*Math.cos(pitch),Math.sin(pitch),z*Math.cos(pitch)]);
     }

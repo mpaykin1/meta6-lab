@@ -50,8 +50,11 @@ async function worldColors(page,png) {
 }
 
 async function main() {
+  const viewport={'390x844':{width:390,height:844},'844x390':{width:844,height:390}}[process.env.FORGE_VIEWPORT||'390x844'];
+  assert.ok(viewport,'FORGE_VIEWPORT must be 390x844 or 844x390');
   if(process.env.FORGE_REQUIRE_OBJECT_AREA==='1')assert.equal(process.env.FORGE_VISIBLE_MASK,'1','area gate requires a real GPU mask');
   if(process.env.FORGE_GLYPH_DETAILS==='1')assert.equal(process.env.FORGE_VISIBLE_MASK,'1','glyph detail crop requires the actual object mask');
+  if(process.env.FORGE_ROTATE==='1')assert.equal(process.env.FORGE_VISIBLE_MASK,'1','rotation requires the actual object mask');
   const server = createServer(async (req, res) => {
     const relative = decodeURIComponent(req.url.split('?')[0]);
     const filename = path.resolve(root, '.' + relative);
@@ -70,7 +73,7 @@ async function main() {
       const browser = await ({chromium,webkit}[name]).launch({headless:true,
         ...(name === 'chromium' && process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {})});
       try {
-        const page = await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+        const page = await browser.newPage({viewport,deviceScaleFactor:1,isMobile:true,hasTouch:true});
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
@@ -164,9 +167,31 @@ async function main() {
           seen.set(phrase, report.seed);
           reports.push(report);
         }
+        let rotation=null;
+        if(process.env.FORGE_ROTATE==='1'){
+          const before=await page.evaluate(()=>window.Forge.state()),to={width:viewport.height,height:viewport.width};
+          // Arm before resizing: the first eligible GPU pass at the new viewport
+          // is measured, without waiting for camera easing to hide clipping.
+          const mask=await captureVisibleForgeMask(page,{entity:before.entity,properties:before.properties,
+            action:'build',seed:before.seed,variant:before.variant},{depthStorageHint:name==='webkit'?'depth24':'depth24-stencil8',
+            waitForViewport:to,onInstalled:()=>page.setViewportSize(to)});
+          const {png,...metrics}=mask;
+          await writeFile(path.join(output,`${name}-rotation.mask.png`),png);
+          assert.ok(metrics.areaFraction>=.15,`Rotation object below15%: ${JSON.stringify(metrics)}`);
+          assert.equal(metrics.edgePixels,0,`Rotation clips the object: ${JSON.stringify(metrics)}`);
+          const after=await page.evaluate(()=>window.Forge.state());
+          for(const key of ['entity','properties','variant','mode','seed','cells','parts'])assert.deepEqual(after[key],before[key],`Rotation changed ${key}`);
+          const native=await completedFrame(page);await writeFile(path.join(output,`${name}-rotation.native.png`),native);
+          const colors=await worldColors(page,native);assert.ok(colors>=8,'Rotation native world blank');
+          rotation={from:viewport,to,seed:after.seed,cells:after.cells,visibleObjectMask:metrics,nativeWorldColors:colors};
+          if(process.env.FORGE_GLYPH_DETAILS==='1'){
+            const detail=await glyphDetail(page,native,metrics);await writeFile(path.join(output,`${name}-rotation.glyph3.png`),detail.png);
+            rotation.glyphDetail=detail.metadata;
+          }
+        }
         assert.equal(errors.length, 0, errors.join('\n'));
-        await writeFile(path.join(output, `${name}-report.json`), JSON.stringify({reports,errors},null,2));
-        console.log(JSON.stringify({browser:name,variants:reports,errors}));
+        await writeFile(path.join(output, `${name}-report.json`), JSON.stringify({viewport,reports,rotation,errors},null,2));
+        console.log(JSON.stringify({browser:name,viewport,variants:reports,rotation,errors}));
       } finally { await browser.close(); }
     }
   } finally { await new Promise(resolve => server.close(resolve)); }

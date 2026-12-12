@@ -515,7 +515,7 @@ buttons[7].onclick=()=>{frameFocus();editMode=editMode===2?0:2;buttons[7].classL
   // render() already applies Atlas's 1.23 portrait distance multiplier.
   forgeDist=framing.distance/(aspect<1?1.23:1);
  }
- addEventListener('resize',()=>{if(forgeFitCells)frameCreation(forgeFitCells);});
+ addEventListener('resize',()=>{if(forgeFitCells){frameCreation(forgeFitCells);camE=null;camT=null;}});
  function forgeMake(text,seed){const p=parsePhrase(String(text||''));if(!p.entity){menuBtn.animate([{background:'#7a2b22'},{background:'#142522c9'}],{duration:900});return false;}
   const props=p.properties.filter(x=>WORKS.includes(x)),mode=p.action==='fly'?'fly':p.action==='collapse'?'collapse':'build';
   forgeSeed=seed===undefined?(forgeSeed*48271+7919)%2147483647:seed;

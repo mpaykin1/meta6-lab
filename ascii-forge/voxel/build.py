@@ -11,9 +11,11 @@ def sub(old, new, count=1):
     s = s.replace(old, new)
 
 sub('<title>HYBRID · Atlas × Lithium 3</title>', '<title>Кузница · Воксельный луч</title><link rel="icon" href="data:,">')
+# Global world shortcuts must not consume Space/letters while entering a phrase.
+sub("addEventListener('keydown',e=>{held.add(e.code);", "addEventListener('keydown',e=>{if(e.target instanceof Element&&(e.target.isContentEditable||e.target.closest('input,textarea,select')))return;held.add(e.code);")
 # 1. Модуль: словарь Кузницы и детали-штампы; код игры остаётся в своей функции-области.
 sub("<script>(()=>{'use strict';",
-    "<script type=\"module\">import {createParser} from '../parser.js';import {build as forgeBuild} from './parts.js';"
+    "<script type=\"module\">import {createParser} from '../parser.js';import {build as forgeBuild} from './parts.js';import {fitForgeCamera} from './camera-fit.mjs';import {architectureVariant} from './cathedral-variant.mjs';"
     "const forgeLexicon=await fetch(new URL('../lexicon.json',import.meta.url)).then(r=>r.json());(()=>{'use strict';")
 # 2. Площадка вместо храма: храм, башни, контрфорсы и лампы убраны, террасы, родник и роща остались.
 a = s.index('for(let z=14;z<=59;z++)'); b = s.index(' // Separate spring basin')
@@ -25,12 +27,24 @@ sub('if(Math.abs(x)<7&&z<0||Math.abs(x+1)<2)continue;', 'if(Math.abs(x)<7&&z<0||
 sub('if(m==14)return vec3(.11,.12,.15);', 'if(m==14)return vec3(.11,.12,.15);if(m==15)return vec3(.46,.14,.09);if(m==16)return vec3(.40,.12,.14);if(m==17)return vec3(.86,.80,.64);if(m==18)return vec3(.21,.25,.33);if(m==19)return vec3(.86,.85,.80);if(m==20)return vec3(.09,.30,.19);')
 sub('m<0||m>14', 'm<0||m>20')
 sub('c[3]<1||c[3]>14', 'c[3]<1||c[3]>20')
+sub('const counts=new Uint8Array(16);function reduceCell(', 'const counts=new Uint8Array(21);function reduceCell(')
 sub('[1,2,3,7,8,10,11,14].includes(m)', '[1,2,3,7,8,10,11,14,15,16,17,18,19,20].includes(m)')
 # 4. Очередь Кузницы внутри Lithium: рост слоями, прилёт сверху, обрушение, поджог.
 sub('function update(t){if(t<next||(!water.length&&!fire.length&&!fall.length&&!grow.length&&!lava.length&&!bodies.length))return;',
     'function update(t){if(t<next||(!forgeQ&&!water.length&&!fire.length&&!fall.length&&!grow.length&&!lava.length&&!bodies.length))return;')
 sub('next=t+.14;tick++;updateBodies();', 'next=t+.14;tick++;updateBodies();if(forgeQ)stepForge();')
 sub('if(lightDirty&&time-lastLight>.40)', 'if(lightDirty&&time-lastLight>(forgeQ?1.2:.40))')
+# Fixed world-space microglyph footprint: the original 5.5 cm glyphs collapse
+# into dots in the adaptive phone framebuffer. Keep the original ink contrast.
+# Both the direct ray and existing compose path must use the same grid.
+sub('grid=q/max(.055,h.d*.004)', 'grid=q/max(.08,h.d*.004)')
+sub('grid=v/max(.055,d*.004)', 'grid=v/max(.08,d*.004)')
+# Same light propagation, in the same neighbour order, without allocating a
+# nested direction array/iterator for every probe in every diffusion pass.
+sub('for(let [dx,dy,dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){let X=x+dx,Y=y+dy,Z=z+dz;if(X>=0&&Y>=0&&Z>=0&&X<LX&&Y<LY&&Z<LZ){let j=li(X,Y,Z);v=Math.max(v,lightA[j]*.69*(1-.75*occ[k]));}}',
+    'const transmission=1-.75*occ[k];if(x+1<LX)v=Math.max(v,lightA[k+1]*.69*transmission);if(x>0)v=Math.max(v,lightA[k-1]*.69*transmission);if(y+1<LY)v=Math.max(v,lightA[k+LX]*.69*transmission);if(y>0)v=Math.max(v,lightA[k-LX]*.69*transmission);if(z+1<LZ)v=Math.max(v,lightA[k+LX*LY]*.69*transmission);if(z>0)v=Math.max(v,lightA[k-LX*LY]*.69*transmission);')
+sub('for(let [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){let X=x+dx,Z=z+dz;if(X>=0&&Z>=0&&X<LX&&Z<LZ){a+=skyVis[li(X,y,Z)];n++;}}',
+    'if(x+1<LX){a+=skyVis[k+1];n++;}if(x>0){a+=skyVis[k-1];n++;}if(z+1<LZ){a+=skyVis[k+LX*LY];n++;}if(z>0){a+=skyVis[k-LX*LY];n++;}')
 forge = r'''
  const FZ={cx:48,cz:39,y0:floor+1,w:26,d:28,h:H-2-floor};let forgeQ=null;
  function clearZone(){for(let z=FZ.cz-FZ.d;z<=FZ.cz+FZ.d;z++)for(let y=FZ.y0;y<H;y++)for(let x=FZ.cx-FZ.w;x<=FZ.cx+FZ.w;x++)if(get(x,y,z))put(x,y,z,0);}
@@ -64,5 +78,5 @@ sub('let F=norm(sub(target,E)),', 'if(!flight&&!travelMode){if(!camE){camE=E.sli
 glue = (root / 'ascii-forge/voxel/forge-ui.js').read_text(encoding='utf-8')
 sub(' function resume(){', glue + '\n function resume(){')
 s = s.replace('focus=true,editMode', 'focus=true,editMode', 1)
-(root / 'ascii-forge/voxel/index.html').write_text(s, encoding='utf-8')
+(root / 'ascii-forge/voxel/index.html').write_text(s, encoding='utf-8', newline='\n')
 print('index.html', len(s.encode()), 'bytes')

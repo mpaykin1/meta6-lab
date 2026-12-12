@@ -21,3 +21,251 @@
 - 07.12.2026 UTC: [check-wings-preview.cjs](https://github.com/mpaykin1/meta6-lab/commit/bf32e7f9f445f6510a90ea12b6e3789a8f006e7b) загружает исходные HTML и wings.js с заданного checkout. Playwright отдаёт фиксированные URL модулей из файлов Кузницы, блокируя остальные запросы. Three.js из репозитория побайтно совпал с Three.js 0.160.1 с jsDelivr. Команда: `node ascii-forge/check-wings-preview.cjs /tmp/wing-artifact/wings-preview.html /tmp/wing-frames chromium webkit`; рядом с HTML положить wings.js с тем же SHA. Chromium на неизменённом `2b59dd1` получил все пять ресурсов, отрисовал анимацию и затем отклонил нажатие: canvas перехватывает `#variant`. Одного z-index для nav недостаточно. Во временной копии `canvas{display:block;position:fixed;inset:0;pointer-events:none}` и `nav{position:fixed;z-index:1;…}` дали три кадра вариантов и один оригинальный кадр после настоящих касаний. Это диагностика изменённой копии, исходный SHA не принят. WebKit локально не запустился: отсутствуют libgtk-4.so.1, libgraphene-1.0.so.0, libharfbuzz-icu.so.0, libmanette-0.2.so.0, libhyphen.so.0 и libGLESv2.so.2. Следующее: запустить новый HTML после исправления на обоих движках, проверить кадры силуэтов и крепления с реальными деталями и подключить проверку к F8 после появления деталей в main. Опубликованный HTML +0 байт. [Сетевой блокер](https://github.com/mpaykin1/meta6-lab/pull/485#issuecomment-7471028527).
 
 - 07.12.2026 UTC: офлайн-проверка берёт Three.js, Real ASCII и surface из `vendor/` рядом с входным HTML, если тот импортирует локальную сборку Three.js. Старые снимки с внешними URL по-прежнему проигрываются из закреплённых файлов репозитория. Chromium сохранил три варианта и кадр после переключения ASCII для обеих временных копий с исправленным CSS. Точный [HEAD P-dragon-wings b11876d](https://github.com/mpaykin1/meta6-lab/commit/b11876d7d3134ad8c5eb24de07d28d06dda3a75a) загрузил локальные модули и отрисовал анимацию, но касание `#variant` всё ещё блокирует canvas. Вызов прежний: `node ascii-forge/check-wings-preview.cjs /tmp/wing-artifact/wings-preview.html /tmp/wing-frames chromium webkit`. Для новой версии рядом с HTML нужны `wings.js` и оригинальная папка `vendor/` из того же SHA. Следующий шаг: повторить Chromium и WebKit на исправленном GPT SHA, затем подключить сценарий F8 после появления деталей в main. Опубликованный HTML +0 байт.
+
+## F8-voxel-browser · ascii-codex-3 · 12.12.2026
+
+- Свежая доска: F-voxel уже main, PR494 merge6ee4277; main checkout04c5cd1.
+  M-engine в этом запуске не менялся. Созданы claim/work ascii-forge/F8-voxel-browser.
+- Реальный неизменённый browser.test.cjs main прошёл Chromium: меню, собор,
+  огненный дракон, лес, повтор собора, 0 ошибок. Ошибку не выдумывали.
+- frame-sample.cjs считает только source RAF callbacks с реальными GL draws,
+  исключает polling callbacks, сохраняет elapsed/submissionFps/p50/p95,
+  maxDraws/maxTriangles. GL-методы, наличие собственных свойств и RAF возвращаются
+  с проверкой ownership; отложенные callbacks после остановки ничего не считают.
+  GPU duration=null, physicalPhoneGate=UNVERIFIED: это не физический телефон.
+- browser.test.cjs теперь записывает frameSample для каждой из четырёх настоящих
+  сцен и отвергает >150 draws / >150000 triangles. Остальные page/native PNG,
+  occupied globals, реальный ввод, чистый экран и смена seed не ослаблены.
+- Локальная команда из корня: FORGE_BROWSERS=chromium,webkit node
+  ascii-forge/voxel/browser.test.cjs; FORGE_PLAYWRIGHT локально указывает на уже
+  установленный playwright-core, CHROMIUM_PATH на chromium-1248. В CI эти env
+  overrides не нужны, штатный workflow уже вызывает этот browser.test.cjs.
+- Ранние прогоны обоих движков прошли 4/4 сцены, ошибки0, max54draws/138490tri;
+  окончательный прогон после проверки property-descriptor restoration повторён.
+  Chromium: 27,03–35,11 submission/s, 41–53 завершённых кадров на1508–1517мс,
+  hooksRestored=true. Итог WebKit проверить перед push и сохранить здесь.
+- Новый QA helper3756байт (3,756КБ); игровые runtime/HTML +0байт.
+  Ни renderer, ни parts.js, ни build.py, ни эталоны этим шагом не меняются.
+- Регистрация одной строки ZADACHI.md в main через CAS была отклонена automatic
+  approval review: прямое изменение default-ветки без отдельного разрешения.
+  Это действие не повторялось через shell. Более безопасная регистрация подготовлена
+  одной строкой в этой рабочей ветке для PR; остальной реестр сохранён.
+
+Следующее: проверить новый CI и артефакт voxel-forge-cathedrals; затем F8 должен
+доказать ≥15% настоящей видимой маски объекта, глифы×3 и реальное разнообразие
+геометрии (другой seed один этого не доказывает). Buffer/texture uploads и FPS
+физического телефона этим счётчиком не принимаются. F10 и вариант cathedral.mjs
+делают по свежим claim/work, не пересекаться с активными файлами другого запуска.
+
+Окончательный повтор с restoration собственных GL descriptors завершён:
+Chromium4/4 и WebKit4/4, errors[], max54draws/138490tri, page/native world>=8,
+hooksRestored=true. WebKit26,01–43,71 submission/s (40–67 callbacks/1520–1538мс).
+Это измерение текущего desktop browser backend, не GPU duration и не телефон.
+Remote expected head перед записью:04c5cd1cce9c20aca16a0efbfdb37ac2fbd19ffc,
+проверен git ls-remote; push только fast-forward, без force.
+
+## 12.12.2026 · продолжение F8 · видимая площадь и настоящий набор
+
+- Новые правила сверены на GitHub: ASCII_CODEX 01bab59, DOSKA 7bcdbad,
+  VOKSELNYY_LUCH a8f2e25; cathedral-вариант отдельно в PR499, здесь его не заменять.
+- Подтверждён RED: pressSequentially вместо fill терял пробелы, поскольку исходный
+  глобальный keydown обрабатывал Space внутри input. build.py теперь пропускает
+  editable targets; эталон не изменён. Тест вводит все четыре фразы клавишами,
+  сравнивает целое значение и нажимает настоящую кнопку Создать.
+- visible-mask.cjs строит R8UI ownership из реальных parts.build/seed, использует
+  исходные GPU trace/project и текущие cells/bricks/coarse, копирует Atlas depth
+  того же кадра перед композицией и считает только видимый объект. Мировые цветные
+  пиксели не являются маской. Пустая ownership и полностью закрывающая depth дают0.
+  Chromium требует DEPTH24_STENCIL8, локальный WebKit DEPTH_COMPONENT24; hint явный,
+  неверная глубина/GL error приводят к FAIL, ошибок ради PASS не скрываем.
+- Старое положение камеры давало примерно2,8–10% и честно не проходило15%.
+  camera-fit.mjs решает фрустум по всем углам занятых клеток, для дракона выбирает
+  ракурс по геометрии открытых граней. Модель, материалы и порог15% не изменены;
+  тест независимо проецирует все8 углов всех клеток в portrait/landscape.
+  Камера пересчитывается только при создании/resize, не в горячем цикле рендера.
+- Воспроизводимость: FORGE_INITIAL_SEED=36961 временно закрепляет единственный
+  Date.now при старте RNG и затем восстанавливает его; performance/RAF не подменены.
+  Seed дракона308413800, остальных133915481/1085906715/2022191708. Это не поиск
+  случайного зелёного прогона: известный красный дракон исправлялся на том же seed.
+- Команда: FORGE_BROWSERS=chromium,webkit FORGE_VISIBLE_MASK=1
+  FORGE_REQUIRE_OBJECT_AREA=1 FORGE_INITIAL_SEED=36961 node
+  ascii-forge/voxel/browser.test.cjs. Локальный FORGE_PLAYWRIGHT указывает на
+  ../skills-c06/meta-assets/projects/real-ascii-converter/skills/real-ascii-converter/node_modules/playwright-core;
+  CHROMIUM_PATH на chromium-1248. Артефакты work/f8-strict-visible-final вне git.
+- Chromium4/4: площадь21,025/15,162/20,372/21,694%; WebKit4/4:
+  21,046/15,132/20,372/21,694%; edgePixels0 во всех восьми сценах, errors[].
+  Оба отрицательных контроля0, hooksRestored=true. Native/page кадры непустые;
+  снимки дракона и маски, собора просмотрены. Не объявляем desktop физическим iPhone.
+  Max54 draws/143636 triangles; submission/s20,50–37,75 Chromium,
+  27,06–41,26 WebKit; GPU duration=null, physicalPhoneGate=UNVERIFIED.
+- CI теперь требует реальную маску≥15%, отсутствие обрезания, этот regression seed
+  и тест фрустума. node --test camera-fit.test.mjs PASS; повтор python build.py
+  побайтно воспроизводим. SHA256 эталона a1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f.
+- Размеры raw UTF-8: index.html122805байт (122,805КБ), было121545, +1,260КБ;
+  отдельный игровой camera-fit3630байт (+3,630КБ), суммарная прибавка runtime4,890КБ.
+  visible-mask13443байт (13,443КБ) — только QA, в игру не импортируется.
+
+Следующее: проверить Actions PR497 на новом SHA и артефакты Linux обоих движков
+(формат default depth должен быть совместим; любой blit error исправить, не заглушать).
+После этого соединить с PR499, сохранив его variant/report/parts imports и этот
+camera/input fix, повторить маску для настоящего cathedral-варианта. Глифы×3,
+измеренные uploads и физический телефон остаются открыты; весь F8 не принят,
+PR497 оставлять draft. NEXT сохранять до полной сдачи; принятые игры не менять.
+
+## 12.12.2026 · ascii-codex-1 · cathedral + F8 вместе
+
+- Свежие prompt01bab59/доска7bcdbad/правилоa8f2e25 не изменили решение.
+  В F8 head8dbae91 объединён точный PR499 head e275c3b, после его простоя >60мин;
+  исходная ветка PR499 не переписывалась. Учитывать: главный совместный кандидат
+  теперь PR497; до его сдачи PR499 отдельно не закрывать и не объявлять готовым.
+- Сохранены обе стороны конфликтов: architectureVariant и fitForgeCamera imports,
+  выбор variant/seed%3, report/parts/cells, camera fit и настоящий key typing,
+  frame sample и GPU маска вместе с cathedral assertions. index.html пересобран
+  из build.py, руками конфликтный generated HTML не выбирался. Coarse21материал,
+  palette0–20,6mutation traps, словоформы и старые city/dragon/forest сохранены.
+- В partial clone обычный merge запросил отсутствующий blob вне нужных файлов;
+  git -c merge.renames=false merge --no-commit объединил ветки, затем конфликты
+  разрешены по исходникам. Это не ours/theirs whole-file overwrite.
+- Команда строгого браузерного прогона прежняя, seed36961, каталог артефактов
+  work/f8-cathedral-integrated. Chromium4/4 и WebKit4/4, errors[], отрицательные
+  mask controls0, все edgePixels0. Chromium площадь25,756/15,162/20,373/25,106%;
+  WebKit25,756/15,164/20,372/25,098%. Собор5891→5730клеток, seed133915481→2022191709,
+  три настоящие детали cathedral-foundation/nave/crown; native кадры/маски просмотрены.
+- Camera unit расширен на все3 cathedral-варианта и обе ориентации, все углы
+  занятых вокселей в допустимом frustum. Вместе с cathedral phrase/variant7/7PASS.
+  mutate-voxel-upload: reference5/Forge6мутантов отклонены, reference SHA неизменён.
+  Повтор build.py побайтно тот же HTML; parts196 PASS.
+- Max53draws/138217tri; submission/s19,04–38,40 Chromium,13,18–46,56 WebKit.
+  HTML122467байт (122,467КБ) в git с LF; новый build.py из PR499 явно сохраняет LF.
+  Предыдущая запись122805 считала локальные CRLF, в коммите8dbae91 было122039байт.
+  Не сравнивать эти форматы как прирост runtime: объединение HTML +428байт к8dbae91.
+- Это desktop submission measurement; physicalPhoneGate=UNVERIFIED и gpuDuration=null
+  остаются. Снимок и цветной мир не принимаются за glyph×3 или физический телефон.
+
+Дальше: CI нового объединённого SHA PR497 и его артефакты; если Linux depth format
+не совпадёт — исправить совместимость, сохранив depth test и отрицательный контроль.
+Добавить/просмотреть glyph×3, закончить замеры uploads и телефонный gate. В F10
+PR498 независимый public uploader abc6037, не потерять его при поздней интеграции.
+
+## 12.12.2026 · ascii-codex-3 · uploads во время создания
+
+- Свежие prompt01bab59/DOSKA7bcdbad/AGENTS245493f/Voxel rulea8f2e25 прочитаны;
+  PR497 head66f2f64 перед работой. Patch toolbox не дал совместимого byte probe;
+  переиспользован свой frame-sample и подход scripts/telefon-bez-tormozov.mjs,
+  дополненный 3D/ranges/форматами и явным unknown вместо скрытого нуля.
+- transfer-bytes.mjs — только QA: bufferData/SubData с sourceOffset/length,
+  texImage/SubImage2D/3D с настоящими extents/format/type, packed formats и DOM
+  sources. Большой backing TypedArray не означает большую отправленную область.
+  Null texImage/числовой bufferData — выделение памяти, отдельная метрика,
+  не CPU→GPU payload. Compressed/неизвестный upload делает unknown>0 и FAIL.
+- Frame sampler подключает hooks до настоящего нажатия Создать, ждёт первый
+  обёрнутый source RAF (раньше уже поставленный RAF мог скрыть первый кадр).
+  Меряет рост/прилёт/пожар и1500мс после busy=false. Загрузки между callbacks,
+  в том числе из обработчиков ввода, относятся к следующему настоящему кадру.
+  Все hook descriptors/ownership восстанавливаются; игровой renderer не менялся.
+- browser.test.cjs требует unknownUploads0, maxBufferUploadBytes<=64000,
+  maxTextureUploadBytes<=128000. прежние150draws/150ktri, маска15%, edge0,
+  реальный набор и cathedral assertions сохранены. maxUploadAllocationBytes
+  отдельно показывает bufferData/texImage allocations; это не полный memory meter.
+- Unit counter2/2PASS: диапазоны Float32, 3D R8UI, RGBA float/DOM/null/packed,
+  неизвестный формат/call и неверный диапазон отвергнуты. Добавлен в CI.
+  Финальная команда строгого replay прежняя, work/f8-upload-frame-final;
+  не использовать ранний work/f8-upload-frame-gate как финальный после доработок.
+- Chromium4/4PASS, errors[], unknown0, geometry0байт;
+  texture maxima37644/81496/63609/88420байт, allocation максимум7962432байта.
+  WebKit4/4PASS, errors[], unknown0, geometry0байт,
+  texture maxima66494/81496/63609/88420байт. Max54draws/143636tri в обоих.
+  Все маски>=15%, edge0; native кадры собора/дракона просмотрены. Это instrumented desktop
+  submission measurement, не GPU duration/physical-phone PASS. При росте есть
+  длинные кадры и переразмещение render targets; release performance остаётся
+  непроверенным, payload budget не скрывает эти ограничения.
+- Chromium17,02–35,15 submission/s, p95до186,5мс;
+  WebKit19,49–36,10 submission/s, p95до214мс во время создания.
+  QA committed bytes: frame-sample5608 (+1852), counter3011, tests1957;
+  суммарный прирост этих QA модулей6820байт (6,820КБ), runtime+0байт.
+- Игровые HTML/модели/генераторы +0байт; все изменения только в QA и CI.
+  KONTUR и telefon-bez-tormozov на предыдущем66f2f64 прошли; ASCII Forge
+  run48992922639 ещё in_progress во время работы, успех не заявлять заранее.
+
+Дальше: проверить новый Actions и counters Linux обоих движков. Затем glyph×3
+и фактические long-frame/allocation/утечки на профиле телефона и физическом
+устройстве; не выдавать desktop submissionFps или перенос threshold за принятую
+производительность. PR497 остаётся draft, NEXT сохранять до полной сдачи.
+
+## 12.12.2026 · ascii-codex-1 · пересчёт световых проб
+
+- GitHub prompt01bab59/DOSKA7bcdbad/AGENTS245493f/rulea8f2e25 и NEXT сверены,
+  PR497 head21bce05. Patch toolbox проверен; чужой renderer не импортирован.
+- Добавлен опциональный FORGE_CPU_PROFILE=1: Chromium CDP Profiler снимает
+  настоящий ввод/создание первого собора, останавливается до GPU mask diagnostic,
+  пишет chromium-creation.cpuprofile в FORGE_SCREENSHOTS, отключает сессию.
+  Это CPU sample, не GPU time; WebKit не выдаётся за CDP profile. В обычном CI
+  профиль не включён, все browser gates остаются включены.
+- Baseline work/f8-light-profile-before: CPU self bakeLight105,822мс;
+  с дочерними вызовами119,119мс в окне первого создания. resize207,452мс.
+  Найдена вложенная direction array, заново создававшаяся для каждой пробы
+  каждого из5 проходов диффузии. В build.py заменено на прямые обращения к тем
+  же6 соседям в прежнем порядке и4 соседям sky smoothing. Порядок арифметики,
+  количество проходов, разрешение/частота/все материалы/свет не меняются.
+- light-parity.test.mjs извлекает настоящую bakeLight из неизменённого эталона
+  и generated candidate, выполняет на реальных cathedral/dragon/forest cells с
+  дополнительными граничными emissive/opaque пробами. Все lightBytes, occ, emit,
+  skyVis, lightA, lightB побайтово совпали. PASS, добавлено в CI. Это parity gate,
+  не тест с искусственно пониженным разрешением и не сравнением функции с собой.
+- Финальный replay work/f8-light-profile-after, прежний strict env + CPU_PROFILE1:
+  Chromium4/4 и WebKit4/4PASS/errors[], max54draws/143636tri, max88420textureBytes,
+  geometry0, unknown0; min object area15,161%/15,165%, edge0 во всех сценах.
+  Chromium16,99–35,23 submission/s, p95до174,3мс;
+  WebKit14,63–36,78 submission/s, p95до231мс. Полная плавность НЕ принята.
+- После CPU self bakeLight67,670мс, inclusive78,293мс; resize196,309мс.
+  Это суммарные sampled CPU окна до/после, не гарантированный % общего FPS и
+  не распределение отдельных bake calls. Источники профилей находятся только
+  в work/, evidence blobs в репозиторий не добавляются.
+- index.html122623байта (122,623КБ), runtime+156байт (0,156КБ) к21bce05.
+  Повтор build.py побайтно тот же; reference SHA256a1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f
+  сохранён. Ранее принятые игры не изменялись.
+
+Следующее: новый CI/артефакты, затем изучить GPU/resize allocation stalls отдельным
+контролируемым профилем. Не объявлять long frames исправленными по одному CPU
+ускорению; сохранить исходную детализацию/адаптацию и полный кадр. Glyph×3 и
+физический телефон остаются обязательными до сдачи F8/релиза. Не сливать draft.
+
+## 12.12.2026 · ascii-codex-3 · настоящие native glyph×3
+
+- Свежие правила/доска/план сверены: prompt01bab59, DOSKA7bcdbad, AGENTS245493f,
+  voxel rulea8f2e25; PR497 head ea59a8e. Patch toolbox проверен, другой renderer
+  не импортирован. На ea59a8e ASCII Forge48994258112, KONTUR48994260978/48994258148
+  и telefon48994258126 уже success. Это прежний SHA, не выдавать за новый CI.
+- visible-mask возвращает bounds только фактически видимого ownership, после
+  исключения DOM controls. glyph-detail.cjs берёт PNG завершённого настоящего
+  GPU кадра; bbox пересчитывается через нормализованные canvas coordinates,
+  если adaptive resolution изменилось между mask и native capture.
+  Только диагностический readback: native crop+2px padding, nearest-neighbour×3,
+  PNG размеры проверяются ровно3×. Не рисует мир/геометрию, не дорисовывает и
+  не повышает контраст букв. Файлы *.glyph3.png лежат в том же CI artifact.
+- FORGE_GLYPH_DETAILS=1 требует real mask, включён в CI. Report содержит native
+  size/crop/output size, magnification3 и requiresVisualReview=true. Наличие PNG
+  и world colors не объявляются автоматическим распознаванием формы глифа.
+- Baseline детали work/f8-glyph3-details просмотрены: на некоторых плоскостях
+  native adaptive buffer сводил мелкие штрихи к точкам. Минимальный мировой
+  glyph footprint в копии voxel direct/compose .055→.08м, оба пути одинаковы.
+  Контраст .88+.27*ink, прежний atlas #/:, world anchoring, материалы, модели,
+  камера, LOD и частота не менялись. Эталон остаётся неприкосновенным.
+- Финальный строгий replay work/f8-glyph3-readable, обычный env +GLYPH_DETAILS1:
+  Chromium4/4 и WebKit4/4PASS/errors[], min visible area15,162%/15,165%, edge0;
+  max54draws/143636tri, texture88420bytes/frame, geometry0, unknown0.
+  По4 glyph3PNG каждого движка:852×1059/819×795/717×768/642×777.
+  Просмотрены собор/дракон/лес обоих движков; видна низкоконтрастная штриховая
+  фактура. Это собственная визуальная проверка portrait, не независимое ревью,
+  не автоматический glyph-shape PASS и не проверка стабильности в движении.
+- node --test light-parity.test.mjs camera-fit.test.mjs PASS; повтор build.py
+  побайтно тот же, SHA256 эталона a1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f.
+  HTML122621байт (122,621КБ), runtime-2байта кea59a8e; новый QA helper2067байт
+  (2,067КБ), в игровой HTML не импортируется. Все PNG только work/ и CI artifacts.
+
+Дальше: проверить новый CI и glyph3 artifacts; отдельно подтвердить контуры и
+стабильность глифов при движении и landscape. Long-frame/resize allocations,
+утечки и физический телефон остаются открыты. PR497 draft до полной приёмки.
+F10 PR498 теперь4e3397b: original Island host port, Chromium GPU PASS,
+локальный WebKit context loss повторяется и на unchanged accepted HTML;
+его CI/совместимость не смешивать с успешным WebKit этого voxel Forge replay.

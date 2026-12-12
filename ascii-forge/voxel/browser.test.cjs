@@ -74,32 +74,34 @@ async function main() {
           for (const key of ['t','P','g','W','H']) globalThis[key] = 'occupied-' + key;
         });
         await page.goto(`http://127.0.0.1:${server.address().port}/ascii-forge/voxel/index.html`);
-        await page.locator('#forgePhrase').fill('построили готический собор');
-        await page.getByRole('button', {name:'Построить',exact:true}).click();
-        const reports = [];
-        for (let variant = 0; variant < 3; variant++) {
-          await page.waitForFunction(seed => {
-            const form = document.querySelector('#forgeForm');
-            return form?.dataset.seed === String(seed) && form.dataset.complete === 'true';
-          }, variant, {timeout:90000});
-          const report = await page.locator('#forgeForm').evaluate(form => ({...form.dataset}));
-          assert.ok(Number(report.cells) > 20000);
-          assert.ok(Number(report.layers) > 20);
+        // Реальный ввод через меню ☰: собор, дракон, лес и второй вариант той же фразы (БЕЗ ПОВТОРОВ).
+        await page.waitForFunction(() => window.Forge && !window.Forge.busy() && window.Forge.state().seed, null, {timeout:90000});
+        const reports = [], seen = new Map();
+        for (const [variant, phrase] of ['построили готический собор','прилетел огненный дракон','вырос лес','построили готический собор'].entries()) {
+          await page.locator('#forgeMenu').click();
+          await page.locator('#forgePhrase').fill(phrase);
+          await page.getByRole('button', {name:'Создать',exact:true}).click();
+          assert.equal(await page.locator('#forgePanel').isHidden(), true, 'меню закрывается после создания');
+          await page.waitForFunction(() => !window.Forge.busy(), null, {timeout:90000});
+          await page.waitForTimeout(1500);
+          const report = {phrase, ...(await page.evaluate(() => window.Forge.state()))};
           assert.equal(await page.locator('#error').isVisible(), false);
           assert.deepEqual(await page.evaluate(() => ['t','P','g','W','H'].map(k => globalThis[k])), ['t','P','g','W','H'].map(k => 'occupied-' + k));
+          const visibleText = await page.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.offsetParent && !e.children.length && e.textContent.trim() && !e.closest('#forgePanel') && !e.closest('#controls') && e.id !== 'forgeMenu').length);
+          assert.equal(visibleText, 0, 'ЧИСТЫЙ ЭКРАН: на игровом экране нет текста');
           const native=await completedFrame(page);
-          await writeFile(path.join(output,`${name}-cathedral-${variant}.native.png`),native);
-          const screenshot=await page.screenshot({path:path.join(output, `${name}-cathedral-${variant}.png`)});
+          await writeFile(path.join(output,`${name}-scene-${variant}.native.png`),native);
+          const screenshot=await page.screenshot({path:path.join(output, `${name}-scene-${variant}.png`)});
           report.pageWorldColors=await worldColors(page,screenshot);
           report.nativeWorldColors=await worldColors(page,native);
-          await writeFile(path.join(output,`${name}-variant-${variant}.json`),JSON.stringify(report,null,2));
           assert.ok(report.nativeWorldColors>=8,`Native world blank: ${JSON.stringify(report)}`);
           assert.ok(report.pageWorldColors>=8,`Page world blank: ${JSON.stringify(report)}`);
+          if (seen.has(phrase)) assert.notEqual(seen.get(phrase), report.seed, 'та же фраза — другой seed и другая сборка');
+          seen.set(phrase, report.seed);
           reports.push(report);
-          if (variant < 2) await page.getByRole('button', {name:'Другой вариант',exact:true}).click();
         }
         assert.equal(errors.length, 0, errors.join('\n'));
-        await writeFile(path.join(output, `${name}-report.json`), JSON.stringify({reports,errors,phoneGate:'UNVERIFIED',objectScreenArea:'UNVERIFIED'},null,2));
+        await writeFile(path.join(output, `${name}-report.json`), JSON.stringify({reports,errors},null,2));
         console.log(JSON.stringify({browser:name,variants:reports,errors}));
       } finally { await browser.close(); }
     }

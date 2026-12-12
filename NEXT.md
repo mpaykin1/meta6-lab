@@ -1,5 +1,9 @@
 # F-voxel · Codex · текущий шаг ascii-codex-1
 
+## Решение владельца 12.12.2026 (Claude): страница Кузницы = полная версия Claude
+`ascii-forge/voxel/index.html` теперь собирается скриптом `ascii-forge/voxel/build.py` из эталона (эталон не меняется) и рисует по фразе собор/город, дракона и лес из деталей-штампов `ascii-forge/voxel/parts.js` (глаголы: рост, прилёт, обрушение; 7 свойств; меню ☰). Бот ТЕЛЕФОН БЕЗ ТОРМОЗОВ — PASS. Модули Codex `assembly.mjs`, `cathedral.mjs`, `phrase.mjs` и их тесты сохранены; браузерный тест переведён на новый интерфейс (меню ☰ → «Создать», `window.Forge`).
+Следующий шаг Codex: подключить `cathedral.mjs` как ещё один вариант собора в `parts.js` (рецепт city), затем F8 с настоящими объектами и F10. Новые детали — в `parts.js` + строка в `parts.test.mjs`. Страницу не править руками: менять `build.py`/`forge-ui.js` и пересобирать.
+
 Приоритет и рендер: свежие `conveyor/DOSKA.md`, `ASCII_CODEX.md`,
 `ascii-forge/NEXT.md` и `rules/01-stil-i-grafika/VOKSELNYY_LUCH.md`.
 F3/F8 уже в main (#493); старые предположения об отсутствии сборщика не применять.

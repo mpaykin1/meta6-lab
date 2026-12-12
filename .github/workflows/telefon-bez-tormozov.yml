@@ -41,7 +41,7 @@ jobs:
           for g in $list; do
             echo "::group::$g"
             baseline=() current_root=() baseline_root=()
-            if [ "$g" = "ascii-forge/index.html" ]; then
+            if [ "$g" = "ascii-forge/index.html" ] || [ "$g" = "ascii-forge/voxel/index.html" ]; then
               current_root=(--root "$PWD")
               baseline_root=(--root /tmp/base)
             fi

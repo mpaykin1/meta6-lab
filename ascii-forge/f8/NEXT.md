@@ -329,3 +329,50 @@ UNAVAILABLE timing with null durations. Full matrix: 16 creations + 4 rotations.
 No game runtime/HTML changes.
 Next: remaining WebKit report, CI artifacts, resize/long-frame allocation and
 motion/glyph stability. Physical-phone gate remains UNVERIFIED; PR497 draft.
+
+
+## 12.12.2026 · ascii-codex-1 · stable temporal camera history
+
+- Prompt01bab59/DOSKA7bcdbad/owner AGENTS9c8964f/rulea8f2e25 сверены заново;
+  catalog/index прочитан. PLAN GATE: F8-history1 — устранить подтверждённые
+  покадровые history allocations с source parity и strict browser replay, PASS.
+  Старый NEXT пункт remaining WebKit report уже закрыт: все4 GPU final reports
+  существуют, не повторять завершённый шаг. Beads store отсутствует, NEXT сохранён.
+- В build.py source patch добавляет один previousFrame с4owned vectors; после
+  отправки previous uniforms копирует current values в стабильное хранилище.
+  Resize/direct-path prev=null и revision invalidation сохранены, camera arrays
+  не alias. Shader/filter pass count/light/atlas/model не менялись.
+- Новый history-parity.test.mjs извлекает настоящий postprocess из immutable
+  reference и generated candidate. За240moving frames с reset каждые31 и edits
+  каждые17 команды/uniforms совпадают полностью. Reference делает960slice calls
+  и меняет history object каждый кадр, candidate0slice и stable object/vectors.
+  Это узкий allocation/source-command parity, НЕ pixel/motion/общий GC/FPS PASS.
+  node --test history-parity.test.mjs light-parity.test.mjs (полные пути voxel):
+  2/2PASS. CI получил history parity. Повтор build.py байт-в-байт одинаков.
+- Финальный replay: FORGE_BROWSERS=chromium,webkit FORGE_VISIBLE_MASK=1
+  FORGE_REQUIRE_OBJECT_AREA=1 FORGE_INITIAL_SEED=36961 FORGE_GLYPH_DETAILS=1
+  FORGE_ROTATE=1 FORGE_GPU_TIMING=1 node ascii-forge/voxel/browser.test.cjs;
+  отдельно VIEWPORT390x844/844x390, outputs ../f8-history-portrait /landscape.
+  Все16scenes +4rotations PASS/errors[], masks>=15%, edge0, real input и repeat.
+  Portrait min15.165% обоих; landscape min15.635% обоих. Native glyph3 dragon
+  просмотрен; это own review, не независимое принятие стабильности в движении.
+  Max56draws/149483tri, texture88420bytes, geometry0, unknown0. GPU timings
+  Chromium VALID, WebKit UNAVAILABLE/null; physicalPhoneGate UNVERIFIED.
+- Длинные кадры остаются: max p95 portrait Chrome150ms/WebKit230ms, landscape
+  Chrome138.6ms/WebKit195ms; max allocation7962432bytes. Не заявлять выигрыш FPS
+  по разным desktop окнам: устранены именно4camera slices+object за frame,
+  а не resize target allocation. Следующий performance атом — resize/leak profile.
+- HTML122847bytes (122.847КБ), +204bytes(0.204КБ) runtime; closure165198bytes
+  (165.198КБ), QA history3136bytes(3.136КБ). Reference SHA256 неизменён:
+  a1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f.
+- Общая библиотека: skills PR225 work/ascii-forge/F8-measurement-contract,
+  f282c38bc3c63c638d48e83b67cf9a3290d39de7. GPU validity/ownership и temporal
+  history recipe в существующий canonical microglyph guard; существующая IVW
+  compatibility copy синхронизирована после S9 divergence. Новых копий нет.
+  Первый CI R1–R6 PASS, S9 FAIL исправлен; дождаться нового полного CI.
+- Предыдущий SHA930852a: KONTUR49019806292/telefon49019806194 success, ASCII
+  Forge49019806247 ещё in_progress при чтении. Новый SHA CI проверить отдельно.
+
+Следующее: новый CI и artifacts; resize GPU allocations/leaks, реальные moving
+frames/glyph stability, physical phone. Полную F8 приёмку/merge пока не заявлять.
+F10 сохраняется отдельно в PR498/27b1dcb, его camera bridge не трогался здесь.

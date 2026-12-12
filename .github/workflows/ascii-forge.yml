@@ -39,6 +39,7 @@ jobs:
       - run: node --test ascii-forge/voxel/camera-fit.test.mjs
       - run: node --test ascii-forge/voxel/transfer-bytes.test.mjs
       - run: node --test ascii-forge/voxel/light-parity.test.mjs
+      - run: node --test ascii-forge/voxel/history-parity.test.mjs
       - run: node --test ascii-forge/voxel/gpu-timer.test.mjs
       - run: node ascii-forge/build-offline.mjs
       - run: npm install --no-save --package-lock=false playwright@1.62.1

@@ -39,6 +39,12 @@ sub('if(lightDirty&&time-lastLight>.40)', 'if(lightDirty&&time-lastLight>(forgeQ
 # Both the direct ray and existing compose path must use the same grid.
 sub('grid=q/max(.055,h.d*.004)', 'grid=q/max(.08,h.d*.004)')
 sub('grid=v/max(.055,d*.004)', 'grid=v/max(.08,d*.004)')
+# Temporal camera history owns stable storage; uniforms consume values before
+# the current camera is copied. Keep null invalidation on resize/direct draws.
+sub('let targets=null,prev=null,historyIndex=0,filterEnabled=true;',
+    'let targets=null,prev=null,historyIndex=0,filterEnabled=true;const previousFrame={E:[0,0,0],F:[0,0,0],R:[0,0,0],U:[0,0,0],lens:0,revision:0};')
+sub('prev={E:E.slice(),F:F.slice(),R:R.slice(),U:U.slice(),lens,revision};',
+    'for(let j=0;j<3;j++){previousFrame.E[j]=E[j];previousFrame.F[j]=F[j];previousFrame.R[j]=R[j];previousFrame.U[j]=U[j];}previousFrame.lens=lens;previousFrame.revision=revision;prev=previousFrame;')
 # Same light propagation, in the same neighbour order, without allocating a
 # nested direction array/iterator for every probe in every diffusion pass.
 sub('for(let [dx,dy,dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){let X=x+dx,Y=y+dy,Z=z+dz;if(X>=0&&Y>=0&&Z>=0&&X<LX&&Y<LY&&Z<LZ){let j=li(X,Y,Z);v=Math.max(v,lightA[j]*.69*(1-.75*occ[k]));}}',

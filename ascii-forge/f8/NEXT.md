@@ -229,3 +229,43 @@ PR498 независимый public uploader abc6037, не потерять ег
 контролируемым профилем. Не объявлять long frames исправленными по одному CPU
 ускорению; сохранить исходную детализацию/адаптацию и полный кадр. Glyph×3 и
 физический телефон остаются обязательными до сдачи F8/релиза. Не сливать draft.
+
+## 12.12.2026 · ascii-codex-3 · настоящие native glyph×3
+
+- Свежие правила/доска/план сверены: prompt01bab59, DOSKA7bcdbad, AGENTS245493f,
+  voxel rulea8f2e25; PR497 head ea59a8e. Patch toolbox проверен, другой renderer
+  не импортирован. На ea59a8e ASCII Forge48994258112, KONTUR48994260978/48994258148
+  и telefon48994258126 уже success. Это прежний SHA, не выдавать за новый CI.
+- visible-mask возвращает bounds только фактически видимого ownership, после
+  исключения DOM controls. glyph-detail.cjs берёт PNG завершённого настоящего
+  GPU кадра; bbox пересчитывается через нормализованные canvas coordinates,
+  если adaptive resolution изменилось между mask и native capture.
+  Только диагностический readback: native crop+2px padding, nearest-neighbour×3,
+  PNG размеры проверяются ровно3×. Не рисует мир/геометрию, не дорисовывает и
+  не повышает контраст букв. Файлы *.glyph3.png лежат в том же CI artifact.
+- FORGE_GLYPH_DETAILS=1 требует real mask, включён в CI. Report содержит native
+  size/crop/output size, magnification3 и requiresVisualReview=true. Наличие PNG
+  и world colors не объявляются автоматическим распознаванием формы глифа.
+- Baseline детали work/f8-glyph3-details просмотрены: на некоторых плоскостях
+  native adaptive buffer сводил мелкие штрихи к точкам. Минимальный мировой
+  glyph footprint в копии voxel direct/compose .055→.08м, оба пути одинаковы.
+  Контраст .88+.27*ink, прежний atlas #/:, world anchoring, материалы, модели,
+  камера, LOD и частота не менялись. Эталон остаётся неприкосновенным.
+- Финальный строгий replay work/f8-glyph3-readable, обычный env +GLYPH_DETAILS1:
+  Chromium4/4 и WebKit4/4PASS/errors[], min visible area15,162%/15,165%, edge0;
+  max54draws/143636tri, texture88420bytes/frame, geometry0, unknown0.
+  По4 glyph3PNG каждого движка:852×1059/819×795/717×768/642×777.
+  Просмотрены собор/дракон/лес обоих движков; видна низкоконтрастная штриховая
+  фактура. Это собственная визуальная проверка portrait, не независимое ревью,
+  не автоматический glyph-shape PASS и не проверка стабильности в движении.
+- node --test light-parity.test.mjs camera-fit.test.mjs PASS; повтор build.py
+  побайтно тот же, SHA256 эталона a1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f.
+  HTML122621байт (122,621КБ), runtime-2байта кea59a8e; новый QA helper2067байт
+  (2,067КБ), в игровой HTML не импортируется. Все PNG только work/ и CI artifacts.
+
+Дальше: проверить новый CI и glyph3 artifacts; отдельно подтвердить контуры и
+стабильность глифов при движении и landscape. Long-frame/resize allocations,
+утечки и физический телефон остаются открыты. PR497 draft до полной приёмки.
+F10 PR498 теперь4e3397b: original Island host port, Chromium GPU PASS,
+локальный WebKit context loss повторяется и на unchanged accepted HTML;
+его CI/совместимость не смешивать с успешным WebKit этого voxel Forge replay.

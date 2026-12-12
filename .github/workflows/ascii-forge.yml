@@ -52,6 +52,7 @@ jobs:
           FORGE_VISIBLE_MASK: '1'
           FORGE_REQUIRE_OBJECT_AREA: '1'
           FORGE_INITIAL_SEED: '36961'
+          FORGE_GLYPH_DETAILS: '1'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

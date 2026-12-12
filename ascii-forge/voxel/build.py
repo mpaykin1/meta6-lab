@@ -34,6 +34,11 @@ sub('function update(t){if(t<next||(!water.length&&!fire.length&&!fall.length&&!
     'function update(t){if(t<next||(!forgeQ&&!water.length&&!fire.length&&!fall.length&&!grow.length&&!lava.length&&!bodies.length))return;')
 sub('next=t+.14;tick++;updateBodies();', 'next=t+.14;tick++;updateBodies();if(forgeQ)stepForge();')
 sub('if(lightDirty&&time-lastLight>.40)', 'if(lightDirty&&time-lastLight>(forgeQ?1.2:.40))')
+# Fixed world-space microglyph footprint: the original 5.5 cm glyphs collapse
+# into dots in the adaptive phone framebuffer. Keep the original ink contrast.
+# Both the direct ray and existing compose path must use the same grid.
+sub('grid=q/max(.055,h.d*.004)', 'grid=q/max(.08,h.d*.004)')
+sub('grid=v/max(.055,d*.004)', 'grid=v/max(.08,d*.004)')
 # Same light propagation, in the same neighbour order, without allocating a
 # nested direction array/iterator for every probe in every diffusion pass.
 sub('for(let [dx,dy,dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){let X=x+dx,Y=y+dy,Z=z+dz;if(X>=0&&Y>=0&&Z>=0&&X<LX&&Y<LY&&Z<LZ){let j=li(X,Y,Z);v=Math.max(v,lightA[j]*.69*(1-.75*occ[k]));}}',

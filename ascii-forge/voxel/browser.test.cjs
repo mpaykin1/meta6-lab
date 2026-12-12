@@ -6,6 +6,7 @@ const {chromium, webkit} = require(process.env.FORGE_PLAYWRIGHT || 'playwright')
 const root = path.resolve(__dirname, '../..');
 const {sampleRenderedFrames} = require('./frame-sample.cjs');
 const {captureVisibleForgeMask} = require('./visible-mask.cjs');
+const {glyphDetail} = require('./glyph-detail.cjs');
 
 async function completedFrame(page) {
   await page.evaluate(() => {
@@ -50,6 +51,7 @@ async function worldColors(page,png) {
 
 async function main() {
   if(process.env.FORGE_REQUIRE_OBJECT_AREA==='1')assert.equal(process.env.FORGE_VISIBLE_MASK,'1','area gate requires a real GPU mask');
+  if(process.env.FORGE_GLYPH_DETAILS==='1')assert.equal(process.env.FORGE_VISIBLE_MASK,'1','glyph detail crop requires the actual object mask');
   const server = createServer(async (req, res) => {
     const relative = decodeURIComponent(req.url.split('?')[0]);
     const filename = path.resolve(root, '.' + relative);
@@ -148,6 +150,11 @@ async function main() {
           assert.equal(visibleText, 0, 'ЧИСТЫЙ ЭКРАН: на игровом экране нет текста');
           const native=await completedFrame(page);
           await writeFile(path.join(output,`${name}-scene-${variant}.native.png`),native);
+          if(process.env.FORGE_GLYPH_DETAILS==='1'){
+            const {png,metadata}=await glyphDetail(page,native,report.visibleObjectMask);
+            await writeFile(path.join(output,`${name}-scene-${variant}.glyph3.png`),png);
+            report.glyphDetail=metadata;
+          }
           const screenshot=await page.screenshot({path:path.join(output, `${name}-scene-${variant}.png`)});
           report.pageWorldColors=await worldColors(page,screenshot);
           report.nativeWorldColors=await worldColors(page,native);

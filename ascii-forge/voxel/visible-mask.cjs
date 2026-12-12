@@ -112,16 +112,18 @@ vec4 clip=project(p);if(clip.w<=0.)discard;gl_FragDepth=clamp(.5+.5*clip.z/clip.
         if(gl.getError()!==gl.NO_ERROR)throw Error('Mask draw/readback failed');
         const rect=canvas.getBoundingClientRect(),overlays=[...document.querySelectorAll('#controls button,#forgeMenu')]
           .filter(element=>element.getClientRects().length).map(element=>element.getBoundingClientRect());
-        let visible=0,edgePixels=0;for(let i=0;i<pixels.length;i+=4)if(pixels[i]===255&&pixels[i+1]===255&&pixels[i+2]===255){
+        let visible=0,edgePixels=0,minX=w,minY=h,maxX=-1,maxY=-1;for(let i=0;i<pixels.length;i+=4)if(pixels[i]===255&&pixels[i+1]===255&&pixels[i+2]===255){
           const pixel=i/4,x=rect.left+(pixel%w+.5)*rect.width/w,y=rect.top+(h-1-Math.floor(pixel/w)+.5)*rect.height/h;
           if(overlays.some(r=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom))pixels[i]=pixels[i+1]=pixels[i+2]=0;
-          else {visible++;if(pixel%w===0||pixel%w===w-1||Math.floor(pixel/w)===0||Math.floor(pixel/w)===h-1)edgePixels++;}
+          else {visible++;const px=pixel%w,py=Math.floor(pixel/w);minX=Math.min(minX,px);maxX=Math.max(maxX,px);minY=Math.min(minY,py);maxY=Math.max(maxY,py);if(px===0||px===w-1||py===0||py===h-1)edgePixels++;}
         }
         const out=document.createElement('canvas');out.width=w;out.height=h;const context=out.getContext('2d');
         const flipped=new Uint8ClampedArray(pixels.length);for(let y=0;y<h;y++)flipped.set(pixels.subarray(y*w*4,(y+1)*w*4),(h-y-1)*w*4);
         context.putImageData(new ImageData(flipped,w,h),0,0);
         return {width:w,height:h,visiblePixels:visible,areaFraction:visible/(w*h),sourceCells:built.cells.length,
-          sameFrameAtlasDepth:true,depthStorage,sourceDepthBits:bits,emptyOwnership,occlusionControl,edgePixels,excludedOverlayRects:overlays.length,mask:out.toDataURL('image/png')};
+          sameFrameAtlasDepth:true,depthStorage,sourceDepthBits:bits,emptyOwnership,occlusionControl,edgePixels,
+          visibleBounds:visible?{x:minX,y:h-1-maxY,width:maxX-minX+1,height:maxY-minY+1}:null,
+          excludedOverlayRects:overlays.length,mask:out.toDataURL('image/png')};
       }finally{
         gl.bindFramebuffer(gl.READ_FRAMEBUFFER,saved.read);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,saved.draw);
         gl.bindRenderbuffer(gl.RENDERBUFFER,saved.renderbuffer);gl.useProgram(saved.program);gl.bindVertexArray(saved.vao);

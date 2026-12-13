@@ -908,3 +908,32 @@ Continue actual moving-glyph/quality1+filtered/direct coverage, retained/driver
 memory/performance stalls, independent review and physical phone. Existing fixed
 SDK may be reused by F10's own next run, but its original host context-loss issue
 must be tested separately, not assumed fixed. No full F8 merge/publication yet.
+
+
+## 13.12.2026 · F8-presentation3b · KONTUR CLI policy correction
+
+- c4be2a44f8aa7c4c0c087e8d446f72962f9a8da7 pushed. Windows actual regression
+  job150893193401 in Forge49055124347 SUCCESS. Linux full job still in_progress
+  at inspection. [Windows job](https://github.com/mpaykin1/meta6-lab/actions/runs/49055124347/job/150893193401).
+- KONTUR49055226096/49055124238 rejected check-playwright.mjs line13 (K4.1):
+  process.argv filename self-entry condition. Root policy/core checker untouched.
+  Split shared pure version policy into playwright-version.mjs; CLI now executes
+  unconditionally. Unit imports the same pure function, with all assertions intact.
+  No hidden detection/obfuscation/CI exemption. Units2/2PASS; actual fixed bundle
+  CLI accepted, actual old bundle rejected; renderer/browser test code unchanged.
+- Added permanent scripts/ascii-forge/mutate-playwright-version.mjs: baseline
+  check-playwright.test.mjs PASS, old-build-accepted/mixed-client-accepted/
+  invalid-manifest-accepted all3 killed by semantic AssertionErrors, not syntax/
+  import failures. Isolated temp modules only, cleanup absolute parent/prefix
+  verified. OSHIBKI53 now names this concrete trap; KONTUR discovers it normally.
+- Exact current PR title/body +full staged diff checked through unchanged
+  scripts/kontur/guard.mjs checkDiff =>[]. Reference guard before commit remains
+  required. No expensive GPU/resource replays repeated for this CLI-only correction:
+  all c4be2a4 browser evidence above is unchanged; fresh new SHA CI still needed.
+- Total QA code delta since a86a6dc now9983bytes(9.983KB), runtime0bytes;
+  HTML123024/closure165375 and accepted/reference hashes remain unchanged.
+
+Next: inspect new SHA KONTUR +Windows regression +Linux full job; do not relax
+checks. Then remaining glyph quality/path motion, retained/driver memory,
+independent/physical phone gates. Old Windows screenshot blocker is fixed by
+matched1.66/2405 bundle, not a game change. PR497 remains draft.

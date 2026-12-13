@@ -144,6 +144,13 @@ function motionReplayDelays(frames){
   return frames.slice(1).map((f,i)=>{const gap=f.capturedMs-frames[i].capturedMs;assert.ok(gap>0,'Non-increasing recorded sample time');return gap;});
 }
 function validateMotionPair(mask,png,camera){
+  for(const source of [camera,mask.sourceView]){
+    assert.ok(source,'Missing motion source');
+    for(const key of ['eye','fw','rt','up'])assert.ok(Array.isArray(source[key])&&source[key].length===3&&source[key].every(Number.isFinite),'Invalid motion source '+key);
+    assert.ok(Number.isFinite(source.t)&&Number.isFinite(source.lens)&&source.lens>0,'Invalid motion source time/lens');
+    for(const key of ['filterMode','quality'])assert.ok(source[key]===0||source[key]===1,'Invalid motion source '+key);
+    assert.ok(Array.isArray(source.viewport)&&source.viewport.length===4&&source.viewport.every(Number.isInteger)&&source.viewport[2]>0&&source.viewport[3]>0,'Invalid motion source viewport');
+  }
   assert.ok(mask.areaFraction>=.15,'Motion sampled object below15%');assert.equal(mask.edgePixels,0,'Motion sampled object clips frame');
   assert.equal(png.readUInt32BE(16),mask.width,'Motion native/mask width differs');
   assert.equal(png.readUInt32BE(20),mask.height,'Motion native/mask height differs');

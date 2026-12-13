@@ -1357,3 +1357,26 @@ NEXT: continue actual quality1/filtered moving-glyph coverage and visual
 continuity; fresh full browser aggregate, touch/retained memory/independent/
 physical phone gates remain. Existing drafts PR497/225 retained.
 
+## 13.12.2026 · F8 paired source schema
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged, remote4261228 verified.
+- Fixed reproducible paired-metadata gap: deep equality alone accepted the
+  SAME missing/nonfinite fields on native and mask source records. Validate
+  both source schemas before equality: finite3-vectors, finite time/positive
+  lens, actual0/1 modes, positive integer viewport. Existing matching/area/
+  native PNG dimensions/edge assertions retained. OSHIBKI57 permanent trap.
+- node --test ascii-forge/voxel/motion-replay.test.cjs =>3/3PASS, including
+  deleting each required field from BOTH sides and NaN/Infinity/invalid mode/
+  viewport negatives. Stale mismatch tests now use valid-but-different values,
+  preserving separate equality coverage rather than merely schema rejection.
+- Real capture artifact replay command isolated1.66.0/Chrome1259/WebKit2405
+  env as above: node scripts/ascii-forge/verify-motion-viewer.cjs
+  ../f8-cancel-portrait ../f8-cancel-landscape > ../f8-schema-review.log =>exit0.
+  Existing104unique native PNG hashes and16viewer contexts pass stricter schema,
+  both orientations/engines; no new gameplay input or independent review claim.
+  Runtime delta0 KB, protected reference and prior accepted games unchanged.
+
+NEXT: actual quality1/filtered motion coverage and visual continuity, fresh
+aggregate CI, trusted WebKit touch/retained driver memory/independent physical
+phone remain open. PR497 draft; schema checks do not establish these gates.
+

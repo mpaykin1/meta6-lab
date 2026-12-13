@@ -7,7 +7,15 @@ test('native/mask pairing rejects stale time, camera, viewport and undersized or
   const mask={width:390,height:844,areaFraction:.2,edgePixels:0,sourceView:structuredClone(camera)};
   validateMotionPair(mask,png,camera);
   for(const key of ['eye','fw','rt','up','lens','t','filterMode','quality','viewport']){
-    const stale=structuredClone(mask);stale.sourceView[key]=Array.isArray(camera[key])?[8,8,8]:99;
+    const absent=structuredClone(camera);delete absent[key];
+    assert.throws(()=>validateMotionPair({...mask,sourceView:absent},png,absent),/Invalid motion source/);
+  }
+  for(const patch of [{eye:[NaN,2,3]},{lens:0},{t:Infinity},{viewport:[0,0,390,0]},{quality:2}]){
+    const invalid={...camera,...patch};
+    assert.throws(()=>validateMotionPair({...mask,sourceView:invalid},png,invalid),/Invalid motion source/);
+  }
+  for(const key of ['eye','fw','rt','up','lens','t','filterMode','quality','viewport']){
+    const stale=structuredClone(mask);stale.sourceView[key]=key==='viewport'?[0,0,389,844]:Array.isArray(camera[key])?[8,8,8]:['quality','filterMode'].includes(key)?0:99;
     assert.throws(()=>validateMotionPair(stale,png,camera),/differs/);
   }
   assert.throws(()=>validateMotionPair({...mask,areaFraction:.149},png,camera),/below15/);

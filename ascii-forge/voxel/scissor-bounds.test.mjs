@@ -4,8 +4,14 @@ import {readFileSync} from 'node:fs';
 import {compileFunction} from 'node:vm';
 import {createHash} from 'node:crypto';
 const reference=readFileSync(new URL('../../reference/atlas-lithium-3/index.html',import.meta.url));
-assert.equal(createHash('sha256').update(reference).digest('hex'),'a1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f');
 const source=reference.toString('utf8').replace(/\r\n/g,'\n'),html=readFileSync(new URL('./index.html',import.meta.url),'utf8').replace(/\r\n/g,'\n');
+const canonicalHash=text=>createHash('sha256').update(text.replace(/\r\n/g,'\n')).digest('hex');
+const pinnedHash='6d530b30699d823e5659062296b62df5cd449c117841d986ae9c9eebd963c04e';
+assert.equal(canonicalHash(source),pinnedHash,'Immutable reference content changed');
+test('reference pin is identical for LF and CRLF checkouts',()=>{
+  assert.equal(canonicalHash(source.replace(/\n/g,'\r\n')),pinnedHash);
+  assert.notEqual(canonicalHash(source+'changed'),pinnedHash);
+});
 const a=source.indexOf('let corners=[];',source.indexOf(' function draw(E,F,R,U,lens,scale)')),b=source.indexOf('\n let filtered=',a);
 const c=html.indexOf(' const scissorPixels='),d=html.indexOf('\n function draw(E,F,R,U,lens,scale)',c);
 assert.ok(a>=0&&b>a&&c>=0&&d>c,'Projection source anchors missing');

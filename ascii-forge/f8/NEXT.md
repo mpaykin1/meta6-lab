@@ -1295,3 +1295,23 @@ quality1+filtered coverage,WebKit trusted touch,retained/driver memory/stalls,
 independent review/physical phone. New helper removes projection temporaries;
 it does not prove whole-renderer no-allocation,leak-free memory or phone FPS.
 No full F8 acceptance/merge/publication; PR497 draft.
+## 13.12.2026 · F8-scissor2 · portable reference pin
+
+- Continued c7590fe561e8b3fc86629e7448c7eab2009b735a; fresh PR head matched.
+  Fresh prompt/DOSKA/owner/ray/work NEXT unchanged. Confirmed red KONTUR
+  run49083162725: mutation baseline pinned Windows CRLF bytes, Linux uses LF.
+- Protected working reference SHA256 a1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f
+  is CRLF; canonical Git LF content SHA256
+  6d530b30699d823e5659062296b62df5cd449c117841d986ae9c9eebd963c04e.
+  Pin canonical newline content in test, never modify protected reference.
+  Mutator tests both actual LF/CRLF temporary copies before semantic mutations
+  and includes child stdout/stderr if baseline fails. OSHIBKI row56 adds trap.
+- node --test ascii-forge/voxel/scissor-bounds.test.mjs =>3/3 PASS;
+  node scripts/ascii-forge/mutate-scissor-bounds.mjs =>2/2 mutants killed,
+  including successful LF and CRLF fixture baselines. Runtime delta0 KB;
+  previous browser evidence still applies, no expensive GPU replay for test-only fix.
+
+NEXT: inspect fresh Linux CI for this portability fix, then continue previous
+moving-glyph/quality1/filtered coverage and remaining physical/independent gates.
+PR497 stays draft, no merge/publication or full acceptance claimed.
+

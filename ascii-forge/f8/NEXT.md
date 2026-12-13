@@ -1315,3 +1315,24 @@ NEXT: inspect fresh Linux CI for this portability fix, then continue previous
 moving-glyph/quality1/filtered coverage and remaining physical/independent gates.
 PR497 stays draft, no merge/publication or full acceptance claimed.
 
+## 13.12.2026 · executor3 · GPU filter regression at portable-test head
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; PR497 head verified
+  8f54e1ec53a3975ada088adec5d50b9374cb4b66. KONTUR49099405092 SUCCESS,
+  reference49099405042 SUCCESS. Full Forge49099405031 still in_progress,
+  not counted as a complete PASS. No concurrent modification of runtime.
+- Reproduced actual GPU filter test with isolated Playwright1.66.0:
+  FORGE_PLAYWRIGHT absolute ../f8-browser-upgrade/node_modules/playwright;
+  PLAYWRIGHT_BROWSERS_PATH absolute ../f8-browser-upgrade/browsers;
+  CHROMIUM_PATH absolute ../f8-browser-upgrade/browsers/chromium-1259/chrome-win64/chrome.exe;
+  FORGE_BROWSERS=chromium,webkit node ascii-forge/voxel/filter-pool.test.cjs.
+  Exit0,24frames per engine exactRGBA, mandatory broken-MRT negative control
+  true in both. Baseline8textures/5FBO196608bytes vs candidate7/4 172032bytes
+  in this diagnostic fixture only. No driver VRAM/FPS/physical-phone claim.
+- This is own reproducible GPU regression, not independent review or gameplay
+  acceptance. Runtime/test code delta0 KB, immutable reference unchanged.
+
+NEXT: wait full fresh Forge aggregate; quality1/filtered moving-glyph and native
+visual continuity, WebKit trusted touch, retained/driver memory, independent
+review and physical phone remain open. PR497 stays draft, no publication.
+

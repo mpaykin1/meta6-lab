@@ -10,6 +10,7 @@ const {glyphDetail} = require('./glyph-detail.cjs');
 const {installResourceProbe} = require('./resource-probe.cjs');
 const {createHeapProbe,summarizeHeapSamples} = require('./heap-probe.cjs');
 const {recordForgeMotion} = require('./motion-replay.cjs');
+const {tracePresentation}=require('./presentation-trace.cjs');
 
 async function completedFrame(page,withCamera=false) {
   await page.evaluate(withCamera => {
@@ -219,8 +220,14 @@ async function main() {
           const screenshot=await page.screenshot({path:path.join(output, `${name}-scene-${variant}.png`)});
           report.pageWorldColors=await worldColors(page,screenshot);
           report.nativeWorldColors=await worldColors(page,native);
+          if(process.env.FORGE_PRESENTATION_TRACE==='1'||report.nativeWorldColors<8||report.pageWorldColors<8){
+            report.presentation=await tracePresentation(page,{output,label:`${name}-scene-${variant}`,
+              primary:{native,page:screenshot},nativeColors:report.nativeWorldColors,pageColors:report.pageWorldColors,
+              captureFrame:completedFrame,worldColors});
+          }
           assert.ok(report.nativeWorldColors>=8,`Native world blank: ${JSON.stringify(report)}`);
           assert.ok(report.pageWorldColors>=8,`Page world blank: ${JSON.stringify(report)}`);
+          if(report.presentation)assert.ok(report.presentation.records.every(r=>Object.values(r.colors).every(n=>n>=8)),`Presentation follow-up world blank: ${JSON.stringify(report.presentation)}`);
           if (seen.has(phrase)) assert.notEqual(seen.get(phrase), report.seed, 'та же фраза — другой seed и другая сборка');
           seen.set(phrase, report.seed);
           reports.push(report);

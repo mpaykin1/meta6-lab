@@ -659,3 +659,74 @@ original browser.test.cjs stays immutable and runs separately in CI. PR497 draft
   PR diff returns[], STOROZHA verify PASS. SHA256 reference unchanged a1ee05d7e6af9493
   bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f. Net QA delta8230bytes(8.230KB)
   after restored original+separate extended+motion metadata; runtime0.
+
+
+## 13.12.2026 · F8-presentation1 · compositor/GPU mismatch reproduction
+
+- Fresh prompt01bab59/DOSKA7bcdbad/owner9c8964f/raya8f2e25/NEXT0ca2f9
+  checked. PLAN GATE: bounded paired diagnostics preserving failures, plus real
+  reproduction and stricter acceptance for every observed sample. Patch search
+  new-browser-game unrelated, not imported. Runtime and renderer unchanged.
+- presentation-trace.cjs stores original primary native/page SHA256+color counts
+  BEFORE follow-ups; two bounded page→completed native→page sequences, each with
+  PNG/hash/color counts and before/after readonly canvas CSS/rect, viewport/DPR,
+  visualViewport, visibility/focus/center hit stack, GL context attributes/lost/
+  default framebuffer/dimensions and creation state. Sequential observations,
+  NOT atomic pixel parity or causal proof. No extra renderer/pass/clock/input.
+  Diagnostic failure still persists initial failure JSON and rethrows.
+- trace enabled by FORGE_PRESENTATION_TRACE=1, automatically on primary blank
+  even without flag. Original colors>=8 asserts untouched. Additional assertion
+  rejects ANY follow-up before/native/after<8; a successful retry cannot clear
+  primary fail. browser-extended.test.cjs +7lines/0removed; original test remains
+  byte-identical main. CI portrait/landscape collects traces/artifacts even FAIL.
+- presentation unit2/2PASS: exact color-count boundaries/invalid values;
+  primary failure stays rejected after successful follow-ups, diagnostic error
+  keeps original failure on disk. Unit bytes deliberately fake, not game evidence.
+  Combined heap/resource/presentation7/7PASS. No old tests/checkers weakened.
+- Strict scene command: previous VISIBLE_MASK1/REQUIRE_OBJECT_AREA1/SEED36961/
+  GLYPH_DETAILS1/ROTATE1/GPU_TIMING1/MOTION1/RESIZE_PROFILE0 plus PRESENTATION_TRACE1,
+  BROWSERSchromium,webkit node ascii-forge/voxel/browser-extended.test.cjs.
+  Absolute playwright-core path: ../skills-c06/meta-assets/projects/real-ascii-converter/
+  skills/real-ascii-converter/node_modules/playwright-core; Chromium1248 chrome-win64.
+  VIEWPORT844x390 SCREENSHOTS../f8-presentation-landscape then390x844
+  ../f8-presentation-portrait. These runs preceded the extra follow-up assertion;
+  original primary assertions remained active throughout.
+- Landscape Chromium4real scenes+motion+rotation PASS. WebKit scene0 reproduced
+  primary page3colors/native146: original assertion FAIL/exit1 after trace saved.
+  First follow-up page3/native112/after121; next121/112/122. Blank primary and
+  first before hashes identical bf2cee54e7583c37fe19fa2d514579fbe1a2580574da839d18c21035940d58c8.
+  Not solved by successful later frames and not called a combined PASS.
+- WebKit metadata at failure: visible/focused, canvas opacity1/displayblock/
+  visibilityvisible/no transform, full844x390 CSS rect, framebuffer556x257,
+  DPR1/visual scale1, viewport556x257, contextLostfalse/defaultFBOtrue, canvas
+  topmost center element, capture hook absent; model/camera target/dist stable.
+  preserveDrawingBufferfalse from original context. This rules out those observed
+  CSS/context-loss states at sample points; does NOT establish compositor cause.
+  Blank before and visible after PNG inspected; actual cathedral returns.
+- Portrait first run8primary scenes+2rotations+motion exit0, but follow-up trace
+  exposed another WebKit scene1 blank before1/native180/after262. Therefore it
+  is NOT an all-observed-frame PASS. Added strict follow-up assertion afterward.
+  Evaluated exact new assertion against actual stored JSON: WebKit scene1 REJECT,
+  Chromium scene1 PASS. OSHIBKI51 records repaired QA acceptance gap, not root fix.
+- Final actual replay of stronger harness: same flags BROWSERSwebkit,
+  VIEWPORT390x844 SCREENSHOTS../f8-presentation-strict-webkit =>4scenes+motion+
+  rotation PASS/errors[], all observed frames nonblank. This isolated success
+  does NOT fix/erase earlier failures. Chromium actual traces from both viewports
+  all nonblank; no claim of re-running the final harness on Chromium afterward.
+- New QA6577bytes(6.577KB): module3764+unit2147+harnessdelta666. Runtime+0bytes,
+  HTML123024/closure165375bytes unchanged; reference SHA256
+  a1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f unchanged.
+  No180s repetition or physical-phone/FPS claim. Protected accepted games untouched.
+- Shared canonical+existing compatibility guard PR225 updated with primary-failure
+  preservation and strict follow-up rules, identical blobs55df1e41e094f28b2c23dc8f4781077d1d2af197;
+  head59555483c863fe8eb7b0dee609b5976848f6e4d8. New Skill49048658689 in_progress;
+  prior75817ba Skill49046240288 success. No new skill/copy/manual catalog.
+- Previous F8 a776aa3 reference49047406428/49047390544 and KONTUR49047406371/
+  49047390701 success; Forge49047390550 still in_progress at read, then original
+  voxel gate in_progress. Fresh new SHA needs its own checks; PR497 stays draft.
+
+Next: isolate WebKit snapshot/actual presentation timing with source-frame evidence
+and no preserveDrawingBuffer workaround or lowered nonblank threshold. Reproduced
+blank still blocks full F8 acceptance. Continue path/quality1 motion/glyph review,
+retained/driver memory, independent review and physical phone when available.
+Use browser-extended.test.cjs for strict flags; original browser.test.cjs unchanged.

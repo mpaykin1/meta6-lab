@@ -994,3 +994,65 @@ glyph continuity review; do not force clock/scale or claim current direct-only
 WebKit covers it. Retained/driver memory, frame stalls, independent review and
 physical phone remain open. F10 own original-host context-loss gate must be tested
 with fixed SDK separately. No full F8 merge/publication yet; PR497 stays draft.
+
+## 13.12.2026 · F8-touch1 · trusted Chromium touch replay
+
+- Continued owna6d0f933dad93f5a44d5c853425eda7473923fb3; remote head checked.
+  Fresh prompt/DOSKA/owner/ray/NEXT read. Patch touch-testing search returned
+  unrelated diorama system, no import/deploy/Blender. Existing shared guard and
+  PLAN GATE continued. Production/accepted/reference code unchanged.
+- chromiumTouchInput uses browser CDP Input.dispatchTouchEvent, not DOM
+  dispatchEvent. Two actual touch contacts with move/end; owned session cancels
+  any active contact then detaches in finally. Same recordForgeMotion owns
+  original handler/camera/native+mask pairing tests for mouse and touch. Require
+  every event isTrusted AND correct pointerType,2down+2up,>=8pressed moves,
+  actual GPU camera/time advancement, unchanged model and all13mask samples.
+- FORGE_TOUCH_MOTION1 adds Chromium touch AFTER existing mouse replay, unique
+  chromium-touch artifacts. WebKit explicitly saves UNVERIFIED/unsupported CDP
+  transport, never substituted by mouse/synthetic touch. Physical phone and
+  continuous glyph quality remain UNVERIFIED. Final main report includes touch
+  result+transportReleased after successful detach. Viewer labels actual input.
+  Same CI portrait/landscape jobs enable touch; no schedule/role changed.
+- Motion units3/3PASS: previous stale mask/camera gates retained; new negative
+  cases reject synthetic events, mouse substitution and tap-only input. Unit
+  event arrays explicitly not browser/physical-device evidence. CJS syntax and
+  full staged KONTUR checked; policy/thresholds untouched.
+- Strict replay uses matching1.66.0/Chromium1259/WebKit2405/full Chrome paths
+  already recorded above. Flags MOTION1/TOUCH_MOTION1/RESIZE_PROFILE0/VISIBLE_MASK1/
+  REQUIRE_OBJECT_AREA1/INITIAL_SEED36961/GLYPH_DETAILS1/ROTATE1/GPU_TIMING1/
+  PRESENTATION_TRACE1/BROWSERSchromium,webkit. Command node
+  ascii-forge/voxel/browser-extended.test.cjs. VIEWPORT390x844 output
+  ../f8-touch-portrait =>exit0,both engines errors[]. Chromium touch13samples,
+  minarea.2405830884,edge0,camera displacement.4004734m,12trusted touch events,
+  actual source fields match; direct13/quality0. Portrait ran before final viewer
+  label/main-report addition and validator extraction; same input/gates passed.
+- Final code landscape VIEWPORT844x390 output../f8-touch-landscape: Chromium
+  touch13samples,minarea.1993091450,edge0,displacement.31880184m,12trusted touch
+  events,direct13/quality0,all native/camera/mask/glyph pairs PASS. Main report
+  confirms transportReleasedtrue/errors[]. Actual portrait glyph04 viewed.
+  Final combined process exit0,WebKit errors[] and touch explicitly UNVERIFIED;
+  all16scenes+4rotations+52mouse/26touch paired samples across two runs PASS.
+  Quality1/filtered touch remains
+  uncovered; no claim this diagnostic sequence measures FPS/all intervening frames.
+- Git checkout changed local index.html to CRLF after switching F10/F8:
+  actual served123793bytes/SHA256ec8bb1d4bd98f812121bdda539a4523ed122dd9674b70369b9c5effe6a796424.
+  Verified actual.replace(CRLF,LF) equals exact HEAD blob123024bytes/SHA256
+ 7dc58861cd7b2b6e3316fbe56fe8d7340f25b8a313230583f298440e498965f5. No Git
+  runtime diff; do NOT describe these local captures as served LF123024bytes.
+  Local HTML normalized to exact HEAD bytes after both runs; hash verified, no
+  production commit diff. Protected reference SHAa1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f unchanged.
+- Staged Git-blob QA delta2950bytes(2.950KB), runtime delta0. Raw working-tree
+  delta3543 included checkout line endings and is not added game/code size.
+  Shared existing guard PR225 canonical+compat identical blob
+ c1ab2d118ca79facbe631c619697e4ba83d39314, head
+ b2ec3000d12698993213694afacf52687ce4890a; new check pending, no new skill/catalog.
+- Previousa6 KONTUR49072390410/49072387617 SUCCESS; Forge49072387533 Windows
+  resize job150948709087 SUCCESS, Linux150948709321 still running when read.
+  Fresh own SHA CI required. PR497 remains draft.
+
+NEXT: check fresh Linux/Windows CI; retain explicit WebKit touch UNVERIFIED.
+Continue observed quality1/filtered paired motion and visual glyph continuity,
+then retained/driver memory, stalls, independent review and physical phone.
+No full F8 acceptance/merge/publication. F10 separate baseline context-loss was
+reproduced with fixed WebKit2405 on accepted source; do not assume resize fix
+resolves it. Continue F10 ownership/depth through its own NEXT when appropriate.

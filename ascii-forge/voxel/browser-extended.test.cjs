@@ -10,6 +10,7 @@ const {glyphDetail} = require('./glyph-detail.cjs');
 const {installResourceProbe} = require('./resource-probe.cjs');
 const {createHeapProbe,summarizeHeapSamples} = require('./heap-probe.cjs');
 const {recordForgeMotion} = require('./motion-replay.cjs');
+const {chromiumTouchInput}=require('./touch-input.cjs');
 const {tracePresentation}=require('./presentation-trace.cjs');
 const {installSourceDrawProbe}=require('./source-draw-probe.cjs');
 const {resizePresentation}=require('./resize-presentation.cjs');
@@ -240,6 +241,16 @@ async function main() {
           reports.push(report);
         }
         const motion=process.env.FORGE_MOTION==='1'?await recordForgeMotion(page,{name,output,captureFrame:completedFrame,worldColors}):null;
+        let touchMotion=null;
+        if(process.env.FORGE_TOUCH_MOTION==='1'){
+          if(name==='chromium'){
+            const input=await chromiumTouchInput(page);
+            try{touchMotion=await recordForgeMotion(page,{name:name+'-touch',output,captureFrame:completedFrame,worldColors,input,pointerType:'touch'});}
+            finally{await input.close();}
+            touchMotion.transportReleased=true;
+          }else{touchMotion={touchDragGate:'UNVERIFIED',reason:'No Chromium CDP touch transport for this engine',physicalPhoneGate:'UNVERIFIED'};
+            await writeFile(path.join(output,name+'-touch-unsupported.json'),JSON.stringify(touchMotion,null,2));}
+        }
         let rotation=null;
         if(process.env.FORGE_ROTATE==='1'){
           const before=await page.evaluate(()=>window.Forge.state()),to={width:viewport.height,height:viewport.width};
@@ -265,7 +276,7 @@ async function main() {
         assert.equal(errors.length, 0, errors.join('\n'));
         await page.evaluate(()=>window.__forgeResources?.restore());
         if(resources)resources.hooksRestored=true;
-        await writeFile(path.join(output, `${name}-report.json`), JSON.stringify({viewport,reports,rotation,motion,resources,errors},null,2));
+        await writeFile(path.join(output, `${name}-report.json`), JSON.stringify({viewport,reports,rotation,motion,touchMotion,resources,errors},null,2));
         console.log(JSON.stringify({browser:name,viewport,variants:reports,rotation,errors}));
       } finally {try{if(page)await page.evaluate(()=>window.__forgeResources?.restore());}finally{await browser.close();}}
     }

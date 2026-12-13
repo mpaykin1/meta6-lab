@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const {validateMotionPair}=require('./motion-replay.cjs');
+const {validateMotionPair,validateMotionEvents}=require('./motion-replay.cjs');
 test('native/mask pairing rejects stale time, camera, viewport and undersized or clipped objects',()=>{
   // Unit protocol header only, not a generated game screenshot.
   const png=Buffer.alloc(24);png.writeUInt32BE(390,16);png.writeUInt32BE(844,20);
@@ -13,4 +13,13 @@ test('native/mask pairing rejects stale time, camera, viewport and undersized or
   assert.throws(()=>validateMotionPair({...mask,areaFraction:.149},png,camera),/below15/);
   assert.throws(()=>validateMotionPair({...mask,edgePixels:1},png,camera),/clips/);
   assert.throws(()=>validateMotionPair({...mask,width:389},png,camera),/width differs/);
+});
+test('touch acceptance rejects synthetic DOM events, mouse substitution and tap-only input',()=>{
+  // Protocol-shaped unit records only. Real trust is checked by the browser replay.
+  const events=['pointerdown',...Array(4).fill('pointermove'),'pointerup','pointerdown',...Array(4).fill('pointermove'),'pointerup']
+    .map(type=>({type,pointerType:'touch',trusted:true,buttons:type==='pointerup'?0:1}));
+  validateMotionEvents(events,'touch');
+  assert.throws(()=>validateMotionEvents(events.map(e=>({...e,trusted:false})),'touch'),/trusted/);
+  assert.throws(()=>validateMotionEvents(events.map(e=>({...e,pointerType:'mouse'})),'touch'),/pointer type/);
+  assert.throws(()=>validateMotionEvents(events.filter(e=>e.type!=='pointermove'),'touch'),/insufficient/);
 });

@@ -1336,3 +1336,24 @@ NEXT: wait full fresh Forge aggregate; quality1/filtered moving-glyph and native
 visual continuity, WebKit trusted touch, retained/driver memory, independent
 review and physical phone remain open. PR497 stays draft, no publication.
 
+## 13.12.2026 · F8 contract integration · portable oracle / failed submission
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; continued own18eff2d head.
+  Integrated lessons already proven by F8/F10 executable regressions into
+  EXISTING canonical+compat ascii-microglyph-guard on skills PR225, no new skill.
+  Both expected blob SHAs checked before sequential writes; final identical
+  blobe96b0fad45eee909608f50560cf19c5bbb6863ae, branch head
+  491522e2ad04622022e90dfe71dc4093246f2337.
+- Contract now distinguishes text-content oracle vs immutable raw artifact,
+  requires actual LF+CRLF fixture baselines and child diagnostic preservation;
+  also requires failed native render to yield no completed frame/PNG/finish,
+  exact hook restoration and pre-render counter mutant detection.
+- Re-executed node scripts/ascii-forge/mutate-scissor-bounds.mjs =>exit0,
+  both fixture encodings baselinePASS and2/2semantic mutants killed. F10's
+  separate6d01d81 tested2units/3mutants; no independent/GPU evidence inferred.
+  Runtime delta0 KB. Shared skill CI still pending; no acceptance/merge.
+
+NEXT: continue actual quality1/filtered moving-glyph coverage and visual
+continuity; fresh full browser aggregate, touch/retained memory/independent/
+physical phone gates remain. Existing drafts PR497/225 retained.
+

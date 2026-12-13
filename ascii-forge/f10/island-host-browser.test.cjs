@@ -86,7 +86,9 @@ async function main(){
           await writeFile(path.join(output,engine+'-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));continue;}
         await page.locator('#btnStart').tap({timeout:90000});
         await page.getByRole('button',{name:'Пропустить заставку',exact:true}).tap({timeout:90000});
-        await page.waitForFunction(()=>window.__isle.G.state==='play',null,{timeout:90000});
+        // The original game enters play before its natural fade-in is complete.
+        // Observe source readiness once, without changing time, fade or camera.
+        await page.waitForFunction(()=>window.__isle.G.state==='play'&&window.__isle.G.fade===1,null,{timeout:90000});
         const before=await frame(page);await writeFile(path.join(output,engine+'-before.native.png'),before);
         const beforeColors=await worldColors(page,before);
         await writeFile(path.join(output,engine+'-before-observations.json'),JSON.stringify({engine,environment,worldColors:{before:beforeColors},errors,external},null,2));

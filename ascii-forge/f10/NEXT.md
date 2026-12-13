@@ -669,3 +669,26 @@ source transition/canvas presentation from callback eligibility. Do not call
 WebKit at fault for this run. Keep actual native visibility threshold and no
 retry. Then source mask/fitting>=15% and mutual depth; PR498 remains draft.
 
+## 13.12.2026 · F10 natural source fade readiness
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; remote c312d5d verified.
+  Accepted source initializes fade:0, increments S.fade=Math.min(1,S.fade+n*.5),
+  postprocess uFade=S.fade*S.fade*(3-2*S.fade). Uc sets play before fade ends.
+  Thus play alone is not source visual readiness; initial black transition is
+  eligible under old capture timing. No claim all prior blanks share this cause.
+- Harness now waits original state play AND G.fade===1 before FIRST native
+  capture. No source rewrite/time/fade forcing, no screenshot retries, old>=8
+  failure preserved. Immediate before observations persist engine and pixels.
+  OSHIBKI58 ties trap to real original-host browser CI scenario.
+- Actual portrait replay with isolated1.66/Chrome1259, source pinned file and
+  F10_BROWSERSchromium/F10_VIEWPORT390x844/F10_SCREENSHOTS
+  ../f10-natural-fade-portrait node ascii-forge/f10/island-host-browser.test.cjs
+  =>exit0,errors[]/external[]. Existing source scene/ray/upload/query/disposal
+  gates retained. Exact native counts in saved report, no Linux resolution claim.
+  Runtime delta0 KB, accepted/reference unchanged. WebKit local baseline context
+  loss remains separate; fresh Linux both engines required before declaring fix.
+
+NEXT: new Linux CI must verify natural-ready capture, then final native object
+fitting>=15%/glyphx3 and mutual depth both orientations. This readiness change
+does not waive any blank-frame gate or satisfy whole F10. PR498 draft.
+

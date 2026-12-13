@@ -937,3 +937,60 @@ Next: inspect new SHA KONTUR +Windows regression +Linux full job; do not relax
 checks. Then remaining glyph quality/path motion, retained/driver memory,
 independent/physical phone gates. Old Windows screenshot blocker is fixed by
 matched1.66/2405 bundle, not a game change. PR497 remains draft.
+
+## 13.12.2026 · F8-motion3 · paired sampled-frame visibility
+
+- Continued own head5447ffbd1e32d0e1b6dc4a0d4ce85dd5ba32ddfc; remote head checked
+  before commit. Fresh prompt/DOSKA/owner/ray/NEXT read; priorities unchanged.
+  Patch toolbox search for WebGL mask regression returned unrelated UI props;
+  no import/deploy/Blender. Existing shared skill and PLAN GATE continued.
+- Each of13 actual trusted mouse-motion samples now captures GPU ownership mask
+  and native PNG inside the SAME executing original callback. Active callback
+  flag prevents a pending unrelated callback from supplying the mask. Compare
+  exact dimensions, viewport, eye/fw/rt/up/lens/t/filterMode/quality; enforce area
+  >=.15 and edge0 per selected frame, not just start/end. Same Atlas depth and
+  source trace remain. Raw native/mask/pair JSON persist BEFORE assertions; each
+  passing pair also saves native glyph crop x3. Hooks/resources restored.
+- Camera observer uses shared motionUniforms and explicitly excludes qaObjectIDs
+  diagnostic programs even when common uniforms remain linked. Clears cache on
+  cleanup. No game clock, adaptation, production renderer or input mutation.
+- Units: node --test ascii-forge/voxel/motion-uniforms.test.mjs
+  ascii-forge/voxel/motion-replay.test.cjs =>2/2 PASS. Stale each camera/time/
+  quality/path/viewport field, native width mismatch, area.149 and clipped mask
+  rejected; ID program rejected even with retained common uniforms. Unit PNG
+  is only a fake protocol header, explicitly not image/game evidence. CI includes
+  both tests. Syntax/diff checks PASS; original browser test files unchanged.
+- Replay exact prior strict flags on isolated Playwright1.66.0/Chromium1259/
+  WebKit2405, full Chrome executable: FORGE_MOTION1/RESIZE_PROFILE0/VISIBLE_MASK1/
+  REQUIRE_OBJECT_AREA1/INITIAL_SEED36961/GLYPH_DETAILS1/ROTATE1/GPU_TIMING1/
+  PRESENTATION_TRACE1/BROWSERSchromium,webkit. Command node
+  ascii-forge/voxel/browser-extended.test.cjs. VIEWPORT844x390 outputs
+  ../f8-motion-paired-landscape; VIEWPORT390x844 outputs
+  ../f8-motion-paired-portrait-final (final process exit0). All4 final reports
+  errors[],16phrase scenes+4rotations,52paired motion samples PASS; each has
+  native/mask/pair JSON/glyph3. Final portrait launch first hit sandbox EPERM
+  before browser creation, then authorized browser run succeeded; no gate retry.
+- Minimum sampled areas landscape Chrome.1996385257/WebKit.1994696125;
+  portrait.2407182190/.2406928820. Edge0 all52, exact source fields match.
+  Portrait Chrome filtered6/direct7, WebKit direct13; landscape direct13 each.
+  Quality0 all52; quality1 NOT covered. Landscape WebKit sample06 glyph crop
+  inspected: real creation present. This does NOT certify continuous moving
+  glyph quality or every intervening frame. Diagnostic GPU draws/readbacks change
+  timing and happen outside performance window, so no new FPS/180s claim.
+- QA delta4510bytes(4.510KB), game runtime delta0. HTML123024bytes(123.024KB),
+  closure165375bytes(165.375KB); HTMLsha7dc58861cd7b2b6e3316fbe56fe8d7340f25b8a313230583f298440e498965f5.
+  Protected reference SHAa1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f
+  unchanged; accepted games untouched. Full staged KONTUR+reference checks[]
+  before commit, existing policy untouched.
+- Shared existing guard PR225 canonical+compat updated identically, blob
+  33053b6be695b71067e1dbc4a935989211f31b63, head
+  30fef776c93d510537d3caf59541a45e4dd30077. No new skill/catalog copy; CI pending.
+- Previous head544 KONTUR49055881863/49055959310/49056146276 SUCCESS;
+  Forge49055881809 CANCELLED, not a full CI pass. Fresh new SHA CI required.
+
+NEXT: inspect fresh own SHA Linux+Windows CI and fix confirmed failures without
+relaxing gates. Continue observed quality1/filtered-path paired motion plus visual
+glyph continuity review; do not force clock/scale or claim current direct-only
+WebKit covers it. Retained/driver memory, frame stalls, independent review and
+physical phone remain open. F10 own original-host context-loss gate must be tested
+with fixed SDK separately. No full F8 merge/publication yet; PR497 stays draft.

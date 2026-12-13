@@ -21,7 +21,8 @@ async function completedFrame(page,withCamera=false) {
     const state = {url:null,error:null,camera:null};
     const wrapper = callback => original.call(window, time => {
       const before=withCamera?window.__forgeMotionInput?.serial:null;
-      callback(time);
+      state.active=true;
+      try{callback(time);}finally{state.active=false;}
       if (state.url || state.error) return;
       if(withCamera&&window.__forgeMotionInput?.serial===before)return;
       try {

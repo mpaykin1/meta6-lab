@@ -12,7 +12,8 @@ async function recordForgeMotion(page,{name,output,captureFrame,worldColors}){
     await writeFile(path.join(output,`${name}-motion-${stage}.mask.png`),png);return metrics;
   };
   const startMask=await mask('start');
-  await page.evaluate(()=>{
+  await page.evaluate(async()=>{
+    const {motionUniforms}=await import('/ascii-forge/voxel/motion-uniforms.mjs');
     if(window.__forgeMotionInput)throw Error('Motion observer already installed');
     const canvas=document.querySelector('#c'),gl=canvas.getContext('webgl2'),native=gl.drawArrays;
     const descriptor=Object.getOwnPropertyDescriptor(gl,'drawArrays'),programs=new Map(),events=[];
@@ -21,8 +22,7 @@ async function recordForgeMotion(page,{name,output,captureFrame,worldColors}){
     for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])canvas.addEventListener(type,event,{capture:true,passive:true});
     const wrapper=function(...args){const result=native.apply(this,args),program=gl.getParameter(gl.CURRENT_PROGRAM);
       if(!programs.has(program)){
-        const source=gl.getUniformLocation(program,'cells')!==null&&gl.getUniformLocation(program,'brickMask')!==null;
-        programs.set(program,source?Object.fromEntries(['eye','fw','rt','up','lens','t','filterMode','quality'].map(key=>[key,gl.getUniformLocation(program,key)])):null);
+        programs.set(program,motionUniforms(gl,program));
       }
       const locations=programs.get(program);
       if(locations){const camera={serial:++state.serial,viewport:Array.from(gl.getParameter(gl.VIEWPORT))};
@@ -36,17 +36,26 @@ async function recordForgeMotion(page,{name,output,captureFrame,worldColors}){
       if(descriptor)Object.defineProperty(gl,'drawArrays',descriptor);else delete gl.drawArrays;
       if(gl.drawArrays!==native||Object.hasOwn(gl,'drawArrays')!==Boolean(descriptor))throw Error('Motion descriptor restoration failed');
       for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])canvas.removeEventListener(type,event,true);
-      delete window.__forgeMotionInput;
+      programs.clear();delete window.__forgeMotionInput;
     };window.__forgeMotionInput=state;
   });
   const frames=[],start=performance.now();let events,down=false;
   async function capture(phase){
-    const {png,camera}=await captureFrame(page,true),index=frames.length;
+    const index=frames.length;let native;
+    const pairedMask=await captureVisibleForgeMask(page,creation,{depthStorageHint:name==='webkit'?'depth24':'depth24-stencil8',nativeFrameOnly:true,
+      onInstalled:async()=>{native=await captureFrame(page,true);}});
+    const {png,camera}=native;
+    const {png:maskPng,...visibleObjectMask}=pairedMask;
+    const maskFile=`${name}-motion-${String(index).padStart(2,'0')}.mask.png`;await writeFile(path.join(output,maskFile),maskPng);
+    const file=`${name}-motion-${String(index).padStart(2,'0')}.native.png`;await writeFile(path.join(output,file),png);
+    await writeFile(path.join(output,`${name}-motion-${String(index).padStart(2,'0')}.pair.json`),JSON.stringify({phase,camera,visibleObjectMask,file,maskFile},null,2));
+    validateMotionPair(pairedMask,png,camera);
+    const glyph=await glyphDetail(page,png,visibleObjectMask);
+    const glyphFile=`${name}-motion-${String(index).padStart(2,'0')}.glyph3.png`;await writeFile(path.join(output,glyphFile),glyph.png);
     assert.ok(camera&&Number.isFinite(camera.t)&&camera.eye.length===3&&camera.eye.every(Number.isFinite));
     for(const key of ['filterMode','quality'])assert.ok(camera[key]===0||camera[key]===1,`Missing/invalid actual GPU ${key}`);
     const colors=await worldColors(page,png);assert.ok(colors>=8,'Motion native world blank');
-    const file=`${name}-motion-${String(index).padStart(2,'0')}.native.png`;await writeFile(path.join(output,file),png);
-    frames.push({file,phase,capturedMs:performance.now()-start,camera,nativeWorldColors:colors,sha256:createHash('sha256').update(png).digest('hex')});
+    frames.push({file,maskFile,glyphFile,visibleObjectMask,glyphDetail:glyph.metadata,phase,capturedMs:performance.now()-start,camera,nativeWorldColors:colors,sha256:createHash('sha256').update(png).digest('hex')});
   }
   const x=viewport.width*.38,y=viewport.height*.46;
   try{
@@ -76,7 +85,7 @@ async function recordForgeMotion(page,{name,output,captureFrame,worldColors}){
   const renderPaths=Object.fromEntries([0,1].map(mode=>[mode===1?'filtered':'direct',frames.filter(f=>f.camera.filterMode===mode).length]));
   const qualitySamples=Object.fromEntries([0,1].map(quality=>[quality,frames.filter(f=>f.camera.quality===quality).length]));
   const report={frames,events,maxEyeDisplacement,startMask,endMask,renderPaths,qualitySamples,
-    glyphContinuityGate:'UNVERIFIED',bothRenderPathsObserved:renderPaths.filtered>0&&renderPaths.direct>0,hooksRestored:true,
+    sampledFrameVisibilityGate:'PASS',sameCallbackPairing:true,instrumentedMasksAffectTiming:true,glyphContinuityGate:'UNVERIFIED',bothRenderPathsObserved:renderPaths.filtered>0&&renderPaths.direct>0,hooksRestored:true,
     input:'Playwright trusted mouse drag; not a physical touch drag',touchDragGate:'UNVERIFIED',physicalPhoneGate:'UNVERIFIED',requiresVisualReview:true};
   await writeFile(path.join(output,`${name}-motion.json`),JSON.stringify(report,null,2));
   report.viewer=await writeMotionViewer(page,{name,output,viewport,frames});
@@ -104,4 +113,12 @@ next.onclick=()=>{i=(i+1)%frames.length;show()};play.onclick=()=>{if(timer){clea
   }finally{await viewerContext.close();await page.bringToFront();}
   return {file:path.basename(viewerFile),fixedCSSBox:true,controlsVerified:true};
 }
-module.exports={recordForgeMotion,writeMotionViewer};
+function validateMotionPair(mask,png,camera){
+  assert.ok(mask.areaFraction>=.15,'Motion sampled object below15%');assert.equal(mask.edgePixels,0,'Motion sampled object clips frame');
+  assert.equal(png.readUInt32BE(16),mask.width,'Motion native/mask width differs');
+  assert.equal(png.readUInt32BE(20),mask.height,'Motion native/mask height differs');
+  assert.deepEqual(camera.viewport,mask.sourceView.viewport,'Motion native/mask viewport differs');
+  for(const key of ['eye','fw','rt','up','lens','t','filterMode','quality'])
+    assert.deepEqual(camera[key],mask.sourceView[key],`Motion native/mask source ${key} differs`);
+}
+module.exports={recordForgeMotion,writeMotionViewer,validateMotionPair};

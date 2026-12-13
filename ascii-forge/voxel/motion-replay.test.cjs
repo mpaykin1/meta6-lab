@@ -1,0 +1,16 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {validateMotionPair}=require('./motion-replay.cjs');
+test('native/mask pairing rejects stale time, camera, viewport and undersized or clipped objects',()=>{
+  // Unit protocol header only, not a generated game screenshot.
+  const png=Buffer.alloc(24);png.writeUInt32BE(390,16);png.writeUInt32BE(844,20);
+  const camera={viewport:[0,0,390,844],eye:[1,2,3],fw:[0,0,-1],rt:[1,0,0],up:[0,1,0],lens:1,t:4,filterMode:1,quality:1};
+  const mask={width:390,height:844,areaFraction:.2,edgePixels:0,sourceView:structuredClone(camera)};
+  validateMotionPair(mask,png,camera);
+  for(const key of ['eye','fw','rt','up','lens','t','filterMode','quality','viewport']){
+    const stale=structuredClone(mask);stale.sourceView[key]=Array.isArray(camera[key])?[8,8,8]:99;
+    assert.throws(()=>validateMotionPair(stale,png,camera),/differs/);
+  }
+  assert.throws(()=>validateMotionPair({...mask,areaFraction:.149},png,camera),/below15/);
+  assert.throws(()=>validateMotionPair({...mask,edgePixels:1},png,camera),/clips/);
+  assert.throws(()=>validateMotionPair({...mask,width:389},png,camera),/width differs/);
+});

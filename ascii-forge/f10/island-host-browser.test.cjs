@@ -88,6 +88,9 @@ async function main(){
         await page.getByRole('button',{name:'Пропустить заставку',exact:true}).tap({timeout:90000});
         await page.waitForFunction(()=>window.__isle.G.state==='play',null,{timeout:90000});
         const before=await frame(page);await writeFile(path.join(output,engine+'-before.native.png'),before);
+        const beforeColors=await worldColors(page,before);
+        await writeFile(path.join(output,engine+'-before-observations.json'),JSON.stringify({engine,environment,worldColors:{before:beforeColors},errors,external},null,2));
+        assert.ok(beforeColors>=8,engine+' original host world must remain visible: before='+beforeColors);
         const result=await page.evaluate(async()=>{
           const {forgeHost:host}=window.__isle,THREE=host.THREE,renderer=host.renderer,gl=renderer.getContext();
           const {build}=await import('/ascii-forge/voxel/parts.js');
@@ -178,7 +181,7 @@ async function main(){
         const screenshot=await page.screenshot({path:path.join(output,engine+'-page.png')});
         result.worldColors={before:await worldColors(page,before),after:await worldColors(page,after),page:await worldColors(page,screenshot)};
         await writeFile(path.join(output,engine+'-observations.json'),JSON.stringify({engine,environment,...result,errors,external},null,2));
-        for(const [stage,colors] of Object.entries(result.worldColors))assert.ok(colors>=8,'Original host world must remain visible: '+stage+'='+colors);
+        for(const [stage,colors] of Object.entries(result.worldColors))assert.ok(colors>=8,engine+' original host world must remain visible: '+stage+'='+colors);
         assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
         await writeFile(path.join(output,engine+'-report.json'),JSON.stringify({engine,environment,...result,errors,external},null,2));
         console.log(JSON.stringify({engine,...result,errors,external}));

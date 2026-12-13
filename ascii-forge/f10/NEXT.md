@@ -646,3 +646,26 @@ native blank before-frame without retry/threshold weakening or accepted-source
 changes. Then final-native fitting/mask>=15% and true mutual-depth controls.
 PR498 draft, no merge/publication. Landscape Chrome replay is own regression.
 
+## 13.12.2026 · executor3 · artifact attribution correction / early native gate
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged. Downloaded exact failed
+  artifact16669538734 from49099604997 and inspected original PNG/JSON.
+  CORRECTION to preceding note: this failure is CHROMIUM, NOT WebKit.
+  chromium-before.native.png is fully black; Chromium observations before1,
+  after192,page310,errors[]. Run stopped before WebKit; it supplies no fresh
+  WebKit result. Do not infer failure engine from installed browser log lines.
+- Improve actual scenario: persist engine-specific before-observations.json and
+  assert original>=8color threshold immediately after before PNG, before GPU
+  probes/change. All later >=8checks retained and now name actual engine.
+  Blank original source frame remains FAIL with original PNG, no retry or
+  fabricated capture, and does not waste remaining probe sequence before failing.
+- node --check ascii-forge/f10/island-host-browser.test.cjs PASS;
+  host-frame-capture.test.mjs2/2PASS, mutate-f10-capture.mjs3/3killed.
+  Actual failed CI scenario/artifact used for diagnosis; no browser-fix claim.
+  Runtime delta0 KB, protected/accepted source unchanged.
+
+NEXT: reproduce first native black capture on Linux Chromium and distinguish
+source transition/canvas presentation from callback eligibility. Do not call
+WebKit at fault for this run. Keep actual native visibility threshold and no
+retry. Then source mask/fitting>=15% and mutual depth; PR498 remains draft.
+

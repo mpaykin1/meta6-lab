@@ -806,3 +806,105 @@ proven: do NOT stop adaptation or accept successful retries to hide blank. Prese
 source-counter/capture data, original thresholds and code hashes. Full F8 acceptance
 still blocked by reproduced WebKit blank, plus independent/physical phone and
 remaining motion/memory gates. PR497 draft, continue exact strict commands above.
+
+
+## 13.12.2026 · F8-presentation3 · upstream Windows WebKit fix verified
+
+CURRENT: the local blank-canvas blocker is resolved by the browser bundle update,
+not a game renderer change. Earlier «unknown resize cause» next steps above are
+superseded. Keep full F8 acceptance open for motion/glyph/independent/phone gates.
+
+- Fresh prompt01bab59/DOSKA7bcdbad/raya8f2e25 checked at start AND before commit;
+  owner9c8964f unchanged. Own remotea86a6dc verified. PLAN GATE: controlled resize
+  baseline/treatment +matching fixed browser bundle +strict game regression, PASS.
+  Patch resize-corner-handle unrelated, not imported. No game asset/deploy/Blender.
+- New resize-presentation.cjs waits for actual initial object and source render
+  callbacks (callback.name render), then6control+6real viewport-rotation screenshots.
+  No finish/readPixels/toDataURL before screenshots. Checks readonly model fields,
+  every screenshot>=8colors, all hooks/descriptors restored and finishCalls=0;
+  records client/browser/platform and original callback timing. Explicit CLI
+  --resize-presentation-only is a bounded diagnostic/regression, not full game
+  acceptance and not a retry that clears any prior failure. Normal gates remain.
+- Old local SDK was ACTUALLY playwright-core1.58.2/WebKit2248 (package verified),
+  not the CI pin. CI1.62.1 ships WebKit2336 per official browsers.json. Do not mix
+  those versions in reports. Prior local Chrome override1248 was also independent.
+- Same-source baseline repeated in ../f8-resize-baseline, -baseline-source,
+  -baseline-timing and -final: first control nonblank, all6resize+5latercontrol
+  screenshots blank, each run FAIL11of12. Source callbacks continue. Final old
+  combined: Chromium12/12 PASS, WebKit11blank FAIL; source finishCalls0.
+- Tested candidate queued browser resize into original frame, avoided redundant
+  canvas dimension writes and called finish once after new-size render. Candidate
+  HTML123273bytes, finish7calls/0ms measured, STILL11of12blank. Rejected entirely:
+  build.py/index.html restored EXACT HEAD bytes; no production finish/queue change.
+  Intermediate treatment only in ../f8-resize-rejected-fence; do not repeat it as
+  a solution. Baseline callback p95~60ms/candidate87ms not physical presented FPS.
+- Found matching confirmed upstream defect:
+  https://github.com/microsoft/playwright/issues/42885
+  https://github.com/WebKit/WebKit/pull/75957 (merged06Oct2026)
+  https://github.com/microsoft/playwright/pull/43085 (merged20Oct2026)
+  Windows non-composited WebGL display readiness after buffer reshape was fixed
+  in WebKit build2371. That explains why waiting for GPU commands did not fix it.
+  Use vendor fix, not context loss/restore, stopped adaptation or preserve buffer.
+- Isolated install (shared C06 deps untouched): ../f8-browser-upgrade/node_modules/
+  playwright1.66.0; browsers ../f8-browser-upgrade/browsers: Chromium1259
+ 160.0.8195.19, WebKit2405/27.2. npm latest and official release verified1.66.0.
+  Initial new headless-shell trial slow, stopped and not PASS; own leftover shell
+  process check found none. Full Chrome1259 used, matching prior full-browser
+  launch method. CI exports both CHROMIUM_PATH and legacy FORGE_CHROMIUM from
+  installed chromium.executablePath() so its launch method matches validation.
+- Final resize command: FORGE_PLAYWRIGHT=<absolute ../f8-browser-upgrade/node_modules/playwright>,
+  PLAYWRIGHT_BROWSERS_PATH=<absolute ../f8-browser-upgrade/browsers>,
+  CHROMIUM_PATH=<absolute browsers/chromium-1259/chrome-win64/chrome.exe>,
+  FORGE_INITIAL_SEED36961/BROWSERSchromium,webkit/VIEWPORT390x844,
+  SCREENSHOTS../f8-resize-166-final-strict node ascii-forge/voxel/browser-extended.test.cjs
+  --resize-presentation-only =>both engines12/12 nonblank, finish0, hooks restored,
+  exit0. Earlier same fixed-bundle run ../f8-resize-playwright166-full also24/24 PASS.
+  Exact new WebKit page screenshot after first rotation viewed: actual world visible.
+- CI pin1.62.1→1.66.0; new regression/artifacts on Linux and dedicated short
+  windows-webkit-resize job (WebKit only) in SAME existing workflow, no schedule
+  or automation role changed. check-playwright.mjs resolves actual client/core
+  dependency, requires equal package versions and WebKit>=2371. Unit2/2PASS;
+  actual old C06 package rejected, actual1.66/core1.66/rev2405 accepted. This keeps
+  rollback to broken Windows build from hiding behind a green Linux-only run.
+  OSHIBKI53 records permanent trap/upstream links; no guard/threshold weakened.
+- Final combined heap/resource/presentation/source/version units11/11PASS.
+  filter-pool GPU test on new stack:24frames/engine exact RGBA, mandatory broken
+  MRT negative control,8/5→7/4 and196608→172032bytes PASS BOTH. Diagnostic pattern,
+  not a game frame. Game shader kernels/runtime unchanged.
+- Full strict replay flags: VISIBLE_MASK1/REQUIRE_OBJECT_AREA1/SEED36961/
+  GLYPH_DETAILS1/ROTATE1/GPU_TIMING1/MOTION1/PRESENTATION_TRACE1; new SDK paths above.
+  Portrait VIEWPORT390x844 RESIZE_PROFILE1 outputs../f8-playwright166-portrait;
+  then landscape844x390 PROFILE0 outputs../f8-playwright166-landscape. Both
+  Chromium+WebKit PASS:16real scenes+4rotations+52native motion frames, all native/
+  primary/follow-up page nonblank, errors[], area>=15%/edge0. Total96follow-up PNG.
+  Min areas portrait.1513209/.1513378, landscape.1561319/.1561249 (Chrome/WebKit).
+  Max56draws/149483triangles, existing transfer budgets enforced. Warm p95max74.1/
+ 49ms, cold112.8/71ms; not overall physical-phone/FPS acceptance.
+- New180s profiles: Chromium180291.4ms six rotations,63textures+36FBO created/
+  deleted, live14/4; WebKit180233.2ms,28+16 created/deleted, live14/4. All other
+  live resource classes stable, hooks restored. Batch counts depend on adaptive
+  filter history, not a memory saving percentage. Chromium heap native OBSERVED,
+  WebKit UNAVAILABLE; retained leaks/driver VRAM/physical phone not claimed.
+- Unchanged original voxel/browser.test.cjs: new SDK both engines8scenes PASS.
+  Original core browser.test.cjs initially stopped on missing standalone.html404:
+  fixed local precondition with node ascii-forge/build-offline.mjs, then full
+  rerun normal+standalone BOTH engines PASS,30effect cases+20s touch per engine,
+  OMIT_MASK1. NODE_PATH=<absolute ../f8-browser-upgrade/node_modules> and
+  FORGE_CHROMIUM=CHROMIUM_PATH needed by this older harness; output
+  ../f8-166-original-forge-built. check-phrase-artifacts command PASS same30cases.
+  Generated legacy standalone1388699bytes ignored/uncommitted, not a new game.
+- QA code net7862bytes(7.862KB), runtime+0. HTML123024/closure165375 unchanged.
+  Exact HTML SHA2567dc58861cd7b2b6e3316fbe56fe8d7340f25b8a313230583f298440e498965f5,
+  build.py10901bytes/be97a2d634c76a128d46430eb244d589a9078791f7594616244bdf429f9f1449.
+  Original core/voxel tests identical to main; reference SHAa1ee05d7e6af9493bf19853
+  f92201eb10c9511c2aa2ea4cc2b477a8887efa24f unchanged; accepted games untouched.
+- Shared guard PR225 canonical+existing compat identical blobe66a8738b68402e979b674bc7f6b4c30cdcbfa08,
+  heade014cba1e41ca5b9796cb4b37b29fa6f57c02ee2; Skill package check49052561292
+  SUCCESS. Fresh F8 Linux+Windows CI for new SHA still needed; PR497 draft.
+
+NEXT: inspect new Linux/Windows CI and preserve strict resize gate. Do not rerun
+old failed GPU-finish treatment or claim Windows blank remains unexplained.
+Continue actual moving-glyph/quality1+filtered/direct coverage, retained/driver
+memory/performance stalls, independent review and physical phone. Existing fixed
+SDK may be reused by F10's own next run, but its original host context-loss issue
+must be tested separately, not assumed fixed. No full F8 merge/publication yet.

@@ -12,6 +12,7 @@ const {createHeapProbe,summarizeHeapSamples} = require('./heap-probe.cjs');
 const {recordForgeMotion} = require('./motion-replay.cjs');
 const {tracePresentation}=require('./presentation-trace.cjs');
 const {installSourceDrawProbe}=require('./source-draw-probe.cjs');
+const {resizePresentation}=require('./resize-presentation.cjs');
 
 async function completedFrame(page,withCamera=false) {
   await page.evaluate(withCamera => {
@@ -155,6 +156,7 @@ async function main() {
         await page.evaluate(()=>window.__forgeSeedClockRestore?.());
         // Реальный ввод через меню ☰: собор, дракон, лес и второй вариант той же фразы (БЕЗ ПОВТОРОВ).
         await page.waitForFunction(() => window.Forge && !window.Forge.busy() && window.Forge.state().seed, null, {timeout:90000});
+        if(process.argv.includes('--resize-presentation-only')){const report=await resizePresentation(page,{name,output,viewport,worldColors});assert.deepEqual(errors,[]);console.log(JSON.stringify({browser:name,...report}));continue;}
         const resources=process.env.FORGE_RESIZE_PROFILE==='1'?await resizeResourceProfile(page,viewport,name,output):null;
         if(resources)await writeFile(path.join(output,`${name}-resources.json`),JSON.stringify(resources,null,2));
         const profiler=process.env.FORGE_CPU_PROFILE==='1'&&name==='chromium'?await page.context().newCDPSession(page):null;
@@ -176,6 +178,7 @@ async function main() {
             await profiler.detach();
           }
           const report = {phrase, ...(await page.evaluate(() => window.Forge.state()))};
+          report.testEnvironment={platform:process.platform,playwrightVersion:require((process.env.FORGE_PLAYWRIGHT||'playwright')+'/package.json').version,browserVersion:browser.version()};
           report.frameSample = frameSample;
           if(process.env.FORGE_VISIBLE_MASK==='1'){
             const entity=phrase.includes('дракон')?'dragon':phrase.includes('лес')?'forest':'city';

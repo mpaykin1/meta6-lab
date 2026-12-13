@@ -46,8 +46,19 @@ jobs:
       - run: node --test ascii-forge/voxel/presentation-trace.test.cjs
       - run: node --test ascii-forge/voxel/source-draw-probe.test.cjs
       - run: node ascii-forge/build-offline.mjs
-      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npm install --no-save --package-lock=false playwright@1.66.0
+      - run: node --test scripts/ascii-forge/check-playwright.test.mjs
+      - run: node scripts/ascii-forge/check-playwright.mjs
       - run: npx playwright install --with-deps chromium webkit
+      - name: Use the installed full Chromium binary
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const executable = require('playwright').chromium.executablePath();
+          if (!fs.existsSync(executable)) throw new Error('Installed Chromium missing');
+          fs.appendFileSync(process.env.GITHUB_ENV, 'CHROMIUM_PATH=' + executable + '\n');
+          fs.appendFileSync(process.env.GITHUB_ENV, 'FORGE_CHROMIUM=' + executable + '\n');
+          NODE
       - name: Exact GPU filter output and target reuse negative control
         run: node ascii-forge/voxel/filter-pool.test.cjs
       - run: node ascii-forge/browser.test.cjs
@@ -83,6 +94,17 @@ jobs:
           FORGE_GLYPH_DETAILS: '1'
           FORGE_ROTATE: '1'
           FORGE_GPU_TIMING: '1'
+      - name: Original-callback resize presentation without diagnostic GPU wait
+        if: always()
+        run: node ascii-forge/voxel/browser-extended.test.cjs --resize-presentation-only
+        env:
+          FORGE_SCREENSHOTS: ${{ runner.temp }}/voxel-resize-screenshots
+          FORGE_INITIAL_SEED: '36961'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voxel-forge-resize-presentation
+          path: ${{ runner.temp }}/voxel-resize-screenshots
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -103,3 +125,27 @@ jobs:
         with:
           name: ascii-forge-offline
           path: ascii-forge/standalone.html
+
+  windows-webkit-resize:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false playwright@1.66.0
+      - run: node --test scripts/ascii-forge/check-playwright.test.mjs
+      - run: node scripts/ascii-forge/check-playwright.mjs
+      - run: npx playwright install webkit
+      - name: Windows WebKit drawing-buffer resize regression
+        run: node ascii-forge/voxel/browser-extended.test.cjs --resize-presentation-only
+        env:
+          FORGE_BROWSERS: webkit
+          FORGE_INITIAL_SEED: '36961'
+          FORGE_SCREENSHOTS: ${{ runner.temp }}/voxel-resize-windows
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voxel-forge-windows-resize
+          path: ${{ runner.temp }}/voxel-resize-windows

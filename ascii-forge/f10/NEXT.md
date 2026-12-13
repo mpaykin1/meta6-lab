@@ -810,3 +810,26 @@ NEXT: use saved actual proposed bounds to solve world-supported visible object
 placement and native mask>=15%/edge0. No depth bypass; mutual occlusion remains
 required. Full Linux natural-fade validation remains pending, PR498 draft.
 
+## 13.12.2026 · executor3 · portrait placement replay / preserve failed queries
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; owne50dd0e verified.
+  Replayed FINAL diagnostic try/finally scope with actual portrait Chromium:
+  isolated1.66/Chrome1259/pinned source, F10_BROWSERSchromium/
+  F10_VIEWPORT390x844/F10_SCREENSHOTS../f10-placement-portrait-final
+  node ascii-forge/f10/island-host-browser.test.cjs
+  > ../f10-placement-portrait-final.log =>exit0. Actual original source frame,
+  depth query positive/negative/recovery and6textures/1geometry disposal pass.
+  Proposed fit remains diagnostic-only; original12m placement unchanged.
+- Fixed diagnostic loss exposed by prior false/false/false placement failure:
+  host-fragment-probe now persists engine-fragment-observations.json with all
+  actual sample tuples BEFORE the same strict query/contribution assertions.
+  Existing individual mask PNGs and finally cleanup retained. No retry or
+  threshold weakening; no native-ownership claim from source-draw contribution.
+  node --check host-fragment-probe.cjs PASS; file-save addition made after actual
+  portrait module load, so fresh CI must execute new artifact integration.
+- Runtime delta0 KB, protected/accepted files unchanged; own test not independent.
+
+NEXT: inspect new Linux CI/artifact tuples and world-supported fit using saved
+placement. Final-native mask>=15%/edge0 and mutual depth still required; PR498
+draft, no publication or full acceptance.
+

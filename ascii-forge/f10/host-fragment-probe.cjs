@@ -57,6 +57,7 @@ async function probeHostFragments(page,{frame,output,engine}){
       sample.maskFile=engine+'-fragments-'+samples.length+'.mask.png';
       await writeFile(path.join(output,sample.maskFile),Buffer.from(mask.split(',')[1],'base64'));samples.push(sample);
     }
+    await writeFile(path.join(output,engine+'-fragment-observations.json'),JSON.stringify({engine,samples,measurement:'source draw contribution; not final-native ownership'},null,2));
     assert.deepEqual(samples.map(s=>s.passed),[true,false,true],'Source voxel fragments must pass original depth, fail NeverDepth, then recover');
     assert.deepEqual(samples.map(s=>s.changedPixels>0),[true,false,true],'Color contribution must match depth rejection control');
   }finally{await page.evaluate(()=>window.__f10Fragments.close());}

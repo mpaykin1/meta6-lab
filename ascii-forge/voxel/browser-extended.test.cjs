@@ -248,6 +248,10 @@ async function main() {
             try{touchMotion=await recordForgeMotion(page,{name:name+'-touch',output,captureFrame:completedFrame,worldColors,input,pointerType:'touch'});}
             finally{await input.close();}
             touchMotion.transportReleased=true;
+            const interrupted=await chromiumTouchInput(page);
+            try{touchMotion.cancelRecovery=await recordForgeMotion(page,{name:name+'-touch-cancel',output,captureFrame:completedFrame,worldColors,input:interrupted,pointerType:'touch',cancelFirst:true});}
+            finally{await interrupted.close();}
+            touchMotion.cancelRecovery.transportReleased=true;
           }else{touchMotion={touchDragGate:'UNVERIFIED',reason:'No Chromium CDP touch transport for this engine',physicalPhoneGate:'UNVERIFIED'};
             await writeFile(path.join(output,name+'-touch-unsupported.json'),JSON.stringify(touchMotion,null,2));}
         }

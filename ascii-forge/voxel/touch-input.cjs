@@ -6,6 +6,7 @@ async function chromiumTouchInput(page){
     async move(nextX,nextY){if(closed)throw Error('Touch driver closed');x=nextX;y=nextY;if(down)await send('touchMove');},
     async down(){if(closed||down)throw Error('Invalid touch start');await send('touchStart');down=true;},
     async up(){if(closed||!down)throw Error('Invalid touch end');await send('touchEnd');down=false;},
+    async cancel(){if(closed||!down)throw Error('Invalid touch cancel');await send('touchCancel');down=false;},
     async close(){if(closed)return;try{if(down)await send('touchCancel');}finally{down=false;closed=true;await session.detach();}}
   };
 }

@@ -1056,3 +1056,55 @@ then retained/driver memory, stalls, independent review and physical phone.
 No full F8 acceptance/merge/publication. F10 separate baseline context-loss was
 reproduced with fixed WebKit2405 on accepted source; do not assume resize fix
 resolves it. Continue F10 ownership/depth through its own NEXT when appropriate.
+
+## 13.12.2026 · F8-touch2 · trusted cancellation and recovery
+
+- Continued own602929ffb9644ea347fd451320a3fc2f0271bf21; remote head checked.
+  Fresh prompt/DOSKA/owner/ray/NEXT read. Patch cancellation search returned
+  unrelated grass system, no import/deploy/Blender. Shared guard/PLAN GATE continued.
+- Touch driver exposes actual CDP touchCancel. Existing normal mouse/touch
+  replay retained; additional Chromium touch-cancel13sample replay uses
+  down→cancel→down→up with same source camera/native+mask/glyph pairing. Every
+  event must be trusted touch. Require separately measured recovery-drag camera
+  displacement>.01m, not only total displacement before cancel. Main report
+  records cancelRecovery and successful transport release. No production code
+  or accepted/reference change, no game clock/scale forced.
+- validateMotionEvents now checks contact state/terminal order in addition to
+  counts, rejects terminal before down, overlap, pressed move after terminal
+  and contact left active. Default normal path still requires2up/0cancel;
+  cancellation requires1cancel then1up. New unit negatives reject missing/
+  unexpected cancellation and impossible ordering with correct event counts.
+  Motion units3/3PASS; all3changed CJS syntax checked. Original tests unchanged.
+- Same isolated1.66.0/Chrome1259/WebKit2405 paths as above. Strict flags
+  MOTION1/TOUCH_MOTION1/RESIZE_PROFILE0/VISIBLE_MASK1/REQUIRE_OBJECT_AREA1/
+  INITIAL_SEED36961/GLYPH_DETAILS1/ROTATE1/GPU_TIMING1/PRESENTATION_TRACE1/
+  BROWSERSchromium,webkit node ascii-forge/voxel/browser-extended.test.cjs.
+  VIEWPORT390x844 output../f8-cancel-portrait =>exit0,both engines errors[].
+  Actual terminal types down/cancel/down/up all trusted touch; cancellation
+  minarea.2406844363/recovery.29512520m,13paired samples/edge0. Portrait module
+  loaded before final contact-state/order validator addition; unit negatives
+  cover it and final landscape uses final code. No old success retry clears fail.
+- Final code VIEWPORT844x390 output../f8-cancel-landscape: Chromium cancellation
+  minarea.1996723084/recovery.23210315m,13paired native/mask/glyph samples PASS,
+  actual trusted cancellation and recovery transportReleasedtrue. Final combined
+  process exit0,WebKit errors[]/touch UNVERIFIED; across both runs16scenes+
+ 4rotations+52mouse/26touch/26cancel paired samples PASS. Both cancellation sequences
+  direct13/quality0 only; filtered/quality1 not covered. This does not establish
+  all hover/multitouch interrupt behavior or physical phone/glyph continuity.
+- Local HTML normalized to exact HEAD blob BEFORE runs:123024bytes/SHA256
+ 7dc58861cd7b2b6e3316fbe56fe8d7340f25b8a313230583f298440e498965f5; no production
+  diff. Referencea1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f
+  untouched. Staged Git-blob QA delta2155bytes(2.155KB), runtime0bytes; canonical
+  HTML123.024KB/closure165.375KB unchanged. No new performance/180s claim.
+- Previous602 KONTUR49073590898/49073588613 SUCCESS; Forge49073588583 running
+  when read, fresh own SHA needed. PR497 description consolidated around final
+  implementation/current limitations. Shared existing canonical+compat guard
+  PR225 identical blobba4a663e682d1f8ce14d065530fd6b9a5574a660, head
+ f4852df3d5ef6ab37727f2584e8679bb40e41f0c; new check pending, no new skill/catalog.
+
+NEXT: inspect fresh Linux/Windows CI. Continue actual quality1/filtered moving
+glyph and visual continuity gates, WebKit trusted touch when transport exists,
+retained/driver memory/stalls, independent review and physical phone. Cancellation
+recovery is a bounded Chromium protocol test, not all interrupted-input behavior.
+No full F8 acceptance/merge/publication. F10 independent original-host context
+loss remains unchanged-baseline blocker; continue its own NEXT separately.

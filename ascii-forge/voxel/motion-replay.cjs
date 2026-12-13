@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),{writeFile}=require('node:fs/promises
 const path=require('node:path'),{pathToFileURL}=require('node:url'),{createHash}=require('node:crypto');
 const {captureVisibleForgeMask}=require('./visible-mask.cjs');
 const {glyphDetail}=require('./glyph-detail.cjs');
-async function recordForgeMotion(page,{name,output,captureFrame,worldColors,input=page.mouse,pointerType='mouse'}){
+async function recordForgeMotion(page,{name,output,captureFrame,worldColors,input=page.mouse,pointerType='mouse',cancelFirst=false}){
   const before=await page.evaluate(()=>window.Forge.state()),viewport=page.viewportSize();
   const creation={entity:before.entity,properties:before.properties,action:'build',seed:before.seed,variant:before.variant};
   const mask=async stage=>{
@@ -61,14 +61,17 @@ async function recordForgeMotion(page,{name,output,captureFrame,worldColors,inpu
   try{
     await capture('before');await input.move(x,y);await input.down();down=true;
     for(let i=1;i<=4;i++){await input.move(x+i*4,y+i);await capture('drag-out');}
-    await input.up();down=false;await capture('release');await capture('release');
+    if(cancelFirst)await input.cancel();else await input.up();down=false;
+    await capture(cancelFirst?'cancel':'release');await capture(cancelFirst?'after-cancel':'release');
     await input.down();down=true;for(let i=3;i>=0;i--){await input.move(x+i*4,y+i);await capture('drag-back');}
     await input.up();down=false;await capture('settle');await capture('settle');
     events=await page.evaluate(()=>window.__forgeMotionInput.events);
   }finally{
     try{if(down)await input.up();}finally{await page.evaluate(()=>window.__forgeMotionInput.restore());}
   }
-  validateMotionEvents(events,pointerType);
+  validateMotionEvents(events,pointerType,cancelFirst);
+  const recoveryDisplacement=Math.hypot(...frames[10].camera.eye.map((v,i)=>v-frames[6].camera.eye[i]));
+  assert.ok(recoveryDisplacement>.01,'Second drag did not move actual GPU camera');
   for(let i=1;i<frames.length;i++){
     assert.ok(frames[i].camera.serial>frames[i-1].camera.serial,'Motion reused a source draw');
     assert.ok(frames[i].camera.t>frames[i-1].camera.t,'Motion froze the game clock');
@@ -85,7 +88,9 @@ async function recordForgeMotion(page,{name,output,captureFrame,worldColors,inpu
   const report={frames,events,maxEyeDisplacement,startMask,endMask,renderPaths,qualitySamples,
     sampledFrameVisibilityGate:'PASS',sameCallbackPairing:true,instrumentedMasksAffectTiming:true,glyphContinuityGate:'UNVERIFIED',bothRenderPathsObserved:renderPaths.filtered>0&&renderPaths.direct>0,hooksRestored:true,
     input:pointerType==='touch'?'Chromium protocol trusted touch drag; not a physical phone':'Playwright trusted mouse drag; not a physical touch drag',
-    touchDragGate:pointerType==='touch'?'PASS_CHROMIUM_PROTOCOL':'UNVERIFIED',physicalPhoneGate:'UNVERIFIED',requiresVisualReview:true};
+    touchDragGate:pointerType==='touch'?'PASS_CHROMIUM_PROTOCOL':'UNVERIFIED',
+    cancelFirst,recoveryDisplacement,cancelRecoveryGate:cancelFirst?'PASS_CHROMIUM_PROTOCOL':'NOT_REQUESTED',
+    physicalPhoneGate:'UNVERIFIED',requiresVisualReview:true};
   await writeFile(path.join(output,`${name}-motion.json`),JSON.stringify(report,null,2));
   report.viewer=await writeMotionViewer(page,{name,output,viewport,frames,pointerType});
   await writeFile(path.join(output,`${name}-motion.json`),JSON.stringify(report,null,2));
@@ -120,10 +125,21 @@ function validateMotionPair(mask,png,camera){
   for(const key of ['eye','fw','rt','up','lens','t','filterMode','quality'])
     assert.deepEqual(camera[key],mask.sourceView[key],`Motion native/mask source ${key} differs`);
 }
-function validateMotionEvents(events,pointerType){
+function validateMotionEvents(events,pointerType,cancelFirst=false){
   assert.ok(events.length>0&&events.every(e=>e.trusted),'Motion must use trusted browser input');
   assert.ok(events.every(e=>e.pointerType===pointerType),'Motion pointer type differs from requested input');
-  for(const type of ['pointerdown','pointerup'])assert.equal(events.filter(e=>e.type===type).length,2);
+  assert.equal(events.filter(e=>e.type==='pointerdown').length,2);
+  assert.equal(events.filter(e=>e.type==='pointerup').length,cancelFirst?1:2);
+  assert.equal(events.filter(e=>e.type==='pointercancel').length,cancelFirst?1:0);
+  let active=false;const terminals=[];
+  for(const event of events){
+    if(event.type==='pointerdown'){assert.equal(active,false,'Overlapping motion contacts');active=true;}
+    else if(event.type==='pointerup'||event.type==='pointercancel'){
+      assert.equal(active,true,'Motion terminal without active contact');active=false;terminals.push(event.type);
+    }else if(event.type==='pointermove'&&event.buttons===1)assert.equal(active,true,'Pressed move after terminal');
+  }
+  assert.equal(active,false,'Motion contact left active');
+  assert.deepEqual(terminals,[cancelFirst?'pointercancel':'pointerup','pointerup'],'Motion terminal order differs');
   assert.ok(events.filter(e=>e.type==='pointermove'&&e.buttons===1).length>=8,'Motion has insufficient pressed moves');
 }
 module.exports={recordForgeMotion,writeMotionViewer,validateMotionPair,validateMotionEvents};

@@ -22,4 +22,10 @@ test('touch acceptance rejects synthetic DOM events, mouse substitution and tap-
   assert.throws(()=>validateMotionEvents(events.map(e=>({...e,trusted:false})),'touch'),/trusted/);
   assert.throws(()=>validateMotionEvents(events.map(e=>({...e,pointerType:'mouse'})),'touch'),/pointer type/);
   assert.throws(()=>validateMotionEvents(events.filter(e=>e.type!=='pointermove'),'touch'),/insufficient/);
+  const cancelled=events.map((e,i)=>i===5?{...e,type:'pointercancel'}:e);
+  validateMotionEvents(cancelled,'touch',true);
+  assert.throws(()=>validateMotionEvents(events,'touch',true));
+  assert.throws(()=>validateMotionEvents(cancelled,'touch'));
+  const wrongOrder=structuredClone(cancelled);[wrongOrder[0],wrongOrder[5]]=[wrongOrder[5],wrongOrder[0]];
+  assert.throws(()=>validateMotionEvents(wrongOrder,'touch',true),/without active/);
 });

@@ -1401,3 +1401,27 @@ NEXT: actual quality1/filtered moving glyph and visual continuity, fresh full
 aggregate, WebKit trusted touch/retained driver memory/physical independent
 phone gates remain. PR497 draft; no full acceptance or publication.
 
+## 13.12.2026 · executor3 · observed filtered motion artifact review
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged. Review NEW actual captures from
+  ../f8-schema-live-portrait; not a repeat of old cancel artifacts. Chromium
+ 13samples: filtered3 (indices0before,1drag-out,2drag-out),direct10,quality0all13.
+  WebKit13direct/0filtered,quality0all13. No forced quality/scale or clock.
+- Isolated1.66/Chrome1259/WebKit2405 env as prior; command
+  node scripts/ascii-forge/verify-motion-viewer.cjs ../f8-schema-live-portrait
+  > ../f8-filtered-real-review.log =>exit0,4viewer contexts in both engines,
+ 26unique actual native SHA verified. Paired native/mask/glyph3, exact source
+  schema and recorded sample gaps pass. Artifact review executes no new input.
+- Examined actual intrinsic glyph3 crops indices1/2(filtered) and3(direct):
+  real roof/stone details and low-contrast surface texture present. Native crop
+  sizes differ across adaptive resolution; visual difference cannot be called
+  shimmer or a sharpness improvement without world-coordinate/time analysis.
+  Sparse3filtered samples do not certify continuous glyph stability, quality1,
+  WebKit filtered motion, or physical-phone readability. Those gates stay open.
+- Runtime/test code delta0 KB, original images unchanged; own review, not
+  independent acceptance. Existing reference/accepted sources untouched.
+
+NEXT: collect actual quality1 and WebKit filtered moving sequences without
+forcing game settings, then visual/world-coordinate continuity across adaptive
+resolution; preserve actual source path labels and native crops. PR497 draft.
+

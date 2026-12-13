@@ -1,5 +1,6 @@
 // Actual original-scene integration, not a substitute renderer or game acceptance.
 const assert=require('node:assert/strict'),{writeFile}=require('node:fs/promises'),path=require('node:path');
+const {probeHostFragments}=require('./host-fragment-probe.cjs');
 async function probeHostMesh(page,{engine,output,frame,worldColors}){
   // Wait for the original title-to-play camera transition, never set its clock.
   await page.waitForFunction(()=>window.__isle.G.time>=4,null,{timeout:90000});
@@ -75,6 +76,7 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
         if(value[0]!==e.material||gl.getError()!==gl.NO_ERROR)throw Error('Original-frame mesh edit GPU mismatch');
       }finally{gl.bindFramebuffer(gl.READ_FRAMEBUFFER,read);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,draw);gl.deleteFramebuffer(fb);}
     });
+    const fragments=await probeHostFragments(page,{frame});
     report=await page.evaluate(()=>{
       const p=window.__f10SceneProbe;
       return {records:p.records,submissions:p.layer.submissions,lastTime:p.layer.lastTime,
@@ -83,6 +85,7 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
         scissor:p.layer.view.scissor.toArray(),base:p.volume.base,size:p.volume.size,eye:p.layer.view.uniforms.f10Eye.value.toArray(),
         visibleObjectGate:'UNVERIFIED',depthOcclusionGate:'UNVERIFIED'};
     });
+    report.fragments=fragments;
     assert.ok(report.records.length>=3&&report.submissions>=3);
     assert.ok(report.records.every(r=>r.meshDraws===1&&r.scissorRestored),'Expected one state-safe voxel draw per original scene render');
   }finally{released=await page.evaluate(()=>window.__f10SceneProbe.close());}

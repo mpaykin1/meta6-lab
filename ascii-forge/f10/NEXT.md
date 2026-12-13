@@ -469,3 +469,53 @@ accepted source. Check new Linux CI. Continue actual same-original-scene ownersh
 and mutual mesh/voxel depth controls, native >=15%/glyphx3 both orientations.
 Then Forge UI/player placement/support/collisions/destruction/storage, adaptive
 budgets/memory/physical phone/offline packaging. PR498 stays draft.
+
+## 13.12.2026 · F10-fragments1 · source-draw GPU witness
+
+- Continued ownd63cf4ea65ec5c9aa8a1c8a7a1364b426bc56841; remote head checked.
+  Fresh prompt/DOSKA/owner/ray/NEXT read. Patch occlusion search returned
+  unrelated car system; no import/deploy/Blender. Shared guard/PLAN GATE continued.
+- New host-fragment-probe.cjs wraps ONLY actual Forge mesh onBefore/onAfter in
+  the original scene submission. ANY_SAMPLES_PASSED normal=>true,
+  NeverDepth=>false,normal restored=>true. Source miss-discard explicitly required
+  before interpreting samples. NeverDepth is a temporary QA material control,
+  not an accepted-game modification. No additional render/pass/scene/RAF.
+- Check foreign CURRENT_QUERY before touching the existing before-hook; arm only
+  one request at a time, wait QUERY_RESULT_AVAILABLE via page polling, delete
+  each owned query and check isQuery=false+GL_NO_ERROR. finally restores actual
+  prior material.depthFunc and exact hooks; query cleanup even on failure. Parent
+  probe still verifies1mesh draw/original submission, scissor and sparse edits.
+  Boolean samples do NOT establish ownership area or mutual depth correctness;
+  both gates remain UNVERIFIED in returned report. Existing native frame capture
+  still uses finish; this is instrumented QA, not a nonblocking FPS measurement.
+- Command same isolated SDK1.66.0/Chrome1259/WebKit2405 and pinned source paths
+  recorded above: F10_BROWSERSchromium,webkit/F10_VIEWPORT390x844/
+  F10_SCREENSHOTS../f10-fragments-portrait node
+  ascii-forge/f10/island-host-browser.test.cjs. Chromium source query sequence
+  [true,false,true], all3queries released, original scene lifecycle/errors[] PASS.
+  Windows WebKit again loses original context BEFORE host ready, null.trim;
+  failure/environment JSON retained. Combined exit1, never called two-engine PASS.
+- Final source-discard/foreign-query checks were added after portrait module
+  loaded; final code landscape command BROWSERSchromium/VIEWPORT844x390/
+  SCREENSHOTS../f10-fragments-landscape =>exit0,[true,false,true],3queries released,
+ 73original scene renders exactly1voxel draw each/scissor restored, original-frame
+  edit GPU readback and6textures+1geometry disposal PASS, colors15/214/337,
+  errors[]/external[]. Source game camera/clock unchanged. This is a visible
+  fragment witness, not >=15% mask or both-direction mesh/voxel occlusion.
+- Existing full F10 units12/12PASS with exact F10_ISLAND_HTML; new CJS syntax and
+  staged diff checks PASS. No core bot or thresholds weakened. Staged Git-blob
+  QA delta2970bytes(2.970KB); runtime0bytes, prepared runtime+ray still
+ 56043bytes(56.043KB), accepted copy+79port unchanged1311477bytes. Accepted source
+  hash0fbe7dafab4df74eae51e0317a9e0afdf6826704b3a0a02b94a6d50d04bc8d5e and protected
+  referencea1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f unchanged.
+- Previousd63 Linux Forge49072897687 SUCCESS,KONTUR49072899655/49072897595 SUCCESS;
+  fresh own SHA CI needed. Shared existing canonical+compat guard PR225 updated
+  identically, blob250f3680541a385de414e9673d6c3ecdcc7788ed, head
+ 8778e92609ae121d79cedfd340a3422aadb385a1; CI pending. No new skill/catalog copy.
+
+NEXT: original-scene ownership mask >=15%/native glyphx3 and true mutual
+mesh/voxel depth controls in both orientations. The positive query witness does
+not replace them. Windows original-host context-loss stays a separately proven
+unchanged-baseline blocker; Linux must validate new SHA. Continue Forge UI/player
+placement/support/collision/destruction/storage/adaptive budgets/memory/physical
+phone/offline packaging afterward. PR498 draft; no full merge/publication yet.

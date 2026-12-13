@@ -253,3 +253,67 @@ RenderPass; before/after ownership scissor restoration, original camera/time.
 Затем реальное mesh/voxel occlusion в обе стороны, native visible object/mask,
 настоящий ввод и gameplay/storage/performance. Shader compile не считать этим
 результатом. Физический телефон UNVERIFIED, PR498 draft, новый CI проверить.
+
+
+## 13.12.2026 · F10-surfaces1 · real source light/glyph/caustic textures
+
+- Fresh prompt01bab59/DOSKA7bcdbad/owner9c8964f/raya8f2e25/NEXTcbfe115
+  checked. PLAN GATE: source-faithful surface bytes +host GPU/lifecycle, PASS
+  Chromium, local WebKit boot remains blocked. Patch tiny-voxel unrelated,
+  no import. Original protected game/reference files unchanged.
+- surface-source.mjs extracts actual makeCausticAtlas/createLivingSurfaceTexture,
+  one-time glyph canvas and bakeLight loops from voxel/index.html. Generated
+  module carries full original Lithium/Sam Berkebile NOTICE/LICENSE; builder
+  also includes full notice. Source anchors/drift rejected; no game eval/runtime
+  imported. Dynamic compact volume dimensions use same4cubed probe model.
+- createForgeSurfaces creates3textures: linear RGBA8 light Data3DTexture,
+  original288x32 CanvasTexture glyph atlas (one-time, no world Canvas renderer),
+  periodic128x128 caustic with mipmaps. update accepts original host time,
+  checks monotonic finite, bakes only dirty and at least0.4s since last bake.
+  markDirty is explicit caller responsibility after volume.put; next scene
+  adapter must own that call. No automatic scan/poll or second RAF/pass.
+  dispose idempotent, releases only3owned textures; caller volume remains live.
+- surface unit2/2PASS: actual city/dragon/forest source probes byte-identical to
+  independent execution of untouched original bake function, including edits
+  to boundary materials4/5/6/9/12/13 and deletion. Probe buffer reused, clean
+  update/version unchanged, dirty throttle, invalid time and disposal checked.
+  Original caustic bytes match, glyph sequence/dimensions and NOTICE checked.
+- Full unit command with F10_ISLAND_HTML=../f10-host-source/pinned-ascii.html:
+  node --test ascii-forge/f10/island-host.test.mjs ascii-forge/f10/volume.test.mjs
+  ascii-forge/f10/view.test.mjs ascii-forge/f10/ray-shader.test.mjs
+  ascii-forge/f10/surface-source.test.mjs =>11/11PASS. First unit invocation lacked
+  F10_ISLAND_HTML and failed1; corrected explicit env and final11PASS above.
+  scripts/ascii-forge/mutate-f10-ray.mjs still rejects3/3 real mutants.
+- Browser command: F10_ISLAND_HTML same pin, F10_BROWSERSchromium,webkit,
+  F10_SCREENSHOTS=../f10-surfaces-host-final node
+  ascii-forge/f10/island-host-browser.test.cjs. F10_PLAYWRIGHT absolute
+  ../skills-c06/meta-assets/projects/real-ascii-converter/skills/real-ascii-converter/
+  node_modules/playwright-core; CHROMIUM_PATH chromium1248/chrome-win64/chrome.exe.
+- Chromium PASS: all real light layers/caustic atlas bytes match GPU readPixels,
+  glyph GPU data has black and white ink, FBO restored, GL_NO_ERROR; dispose
+  returns original texture count. Original camera/project and sparse integer
+  upload plus source shader link/cleanup still pass. sourceSurfaceGPUReadback=true,
+  colors16/53/151, errors[]/external[]. Native after viewed; new object NOT yet
+  drawn. New texture prep is not visible-object/depth/input/performance acceptance.
+- First attempt exposed QA await-import between baseline count and cleanup:
+  source RAF could create its own textures. Moved import before baseline, owned
+  allocation/readback/disposal synchronous; final count matches. OSHIBKI row50
+  records concrete real GPU/lifecycle trap, no guard weakened.
+- Windows WebKit2248 again FAIL before host ready: original context lost and
+  shaderInfoLog null.trim, same unchanged-baseline diagnosis from prior steps.
+  No surface code executes there/no fallback. Do not call combined run PASS.
+  Previous b644586 Linux ASCII Forge49022048956 SUCCESS (both host engines),
+  KONTUR49022097171/49022048975 and reference49022097208/49022048968 success;
+  these do not validate new module. New SHA Linux CI needed, CI includes new unit.
+- Build-time builder15095bytes(15.095KB inclNOTICE), generated surface runtime
+ 17040bytes(17.040KB inclNOTICE). Prepared volume/upload/view+surfaces29956bytes
+  (29.956KB), not yet installed in accepted game. Actual host copy still+79bytes;
+  accepted SHA2560fbe7dafab4df74eae51e0317a9e0afdf6826704b3a0a02b94a6d50d04bc8d5e
+  unchanged. New unit4038bytes +browser delta2626bytes QA (host total16035bytes).
+
+Next: one RawShaderMaterial mesh in original scene RenderPass with source ray,
+view uniforms and these3textures, original G.time, proper scissor/depth ownership;
+actual mesh/voxel occlusion both directions, native mask>=15%/glyphx3 and real
+input then gameplay/storage/performance. Ensure put marks light dirty and update
+runs once in original frame. No extra scene/renderer/pass/clock. Physical phone
+UNVERIFIED, PR498 draft, fresh CI before acceptance.

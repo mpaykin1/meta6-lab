@@ -45,6 +45,8 @@ async function main(){
   assert.ok(process.env.F10_ISLAND_HTML,'F10_ISLAND_HTML must name the pinned accepted ASCII distribution');
   const {attachIslandForgeHost,acceptedIsland}=await import('./island-host.mjs');
   const {extractForgeRayShader}=await import('./ray-shader.mjs');
+  const {extractForgeSurfaceModule}=await import('./surface-source.mjs');
+  const surfaceModule=extractForgeSurfaceModule(await readFile(path.join(root,'ascii-forge/voxel/index.html'),'utf8'));
   const rayShader=extractForgeRayShader(await readFile(path.join(root,'ascii-forge/voxel/index.html'),'utf8'));
   const source=await readFile(process.env.F10_ISLAND_HTML),modified=attachIslandForgeHost(source);
   // Explicit diagnostic control, never used by the full CI integration gate.
@@ -53,6 +55,7 @@ async function main(){
   const server=createServer(async(req,res)=>{
     if(req.url==='/island')return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(candidate);
     if(req.url==='/favicon.ico')return res.writeHead(204).end();
+    if(req.url==='/forge-surfaces.mjs')return res.writeHead(200,{'Content-Type':'text/javascript'}).end(surfaceModule);
     if(req.url==='/forge-ray.json')return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(rayShader));
     const filename=path.resolve(root,'.'+req.url.split('?')[0]);
     if(!filename.startsWith(root+path.sep))return res.writeHead(403).end();
@@ -95,6 +98,7 @@ async function main(){
           const {createForgeVolume}=await import('/ascii-forge/f10/volume.mjs');
           const {createForgeUploader}=await import('/ascii-forge/f10/upload.mjs');
           const {createForgeView}=await import('/ascii-forge/f10/view.mjs');
+          const {createForgeSurfaces}=await import('/forge-surfaces.mjs');
           const check=(ok,message)=>{if(!ok)throw Error(message);};
           const shader=await fetch('/forge-ray.json').then(r=>r.json());
           const ownedShaders=[],program=gl.createProgram();
@@ -131,6 +135,9 @@ async function main(){
           check(Math.abs(clip.z/clip.w-expected.z)<1e-10&&Math.abs(clip.x/clip.w-.3)<1e-10&&Math.abs(clip.y/clip.w+.2)<1e-10,'Original host projection mismatch');
           check(cameraBefore.equals(host.camera.matrixWorld)&&projectionBefore.equals(host.camera.projectionMatrix),'Forge mutated host camera');
           const uploader=createForgeUploader(THREE,renderer,volume);
+          const surfaces=createForgeSurfaces(THREE,volume);
+          check(surfaces.update(window.__isle.G.time),'Initial source light bake skipped');
+          for(const texture of Object.values(surfaces.textures))renderer.initTexture(texture);
           const sourceCell=cells[0],at=sourceCell.slice(0,3).map((v,i)=>v-volume.sourceMinimum[i]),material=sourceCell[3]%20+1;
           const read=gl.getParameter(gl.READ_FRAMEBUFFER_BINDING),draw=gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING),fb=gl.createFramebuffer();
           try{
@@ -141,15 +148,34 @@ async function main(){
             check(gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE,'Host integer texture layer incomplete');
             const value=new Uint8Array(1);gl.readPixels(at[0],at[1],1,1,gl.RED_INTEGER,gl.UNSIGNED_BYTE,value);
             check(value[0]===material,'Host GPU material mismatch');check(gl.getError()===gl.NO_ERROR,'Real host GL error');
+            const light=surfaces.textures.lightProbes,image=light.image,layer=new Uint8Array(image.width*image.height*4);
+            const lightHandle=renderer.properties.get(light).__webglTexture;
+            for(let z=0;z<image.depth;z++){
+              gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,lightHandle,0,z);
+              check(gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE,'Light probe layer incomplete');
+              gl.readPixels(0,0,image.width,image.height,gl.RGBA,gl.UNSIGNED_BYTE,layer);
+              check(layer.every((v,i)=>v===image.data[z*layer.length+i]),'Actual GPU light probe bytes differ');
+            }
+            const caustic=surfaces.textures.uCausticAtlas,atlas=caustic.image,atlasBytes=new Uint8Array(atlas.data.length);
+            gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,renderer.properties.get(caustic).__webglTexture,0);
+            check(gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE,'Caustic atlas incomplete');
+            gl.readPixels(0,0,atlas.width,atlas.height,gl.RGBA,gl.UNSIGNED_BYTE,atlasBytes);
+            check(atlasBytes.every((v,i)=>v===atlas.data[i]),'Actual GPU caustic bytes differ');
+            const glyph=surfaces.textures.glyphs,glyphBytes=new Uint8Array(288*32*4);
+            gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,renderer.properties.get(glyph).__webglTexture,0);
+            check(gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE,'Glyph atlas incomplete');
+            gl.readPixels(0,0,288,32,gl.RGBA,gl.UNSIGNED_BYTE,glyphBytes);
+            check(glyphBytes.some((v,i)=>i%4===0&&v>200)&&glyphBytes.some((v,i)=>i%4===0&&v===0),'Glyph atlas has no real ink');
+            check(gl.getError()===gl.NO_ERROR,'Source surfaces generated GL error');
           }finally{
             gl.bindFramebuffer(gl.READ_FRAMEBUFFER,read);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,draw);gl.deleteFramebuffer(fb);
-            uploader.dispose();volume.dispose();
+            surfaces.dispose();uploader.dispose();volume.dispose();
           }
-          check(renderer.info.memory.textures===count,'F10 host textures leaked');
+          check(renderer.info.memory.textures===count,'F10 host textures leaked: '+renderer.info.memory.textures+' vs '+count);
           check(['t','P','g','W','H'].every(k=>window[k]==='occupied-'+k),'Occupied global collision');
           return {threeRevision:THREE.REVISION,originalRenderer:true,originalScene:true,originalComposer:true,
             sourceCells:cells.length,hostGPUReadback:true,texturesReleased:true,originalCameraProjection:true,
-            sourceRayLinked:true,linkedUniforms,shaderResourcesReleased:true,raySourceSHA256:shader.sourceSHA256};
+            sourceSurfaceGPUReadback:true,surfaceTexturesReleased:true,sourceRayLinked:true,linkedUniforms,shaderResourcesReleased:true,raySourceSHA256:shader.sourceSHA256};
         });
         const after=await frame(page);await writeFile(path.join(output,engine+'-after.native.png'),after);
         const screenshot=await page.screenshot({path:path.join(output,engine+'-page.png')});

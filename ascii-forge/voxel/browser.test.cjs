@@ -9,33 +9,41 @@ const {captureVisibleForgeMask} = require('./visible-mask.cjs');
 const {glyphDetail} = require('./glyph-detail.cjs');
 const {installResourceProbe} = require('./resource-probe.cjs');
 const {createHeapProbe,summarizeHeapSamples} = require('./heap-probe.cjs');
+const {recordForgeMotion} = require('./motion-replay.cjs');
 
-async function completedFrame(page) {
-  await page.evaluate(() => {
+async function completedFrame(page,withCamera=false) {
+  await page.evaluate(withCamera => {
     const original = window.requestAnimationFrame;
-    const state = {url:null,error:null};
+    const descriptor=Object.getOwnPropertyDescriptor(window,'requestAnimationFrame');
+    const state = {url:null,error:null,camera:null};
     const wrapper = callback => original.call(window, time => {
+      const before=withCamera?window.__forgeMotionInput?.serial:null;
       callback(time);
       if (state.url || state.error) return;
+      if(withCamera&&window.__forgeMotionInput?.serial===before)return;
       try {
         const canvas = document.querySelector('#c'), gl = canvas.getContext('webgl2');
         if(gl.isContextLost() || gl.getParameter(gl.FRAMEBUFFER_BINDING) !== null) throw Error('No completed on-screen frame');
         gl.finish();state.url=canvas.toDataURL('image/png');
+        if(withCamera){if(!window.__forgeMotionInput?.camera)throw Error('Missing source camera');state.camera=window.__forgeMotionInput.camera;}
       } catch(error) {state.error=error.message;}
     });
     window.requestAnimationFrame=wrapper;
     window.__voxelFrameCapture={state,restore(){
       if(window.requestAnimationFrame !== wrapper) throw Error('Frame capture ownership changed');
-      window.requestAnimationFrame=original;delete window.__voxelFrameCapture;
+      if(descriptor)Object.defineProperty(window,'requestAnimationFrame',descriptor);else delete window.requestAnimationFrame;
+      if(window.requestAnimationFrame!==original||Object.hasOwn(window,'requestAnimationFrame')!==Boolean(descriptor))throw Error('Frame capture descriptor restoration failed');
+      delete window.__voxelFrameCapture;
     }};
-  });
+  },withCamera);
   let state;
   try {
     await page.waitForFunction(() => window.__voxelFrameCapture.state.url || window.__voxelFrameCapture.state.error,null,{polling:100,timeout:15000});
     state=await page.evaluate(() => window.__voxelFrameCapture.state);
   } finally {await page.evaluate(() => window.__voxelFrameCapture.restore());}
   assert.equal(state.error,null);
-  return Buffer.from(state.url.split(',')[1],'base64');
+  const png=Buffer.from(state.url.split(',')[1],'base64');
+  return withCamera?{png,camera:state.camera}:png;
 }
 
 async function worldColors(page,png) {
@@ -217,6 +225,7 @@ async function main() {
           seen.set(phrase, report.seed);
           reports.push(report);
         }
+        const motion=process.env.FORGE_MOTION==='1'?await recordForgeMotion(page,{name,output,captureFrame:completedFrame,worldColors}):null;
         let rotation=null;
         if(process.env.FORGE_ROTATE==='1'){
           const before=await page.evaluate(()=>window.Forge.state()),to={width:viewport.height,height:viewport.width};
@@ -242,7 +251,7 @@ async function main() {
         assert.equal(errors.length, 0, errors.join('\n'));
         await page.evaluate(()=>window.__forgeResources?.restore());
         if(resources)resources.hooksRestored=true;
-        await writeFile(path.join(output, `${name}-report.json`), JSON.stringify({viewport,reports,rotation,resources,errors},null,2));
+        await writeFile(path.join(output, `${name}-report.json`), JSON.stringify({viewport,reports,rotation,motion,resources,errors},null,2));
         console.log(JSON.stringify({browser:name,viewport,variants:reports,rotation,errors}));
       } finally {try{if(page)await page.evaluate(()=>window.__forgeResources?.restore());}finally{await browser.close();}}
     }

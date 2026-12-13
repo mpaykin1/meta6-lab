@@ -1,0 +1,103 @@
+// QA only: trusted browser mouse input, native GPU PNGs and actual camera uniforms.
+const assert=require('node:assert/strict'),{writeFile}=require('node:fs/promises');
+const path=require('node:path'),{pathToFileURL}=require('node:url'),{createHash}=require('node:crypto');
+const {captureVisibleForgeMask}=require('./visible-mask.cjs');
+const {glyphDetail}=require('./glyph-detail.cjs');
+async function recordForgeMotion(page,{name,output,captureFrame,worldColors}){
+  const before=await page.evaluate(()=>window.Forge.state()),viewport=page.viewportSize();
+  const creation={entity:before.entity,properties:before.properties,action:'build',seed:before.seed,variant:before.variant};
+  const mask=async stage=>{
+    const result=await captureVisibleForgeMask(page,creation,{depthStorageHint:name==='webkit'?'depth24':'depth24-stencil8'});
+    const {png,...metrics}=result;assert.ok(metrics.areaFraction>=.15,'Motion endpoint object below15%');assert.equal(metrics.edgePixels,0,'Motion endpoint clips object');
+    await writeFile(path.join(output,`${name}-motion-${stage}.mask.png`),png);return metrics;
+  };
+  const startMask=await mask('start');
+  await page.evaluate(()=>{
+    if(window.__forgeMotionInput)throw Error('Motion observer already installed');
+    const canvas=document.querySelector('#c'),gl=canvas.getContext('webgl2'),native=gl.drawArrays;
+    const descriptor=Object.getOwnPropertyDescriptor(gl,'drawArrays'),programs=new Map(),events=[];
+    const state={serial:0,camera:null,events};
+    const event=e=>events.push({type:e.type,trusted:e.isTrusted,pointerType:e.pointerType,x:e.clientX,y:e.clientY,buttons:e.buttons,timeMs:e.timeStamp});
+    for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])canvas.addEventListener(type,event,{capture:true,passive:true});
+    const wrapper=function(...args){const result=native.apply(this,args),program=gl.getParameter(gl.CURRENT_PROGRAM);
+      if(!programs.has(program)){
+        const source=gl.getUniformLocation(program,'cells')!==null&&gl.getUniformLocation(program,'brickMask')!==null;
+        programs.set(program,source?Object.fromEntries(['eye','fw','rt','up','lens','t'].map(key=>[key,gl.getUniformLocation(program,key)])):null);
+      }
+      const locations=programs.get(program);
+      if(locations){const camera={serial:++state.serial,viewport:Array.from(gl.getParameter(gl.VIEWPORT))};
+        for(const [key,location] of Object.entries(locations)){const value=gl.getUniform(program,location);camera[key]=ArrayBuffer.isView(value)?Array.from(value):value;}
+        state.camera=camera;
+      }return result;
+    };
+    gl.drawArrays=wrapper;
+    state.restore=()=>{
+      if(gl.drawArrays!==wrapper)throw Error('Motion draw ownership changed');
+      if(descriptor)Object.defineProperty(gl,'drawArrays',descriptor);else delete gl.drawArrays;
+      if(gl.drawArrays!==native||Object.hasOwn(gl,'drawArrays')!==Boolean(descriptor))throw Error('Motion descriptor restoration failed');
+      for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])canvas.removeEventListener(type,event,true);
+      delete window.__forgeMotionInput;
+    };window.__forgeMotionInput=state;
+  });
+  const frames=[],start=performance.now();let events,down=false;
+  async function capture(phase){
+    const {png,camera}=await captureFrame(page,true),index=frames.length;
+    assert.ok(camera&&Number.isFinite(camera.t)&&camera.eye.length===3&&camera.eye.every(Number.isFinite));
+    const colors=await worldColors(page,png);assert.ok(colors>=8,'Motion native world blank');
+    const file=`${name}-motion-${String(index).padStart(2,'0')}.native.png`;await writeFile(path.join(output,file),png);
+    frames.push({file,phase,capturedMs:performance.now()-start,camera,nativeWorldColors:colors,sha256:createHash('sha256').update(png).digest('hex')});
+  }
+  const x=viewport.width*.38,y=viewport.height*.46;
+  try{
+    await capture('before');await page.mouse.move(x,y);await page.mouse.down();down=true;
+    for(let i=1;i<=4;i++){await page.mouse.move(x+i*4,y+i);await capture('drag-out');}
+    await page.mouse.up();down=false;await capture('release');await capture('release');
+    await page.mouse.down();down=true;for(let i=3;i>=0;i--){await page.mouse.move(x+i*4,y+i);await capture('drag-back');}
+    await page.mouse.up();down=false;await capture('settle');await capture('settle');
+    events=await page.evaluate(()=>window.__forgeMotionInput.events);
+  }finally{
+    try{if(down)await page.mouse.up();}finally{await page.evaluate(()=>window.__forgeMotionInput.restore());}
+  }
+  assert.ok(events.length>0&&events.every(e=>e.trusted),'Motion must use trusted browser input');
+  for(const type of ['pointerdown','pointerup'])assert.equal(events.filter(e=>e.type===type).length,2);
+  assert.ok(events.filter(e=>e.type==='pointermove'&&e.buttons===1).length>=8);
+  for(let i=1;i<frames.length;i++){
+    assert.ok(frames[i].camera.serial>frames[i-1].camera.serial,'Motion reused a source draw');
+    assert.ok(frames[i].camera.t>frames[i-1].camera.t,'Motion froze the game clock');
+  }
+  const eye=frames[0].camera.eye,maxEyeDisplacement=Math.max(...frames.map(f=>Math.hypot(...f.camera.eye.map((v,i)=>v-eye[i]))));
+  assert.ok(maxEyeDisplacement>.01,'Trusted drag did not move the actual GPU camera');
+  assert.ok(new Set(frames.map(frame=>frame.sha256)).size>=4,'Motion PNG sequence frozen');
+  const after=await page.evaluate(()=>window.Forge.state());
+  for(const key of ['entity','properties','variant','mode','seed','cells','parts','target','dist'])assert.deepEqual(after[key],before[key],`Motion changed creation ${key}`);
+  const endMask=await mask('end'),lastNative=await captureFrame(page);
+  const detail=await glyphDetail(page,lastNative,endMask);await writeFile(path.join(output,`${name}-motion-end.glyph3.png`),detail.png);
+  const report={frames,events,maxEyeDisplacement,startMask,endMask,hooksRestored:true,
+    input:'Playwright trusted mouse drag; not a physical touch drag',touchDragGate:'UNVERIFIED',physicalPhoneGate:'UNVERIFIED',requiresVisualReview:true};
+  await writeFile(path.join(output,`${name}-motion.json`),JSON.stringify(report,null,2));
+  report.viewer=await writeMotionViewer(page,{name,output,viewport,frames});
+  await writeFile(path.join(output,`${name}-motion.json`),JSON.stringify(report,null,2));
+  return report;
+}
+async function writeMotionViewer(page,{name,output,viewport,frames}){
+  const html=`<!doctype html><meta charset="utf-8"><title>Native motion samples</title>
+<style>body{background:#17201f;color:#ddd;font:16px system-ui}img{display:block;width:min(100%,${viewport.width}px);height:min(75vh,${viewport.height}px);object-fit:contain;image-rendering:pixelated}</style>
+<p>Sampled native GPU frames · mouse input · requires visual review · not presented FPS</p>
+<button id="play">Play</button><button id="next">Next</button><output></output><img>
+<script>(()=>{'use strict';const frames=${JSON.stringify(frames)},img=document.querySelector('img'),out=document.querySelector('output'),next=document.querySelector('#next'),play=document.querySelector('#play');let i=0,timer;
+function show(){img.src=frames[i].file;out.textContent=(i+1)+' / '+frames.length+' · '+frames[i].phase;}
+next.onclick=()=>{i=(i+1)%frames.length;show()};play.onclick=()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Play'}else{timer=setInterval(()=>next.click(),250);play.textContent='Pause'}};show();})();</script>`;
+  const viewerFile=path.resolve(output,`${name}-motion.html`);await writeFile(viewerFile,html);
+  const viewerContext=await page.context().browser().newContext({viewport});
+  try{const viewer=await viewerContext.newPage();await viewer.goto(pathToFileURL(viewerFile).href);await viewer.locator('img').evaluate(image=>image.decode());
+    const before=await viewer.locator('img').boundingBox();
+    assert.match(await viewer.locator('output').textContent(),/^1 \/ 13/);await viewer.locator('#next').click();
+    await viewer.locator('img').evaluate(image=>image.decode());
+    assert.match(await viewer.locator('output').textContent(),/^2 \/ 13/);assert.equal(await viewer.locator('img').evaluate(image=>image.naturalWidth>0),true);
+    for(let i=0;i<3;i++)await viewer.locator('#next').click();
+    await viewer.locator('img').evaluate(image=>image.decode());const after=await viewer.locator('img').boundingBox();
+    assert.deepEqual([after.width,after.height],[before.width,before.height],'Viewer must not shrink when adaptive framebuffer size changes');
+  }finally{await viewerContext.close();await page.bringToFront();}
+  return {file:path.basename(viewerFile),fixedCSSBox:true,controlsVerified:true};
+}
+module.exports={recordForgeMotion,writeMotionViewer};

@@ -553,3 +553,64 @@ objects/retainers или более длинные steady windows; не назы
 heap retained bytes. Наблюдение F8-heap1 закончено, без новых причин не повторять
 тот же180s замер. Driver memory/remaining resize stalls, moving glyph continuity
 и физический телефон остаются открыты. PR497 draft, новый CI/artifacts проверить.
+
+
+## 13.12.2026 · F8-motion1 · trusted orbit / native frame trace
+
+- Fresh prompt01bab59/DOSKA7bcdbad/owner9c8964f/ray rulea8f2e25 сверены;
+  catalog/index прочитан. PLAN GATE: F8-motion1 actual input→GPU camera→native
+  sampled frames/viewer, PASS как fixture/replay, НЕ glyph continuity acceptance.
+  Patch game-vfx — другой инструмент, не импортирован. Retained leak из прежнего
+  sampled heap не подтверждён, выбран следующий доступный motion атом.
+- FORGE_MOTION=1 после4real phrase scenes делает2trusted mouse drags:4шага
+  по4×1CSSpx наружу и обратно,13completed native GPU frames вместе с release/
+  inertia/settle. Event observer только читает isTrusted/pointerType/coords/buttons;
+  gl.drawArrays observer считывает actual source volume eye/fw/rt/up/lens/t/viewport.
+  Ни setters, ни dispatchEvent/fake event, ни clock/camera mutation нет.
+- completedFrame(page,true) фиксирует metadata в том же source callback, где
+  PNG; callback без нового source-volume draw пропускается. Serial/t должны
+  возрастать, реальная eye displacement>.01m, PNG sequence не frozen; creation
+  entity/properties/seed/cells/parts/mode/target/dist сохраняются. Все own GL/input/
+  RAF hooks и descriptors возвращаются; обычный completedFrame по-прежнему Buffer.
+- Start/end actual GPU ownership masks требуют>=15%/edge0. Проверка относится
+  к endpoints; промежуточные13frames сохранены для review, не объявлять all-frame
+  mask/flicker/glyph shape PASS. Input mouse, touchDragGate/physicalPhone UNVERIFIED.
+- motion-replay.cjs сохраняет13native PNG +JSON source metadata/hash/trusted events,
+  endpoint masks, end glyph3 и offline *-motion.html. Фиксированный CSS box с
+  object-fit:contain не меняет nativePNG и не создаёт ложный zoom при adaptive
+  framebuffer resize. Viewer sampled slideshow250ms, НЕ presented FPS.
+- Первый viewer fail: browser.newPage() создаёт owned context, где нельзя
+  context.newPage(); заменено на отдельный browser.newContext с finally close.
+  Viewer img.decode/Next и постоянный box проверены обоими engines в обоих
+  viewport. Изменение CSS проверено отдельным writeMotionViewer на уже снятых
+  настоящих кадрах; новый полный game replay ради CSS не симулировался.
+- Команда: прежний strict env +FORGE_MOTION=1/RESIZE_PROFILE=0,
+  FORGE_BROWSERS=chromium,webkit node ascii-forge/voxel/browser.test.cjs; отдельно
+  VIEWPORT390x844→../f8-motion-portrait,844x390→../f8-motion-landscape.
+  Остальные VISIBLE_MASK1/REQUIRE_OBJECT_AREA1/INITIAL_SEED36961/GLYPH_DETAILS1/
+  ROTATE1/GPU_TIMING1, playwright-core skills-c06 и chromium1248 как прежде.
+- Portrait Chrome/WebKit +landscape Chrome прошли в общем run. Landscape WebKit
+  общий run остановился ДО motion на scene0 page screenshot colors3/native146:
+  просмотренный page PNG показывает пустой canvas с UI. Порог не снижался.
+  Одиночный повтор WebKit landscape тем же кодом/флагами прошёл все4scenes+motion
+  +rotation/errors[]. Это transient compositor/native discrepancy, причина ещё
+  НЕ устранена/не подтверждена; успешный повтор не считать исправлением.
+- Имеются4полных успешных engine/viewport reports:16scene replays+4rotations,
+ 52native motion frames,13distinct PNG в каждомcase. Eye displacement portrait
+  Chrome.35889m/WebKit.34626m; landscape.29269/.28168m. Endpoint areas portrait
+ 25.098→24.970% /25.106→24.968%; landscape21.230→21.154% /21.230→21.093%,edge0.
+  По13trusted pointer events (2downs/2ups/8drag moves+initial move). Все52PNG
+  IHDR dimensions совпали с native viewport, записанным в source callback.
+  WebKit landscape frames00/04 просмотрены: ракурс меняется, model сохранена.
+- Exact final viewer verified4/4 отдельными контекстами, source frames/hashes
+  не перекодировались. CI включает motion в portrait/landscape steps, существующие
+  artifacts собирают все файлы. Runtime/HTML+0bytes:123024/closure165375bytes;
+  QA +9664bytes(9.664КБ): module8712 +browserdelta952. Protected files не менялись.
+- Shared guard PR225 получил recipe про real input/native clock/viewport/fixed
+  viewer и честную классификацию compositor discrepancy. SHA75817ba9b1d20998330562b9f1adbdf5fdeed0e1; новый Skill CI проверить.
+
+Далее: воспроизвести WebKit compositor blank без понижения nonblank gate;
+source filterMode/quality ещё не записаны в motion metadata — перед заявлением
+filtered/direct glyph continuity добавить это и review обоих paths. Независимое
+review, retained/driver memory, stalls и физический телефон остаются открыты.
+F8-motion1 — готовый reproducible fixture, не полная приёмка. PR497 draft.

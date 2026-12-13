@@ -598,3 +598,22 @@ Windows original-host context loss remains separately reproduced unchanged-
 baseline blocker; no accepted-source workaround. Continue player UI/support/
 collision/destruction/storage/adaptive budgets/memory/phone/offline afterward.
 PR498 draft; no full F10 merge/publication.
+## 13.12.2026 · F10-capture2 · failed submission negative control
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; own remote PR498 head
+  a1ab087b6c6e3bfd377ce8454844ee55ebc7aeb7 verified before editing.
+- Linux ASCII Forge49076348211 SUCCESS at that SHA, KONTUR49076348208/
+  49076352284 SUCCESS. This clears that Linux run only; Windows original-host
+  context loss and >=15% final-native ownership remain open as above.
+- New executable callback regression throws the original render error: require
+  zero completed submissions, no PNG/finish, original exception identity and
+  exact renderer/RAF property descriptors restored in finally. Unit stubs are
+  not GPU/gameplay evidence. New failed-submission semantic mutant increments
+  before native render and must fail; old two controls retained.
+- node --test ascii-forge/f10/host-frame-capture.test.mjs =>2/2 PASS;
+  node scripts/ascii-forge/mutate-f10-capture.mjs =>3/3 mutants killed.
+  Runtime delta0 KB, accepted/reference files unchanged. No GPU/FPS rerun claimed.
+
+NEXT: fresh own SHA CI, final-native ownership/fitting >=15% and both-direction
+mesh/voxel depth controls in both orientations. PR498 draft, no full acceptance.
+

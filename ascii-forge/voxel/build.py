@@ -59,6 +59,28 @@ sub('for(let [dx,dy,dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]])
     'const transmission=1-.75*occ[k];if(x+1<LX)v=Math.max(v,lightA[k+1]*.69*transmission);if(x>0)v=Math.max(v,lightA[k-1]*.69*transmission);if(y+1<LY)v=Math.max(v,lightA[k+LX]*.69*transmission);if(y>0)v=Math.max(v,lightA[k-LX]*.69*transmission);if(z+1<LZ)v=Math.max(v,lightA[k+LX*LY]*.69*transmission);if(z>0)v=Math.max(v,lightA[k-LX*LY]*.69*transmission);')
 sub('for(let [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){let X=x+dx,Z=z+dz;if(X>=0&&Z>=0&&X<LX&&Z<LZ){a+=skyVis[li(X,y,Z)];n++;}}',
     'if(x+1<LX){a+=skyVis[k+1];n++;}if(x>0){a+=skyVis[k-1];n++;}if(z+1<LZ){a+=skyVis[k+LX*LY];n++;}if(z>0){a+=skyVis[k-LX*LY];n++;}')
+# Same conservative source projection, with one reusable rectangle instead of
+# per-corner vectors, reduce/map closures and a fresh scissor array each draw.
+start = s.index('let corners=[];', s.index(' function draw(E,F,R,U,lens,scale)'))
+end = s.index('\n let filtered=', start)
+s = s[:start] + 'const sc=projectVoxelScissor(E,F,R,U,lens);if(sc===false)return;' + s[end:]
+scissor = r'''
+ const scissorPixels=new Int32Array(4),scissorSpanX=W*S,scissorSpanY=H*S,scissorSpanZ=D*S;
+ function projectVoxelScissor(E,F,R,U,lens){
+  const w=canvas.width,h=canvas.height;let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  for(let i=0;i<8;i++){
+   const dx=base[0]+(i&1?scissorSpanX:0)-E[0],dy=base[1]+(i&2?scissorSpanY:0)-E[1],dz=base[2]+(i&4?scissorSpanZ:0)-E[2];
+   const z=0+dx*F[0]+dy*F[1]+dz*F[2];if(z<=.1)return null;
+   const x=w*.5+(0+dx*R[0]+dy*R[1]+dz*R[2])*lens*h/(2*z),y=h*.5+(0+dx*U[0]+dy*U[1]+dz*U[2])*lens*h/(2*z);
+   minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+  }
+  const x=Math.max(0,Math.floor(minX)),y=Math.max(0,Math.floor(minY)),X=Math.min(w,Math.ceil(maxX)),Y=Math.min(h,Math.ceil(maxY));
+  if(X<=x||Y<=y)return false;
+  scissorPixels[0]=x;scissorPixels[1]=y;scissorPixels[2]=X-x;scissorPixels[3]=Y-y;return scissorPixels;
+ }
+'''
+sub(' function draw(E,F,R,U,lens,scale){', scissor + ' function draw(E,F,R,U,lens,scale){')
+sub('gl.scissor(...sc);', 'gl.scissor(sc[0],sc[1],sc[2],sc[3]);')
 forge = r'''
  const FZ={cx:48,cz:39,y0:floor+1,w:26,d:28,h:H-2-floor};let forgeQ=null;
  function clearZone(){for(let z=FZ.cz-FZ.d;z<=FZ.cz+FZ.d;z++)for(let y=FZ.y0;y<H;y++)for(let x=FZ.cx-FZ.w;x<=FZ.cx+FZ.w;x++)if(get(x,y,z))put(x,y,z,0);}

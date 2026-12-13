@@ -1218,3 +1218,80 @@ review and observed quality1/filtered coverage. WebKit trusted touch, retained/
 driver memory/stalls,independent review and physical phone remain open. New
 viewer replay stops at last sample and does not certify intervening frames.
 No full F8 acceptance/merge/publication; PR497 draft.
+
+## 13.12.2026 · F8-scissor1 · scalar projection / reusable bounds
+
+- Continued owne8d0f60fad97f4c295c56250f7c198a939ec0ec0; remote head checked.
+  Fresh prompt/DOSKA/owner/ray/NEXT read. Patch allocation search returned
+  unrelated cutaway system, no import/deploy/Blender. Shared guard/PLAN GATE continued.
+- Replaced ONLY per-draw volume-corner projection: scalar min/max, one private
+  Int32Array(4), span scalars computed once. Old per-corner p/d/projected arrays,
+  map/reduce closures and new rectangle removed from this helper. Explicit4GL
+  scissor args instead of array spread. Camera,simulation,input,shader,quality/
+  filter/clock behavior unchanged; this is NOT zero allocation of the whole game.
+- Preserve EXACT source projection arithmetic order, .1near threshold, floor/
+  ceil/clamp and original draw location after update/upload/light bake. Helper
+  returnsfalse for outside(cull),null for near-plane(full-viewport fallback),
+  same cached rectangle otherwise. Caller distinguishesfalse/null. Private buffer
+  consumed synchronously by gl.scissor; not stored as history. Existing full
+  Lithium NOTICE preserved in generated HTML; protected reference read only.
+- New scissor-bounds.test.mjs executes CPU projection sliced from immutable
+  reference SHAa1ee05d7e6af9493bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f
+  as independent oracle vs actual emitted helper.2048camera/viewport cases match
+  EXACT integer bounds and all3outcomes;240successive front-camera calls reuse
+  one16byte output. Source sub() would create1920vector arrays there, new helper
+  makes no such vector calls. This is logical source-allocation evidence, NOT
+  measured native retained heap or FPS improvement. Other render allocations remain.
+- New scripts/ascii-forge/mutate-scissor-bounds.mjs: baselinePASS; near-threshold
+  <instead<= and new output every call BOTH semantically killed by assertions.
+  Temp copied reference untouched/full NOTICE retained; cleanup verifies absolute
+  workspace parent/prefix. New CI tests+mutants and python3build.py followed by
+  git diff --exit-code -- ascii-forge/voxel/index.html prevent stale generated page.
+- Commands: python ascii-forge/voxel/build.py; node --test
+  ascii-forge/voxel/scissor-bounds.test.mjs; node scripts/ascii-forge/mutate-scissor-bounds.mjs
+  =>2/2units,2/2mutants. Adjacent camera-fit/light-parity/history-parity3/3PASS;
+  combined projection+motion/source units6/6PASS. Double build exact bytes match.
+  Old/new actual primary ray+temporal/atrous/compose+sv shader strings identical,
+  JSON bundle SHA2563b2e1d29cb0c50a7bea29617a7990f7821856cdd39bc00daec34b0119978a85c.
+- Full strict actual replay: isolated1.66.0/Chrome1259/WebKit2405/full Chrome
+  paths above; MOTION1/TOUCH_MOTION1/VISIBLE_MASK1/REQUIRE_OBJECT_AREA1/
+  INITIAL_SEED36961/GLYPH_DETAILS1/ROTATE1/GPU_TIMING1/PRESENTATION_TRACE1/
+  BROWSERSchromium,webkit node ascii-forge/voxel/browser-extended.test.cjs.
+  VIEWPORT390x844/RESIZE_PROFILE1/SCREENSHOTS../f8-scalar-scissor-portrait then
+  VIEWPORT844x390/PROFILE0/SCREENSHOTS../f8-scalar-scissor-landscape =>BOTH exit0,
+ 4reports errors[],16real scenes+4rotations,52mouse/26touch/26cancel paired samples
+  and native glyph3/viewers pass. WebKit touch explicitlyUNVERIFIED. Original
+  >=15%/edge0,nonblank primary/follow-ups,occupied globals,budgets all retained.
+- Portrait actual180315.6754ms Chrome/180232.9975ms WebKit,6rotations each,
+  logicalHandleGatePASS,created+deleted56textures/32FBO vs28/16,live14/4 stable.
+  Different batch counts are adaptive-history cycles, NOT memory reduction.
+  JS retained/driver memory/physical phone remainUNVERIFIED; no forced GC.
+- Minimum scene masks portrait.151354684/.151329347 (Chrome/WebKit), landscape
+ .156261613/.156124906,edge0. Observed sampled max55draws/149479triangles,
+ 0geometry-upload/88420texture-upload bytes, budgets pass. Callback p95 maxima
+  warm76.5/50ms,cold115.2/71ms: emulator observations, NOT presented phone FPS
+  or a causal speed improvement. All motion series currentlydirect/quality0;
+  quality1/filtered moving-glyph coverage still open.
+- Unchanged original voxel browser.test.cjs command sameSDK/BROWSERSchromium,
+  webkit/SCREENSHOTS../f8-scalar-scissor-original =>8scenesPASS,errors[]. Then
+  node ascii-forge/voxel/filter-pool.test.cjs =>24frames/engine exactRGBA,
+  mandatory broken-MRT negativecontrolPASS,7textures/4FBO retained. Diagnostic
+  pattern is not game-frame acceptance. Root legacy runtime unchanged; full CI
+  will rerun those existing checks. No old tests/checkers weakened.
+- Runtime HTML123024→123353bytes(+329bytes,.329KB), closure165375→165704bytes
+ (165.704KB). Exact new HTML SHA2569a82e2ab14157f785fe54b34b69f5ca5a869811dee0e38bc9dc82f0c8aab8531.
+  Builder10901→12363bytes(+1462), CPU output payload16bytes once; no GPU resource
+  or geometry/texture payload added. Tooling/QA+6861bytes(6.861KB), including
+  generator+1462bytes; excludes this NEXT. CPU array evidence is not FPS proof.
+  Original test files/reference/accepted distributions unchanged.
+- Previouse8 ASCII Forge49079489120 SUCCESS,KONTUR49079492790/49079488954 SUCCESS;
+  fresh own runtime SHA CI needed. Shared existing canonical+compat guard PR225
+  identical blob034d5d8f10432726ef5f0ea7b45e0080a6aaab8d, head
+ 2544152c8d940e09962750ac64b57d408c5424b1; CI pending,no new skill/catalog.
+
+NEXT: inspect fresh runtime SHA CI and confirm repro-build/projection mutations
+plus all original/core/matrix/Windows gates. Continue moving-glyph visual/
+quality1+filtered coverage,WebKit trusted touch,retained/driver memory/stalls,
+independent review/physical phone. New helper removes projection temporaries;
+it does not prove whole-renderer no-allocation,leak-free memory or phone FPS.
+No full F8 acceptance/merge/publication; PR497 draft.

@@ -786,3 +786,27 @@ before failed probes; fit occupied bounds with valid original-world support and
 occlusion, not merely camera-frustum bounds. Keep positive/negative fragment
 witness, final native mask>=15%/edge0 and mutual depth. PR498 draft.
 
+## 13.12.2026 · F10 source placement diagnostic before assertions
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged, remote3e6c41f verified.
+  New engine-placement.json records actual source time/eye/projection and volume
+  base/size/voxelSize BEFORE queries/visibility assertions can fail and cleanup.
+  Also records proposed box-fit center/distance, explicitly NOT applied.
+  Original fixed12m anchor/camera/game clock remain unchanged. Diagnostics are
+  inside existing try/finally so proposal/read/write failure still disposes probe.
+- Actual isolated1.66/Chrome1259/pinned source, F10_BROWSERSchromium/
+  F10_VIEWPORT844x390/F10_SCREENSHOTS../f10-placement-diagnostics
+  node ascii-forge/f10/island-host-browser.test.cjs
+  > ../f10-placement-diagnostics.log =>exit0, old original-depth/sparse edit/
+  source ray/visibility/disposal assertions pass. Proposed distance15.240533741m,
+  center[43.16444,2.51873,49.24480] vs original base[41.90388,1.83871,45.46881].
+  Whole-box fit moves farther than12m, explaining why fitting needs actual
+  world occlusion/support checks rather than only frustum inclusion.
+- Final try/finally scope placement corrected after browser module loaded;
+  node --check host-mesh-probe.cjs PASS. No claim final failure cleanup got GPU
+  fault-injection coverage. Runtime delta0 KB; accepted/reference unchanged.
+
+NEXT: use saved actual proposed bounds to solve world-supported visible object
+placement and native mask>=15%/edge0. No depth bypass; mutual occlusion remains
+required. Full Linux natural-fade validation remains pending, PR498 draft.
+

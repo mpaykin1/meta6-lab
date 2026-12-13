@@ -53,6 +53,17 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
   });
   let report,released;
   try{
+  // Persist placement before GPU assertions can fail and dispose the probe.
+  const placement=await page.evaluate(async()=>{
+    const {fitPlacement}=await import('/ascii-forge/f10/fit-placement.mjs');
+    const p=window.__f10SceneProbe,camera=window.__isle.forgeHost.camera;
+    return {time:window.__isle.G.time,base:p.volume.base,size:p.volume.size,
+      voxelSize:p.volume.voxelSize,eye:camera.getWorldPosition(new window.__isle.forgeHost.THREE.Vector3()).toArray(),
+      projection:camera.projectionMatrix.toArray(),
+      proposedBoxFit:fitPlacement(window.__isle.forgeHost.THREE,camera,p.volume.size.map(n=>n*p.volume.voxelSize)),
+      appliedPlacement:'original fixed12m fixture; proposed fit is diagnostic only'};
+  });
+  await writeFile(path.join(output,engine+'-placement.json'),JSON.stringify(placement,null,2));
     for(let i=0;i<3;i++){
       const png=await frame(page);await writeFile(path.join(output,engine+`-mesh-${i}.native.png`),png);
       assert.ok(await worldColors(page,png)>=8,'Original scene with Forge mesh blank');

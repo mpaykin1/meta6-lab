@@ -730,3 +730,79 @@ and no preserveDrawingBuffer workaround or lowered nonblank threshold. Reproduce
 blank still blocks full F8 acceptance. Continue path/quality1 motion/glyph review,
 retained/driver memory, independent review and physical phone when available.
 Use browser-extended.test.cjs for strict flags; original browser.test.cjs unchanged.
+
+
+## 13.12.2026 · F8-presentation2 · source draw/clock at blank snapshot
+
+- Fresh prompt01bab59/DOSKA7bcdbad/owner9c8964f/raya8f2e25/NEXT5ea6e6
+  checked. PLAN GATE: correlate actual source submissions/time/viewport with
+  screenshot boundaries, including same-callback native metadata, PASS as
+  diagnostic fixture; compositor defect explicitly still open. Patch ep2craft
+  unrelated, not imported. No runtime/accepted/reference changes.
+- source-draw-probe.cjs wraps actual gl.drawArrays only during diagnostic scope,
+  forwards native result, identifies source cells/brickMask/t/filterMode/quality
+  program and reads actual uniforms/viewport. Records monotonic volumeDrawSerial,
+  hostShaderTime and observed performance.now. These are submitted draws and
+  game time, NOT presented FPS or GPU elapsed duration. No render/RAF created.
+- Probe installed after existing performance sample/mask/clean-screen checks,
+  before native capture when PRESENTATION_TRACE1. completedFrame records lastNative
+  metadata in the SAME original callback as PNG; later source draws cannot
+  overwrite that sample. presentationState exposes both latest source and native
+  samples, adds a boundary immediately after the first page screenshot. Source
+  advancement therefore no longer inferred from a late unrelated snapshot.
+- trace owns cleanup in finally, including initial JSON write/follow-up errors;
+  restores original gl.drawArrays function+own descriptor, clears program handles
+  and own window property. sourceDrawProbeRestored only set after success.
+  Auto diagnostic on primary blank installs scope even without flag; primary
+  source sample can then be null because initial capture preceded installation.
+- Source unit2/2PASS: actual installer executed in VM with explicit unit GL stubs;
+  native call args/result forwarded, real-uniform-read route, capture retains
+  earlier serial/time after later source draw, non-source draws ignored, inherited
+  descriptor restored, foreign ownership rejected. Unit stubs are not GPU proof.
+  Combined heap/resource/presentation/source9/9PASS; original tests untouched.
+- Strict replay flags unchanged: VISIBLE_MASK1/REQUIRE_OBJECT_AREA1/SEED36961/
+  GLYPH_DETAILS1/ROTATE1/GPU_TIMING1/MOTION1/RESIZE_PROFILE0/PRESENTATION_TRACE1,
+  BROWSERSchromium,webkit node ascii-forge/voxel/browser-extended.test.cjs.
+  Absolute playwright-core ../skills-c06/meta-assets/projects/real-ascii-converter/
+  skills/real-ascii-converter/node_modules/playwright-core; Chromium1248 chrome-win64.
+  VIEWPORT844x390 SCREENSHOTS../f8-source-presentation-landscape then390x844
+  ../f8-source-presentation-portrait. Landscape ran before the additional metadata
+  read immediately after first screenshot; final portrait includes that boundary.
+- Landscape8scenes+2rotations+motion both engines PASS/errors[],8JSON source
+  probes restored, all48follow-up PNG nonblank. Source snapshots32checked:
+  lastDraw serial>=lastNative serial>0 and finite actual shader time. This clean
+  instrumented replay does not erase the previous blank.
+- Final portrait Chromium4scenes+rotation+motion PASS. WebKit scene0 passes;
+  scene1 dragon has nonblank primary247native/281page, but first follow-up page1/
+  native181/after252. Strict existing follow-up assertion FAIL/exit1, all data
+  persisted and probe restored. This is NOT combined portrait PASS. Six JSON,
+  36source snapshots validated, one blank follow-up; no retries accepted.
+- Crucial failed interval (WebKit scene1 record0): before page screenshot source
+  serial14, shaderTime17.1049995, framebuffer295x639, quality1/filter1, observed
+ 27466ms. Immediately after blank screenshot: serial16/time17.2150002,
+  framebuffer257x556, quality0/filter1, observed27591ms. CPU state boundaries
+ 27472→27600ms. Source draws/time advanced while buffer resized during capture.
+  Later native serial19/time17.251, native181colors; after page252colors.
+  Context lostfalse/defaultFBOtrue, visible/focused, CSSopacity1/full rect390x843.984,
+  no transform. Blank SHA256af1731de3aeff8720b707a273aa5cfe1096f8e6ac21cd7fd42ddf3290759bd85.
+  Exact blank and later normal PNG inspected. Resize correlation is OBSERVED,
+  not yet causal proof or a fix. Instrumentation itself changes timing.
+- Existing >=8 primary AND follow-up assertions unchanged. No forced clock,
+  frozen scale, preserveDrawingBuffer workaround, fallback or extra success retry.
+  New source unit in CI, trace artifacts already collected on FAIL.
+- QA net4523bytes(4.523KB), runtime+0bytes: HTML123024/closure165375 unchanged.
+  Do not interpret observed source serial as physical-phone performance. No180s
+  repetition without runtime change. Original browser.test.cjs remains main bytes;
+  expanded harness3lines added/0removed; reference/accepted distributions untouched.
+- Shared existing guard PR225 updated with source/native timing boundaries and
+  timing perturbation caveat; canonical+compat identical blob3b3d0110177d70d89538109c0fab939d14aa6937,
+  headed30b630086e5e83223ff35135771aff1a5f637c, new CI pending. No new skill/copy.
+  Previous F8e75f627 KONTUR49048876640/49048850855 and reference49048876581/
+  49048850858 success; Forge49048850844 in_progress when read. Fresh SHA CI needed.
+
+Next: controlled adaptive-resize presentation experiment with an unchanged-buffer
+control; inspect resize() path and output publication timing. Root cause not yet
+proven: do NOT stop adaptation or accept successful retries to hide blank. Preserve
+source-counter/capture data, original thresholds and code hashes. Full F8 acceptance
+still blocked by reproduced WebKit blank, plus independent/physical phone and
+remaining motion/memory gates. PR497 draft, continue exact strict commands above.

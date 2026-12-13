@@ -11,6 +11,7 @@ const {installResourceProbe} = require('./resource-probe.cjs');
 const {createHeapProbe,summarizeHeapSamples} = require('./heap-probe.cjs');
 const {recordForgeMotion} = require('./motion-replay.cjs');
 const {tracePresentation}=require('./presentation-trace.cjs');
+const {installSourceDrawProbe}=require('./source-draw-probe.cjs');
 
 async function completedFrame(page,withCamera=false) {
   await page.evaluate(withCamera => {
@@ -26,6 +27,7 @@ async function completedFrame(page,withCamera=false) {
         const canvas = document.querySelector('#c'), gl = canvas.getContext('webgl2');
         if(gl.isContextLost() || gl.getParameter(gl.FRAMEBUFFER_BINDING) !== null) throw Error('No completed on-screen frame');
         gl.finish();state.url=canvas.toDataURL('image/png');
+        window.__forgeSourceDraw?.recordNative();
         if(withCamera){if(!window.__forgeMotionInput?.camera)throw Error('Missing source camera');state.camera=window.__forgeMotionInput.camera;}
       } catch(error) {state.error=error.message;}
     });
@@ -210,6 +212,7 @@ async function main() {
           assert.deepEqual(await page.evaluate(() => ['t','P','g','W','H'].map(k => globalThis[k])), ['t','P','g','W','H'].map(k => 'occupied-' + k));
           const visibleText = await page.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.offsetParent && !e.children.length && e.textContent.trim() && !e.closest('#forgePanel') && !e.closest('#controls') && e.id !== 'forgeMenu').length);
           assert.equal(visibleText, 0, 'ЧИСТЫЙ ЭКРАН: на игровом экране нет текста');
+          if(process.env.FORGE_PRESENTATION_TRACE==='1')await installSourceDrawProbe(page);
           const native=await completedFrame(page);
           await writeFile(path.join(output,`${name}-scene-${variant}.native.png`),native);
           if(process.env.FORGE_GLYPH_DETAILS==='1'){

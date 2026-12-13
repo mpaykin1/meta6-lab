@@ -44,6 +44,7 @@ jobs:
       - run: node --test ascii-forge/voxel/resource-probe.test.cjs
       - run: node --test ascii-forge/voxel/heap-probe.test.cjs
       - run: node --test ascii-forge/voxel/presentation-trace.test.cjs
+      - run: node --test ascii-forge/voxel/source-draw-probe.test.cjs
       - run: node ascii-forge/build-offline.mjs
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium webkit

@@ -9,28 +9,15 @@ const {probeHostMesh}=require('./host-mesh-probe.cjs');
 const {browserBundle,phoneViewport}=require('./browser-bundle.cjs');
 
 async function frame(page){
-  await page.evaluate(()=>{
-    const original=window.requestAnimationFrame,descriptor=Object.getOwnPropertyDescriptor(window,'requestAnimationFrame');
-    const state={png:null,error:null},wrapper=callback=>original.call(window,time=>{
-      try{callback(time);}catch(error){state.error=error.message;throw error;}if(state.png||state.error)return;
-      try{
-        const renderer=window.__isle.forgeHost.renderer,gl=renderer.getContext();
-        if(gl.isContextLost()||gl.getParameter(gl.FRAMEBUFFER_BINDING)!==null)throw Error('No completed host canvas frame');
-        gl.finish();state.png=renderer.domElement.toDataURL('image/png');
-      }catch(e){state.error=e.message;}
-    });
-    window.requestAnimationFrame=wrapper;
-    window.__f10Capture={state,restore(){
-      if(window.requestAnimationFrame!==wrapper)throw Error('Host frame hook ownership changed');
-      if(descriptor)Object.defineProperty(window,'requestAnimationFrame',descriptor);else delete window.requestAnimationFrame;
-      if(window.requestAnimationFrame!==original)throw Error('Host frame hook restoration failed');delete window.__f10Capture;
-    }};
+  await page.evaluate(async()=>{
+    const {installHostFrameCapture}=await import('/ascii-forge/f10/host-frame-capture.mjs');
+    window.__f10Capture=installHostFrameCapture(window);
   });
   let state;
   try{
     await page.waitForFunction(()=>window.__f10Capture.state.png||window.__f10Capture.state.error,null,{polling:100,timeout:90000});
     state=await page.evaluate(()=>window.__f10Capture.state);
-  }finally{await page.evaluate(()=>window.__f10Capture.restore());}
+  }finally{await page.evaluate(()=>{window.__f10Capture.restore();delete window.__f10Capture;});}
   assert.equal(state.error,null);return Buffer.from(state.png.split(',')[1],'base64');
 }
 async function worldColors(page,png){
@@ -190,7 +177,8 @@ async function main(){
         const after=await frame(page);await writeFile(path.join(output,engine+'-after.native.png'),after);
         const screenshot=await page.screenshot({path:path.join(output,engine+'-page.png')});
         result.worldColors={before:await worldColors(page,before),after:await worldColors(page,after),page:await worldColors(page,screenshot)};
-        assert.ok(Object.values(result.worldColors).every(n=>n>=8),'Original host world must remain visible');
+        await writeFile(path.join(output,engine+'-observations.json'),JSON.stringify({engine,environment,...result,errors,external},null,2));
+        for(const [stage,colors] of Object.entries(result.worldColors))assert.ok(colors>=8,'Original host world must remain visible: '+stage+'='+colors);
         assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
         await writeFile(path.join(output,engine+'-report.json'),JSON.stringify({engine,environment,...result,errors,external},null,2));
         console.log(JSON.stringify({engine,...result,errors,external}));

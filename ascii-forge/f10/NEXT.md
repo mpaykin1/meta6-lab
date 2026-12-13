@@ -519,3 +519,82 @@ not replace them. Windows original-host context-loss stays a separately proven
 unchanged-baseline blocker; Linux must validate new SHA. Continue Forge UI/player
 placement/support/collision/destruction/storage/adaptive budgets/memory/physical
 phone/offline packaging afterward. PR498 draft; no full merge/publication yet.
+
+## 13.12.2026 · F10-contribution1 · HDR color contribution / source-callback gate
+
+CURRENT: fresh CI must verify Linux WebKit capture. Prior537 Forge run is RED,
+not accepted. Object contribution is measured below15%, not a native-area PASS.
+
+- Continued own53703ae92b53982ca38c00dfa9e0a943d8e76613; remote head checked.
+  Fresh prompt/DOSKA/owner/ray/NEXT read. Patch contribution search returned
+  unrelated diorama, no import/deploy/Blender. Shared guard/PLAN GATE continued.
+- Existing source-draw GPU witness now reads color immediately before/after the
+  SAME mesh draw, no intervening draw. Computes changed-storage-pixel mask,
+  preserves actual viewport/READ_FRAMEBUFFER/PACK/PBO state, exports3mask PNGs.
+  Require query+changed pixels both positive→zero(NeverDepth)→positive. Readback
+  and CPU mask are QA only, not world rendering/performance samples. Equal-color
+  hits excluded; later objects/postprocessing not accounted for. This is source
+  contribution, not final native ownership or mutual-occlusion acceptance.
+- First prototype assumed byte/float tuples, failed on actual RGBA/HALF_FLOAT,
+  then left a native before-hook scissor scope open. Failed browser run exit1
+  retained in ../f10-contribution-portrait, not a PASS. Fixed read BEFORE entering
+  existing before-hook; color-readback.mjs maps implementation-advertised types
+  to correct typed storage, RGBA/HALF_FLOAT(6408/5131)=>Uint16Array/4words, packed
+  RGB/RGBA=>1word. Invalid tuple rejected. OSHIBKI54 +new unit/CI permanent trap.
+- Final format-reader prototype portrait command: isolated1.66.0/Chrome1259/
+  WebKit2405 paths already recorded; F10_ISLAND_HTML same accepted pin,
+  F10_BROWSERSchromium/F10_VIEWPORT390x844/F10_SCREENSHOTS
+  ../f10-contribution-portrait-final node ascii-forge/f10/island-host-browser.test.cjs
+  =>exit0,source contributions13421/0/13484pixels =.11334921/0/.11388129,edge0,
+  querytrue/false/true,errors[]. Mask0 viewed: actual creation silhouette.
+- Final extracted format helper landscape BROWSERSchromium,webkit/VIEWPORT844x390/
+  SCREENSHOTS../f10-contribution-landscape-final same command: Chromium PASS,
+ 8295/0/8338pixels=.07005675/0/.07041992,edge0,RGBA/HALF_FLOAT,errors[]. Windows
+  WebKit FAIL before host ready(context lost/null.trim), combined exit1. Both
+  positive fractions below15%; do not call framing gate passed. Original camera
+  and fixture distance unchanged; full native mask/fitting remains next.
+- Confirmed previous537 Linux Forge49074069152/job150953961118 RED at >=8world
+  colors. Downloaded own artifact16659496425 with GitHub connector, inspected
+  actual WebKit after-native (428bytes, entirely black) vs page(342294bytes,
+  normal original world). Before147355bytes/mesh images normal. No console errors.
+  Old harness lost result.worldColors by asserting before saving it. Now persist
+  observations JSON first, stage-specific >=8assert unchanged; no retry clears
+  blank frame. Local artifact scratch ../f10-host-53703ae-artifact, no repo evidence.
+- Existing native capture allowed ANY RAF callback. New host-frame-capture.mjs
+  requires successful actual host renderer.render(scene,camera) in SAME executing
+  callback; foreign scene/camera and callbacks without scene submission cannot
+  supply PNG. Preserves native renderer result, restores exact renderer+RAF
+  descriptors, compatible with parent scene probe wrapper. This repairs a proven
+  capture eligibility gap; fresh CI still must prove red Linux symptom gone.
+  Actual source-render blank remains FAIL; >=8 thresholds unmodified.
+- Unit host callback/GL stubs explicitly not GPU/game evidence. New permanent
+  scripts/ascii-forge/mutate-f10-capture.mjs: baselinePASS, unrelated-callback and
+  foreign-scene semantic mutants BOTH killed by AssertionErrors. Workspace temp
+  cleanup checks resolved parent/prefix before rm. CI includes new units+mutants;
+  OSHIBKI55 records actual failed CI/artifact and concrete trap. No checker changes.
+- FINAL current-code replay: same isolated SDK/pin, BROWSERSchromium,webkit/
+  VIEWPORT390x844/SCREENSHOTS../f10-contribution-source-frame-final same command.
+  Chromium PASS:13421/0/13477=.11334921/0/.11382217, actual source-frame capture,
+  old upload/surface/ray/scissor/one-draw/lifecycle gates retained, colors16/168/323,
+  errors[]/external[]. Windows WebKit same pre-host context loss, combined exit1.
+  Final capture helper was added AFTER earlier landscape run; do not claim final
+  capture helper re-run in landscape. New unit is viewport-independent.
+- Full pinned F10 units14/14PASS (island-host,volume,view,ray,surfaces,mesh,
+  color-readback,host-frame-capture); capture mutants2/2killed; changed CJS syntax
+  and staged diff checked. Staged Git-blob QA delta9225bytes(9.225KB), runtime0.
+  Prepared runtime+ray56043bytes(56.043KB), candidate copy1311477bytes(+79port)
+  and accepted SHA0fbe7dafab4df74eae51e0317a9e0afdf6826704b3a0a02b94a6d50d04bc8d5e
+  unchanged. Protected reference/accepted files untouched; no180s/FPS claim.
+- Previous537 KONTUR49074072741/49074069194 SUCCESS, Forge RED as above;
+  fresh own SHA CI needed. Existing shared canonical+compat guard PR225 identical
+  blobc64e1133c2c7a2fc05614a41710d0eb24e11186c, head
+ 7a329efc8c74c26b2aafc4f4bed2db69718eb4e3; new skill CI pending, no new skill/catalog.
+
+NEXT: FIRST inspect new Linux host CI/capture counts and fix any confirmed failure;
+do not call old537 Linux green. Then actual final-native ownership mask/fitting
+>=15%/glyphx3 and true mutual mesh/voxel depth controls both orientations. Current
+source contribution11.3%portrait/7%landscape does not satisfy that contract.
+Windows original-host context loss remains separately reproduced unchanged-
+baseline blocker; no accepted-source workaround. Continue player UI/support/
+collision/destruction/storage/adaptive budgets/memory/phone/offline afterward.
+PR498 draft; no full F10 merge/publication.

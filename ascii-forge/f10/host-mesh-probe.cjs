@@ -76,7 +76,7 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
         if(value[0]!==e.material||gl.getError()!==gl.NO_ERROR)throw Error('Original-frame mesh edit GPU mismatch');
       }finally{gl.bindFramebuffer(gl.READ_FRAMEBUFFER,read);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,draw);gl.deleteFramebuffer(fb);}
     });
-    const fragments=await probeHostFragments(page,{frame});
+    const fragments=await probeHostFragments(page,{frame,output,engine});
     report=await page.evaluate(()=>{
       const p=window.__f10SceneProbe;
       return {records:p.records,submissions:p.layer.submissions,lastTime:p.layer.lastTime,

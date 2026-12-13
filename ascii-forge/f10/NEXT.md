@@ -742,3 +742,25 @@ NEXT: fit real object using source camera projection and occupied bounds while
 preserving edge0 in both orientations, then actual final-native ownership mask
 and mutual depth. Full Linux fade validation remains pending; PR498 draft.
 
+## 13.12.2026 · F10 original-camera box fitting helper
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; own149ea29 verified.
+  Added QA-only fit-placement.mjs: binary search distance of world-aligned
+  occupied box center along ORIGINAL camera forward; project all8corners into
+  original matrices, keep8%frame margin and original near/far bounds. Returns
+  center/distance; never alters camera/time or voxel content. Explicitly throws
+  if requested placement range cannot fit. Not yet connected to mesh fixture.
+- node --test ascii-forge/f10/fit-placement.test.mjs =>1/1PASS: actual Three160
+  perspective camera at original-like rotated pose, BOTH390/844 and844/390,
+  all8corners within±.84NDC, matrices unchanged, too-short range rejected.
+  Existing CI unit command adds this test, all prior units remain. No browser
+  framing/ownership claim: fitting box alone cannot prove silhouette area>=15%.
+- Runtime delta0 KB (QA module only), accepted/reference unchanged. Current
+  Forge49102679766 still running when read, not counted as success. No merge.
+
+NEXT: connect helper to original host mesh placement and execute real both-
+orientation scenes; measure final-native mask/edge0 and actual silhouette>=15%.
+If whole-box margin leaves too-small silhouette, use occupied geometry bounds
+and valid object orientation, never alter original camera or waive thresholds.
+Then mutual depth controls; PR498 stays draft.
+

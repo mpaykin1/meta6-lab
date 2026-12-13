@@ -1160,3 +1160,61 @@ both orientations and Windows complete. Do not count forge-core alone as full
 PASS. Continue quality1/filtered moving glyph/visual continuity,WebKit trusted
 touch,retained/driver memory/stalls,independent review/physical phone. No full
 F8 acceptance/merge/publication. Keep F10 independent continuation separate.
+
+## 13.12.2026 · F8-review1 · synchronized real-capture review
+
+- Continued own061f21323e46b44531b257e58da293e11016d94e; remote head checked.
+  Fresh prompt/DOSKA/owner/ray/NEXT read. Patch frame-review search returned
+  unrelated world system, no import/deploy/Blender. Shared guard/PLAN GATE continued.
+- Full previous061f ASCII Forge49077669784 SUCCESS: forge-core150965311829,
+  Windows150965312054,landscape150965312061,portrait150965312141 and required
+  forge150969261592 ALL SUCCESS. Both matrix gates and aggregate actually ran.
+  Recorded job durations core10m01s/landscape9m41s/portrait14m41s/Windows1m31s,
+  aggregate5s. No speedup percentage vs cancelled old run. KONTUR49077671847/
+ 49077669727 SUCCESS. This is not full glyph/phone/independent acceptance.
+- Viewer displays native/mask/glyph PNG for SAME selected sample together.
+  Native CSS box stays fixed across adaptive framebuffer changes; glyphx3 PNG
+  displayed at its intrinsic size with scroll, no fit-to-box/resampling. Preload
+  all3files per sample before enabling controls. Caption names actual capture
+  source separately from review engine; cross-viewing Chrome touch in WebKit
+  does NOT count as WebKit touch input. Full JSON remains alongside images.
+- Replace fixed250ms looping slideshow with recorded capturedMs gaps, rejecting
+  non-increasing/unknown times; stops at last frame instead of synthetic loop
+  jump. These are instrumented SAMPLE intervals, not presented game FPS or a
+  continuous movie. Plain text labels carry actual filter/quality. HTML embeds
+  only UI-needed fields and escapes '<' in embedded JSON; existing full metadata
+  unchanged. New reports also store logical viewport for partial-artifact review.
+- New scripts/ascii-forge/verify-motion-viewer.cjs rebuilds only viewer HTML
+  from actual capture artifact folders: native SHA256 must match recording,
+  paired camera/mask/area checks and trusted input ordering retained, PNG headers
+  checked. No replacement game images generated. Old report viewport read from
+  parent report when absent; source inputs unchanged.
+- Exact command with isolated1.66.0/Chrome1259/WebKit2405/full Chrome paths from
+  above: node scripts/ascii-forge/verify-motion-viewer.cjs ../f8-cancel-portrait
+  ../f8-cancel-landscape > ../f8-viewer-paired-review-final.log. Exit0,16actual
+  viewer contexts in Chromium160.0.8195.19 and WebKit27.2:8recordings(mouse,
+  touch,cancel;both orientations) viewed by both engines.104UNIQUE native PNG
+  SHA256 verified. Both browsers check correct paired file links, unscaled glyph
+  intrinsic dimensions, actual last sample delay, auto-stop at13 and fixed CSS
+  size. No claim new game input was executed by this artifact-only command.
+- Actual1280x900 Chromium viewer screenshot examined: three actual panels and
+  source caption present. Scratch ../f8-viewer-paired-review.png, not a new game.
+  Real portrait Chromium cancel viewer HTML22888→5907bytes(-16981): less duplicated
+  metadata, PNGs unchanged. This is QA artifact saving, not game/runtime saving.
+- Motion units4/4PASS (stale pair,timing,trust/order,source-program checks),
+  unknown/reversed/zero time gaps rejected; CJS syntax/diff checks PASS. Old
+ 13frame requirement, all gameplay/budget/visibility assertions retained. No
+  costly game/GPU/180s repetition for artifact-viewer-only code; old full CI above
+  covers unchanged game, fresh own SHA CI still needed for new viewer integration.
+- Staged Git-blob QA code+6775bytes(6.775KB), runtime0; canonical HTML123024bytes/
+  closure165375bytes unchanged, original test/reference/accepted files untouched.
+  Shared existing canonical+compat guard PR225 identical blob
+ 120ca7dc4080dbd4aa248f7f6174b1631103345f, head
+ ab27bbe37459647c0af30592469a02552910ddfc; new check pending, no new skill/catalog.
+
+NEXT: inspect new SHA CI without counting artifact viewer replay as gameplay
+acceptance; use paired native/mask/glyph view for actual visual moving-glyph
+review and observed quality1/filtered coverage. WebKit trusted touch, retained/
+driver memory/stalls,independent review and physical phone remain open. New
+viewer replay stops at last sample and does not certify intervening frames.
+No full F8 acceptance/merge/publication; PR497 draft.

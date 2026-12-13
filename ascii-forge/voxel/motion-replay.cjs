@@ -85,7 +85,7 @@ async function recordForgeMotion(page,{name,output,captureFrame,worldColors,inpu
   const detail=await glyphDetail(page,lastNative,endMask);await writeFile(path.join(output,`${name}-motion-end.glyph3.png`),detail.png);
   const renderPaths=Object.fromEntries([0,1].map(mode=>[mode===1?'filtered':'direct',frames.filter(f=>f.camera.filterMode===mode).length]));
   const qualitySamples=Object.fromEntries([0,1].map(quality=>[quality,frames.filter(f=>f.camera.quality===quality).length]));
-  const report={frames,events,maxEyeDisplacement,startMask,endMask,renderPaths,qualitySamples,
+  const report={viewport,frames,events,maxEyeDisplacement,startMask,endMask,renderPaths,qualitySamples,
     sampledFrameVisibilityGate:'PASS',sameCallbackPairing:true,instrumentedMasksAffectTiming:true,glyphContinuityGate:'UNVERIFIED',bothRenderPathsObserved:renderPaths.filtered>0&&renderPaths.direct>0,hooksRestored:true,
     input:pointerType==='touch'?'Chromium protocol trusted touch drag; not a physical phone':'Playwright trusted mouse drag; not a physical touch drag',
     touchDragGate:pointerType==='touch'?'PASS_CHROMIUM_PROTOCOL':'UNVERIFIED',
@@ -97,25 +97,51 @@ async function recordForgeMotion(page,{name,output,captureFrame,worldColors,inpu
   return report;
 }
 async function writeMotionViewer(page,{name,output,viewport,frames,pointerType='mouse'}){
-  const html=`<!doctype html><meta charset="utf-8"><title>Native motion samples</title>
-<style>body{background:#17201f;color:#ddd;font:16px system-ui}img{display:block;width:min(100%,${viewport.width}px);height:min(75vh,${viewport.height}px);object-fit:contain;image-rendering:pixelated}</style>
-<p>Sampled native GPU frames · ${pointerType} input · requires visual review · not presented FPS</p>
-<button id="play">Play</button><button id="next">Next</button><output></output><img>
-<script>(()=>{'use strict';const frames=${JSON.stringify(frames)},img=document.querySelector('img'),out=document.querySelector('output'),next=document.querySelector('#next'),play=document.querySelector('#play');let i=0,timer;
-function show(){img.src=frames[i].file;out.textContent=(i+1)+' / '+frames.length+' · '+frames[i].phase+' · '+(frames[i].camera.filterMode===1?'filtered':'direct')+' · quality '+frames[i].camera.quality;}
-next.onclick=()=>{i=(i+1)%frames.length;show()};play.onclick=()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Play'}else{timer=setInterval(()=>next.click(),250);play.textContent='Pause'}};show();})();</script>`;
+  assert.equal(frames.length,13,'Expected13 sampled motion frames');
+  assert.ok(['mouse','touch'].includes(pointerType),'Unsupported recorded pointer type');
+  const embedded=value=>JSON.stringify(value).replace(/</g,'\\u003c');
+  const sourceLabel=frames[0].file.replace(/-motion-.*$/,'');
+  const delays=motionReplayDelays(frames),samples=frames.map(f=>{
+    assert.ok(f.file&&f.maskFile&&f.glyphFile,'Missing paired motion images');
+    return {file:f.file,maskFile:f.maskFile,glyphFile:f.glyphFile,phase:f.phase,capturedMs:f.capturedMs,
+      filterMode:f.camera.filterMode,quality:f.camera.quality};
+  });
+  const html=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Native motion samples</title>
+<style>body{background:#17201f;color:#ddd;font:16px system-ui}.panels{display:flex;flex-wrap:wrap;gap:12px}section{width:min(100%,${viewport.width}px);min-width:0}img{display:block;image-rendering:pixelated}#native,#mask{width:100%;height:min(75vh,${viewport.height}px);object-fit:contain}.crop{height:min(75vh,${viewport.height}px);overflow:auto}#glyph{width:auto;height:auto;max-width:none;max-height:none}h2{font-size:16px}</style>
+<p>Capture <span id="capture-source"></span> · recorded ${pointerType} input · instrumented sample intervals · requires visual review · not game FPS</p>
+<button id="play" disabled>Play</button><button id="next" disabled>Next</button><output></output>
+<div class="panels"><section><h2>Native</h2><img id="native"></section><section><h2>Ownership mask</h2><img id="mask"></section><section><h2>Native glyph crop ×3 · PNG pixels unscaled</h2><div class="crop"><img id="glyph"></div></section></div>
+<script>(()=>{'use strict';document.querySelector('#capture-source').textContent=${embedded(sourceLabel)};const frames=${embedded(samples)},delays=${embedded(delays)},native=document.querySelector('#native'),mask=document.querySelector('#mask'),glyph=document.querySelector('#glyph'),out=document.querySelector('output'),next=document.querySelector('#next'),play=document.querySelector('#play');let i=0,timer=null,playing=false;
+function show(){const f=frames[i];native.src=f.file;mask.src=f.maskFile;glyph.src=f.glyphFile;out.dataset.index=String(i);out.textContent=(i+1)+' / '+frames.length+' · '+f.phase+' · '+(f.filterMode===1?'filtered':'direct')+' · quality '+f.quality+' · sample '+f.capturedMs.toFixed(1)+' ms';}
+function stop(){clearTimeout(timer);timer=null;playing=false;play.textContent='Play';delete out.dataset.nextDelay;}
+function schedule(){if(i>=frames.length-1){stop();return;}out.dataset.nextDelay=String(delays[i]);timer=setTimeout(()=>{i++;show();schedule();},delays[i]);}
+next.onclick=()=>{stop();i=(i+1)%frames.length;show();};play.onclick=()=>{if(playing){stop();return;}if(i>=frames.length-1){i=0;show();}playing=true;play.textContent='Pause';schedule();};
+Promise.all(frames.flatMap(f=>[f.file,f.maskFile,f.glyphFile].map(file=>{const image=new Image();image.src=file;return image.decode();}))).then(()=>{show();play.disabled=next.disabled=false;document.body.dataset.ready='true';}).catch(error=>{out.textContent='Cannot load paired images: '+error.message;document.body.dataset.error=error.message;});})();</script>`;
   const viewerFile=path.resolve(output,`${name}-motion.html`);await writeFile(viewerFile,html);
   const viewerContext=await page.context().browser().newContext({viewport});
-  try{const viewer=await viewerContext.newPage();await viewer.goto(pathToFileURL(viewerFile).href);await viewer.locator('img').evaluate(image=>image.decode());
-    const before=await viewer.locator('img').boundingBox();
+  try{const viewer=await viewerContext.newPage();await viewer.goto(pathToFileURL(viewerFile).href);
+    await viewer.waitForFunction(()=>document.body.dataset.ready||document.body.dataset.error);
+    assert.equal(await viewer.evaluate(()=>document.body.dataset.error),undefined,'Viewer paired image load failed');
+    assert.equal(await viewer.locator('#capture-source').textContent(),sourceLabel);
+    const image=viewer.locator('#native'),before=await image.boundingBox();
     assert.match(await viewer.locator('output').textContent(),/^1 \/ 13/);await viewer.locator('#next').click();
-    await viewer.locator('img').evaluate(image=>image.decode());
-    assert.match(await viewer.locator('output').textContent(),/^2 \/ 13/);assert.equal(await viewer.locator('img').evaluate(image=>image.naturalWidth>0),true);
+    await image.evaluate(image=>image.decode());
+    assert.match(await viewer.locator('output').textContent(),/^2 \/ 13/);assert.equal(await image.evaluate(image=>image.naturalWidth>0),true);
     for(let i=0;i<3;i++)await viewer.locator('#next').click();
-    await viewer.locator('img').evaluate(image=>image.decode());const after=await viewer.locator('img').boundingBox();
+    await image.evaluate(image=>image.decode());const after=await image.boundingBox();
     assert.deepEqual([after.width,after.height],[before.width,before.height],'Viewer must not shrink when adaptive framebuffer size changes');
+    const glyph=await viewer.locator('#glyph').evaluate(img=>({width:img.getBoundingClientRect().width,height:img.getBoundingClientRect().height,naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight}));
+    assert.deepEqual([glyph.width,glyph.height],[glyph.naturalWidth,glyph.naturalHeight],'Native glyph PNG must not be fitted or rescaled');
+    for(let i=5;i<frames.length-1;i++)await viewer.locator('#next').click();
+    await viewer.locator('#play').click();assert.equal(Number(await viewer.locator('output').getAttribute('data-next-delay')),delays.at(-1));
+    await viewer.waitForFunction(()=>document.querySelector('output').dataset.index==='12'&&document.querySelector('#play').textContent==='Play',null,{timeout:Math.ceil(delays.at(-1))+3000});
+    for(const [id,key] of [['native','file'],['mask','maskFile'],['glyph','glyphFile']])assert.equal(await viewer.locator('#'+id).getAttribute('src'),frames.at(-1)[key]);
   }finally{await viewerContext.close();await page.bringToFront();}
-  return {file:path.basename(viewerFile),fixedCSSBox:true,controlsVerified:true};
+  return {file:path.basename(viewerFile),fixedCSSBox:true,controlsVerified:true,pairedPanels:true,glyphPNGUnscaled:true,replayTiming:'recorded instrumented sample intervals',stopsAtEnd:true};
+}
+function motionReplayDelays(frames){
+  assert.ok(frames.length>1);for(const f of frames)assert.ok(Number.isFinite(f.capturedMs)&&f.capturedMs>=0,'Invalid recorded sample time');
+  return frames.slice(1).map((f,i)=>{const gap=f.capturedMs-frames[i].capturedMs;assert.ok(gap>0,'Non-increasing recorded sample time');return gap;});
 }
 function validateMotionPair(mask,png,camera){
   assert.ok(mask.areaFraction>=.15,'Motion sampled object below15%');assert.equal(mask.edgePixels,0,'Motion sampled object clips frame');
@@ -142,4 +168,4 @@ function validateMotionEvents(events,pointerType,cancelFirst=false){
   assert.deepEqual(terminals,[cancelFirst?'pointercancel':'pointerup','pointerup'],'Motion terminal order differs');
   assert.ok(events.filter(e=>e.type==='pointermove'&&e.buttons===1).length>=8,'Motion has insufficient pressed moves');
 }
-module.exports={recordForgeMotion,writeMotionViewer,validateMotionPair,validateMotionEvents};
+module.exports={recordForgeMotion,writeMotionViewer,validateMotionPair,validateMotionEvents,motionReplayDelays};

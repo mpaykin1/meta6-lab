@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const {validateMotionPair,validateMotionEvents}=require('./motion-replay.cjs');
+const {validateMotionPair,validateMotionEvents,motionReplayDelays}=require('./motion-replay.cjs');
 test('native/mask pairing rejects stale time, camera, viewport and undersized or clipped objects',()=>{
   // Unit protocol header only, not a generated game screenshot.
   const png=Buffer.alloc(24);png.writeUInt32BE(390,16);png.writeUInt32BE(844,20);
@@ -13,6 +13,10 @@ test('native/mask pairing rejects stale time, camera, viewport and undersized or
   assert.throws(()=>validateMotionPair({...mask,areaFraction:.149},png,camera),/below15/);
   assert.throws(()=>validateMotionPair({...mask,edgePixels:1},png,camera),/clips/);
   assert.throws(()=>validateMotionPair({...mask,width:389},png,camera),/width differs/);
+});
+test('review replay uses measured sample gaps and rejects unknown or reversed timing',()=>{
+  assert.deepEqual(motionReplayDelays([125,725,1925].map(capturedMs=>({capturedMs}))),[600,1200]);
+  for(const values of [[0,0],[5,2],[0,Infinity]])assert.throws(()=>motionReplayDelays(values.map(capturedMs=>({capturedMs}))),/sample time/);
 });
 test('touch acceptance rejects synthetic DOM events, mouse substitution and tap-only input',()=>{
   // Protocol-shaped unit records only. Real trust is checked by the browser replay.

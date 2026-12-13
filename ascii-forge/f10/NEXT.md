@@ -403,3 +403,69 @@ adaptive quality/budgets/memory/physical phone and offline candidate packaging.
 Original host integration now draws a source voxel object; this is not full F10
 acceptance. Windows WebKit context boot remains external local blocker; Linux
 CI must validate new mesh. PR498 draft, protected accepted distributions unchanged.
+
+## 13.12.2026 · ascii-codex-2 · F10 reproducible browser/boot controls
+
+- Continued own6350299c738ed196d93f6d0e3cae01b8c32e20a9; remote head checked.
+  Fresh prompt/DOSKA/owner/ray/NEXT read, priorities unchanged. Patch search for
+  WebGL depth test returned unrelated forest system; no import/deploy/Blender.
+  Shared ascii-microglyph guard and PLAN GATE continued. Independent F10 QA
+  files only, no F8 workflow/concurrent files changed.
+- browser-bundle.cjs records actual resolved client/core package versions,
+  manifest Chromium/WebKit revisions, platform. Harness adds browser.version,
+  actual requested viewport, Chromium executable-override flag, served HTML
+  bytes/SHA256 and baselineBootOnly. Writes environment JSON BEFORE navigation
+  and failure JSON BEFORE best-effort screenshot; PASS report includes same data.
+  Existing --baseline-boot now persists its narrowly scoped report too; it still
+  cannot pass full integration. No assertion/timeout/renderer fallback relaxed.
+- F10_VIEWPORT strictly permits390x844(default)/844x390; invalid rejected before
+  launching. Original browser integration now reproducibly covers landscape.
+  Actual metadata helper checked against1.66.0/core1.66.0/1259+2405 and isolated
+  old core1.58.2/1208+2248. Manifest Chromium revision is NOT executable override:
+  report separately records actual launched browser.version and override flag.
+- Fixed-SDK attempt: F10_PLAYWRIGHT=<absolute ../f8-browser-upgrade/node_modules/playwright>,
+  PLAYWRIGHT_BROWSERS_PATH=<absolute ../f8-browser-upgrade/browsers>, CHROMIUM_PATH=
+  <absolute browsers/chromium-1259/chrome-win64/chrome.exe>, F10_ISLAND_HTML=
+  <absolute ../f10-host-source/pinned-ascii.html>, F10_BROWSERSchromium,webkit,
+  F10_SCREENSHOTS../f10-mesh-sdk166 node ascii-forge/f10/island-host-browser.test.cjs.
+  Chromium portrait PASS37scene submissions/one mesh draw each, scissor restored,
+  original-frame edit GPU readback/release6textures+1geometry, colors11/203/313,
+  errors[]/external[]. WebKit27.2/build2405 FAIL BEFORE host ready: context lost
+  +original shaderInfoLog null.trim. Browser update does NOT fix this F10 blocker.
+- Final metadata harness unchanged-accepted control: same SDK/pin,
+  F10_BROWSERSwebkit/F10_VIEWPORT390x844/F10_SCREENSHOTS../f10-baseline-sdk166-final
+  node ascii-forge/f10/island-host-browser.test.cjs --baseline-boot =>exit1,
+  SAME context lost/null.trim before Forge code. failure/environment JSON saved
+  with win32/client1.66.0/core1.66.0/WebKit2405/browser27.2, served1311398bytes,
+  SHA2560fbe7dafab4df74eae51e0317a9e0afdf6826704b3a0a02b94a6d50d04bc8d5e.
+  Accepted source unchanged; baseline failure is NOT masked or called PASS.
+- Final metadata landscape command: same SDK/pin, F10_BROWSERSchromium/
+  F10_VIEWPORT844x390/F10_SCREENSHOTS../f10-landscape-sdk166-final node
+  ascii-forge/f10/island-host-browser.test.cjs =>exit0. Actual Chrome160.0.8195.19,
+ 38original scene submissions exactly1mesh draw each, actual viewport/scissor
+  restored, sparse edit reaches GPU in original frame, dispose6textures+1geometry;
+  original light/caustic/glyph/source-ray gates PASS, colors10/243/353, errors[]/
+  external[]. Native mesh1 PNG viewed: creation in original Island. No ownership
+  area>=15%, mutual depth, physical phone or performance acceptance claimed.
+- Full existing units with exact F10_ISLAND_HTML: node --test
+  ascii-forge/f10/island-host.test.mjs ascii-forge/f10/volume.test.mjs
+  ascii-forge/f10/view.test.mjs ascii-forge/f10/ray-shader.test.mjs
+  ascii-forge/f10/surface-source.test.mjs ascii-forge/f10/mesh.test.mjs =>12/12PASS.
+  Both changed/new CJS syntax checked, invalid viewport rejected; diff checkPASS.
+- QA delta2259bytes(2.259KB), runtime delta0. Prepared modules+ray remain
+ 56043bytes(56.043KB), actual candidate1311477bytes(+79port), served SHA256
+ 67334159f74e113df42721cb8cd48a82774a6e9110561e77f9b1916d87a0ac2f.
+  Accepted/reference distribution files unchanged. This adds diagnostics, not
+  a new game version; no180s/FPS/driver-memory claim.
+- Previous6350299 Linux Forge49049952962 SUCCESS; KONTUR49049995953/
+ 49049952925 SUCCESS. Linux does not clear local Windows baseline failure.
+  Fresh own SHA CI required. Shared existing guard PR225 canonical+compat
+  identical blobfe9c231fc47b3ecca35bdebd4634478508c9fd9e, head
+ 21a5d6fb5e310c33959a387f62e57228481362e0, new check pending. No new skill/catalog.
+
+NEXT: keep Windows original-host context-loss as separate blocker, not the
+resolved F8 resize bug; do not reapply GPU-finish/renderer workarounds or alter
+accepted source. Check new Linux CI. Continue actual same-original-scene ownership
+and mutual mesh/voxel depth controls, native >=15%/glyphx3 both orientations.
+Then Forge UI/player placement/support/collisions/destruction/storage, adaptive
+budgets/memory/physical phone/offline packaging. PR498 stays draft.

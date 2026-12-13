@@ -6,6 +6,7 @@ const path=require('node:path');
 const {chromium,webkit}=require(process.env.F10_PLAYWRIGHT||'playwright');
 const root=path.resolve(__dirname,'../..');
 const {probeHostMesh}=require('./host-mesh-probe.cjs');
+const {browserBundle,phoneViewport}=require('./browser-bundle.cjs');
 
 async function frame(page){
   await page.evaluate(()=>{
@@ -43,6 +44,7 @@ async function worldColors(page,png){
   },png.toString('base64'));
 }
 async function main(){
+  const viewport=phoneViewport(process.env.F10_VIEWPORT),bundle=browserBundle(process.env.F10_PLAYWRIGHT);
   assert.ok(process.env.F10_ISLAND_HTML,'F10_ISLAND_HTML must name the pinned accepted ASCII distribution');
   const {attachIslandForgeHost,acceptedIsland}=await import('./island-host.mjs');
   const {extractForgeRayShader}=await import('./ray-shader.mjs');
@@ -68,8 +70,12 @@ async function main(){
       const browser=await ({chromium,webkit}[engine]).launch({headless:true,
         ...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
       let page;const errors=[],external=[];
+      const environment={...bundle,browserVersion:browser.version(),viewport,
+        baselineBootOnly:baseline,servedBytes:candidate.length,servedSHA256:createHash('sha256').update(candidate).digest('hex'),
+        chromiumExecutableOverride:engine==='chromium'&&Boolean(process.env.CHROMIUM_PATH)};
+      await writeFile(path.join(output,engine+'-environment.json'),JSON.stringify(environment,null,2));
       try{
-        page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+        page=await browser.newPage({viewport,deviceScaleFactor:1,isMobile:true,hasTouch:true});
         page.on('pageerror',e=>{errors.push(e.message);console.error(JSON.stringify({engine,pageError:e.message}));});
         page.on('console',m=>{if(m.type()==='error'){errors.push(m.text());console.error(JSON.stringify({engine,consoleError:m.text().slice(0,1200)}));}});
         await page.route(/^https?:/,route=>{
@@ -88,7 +94,9 @@ async function main(){
           await page.waitForFunction(baseline=>(baseline?window.__isle:window.__isle?.forgeHost)||window.__f10Boot.state.lost||window.__f10Boot.state.error,baseline,{polling:100,timeout:90000});
           assert.deepEqual(await page.evaluate(()=>window.__f10Boot.state),{lost:false,error:null},'Original host boot failed');
         }finally{await page.evaluate(()=>window.__f10Boot.restore());}
-        if(baseline){assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log(JSON.stringify({engine,unchangedAccepted:true,baselineBootOnly:true}));continue;}
+        if(baseline){assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+          const report={engine,environment,unchangedAccepted:true,baselineBootOnly:true,errors,external};
+          await writeFile(path.join(output,engine+'-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));continue;}
         await page.locator('#btnStart').tap({timeout:90000});
         await page.getByRole('button',{name:'Пропустить заставку',exact:true}).tap({timeout:90000});
         await page.waitForFunction(()=>window.__isle.G.state==='play',null,{timeout:90000});
@@ -184,9 +192,10 @@ async function main(){
         result.worldColors={before:await worldColors(page,before),after:await worldColors(page,after),page:await worldColors(page,screenshot)};
         assert.ok(Object.values(result.worldColors).every(n=>n>=8),'Original host world must remain visible');
         assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-        await writeFile(path.join(output,engine+'-report.json'),JSON.stringify({engine,...result,errors,external},null,2));
+        await writeFile(path.join(output,engine+'-report.json'),JSON.stringify({engine,environment,...result,errors,external},null,2));
         console.log(JSON.stringify({engine,...result,errors,external}));
       }catch(error){
+        await writeFile(path.join(output,engine+'-failure.json'),JSON.stringify({engine,environment,error:error.message,errors,external},null,2));
         console.error(JSON.stringify({engine,errors,external}));
         if(page)try{await page.screenshot({path:path.join(output,engine+'-failure.png'),timeout:5000});}catch{}
         throw error;

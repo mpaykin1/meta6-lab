@@ -53,6 +53,7 @@ jobs:
       - run: node --test ascii-forge/voxel/presentation-trace.test.cjs
       - run: node --test ascii-forge/voxel/source-draw-probe.test.cjs
       - run: node --test ascii-forge/voxel/motion-uniforms.test.mjs ascii-forge/voxel/motion-replay.test.cjs
+      - run: node scripts/ascii-forge/mutate-motion-pair.mjs
       - run: node ascii-forge/build-offline.mjs
       - run: npm install --no-save --package-lock=false playwright@1.66.0
       - run: node --test scripts/ascii-forge/check-playwright.test.mjs

@@ -1425,3 +1425,22 @@ NEXT: collect actual quality1 and WebKit filtered moving sequences without
 forcing game settings, then visual/world-coordinate continuity across adaptive
 resolution; preserve actual source path labels and native crops. PR497 draft.
 
+## 13.12.2026 · F8 paired schema semantic mutation guard
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; continued owna430ef2.
+  Added scripts/ascii-forge/mutate-motion-pair.mjs to existing forge-core CI.
+  Executes unchanged real protocol unit baseline, then isolated copies with
+  schema loop removed and source-field equality removed. Both must fail actual
+  assertions, not syntax/import errors. Temp cleanup checks resolved parent and
+  owned prefix before recursive removal. Runtime/reference files unchanged.
+- node scripts/ascii-forge/mutate-motion-pair.mjs =>exit0, baselinePASS,
+  missing-schema and missing-pair-equality semantic mutants BOTH killed.
+  This permanently traps OSHIBKI57 and also preserves separate valid-but-stale
+  equality coverage. No schedule/concurrency/browser budget or threshold changed.
+  Runtime delta0 KB; mutation fixtures are protocol units, not GPU/game evidence.
+
+NEXT: actual quality1/WebKit filtered motion and visual/world-coordinate
+continuity, full aggregate CI, retained/driver memory and independent physical
+phone. Existing26frame artifact review and new live replay remain as above.
+PR497 draft, no full acceptance/merge/publication.
+

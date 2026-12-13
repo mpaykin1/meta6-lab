@@ -692,3 +692,26 @@ NEXT: new Linux CI must verify natural-ready capture, then final native object
 fitting>=15%/glyphx3 and mutual depth both orientations. This readiness change
 does not waive any blank-frame gate or satisfy whole F10. PR498 draft.
 
+## 13.12.2026 · executor3 · final natural-fade landscape regression
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; own remote
+  e4c886039778a196015d81cfed764701ec66aebc verified. Actual final landscape
+  command isolated1.66/Chrome1259, F10_ISLAND_HTML pinned source,
+  F10_BROWSERSchromium/F10_VIEWPORT844x390/F10_SCREENSHOTS
+  ../f10-natural-fade-landscape node ascii-forge/f10/island-host-browser.test.cjs
+  > ../f10-natural-fade-landscape.log =>exit0. Natural source fade readiness,
+  immediate first-frame gate, original renderer/scene/ray/upload/query/lifecycle
+  checks all exercised. Native report/PNG retained, no retries or source change.
+- Full F10 node --test island-host/volume/view/ray-shader/surface-source/mesh/
+  color-readback/host-frame-capture.test.mjs =>15/15PASS with pinned source.
+  This is own replay, not independent review. Runtime delta0 KB, source and
+  accepted/reference unchanged. Quality/budget/ownership acceptance unchanged.
+- Fresh e4 Linux Forge49101537277/KONTUR49101537231 still in_progress at read;
+  not declared passed. Both local orientations Chromium now executed; Windows
+  WebKit baseline boot context-loss remains separate and unverified here.
+
+NEXT: allow fresh Linux original-host scenario to finish and inspect exact
+engine/first native observation before declaring fade repair confirmed there.
+Then actual final-native ownership>=15%, glyphx3 and mutual depth both directions.
+PR498 draft, no publication or full acceptance.
+

@@ -715,3 +715,30 @@ engine/first native observation before declaring fade repair confirmed there.
 Then actual final-native ownership>=15%, glyphx3 and mutual depth both directions.
 PR498 draft, no publication or full acceptance.
 
+## 13.12.2026 · F10 measured placement experiments, rejected clipping
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged. Continued09bbdc8, Patch first
+  toolbox search returned voxel-destruction (different renderer), no import.
+- Actual original-camera placement experiments changed only QA volume center
+  forward distance12 to8, then10. Same isolated1.66/Chrome1259/pinned source,
+  F10_BROWSERSchromium/F10_VIEWPORT844x390, outputs
+  ../f10-framing-eight-landscape and ../f10-framing-ten-landscape:
+  node ascii-forge/f10/island-host-browser.test.cjs =>both exit0 under existing
+  integration checks. These checks intentionally do NOT accept object framing.
+-8m source-draw contribution.251106/.252061 with216edge pixels, native actual
+  PNG inspected: object clipped top/bottom.10m contribution.183702/.184603,
+ 80/69edge pixels (adaptive viewport506x234 then422x195). Both fail desired
+  edge0 despite >15% contribution; NEVER call final-native ownership accepted.
+  Source camera, clock, original scene unchanged during both experiments.
+- Rejected both distance-only candidates, restored EXACT12m checked-in fixture;
+  no runtime or test code diff remains. Saved observations avoid repeating
+  failed fits. Runtime delta0 KB; reference/accepted unchanged. Need geometric
+  aspect-aware placement/bounds and actual native ownership, not just move closer.
+- e4 Linux Forge49101537277 cancelled by subsequent own push, KONTUR success;
+  not a passed Linux confirmation. Allow next full CI to finish before further
+  documentation-only pushes when possible.
+
+NEXT: fit real object using source camera projection and occupied bounds while
+preserving edge0 in both orientations, then actual final-native ownership mask
+and mutual depth. Full Linux fade validation remains pending; PR498 draft.
+

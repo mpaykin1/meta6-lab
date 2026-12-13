@@ -22,7 +22,7 @@ async function recordForgeMotion(page,{name,output,captureFrame,worldColors}){
     const wrapper=function(...args){const result=native.apply(this,args),program=gl.getParameter(gl.CURRENT_PROGRAM);
       if(!programs.has(program)){
         const source=gl.getUniformLocation(program,'cells')!==null&&gl.getUniformLocation(program,'brickMask')!==null;
-        programs.set(program,source?Object.fromEntries(['eye','fw','rt','up','lens','t'].map(key=>[key,gl.getUniformLocation(program,key)])):null);
+        programs.set(program,source?Object.fromEntries(['eye','fw','rt','up','lens','t','filterMode','quality'].map(key=>[key,gl.getUniformLocation(program,key)])):null);
       }
       const locations=programs.get(program);
       if(locations){const camera={serial:++state.serial,viewport:Array.from(gl.getParameter(gl.VIEWPORT))};
@@ -43,6 +43,7 @@ async function recordForgeMotion(page,{name,output,captureFrame,worldColors}){
   async function capture(phase){
     const {png,camera}=await captureFrame(page,true),index=frames.length;
     assert.ok(camera&&Number.isFinite(camera.t)&&camera.eye.length===3&&camera.eye.every(Number.isFinite));
+    for(const key of ['filterMode','quality'])assert.ok(camera[key]===0||camera[key]===1,`Missing/invalid actual GPU ${key}`);
     const colors=await worldColors(page,png);assert.ok(colors>=8,'Motion native world blank');
     const file=`${name}-motion-${String(index).padStart(2,'0')}.native.png`;await writeFile(path.join(output,file),png);
     frames.push({file,phase,capturedMs:performance.now()-start,camera,nativeWorldColors:colors,sha256:createHash('sha256').update(png).digest('hex')});
@@ -72,7 +73,10 @@ async function recordForgeMotion(page,{name,output,captureFrame,worldColors}){
   for(const key of ['entity','properties','variant','mode','seed','cells','parts','target','dist'])assert.deepEqual(after[key],before[key],`Motion changed creation ${key}`);
   const endMask=await mask('end'),lastNative=await captureFrame(page);
   const detail=await glyphDetail(page,lastNative,endMask);await writeFile(path.join(output,`${name}-motion-end.glyph3.png`),detail.png);
-  const report={frames,events,maxEyeDisplacement,startMask,endMask,hooksRestored:true,
+  const renderPaths=Object.fromEntries([0,1].map(mode=>[mode===1?'filtered':'direct',frames.filter(f=>f.camera.filterMode===mode).length]));
+  const qualitySamples=Object.fromEntries([0,1].map(quality=>[quality,frames.filter(f=>f.camera.quality===quality).length]));
+  const report={frames,events,maxEyeDisplacement,startMask,endMask,renderPaths,qualitySamples,
+    glyphContinuityGate:'UNVERIFIED',bothRenderPathsObserved:renderPaths.filtered>0&&renderPaths.direct>0,hooksRestored:true,
     input:'Playwright trusted mouse drag; not a physical touch drag',touchDragGate:'UNVERIFIED',physicalPhoneGate:'UNVERIFIED',requiresVisualReview:true};
   await writeFile(path.join(output,`${name}-motion.json`),JSON.stringify(report,null,2));
   report.viewer=await writeMotionViewer(page,{name,output,viewport,frames});
@@ -85,7 +89,7 @@ async function writeMotionViewer(page,{name,output,viewport,frames}){
 <p>Sampled native GPU frames · mouse input · requires visual review · not presented FPS</p>
 <button id="play">Play</button><button id="next">Next</button><output></output><img>
 <script>(()=>{'use strict';const frames=${JSON.stringify(frames)},img=document.querySelector('img'),out=document.querySelector('output'),next=document.querySelector('#next'),play=document.querySelector('#play');let i=0,timer;
-function show(){img.src=frames[i].file;out.textContent=(i+1)+' / '+frames.length+' · '+frames[i].phase;}
+function show(){img.src=frames[i].file;out.textContent=(i+1)+' / '+frames.length+' · '+frames[i].phase+' · '+(frames[i].camera.filterMode===1?'filtered':'direct')+' · quality '+frames[i].camera.quality;}
 next.onclick=()=>{i=(i+1)%frames.length;show()};play.onclick=()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Play'}else{timer=setInterval(()=>next.click(),250);play.textContent='Pause'}};show();})();</script>`;
   const viewerFile=path.resolve(output,`${name}-motion.html`);await writeFile(viewerFile,html);
   const viewerContext=await page.context().browser().newContext({viewport});

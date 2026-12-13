@@ -51,8 +51,12 @@ jobs:
       - run: node ascii-forge/browser.test.cjs
         env:
           FORGE_SCREENSHOTS: ${{ runner.temp }}/forge-screenshots
-      - name: Voxel Forge real phrase input and three seeded scenes
+      - name: Unchanged original voxel browser gate
         run: node ascii-forge/voxel/browser.test.cjs
+        env:
+          FORGE_SCREENSHOTS: ${{ runner.temp }}/voxel-original-screenshots
+      - name: Voxel Forge real phrase input and three seeded scenes
+        run: node ascii-forge/voxel/browser-extended.test.cjs
         env:
           FORGE_SCREENSHOTS: ${{ runner.temp }}/voxel-screenshots
           FORGE_VISIBLE_MASK: '1'
@@ -64,7 +68,7 @@ jobs:
           FORGE_RESIZE_PROFILE: '1'
           FORGE_MOTION: '1'
       - name: Voxel Forge landscape and first-frame rotation
-        run: node ascii-forge/voxel/browser.test.cjs
+        run: node ascii-forge/voxel/browser-extended.test.cjs
         env:
           FORGE_SCREENSHOTS: ${{ runner.temp }}/voxel-landscape-screenshots
           FORGE_VIEWPORT: '844x390'

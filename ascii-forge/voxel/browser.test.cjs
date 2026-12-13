@@ -4,46 +4,33 @@ const {createServer} = require('node:http');
 const path = require('node:path');
 const {chromium, webkit} = require(process.env.FORGE_PLAYWRIGHT || 'playwright');
 const root = path.resolve(__dirname, '../..');
-const {sampleRenderedFrames} = require('./frame-sample.cjs');
-const {captureVisibleForgeMask} = require('./visible-mask.cjs');
-const {glyphDetail} = require('./glyph-detail.cjs');
-const {installResourceProbe} = require('./resource-probe.cjs');
-const {createHeapProbe,summarizeHeapSamples} = require('./heap-probe.cjs');
-const {recordForgeMotion} = require('./motion-replay.cjs');
 
-async function completedFrame(page,withCamera=false) {
-  await page.evaluate(withCamera => {
+async function completedFrame(page) {
+  await page.evaluate(() => {
     const original = window.requestAnimationFrame;
-    const descriptor=Object.getOwnPropertyDescriptor(window,'requestAnimationFrame');
-    const state = {url:null,error:null,camera:null};
+    const state = {url:null,error:null};
     const wrapper = callback => original.call(window, time => {
-      const before=withCamera?window.__forgeMotionInput?.serial:null;
       callback(time);
       if (state.url || state.error) return;
-      if(withCamera&&window.__forgeMotionInput?.serial===before)return;
       try {
         const canvas = document.querySelector('#c'), gl = canvas.getContext('webgl2');
         if(gl.isContextLost() || gl.getParameter(gl.FRAMEBUFFER_BINDING) !== null) throw Error('No completed on-screen frame');
         gl.finish();state.url=canvas.toDataURL('image/png');
-        if(withCamera){if(!window.__forgeMotionInput?.camera)throw Error('Missing source camera');state.camera=window.__forgeMotionInput.camera;}
       } catch(error) {state.error=error.message;}
     });
     window.requestAnimationFrame=wrapper;
     window.__voxelFrameCapture={state,restore(){
       if(window.requestAnimationFrame !== wrapper) throw Error('Frame capture ownership changed');
-      if(descriptor)Object.defineProperty(window,'requestAnimationFrame',descriptor);else delete window.requestAnimationFrame;
-      if(window.requestAnimationFrame!==original||Object.hasOwn(window,'requestAnimationFrame')!==Boolean(descriptor))throw Error('Frame capture descriptor restoration failed');
-      delete window.__voxelFrameCapture;
+      window.requestAnimationFrame=original;delete window.__voxelFrameCapture;
     }};
-  },withCamera);
+  });
   let state;
   try {
     await page.waitForFunction(() => window.__voxelFrameCapture.state.url || window.__voxelFrameCapture.state.error,null,{polling:100,timeout:15000});
     state=await page.evaluate(() => window.__voxelFrameCapture.state);
   } finally {await page.evaluate(() => window.__voxelFrameCapture.restore());}
   assert.equal(state.error,null);
-  const png=Buffer.from(state.url.split(',')[1],'base64');
-  return withCamera?{png,camera:state.camera}:png;
+  return Buffer.from(state.url.split(',')[1],'base64');
 }
 
 async function worldColors(page,png) {
@@ -59,56 +46,7 @@ async function worldColors(page,png) {
   },png.toString('base64'));
 }
 
-async function resizeResourceProfile(page,viewport,name,output){
-  const memory=await createHeapProbe(page,name);let result;
-  try{result=await resizeResources(page,viewport,name,output,memory);}finally{await memory.close();}
-  result.memory.probeClosed=true;result.memory.cdpSessionDetached=memory.supported;return result;
-}
-async function resizeResources(page,viewport,name,output,memory){
-  // The API exposes an initial seed before its scheduled first creation starts.
-  // Profile an actual completed object, not that pre-creation boot interval.
-  await page.waitForFunction(()=>window.Forge.state().entity&&window.Forge.state().cells>0&&!window.Forge.busy(),null,{timeout:90000});
-  const durationMs=180000,rounds=6,start=performance.now();
-  const snapshot=()=>page.evaluate(()=>window.__forgeResources.snapshot());
-  const baseline=await snapshot(),initial=await page.evaluate(()=>window.Forge.state()),samples=[];
-  const baselineMemory=await memory.snapshot();
-  assert.equal(baseline.length,1,'Profile must observe the actual single world WebGL2 context');
-  for(let i=0;i<rounds;i++){
-    const to=i%2===0?{width:viewport.height,height:viewport.width}:viewport;
-    await page.setViewportSize(to);
-    await page.waitForTimeout(Math.max(0,start+durationMs*(i+1)/rounds-performance.now()));
-    const memorySample=await memory.snapshot();
-    const native=await completedFrame(page),colors=await worldColors(page,native);
-    assert.ok(colors>=8,'Resize profile world blank');
-    if(i===0||i===rounds-1)await writeFile(path.join(output,`${name}-resource-${i}.native.png`),native);
-    const current=await snapshot();assert.equal(current.length,baseline.length,'Unexpected additional WebGL world context');
-    const state=await page.evaluate(()=>window.Forge.state());
-    for(const key of ['entity','properties','variant','mode','seed','cells','parts'])assert.deepEqual(state[key],initial[key],`Resource profile changed ${key}`);
-    for(let c=0;c<current.length;c++){
-      assert.equal(current[c].failedCreations,0,'WebGL resource allocation failed');
-      for(const [kind,before] of Object.entries(baseline[c].kinds))
-        assert.equal(current[c].kinds[kind].live,before.live,`Undeleted ${kind} handles changed after resize ${i}`);
-    }
-    samples.push({viewport:to,elapsedMs:performance.now()-start,resources:current,nativeWorldColors:colors,memory:memorySample});
-    console.log(JSON.stringify({browser:name,resourceRound:i+1,elapsedMs:Math.round(performance.now()-start),
-      textures:current[0].kinds.Texture.live,framebuffers:current[0].kinds.Framebuffer.live}));
-  }
-  const last=samples.at(-1).resources[0],first=baseline[0];
-  const texturesCreated=last.kinds.Texture.created-first.kinds.Texture.created,
-    framebuffersCreated=last.kinds.Framebuffer.created-first.kinds.Framebuffer.created;
-  assert.ok(texturesCreated>0&&framebuffersCreated>0,'Resize target replacements were not exercised');
-  assert.ok(performance.now()-start>=durationMs,'Three-minute profile incomplete');
-  return {durationMs:performance.now()-start,rotations:rounds,baseline,samples,texturesCreated,framebuffersCreated,
-    memory:{baseline:baselineMemory,summary:summarizeHeapSamples(baselineMemory,samples.map(sample=>sample.memory))},
-    logicalHandleGate:'PASS',driverMemoryGate:'UNVERIFIED',jsHeapGate:'UNVERIFIED',physicalPhoneGate:'UNVERIFIED'};
-}
-
 async function main() {
-  const viewport={'390x844':{width:390,height:844},'844x390':{width:844,height:390}}[process.env.FORGE_VIEWPORT||'390x844'];
-  assert.ok(viewport,'FORGE_VIEWPORT must be 390x844 or 844x390');
-  if(process.env.FORGE_REQUIRE_OBJECT_AREA==='1')assert.equal(process.env.FORGE_VISIBLE_MASK,'1','area gate requires a real GPU mask');
-  if(process.env.FORGE_GLYPH_DETAILS==='1')assert.equal(process.env.FORGE_VISIBLE_MASK,'1','glyph detail crop requires the actual object mask');
-  if(process.env.FORGE_ROTATE==='1')assert.equal(process.env.FORGE_VISIBLE_MASK,'1','rotation requires the actual object mask');
   const server = createServer(async (req, res) => {
     const relative = decodeURIComponent(req.url.split('?')[0]);
     const filename = path.resolve(root, '.' + relative);
@@ -126,10 +64,8 @@ async function main() {
     for (const name of (process.env.FORGE_BROWSERS || 'chromium,webkit').split(',')) {
       const browser = await ({chromium,webkit}[name]).launch({headless:true,
         ...(name === 'chromium' && process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {})});
-      let page;
       try {
-        page = await browser.newPage({viewport,deviceScaleFactor:1,isMobile:true,hasTouch:true});
-        if(process.env.FORGE_RESIZE_PROFILE==='1')await page.addInitScript(installResourceProbe);
+        const page = await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
@@ -137,85 +73,24 @@ async function main() {
         await page.addInitScript(() => {
           for (const key of ['t','P','g','W','H']) globalThis[key] = 'occupied-' + key;
         });
-        if(process.env.FORGE_INITIAL_SEED){
-          const seed=Number(process.env.FORGE_INITIAL_SEED);
-          assert.ok(Number.isInteger(seed)&&seed>0&&seed<100000&&seed%2===1);
-          const source=await readFile(path.join(__dirname,'index.html'),'utf8');
-          assert.equal(source.split('Date.now()').length,2,'Pinned runtime must use Date.now only for its initial seed');
-          await page.addInitScript(seed=>{
-            const original=Date.now;Date.now=()=>seed;
-            window.__forgeSeedClockRestore=()=>{Date.now=original;delete window.__forgeSeedClockRestore;};
-          },seed);
-        }
         await page.goto(`http://127.0.0.1:${server.address().port}/ascii-forge/voxel/index.html`);
-        if(process.env.FORGE_INITIAL_SEED)await page.waitForFunction(()=>window.Forge);
-        await page.evaluate(()=>window.__forgeSeedClockRestore?.());
         // Реальный ввод через меню ☰: собор, дракон, лес и второй вариант той же фразы (БЕЗ ПОВТОРОВ).
         await page.waitForFunction(() => window.Forge && !window.Forge.busy() && window.Forge.state().seed, null, {timeout:90000});
-        const resources=process.env.FORGE_RESIZE_PROFILE==='1'?await resizeResourceProfile(page,viewport,name,output):null;
-        if(resources)await writeFile(path.join(output,`${name}-resources.json`),JSON.stringify(resources,null,2));
-        const profiler=process.env.FORGE_CPU_PROFILE==='1'&&name==='chromium'?await page.context().newCDPSession(page):null;
-        if(profiler){await profiler.send('Profiler.enable');await profiler.send('Profiler.setSamplingInterval',{interval:1000});await profiler.send('Profiler.start');}
-        const reports = [], seen = new Map();let lastCathedralSeed=null;
+        const reports = [], seen = new Map();
         for (const [variant, phrase] of ['построили готический собор','прилетел огненный дракон','вырос лес','построили готический собор'].entries()) {
           await page.locator('#forgeMenu').click();
-          await page.locator('#forgePhrase').fill('');
-          await page.locator('#forgePhrase').pressSequentially(phrase);
-          assert.equal(await page.locator('#forgePhrase').inputValue(),phrase,'real typing must preserve spaces and letters');
-          const frameSample = await sampleRenderedFrames(page,1500,async()=>{
-            await page.getByRole('button', {name:'Создать',exact:true}).click();
-            assert.equal(await page.locator('#forgePanel').isHidden(), true, 'меню закрывается после создания');
-            await page.waitForFunction(() => !window.Forge.busy(), null, {timeout:90000});
-          });
-          if(profiler&&variant===0){
-            const {profile}=await profiler.send('Profiler.stop');
-            await writeFile(path.join(output,`${name}-creation.cpuprofile`),JSON.stringify(profile));
-            await profiler.detach();
-          }
+          await page.locator('#forgePhrase').fill(phrase);
+          await page.getByRole('button', {name:'Создать',exact:true}).click();
+          assert.equal(await page.locator('#forgePanel').isHidden(), true, 'меню закрывается после создания');
+          await page.waitForFunction(() => !window.Forge.busy(), null, {timeout:90000});
+          await page.waitForTimeout(1500);
           const report = {phrase, ...(await page.evaluate(() => window.Forge.state()))};
-          report.frameSample = frameSample;
-          if(process.env.FORGE_VISIBLE_MASK==='1'){
-            const entity=phrase.includes('дракон')?'dragon':phrase.includes('лес')?'forest':'city';
-            const creation={entity:report.entity||entity,properties:report.properties||(entity==='dragon'?['fire']:[]),
-              action:entity==='dragon'?'fly':'build',seed:report.seed,variant:report.variant};
-            const depthStorageHint=name==='webkit'?'depth24':'depth24-stencil8';
-            if(variant===0){
-              const empty=await captureVisibleForgeMask(page,creation,{emptyOwnership:true,depthStorageHint});
-              assert.equal(empty.visiblePixels,0,'empty ownership must reject the colored world');
-              const hidden=await captureVisibleForgeMask(page,creation,{occlusionControl:true,depthStorageHint});
-              assert.equal(hidden.visiblePixels,0,'depth occlusion control must reject the owned object');
-              report.maskNegativeControls={emptyPixels:empty.visiblePixels,occludedPixels:hidden.visiblePixels};
-            }
-            const mask=await captureVisibleForgeMask(page,creation,{depthStorageHint}),{png,...metrics}=mask;
-            await writeFile(path.join(output,`${name}-scene-${variant}.mask.png`),png);
-            const required=process.env.FORGE_REQUIRE_OBJECT_AREA==='1';
-            report.visibleObjectMask={...metrics,minimumFraction:.15,meetsMinimum:metrics.areaFraction>=.15,diagnosticOnly:!required};
-            assert.ok(metrics.visiblePixels>0,'actual creation must have visible pixels');
-            if(required){assert.ok(metrics.areaFraction>=.15,`actual visible object below15%: ${JSON.stringify(report.visibleObjectMask)}`);assert.equal(metrics.edgePixels,0,'object mask touches a frame edge');}
-          }
-          assert.ok(frameSample.maxDraws <= 150, `Draw budget exceeded: ${JSON.stringify(frameSample)}`);
-          assert.ok(frameSample.maxTriangles <= 150000, `Triangle budget exceeded: ${JSON.stringify(frameSample)}`);
-          assert.equal(frameSample.unknownUploads,0,'Unsupported upload signature must not silently pass');
-          assert.ok(frameSample.maxBufferUploadBytes<=64000,`Geometry upload budget exceeded: ${JSON.stringify(frameSample)}`);
-          assert.ok(frameSample.maxTextureUploadBytes<=128000,`Texture upload budget exceeded: ${JSON.stringify(frameSample)}`);
-          if(phrase.includes('собор')){
-            assert.equal(report.entity,'city');assert.equal(report.variant,'cathedral');
-            assert.deepEqual(report.parts,['cathedral-foundation','cathedral-nave','cathedral-crown']);
-            assert.ok(report.cells>500,'UI must build the actual stamp volume');
-            if(lastCathedralSeed!==null)assert.notEqual(report.seed%3,lastCathedralSeed%3,'repeat cathedral must change a geometry variant, not only seed');
-            lastCathedralSeed=report.seed;
-          }
           assert.equal(await page.locator('#error').isVisible(), false);
           assert.deepEqual(await page.evaluate(() => ['t','P','g','W','H'].map(k => globalThis[k])), ['t','P','g','W','H'].map(k => 'occupied-' + k));
           const visibleText = await page.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.offsetParent && !e.children.length && e.textContent.trim() && !e.closest('#forgePanel') && !e.closest('#controls') && e.id !== 'forgeMenu').length);
           assert.equal(visibleText, 0, 'ЧИСТЫЙ ЭКРАН: на игровом экране нет текста');
           const native=await completedFrame(page);
           await writeFile(path.join(output,`${name}-scene-${variant}.native.png`),native);
-          if(process.env.FORGE_GLYPH_DETAILS==='1'){
-            const {png,metadata}=await glyphDetail(page,native,report.visibleObjectMask);
-            await writeFile(path.join(output,`${name}-scene-${variant}.glyph3.png`),png);
-            report.glyphDetail=metadata;
-          }
           const screenshot=await page.screenshot({path:path.join(output, `${name}-scene-${variant}.png`)});
           report.pageWorldColors=await worldColors(page,screenshot);
           report.nativeWorldColors=await worldColors(page,native);
@@ -225,35 +100,10 @@ async function main() {
           seen.set(phrase, report.seed);
           reports.push(report);
         }
-        const motion=process.env.FORGE_MOTION==='1'?await recordForgeMotion(page,{name,output,captureFrame:completedFrame,worldColors}):null;
-        let rotation=null;
-        if(process.env.FORGE_ROTATE==='1'){
-          const before=await page.evaluate(()=>window.Forge.state()),to={width:viewport.height,height:viewport.width};
-          // Arm before resizing: the first eligible GPU pass at the new viewport
-          // is measured, without waiting for camera easing to hide clipping.
-          const mask=await captureVisibleForgeMask(page,{entity:before.entity,properties:before.properties,
-            action:'build',seed:before.seed,variant:before.variant},{depthStorageHint:name==='webkit'?'depth24':'depth24-stencil8',
-            waitForViewport:to,onInstalled:()=>page.setViewportSize(to)});
-          const {png,...metrics}=mask;
-          await writeFile(path.join(output,`${name}-rotation.mask.png`),png);
-          assert.ok(metrics.areaFraction>=.15,`Rotation object below15%: ${JSON.stringify(metrics)}`);
-          assert.equal(metrics.edgePixels,0,`Rotation clips the object: ${JSON.stringify(metrics)}`);
-          const after=await page.evaluate(()=>window.Forge.state());
-          for(const key of ['entity','properties','variant','mode','seed','cells','parts'])assert.deepEqual(after[key],before[key],`Rotation changed ${key}`);
-          const native=await completedFrame(page);await writeFile(path.join(output,`${name}-rotation.native.png`),native);
-          const colors=await worldColors(page,native);assert.ok(colors>=8,'Rotation native world blank');
-          rotation={from:viewport,to,seed:after.seed,cells:after.cells,visibleObjectMask:metrics,nativeWorldColors:colors};
-          if(process.env.FORGE_GLYPH_DETAILS==='1'){
-            const detail=await glyphDetail(page,native,metrics);await writeFile(path.join(output,`${name}-rotation.glyph3.png`),detail.png);
-            rotation.glyphDetail=detail.metadata;
-          }
-        }
         assert.equal(errors.length, 0, errors.join('\n'));
-        await page.evaluate(()=>window.__forgeResources?.restore());
-        if(resources)resources.hooksRestored=true;
-        await writeFile(path.join(output, `${name}-report.json`), JSON.stringify({viewport,reports,rotation,motion,resources,errors},null,2));
-        console.log(JSON.stringify({browser:name,viewport,variants:reports,rotation,errors}));
-      } finally {try{if(page)await page.evaluate(()=>window.__forgeResources?.restore());}finally{await browser.close();}}
+        await writeFile(path.join(output, `${name}-report.json`), JSON.stringify({reports,errors},null,2));
+        console.log(JSON.stringify({browser:name,variants:reports,errors}));
+      } finally { await browser.close(); }
     }
   } finally { await new Promise(resolve => server.close(resolve)); }
 }

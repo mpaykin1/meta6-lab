@@ -614,3 +614,48 @@ source filterMode/quality ещё не записаны в motion metadata — п
 filtered/direct glyph continuity добавить это и review обоих paths. Независимое
 review, retained/driver memory, stalls и физический телефон остаются открыты.
 F8-motion1 — готовый reproducible fixture, не полная приёмка. PR497 draft.
+
+
+## 13.12.2026 · F8-motion2 · actual GPU quality/path and preserved old gate
+
+- Fresh prompt01bab59/DOSKA7bcdbad/owner9c8964f/raya8f2e25/NEXT checked.
+  PLAN GATE: read actual shader filterMode/quality per captured draw, keep old
+  browser test byte-identical and run both old+extended; no runtime changes.
+  Patch toolbox refraction/laser assets unrelated, not imported.
+- Motion observer now reads filterMode/quality through actual getUniform in the
+  same source draw as eye/time; requires integer0/1, reports sample counts and
+  bothRenderPathsObserved, explicit glyphContinuityGate UNVERIFIED. Offline
+  viewer labels path/quality per native frame. No forced scale/filter setters.
+- Strict portrait replay: prior env VISIBLE_MASK1/REQUIRE_OBJECT_AREA1/SEED36961/
+  GLYPH_DETAILS1/ROTATE1/GPU_TIMING1/MOTION1/RESIZE_PROFILE0, both engines,
+  VIEWPORT390x844, SCREENSHOTS../f8-motion-paths. Playwright absolute path:
+  ../skills-c06/meta-assets/projects/real-ascii-converter/skills/real-ascii-converter/
+  node_modules/playwright-core; Chromium1248 chrome-win64/chrome.exe.
+  Eight real phrase scenes +2 rotations/errors[]; 13 motion frames per engine.
+  Chromium filtered13/direct0, WebKit filtered0/direct13; quality0 all26.
+  Hooks restored. Both paths observed across engines, neither single run covers
+  both paths. Native frame04 viewed both: visible actual cathedral/materials.
+  This is own observation, not independent continuity or physical-phone PASS.
+- Previous head047c6cb KONTUR49046513891/49046457959 and telefon49046458002
+  success; Forge49046458061 in_progress when read. STOROZHA49046457957 actual
+  job150864927290 rejects removed lines from existing browser.test.cjs.
+  Restored that original file BYTE-FOR-BYTE to origin/main; preserved all expanded
+  tests in browser-extended.test.cjs, CI executes original gate AND extended
+  portrait/landscape. No protection/check thresholds changed or bypassed.
+- QA motion delta652bytes(.652KB); added extended harness20036bytes(20.036KB).
+  Duplication intentionally preserves the immutable original test. Runtime +0,
+  HTML123024/closure165375bytes unchanged. STOROZHA self-tests PASS; original
+  test diff vs main empty. Protected reference and accepted games unchanged.
+
+Next: confirm new SHA CI old+extended gates; investigate prior WebKit compositor
+blank with a reproducible diagnostic, without lowering colors>=8. Path transitions,
+quality1 motion, glyph continuity, independent review, retained/driver memory and
+physical phone remain open. Use browser-extended.test.cjs for strict F8 commands;
+original browser.test.cjs stays immutable and runs separately in CI. PR497 draft.
+
+- Preserved original command: FORGE_PLAYWRIGHT/CHROMIUM_PATH as above,
+  FORGE_SCREENSHOTS=../f8-original-preserved node ascii-forge/voxel/browser.test.cjs:
+  Chromium+WebKit8scenes PASS/errors[], exit0. Local referenceGate over full staged
+  PR diff returns[], STOROZHA verify PASS. SHA256 reference unchanged a1ee05d7e6af9493
+  bf19853f92201eb10c9511c2aa2ea4cc2b477a8887efa24f. Net QA delta8230bytes(8.230KB)
+  after restored original+separate extended+motion metadata; runtime0.

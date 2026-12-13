@@ -1444,3 +1444,21 @@ continuity, full aggregate CI, retained/driver memory and independent physical
 phone. Existing26frame artifact review and new live replay remain as above.
 PR497 draft, no full acceptance/merge/publication.
 
+## 13.12.2026 · F8 shared paired-schema contract integration
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; remote ownd5959be verified.
+  Re-executed node scripts/ascii-forge/mutate-motion-pair.mjs =>exit0, both
+  missing-schema/missing-pair-equality mutants killed. No game rerun inferred.
+- Integrated confirmed OSHIBKI57 lesson into EXISTING canonical+compat
+  ascii-microglyph-guard on skills PR225 with expected blob SHA per write:
+  validate BOTH schemas before equality, reject same-missing/nonfinite pairs,
+  preserve valid-but-stale comparisons and both semantic mutants. Also actual
+  filtered/quality coverage counts and adaptive crop interpretation boundaries.
+  No new skill/catalog or runtime change; runtime delta0 KB.
+- KONTUR49103089565 SUCCESS; full Forge49103089572 still in_progress when
+  read, not complete. Shared contract remains draft, not accepted release.
+
+NEXT: quality1/WebKit filtered actual motion and visual continuity; preserve
+current live-capture/source-path counts, finish aggregate browser CI and remaining
+retained/driver memory/independent physical phone gates. PR497/225 stay draft.
+

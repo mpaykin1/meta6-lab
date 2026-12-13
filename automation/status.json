@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-13T06:39:58.675Z",
+  "generated_at": "2026-12-13T22:20:33.646Z",
   "sha": {
-    "lab": "f11ca1c30e80b38c230acd36576573d282f86111",
+    "lab": "cd18af6f987468f264a79a0dcbd18d8907d83d1d",
     "mg": "f3ef43d24820ad43b41e212c163ed7656897eb3a"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/49077684880",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/49171640435",
   "review": {
     "protected": [
       {
@@ -488,14 +488,19 @@
     ],
     "redLab": [
       {
+        "workflow": "LAB Pages",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49141679910",
+        "step": "Check published public URLs"
+      },
+      {
+        "workflow": "META BOT",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49121987501",
+        "step": "Play all games"
+      },
+      {
         "workflow": "MG Dispatcher",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49077022270",
         "step": "Run node scripts/dispetcher/run.mjs"
-      },
-      {
-        "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49076371759",
-        "step": "Check published public URLs"
       }
     ],
     "redMg": [],
@@ -1715,7 +1720,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3817,
+      "count": 3821,
       "folders": "нет данных"
     },
     "mg": {
@@ -1781,7 +1786,7 @@
     },
     {
       "name": "veil-terraces",
-      "bot": "прошла",
+      "bot": "не прошла",
       "storefront": "да"
     },
     {

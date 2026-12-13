@@ -764,3 +764,25 @@ If whole-box margin leaves too-small silhouette, use occupied geometry bounds
 and valid object orientation, never alter original camera or waive thresholds.
 Then mutual depth controls; PR498 stays draft.
 
+## 13.12.2026 · executor3 · real scene rejects box-fit-only integration
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; continued58982c8.
+  Connected fitPlacement temporarily to real original-scene QA mesh anchor,
+  preserving source camera/time/scene and actual original depth testing.
+- Actual isolated1.66/Chrome1259/pinned source, F10_BROWSERSchromium/
+  F10_VIEWPORT844x390/F10_SCREENSHOTS../f10-fitted-landscape:
+  node ascii-forge/f10/island-host-browser.test.cjs
+  > ../f10-fitted-landscape.log =>exit1. Native source game nonblank/errors[],
+  but actual ANY_SAMPLES_PASSED false/false/false, expectedtrue/false/true.
+  Original depth witness correctly rejects invisible/occluded placement.
+- Rejected and reverted integration EXACTLY; original12m QA mesh anchor remains.
+  The checked-in helper is still a projection-only prototype: box in frustum
+  does not ensure visibility against original terrain/occluders. Do not disable
+  depth or claim object fitting accepted. No runtime/test code diff this step,
+  delta0 KB; protected/accepted files untouched. Actual failed scenario retained.
+
+NEXT: inspect source terrain/camera relation and persist proposed placement
+before failed probes; fit occupied bounds with valid original-world support and
+occlusion, not merely camera-frustum bounds. Keep positive/negative fragment
+witness, final native mask>=15%/edge0 and mutual depth. PR498 draft.
+

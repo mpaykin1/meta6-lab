@@ -317,3 +317,89 @@ actual mesh/voxel occlusion both directions, native mask>=15%/glyphx3 and real
 input then gameplay/storage/performance. Ensure put marks light dirty and update
 runs once in original frame. No extra scene/renderer/pass/clock. Physical phone
 UNVERIFIED, PR498 draft, fresh CI before acceptance.
+
+
+## 13.12.2026 · F10-mesh1 · one original-scene voxel draw
+
+- Fresh prompt01bab59/DOSKA7bcdbad/owner9c8964f/raya8f2e25/NEXT5bcda0
+  checked. PLAN GATE: one actual RawShaderMaterial scene object, source camera/
+  clock, actual scissor restore and original-frame sparse edit, PASS Chromium;
+  visible ownership/depth/gameplay/full phone acceptance explicitly pending.
+  Patch tiny-voxel unrelated, not imported. Source/reference/accepted files unchanged.
+- mesh.mjs creates one fullscreen triangle3vertices/36geometry bytes once, one
+  RawShaderMaterial from actual source ray bundle, existing view/surface/volume
+  uniforms. Added directly to original scene; no new renderer/scene/pass/RAF.
+  Host original G.time supplies shader t and dirty light updates; no independent
+  clock. Caller owns surfaces/uploader/volume; mesh dispose removes own node,
+  geometry and material only. put marks light dirty when cell actually changes.
+- Clean volume skips uploader.flush entirely, avoiding its unpack/driver queries
+  on every clean draw. Dirty upload executes before original draw. Quality0/direct
+  source ink selected for this initial slice; quality1/adaptive acceptance pending.
+  Mesh uses accepted converter's existing userData.asciiSkip=true contract so
+  source voxel shading is not converted again by RealASCII scan; other objects
+  and original converter remain unchanged. Original source supports that skip
+  at runtime-readable.mjs line79 (private pinned source, not repository change).
+- onBefore uses original current viewport +camera matrices, scopes actual GL
+  scissor box/enable, onAfter restores it. Important limitation: getParameter
+  SCISSOR_BOX creates one transient native typed array per draw; zero-allocation
+  and phone performance gate not claimed. Correct compositor-target state takes
+  priority over using wrong default-target CSS getScissor rectangle.
+- First actual attempt failed because Three RenderTarget.viewport was fractional;
+  WebGL uses GLint conversion but view contract needs integer pixels. Applied
+  same integer coercion, unit390.8x844.9→390x844. Actual GPU probe now compares
+  uniform viewport against gl.VIEWPORT each draw. OSHIBKI52 concrete trap.
+  Original callback exception also propagates into capture.error immediately,
+  instead of capture waiting90000ms while errors repeat. First failed run was
+  stopped, not counted as successful.
+- mesh unit1/1PASS: real Three object/camera,3vertices, scissor restoration with
+  both enabled/disabled prior states, reentrancy rejection, monotonic original
+  clock forwarding, camera immutability, dirty-only upload, put marks probes,
+  idempotent own disposal/caller resource ownership and converter skip.
+  Final full units with exact F10_ISLAND_HTML pin12/12PASS (island-host,volume,
+  view,ray-shader,surface-source,mesh). CI includes mesh unit.
+- host-mesh-probe.cjs inserts actual4769city cells at a camera-relative fixture
+  position without changing host camera/player. Waits original G.time>=4 for
+  title→play camera transition; initial early fixture images did not establish
+  visible object. Final settled native image shows actual light stone creation
+  over original world, own visual inspection only. No arbitrary placeholder mesh.
+- Browser command: F10_ISLAND_HTML=../f10-host-source/pinned-ascii.html,
+  F10_BROWSERSchromium,webkit F10_SCREENSHOTS../f10-mesh-host-final node
+  ascii-forge/f10/island-host-browser.test.cjs =>Chromium PASS, Windows WebKit2248
+  FAIL original context lost+shaderInfoLog null.trim BEFORE host ready, as prior
+  unchanged-baseline diagnosis. No full combined PASS/no fallback.
+- Final stronger probe command uses same env but BROWSERSchromium and
+  SCREENSHOTS../f10-mesh-settled; F10_PLAYWRIGHT absolute ../skills-c06/meta-assets/
+  projects/real-ascii-converter/skills/real-ascii-converter/node_modules/playwright-core,
+  CHROMIUM_PATH chromium1248/chrome-win64/chrome.exe. Chromium PASS/errors[]/
+  external[]:40original scene render calls, exactly1mesh draw each, actual viewport
+  equality and scissor restored each time. Clock range reaches5.1082, source camera
+  port unchanged. API cell edit reaches actual integer GPU texture via next source
+  frame, dirty bricks become0; FBO restored/readPixels matches/GL_NO_ERROR.
+  These are API edits, not yet player Forge UI acceptance.
+- Cleanup synchronously releases6owned textures+1geometry, removes own node and
+  restores exact original renderer.render method; source world keeps rendering.
+  Existing sparse/probe/caustic/glyph/readback +source shader cleanup still pass.
+  World colors15/205/324 before/after/page, native mesh1 viewed. Quantitative
+  ownership area/glyphx3 and mutual mesh/voxel depth tests remain UNVERIFIED.
+  Scissor[0,69,234,304], volume[48,32,40] at base[41.9884,1.83564,45.6939]; this
+  fixture positioning is NOT final ground/support/collision placement.
+- Mesh runtime3476bytes(3.476KB); prepared runtime modules33432bytes(33.432KB),
+  plus ray JSON22611bytes(22.611KB inclNOTICE) =56043bytes(56.043KB). Excludes
+  parts/lexicon and final bootstrap/offline packaging; not a complete game size.
+  Host pin copy still1311477bytes (+79port), accepted hash0fbe7daf... unchanged.
+  QA mesh2527 +probe6558 +hostdelta199=9284bytes(9.284KB). No full180s/FPS/memory
+  acceptance claimed for this new scene object. Protected reference hash unchanged.
+- Previous6b931de Linux Forge49047947360 SUCCESS (both original host engines),
+  KONTUR49047967032/49047947317 and reference49047967057/49047947321 success;
+  not evidence for new mesh SHA. Fresh new SHA CI needed. Shared guard PR225
+  adds original-scene GLint/scissor/sparse-edit/lifecycle recipe to existing
+  canonical+compat files, identical blobb95cecfd83eeb6533ee55718f0346cfb7aac1781,
+  headf21e9f03d256620c2e64af479d02549d099e1898; fresh Skill CI pending.
+
+Next: actual ownership/depth GPU mask and two-way mesh/voxel occlusion controls
+in the original scene, portrait/landscape>=15% native area and glyphx3. Then
+Forge UI/player input, valid ground/support/collisions/destruction/storage,
+adaptive quality/budgets/memory/physical phone and offline candidate packaging.
+Original host integration now draws a source voxel object; this is not full F10
+acceptance. Windows WebKit context boot remains external local blocker; Linux
+CI must validate new mesh. PR498 draft, protected accepted distributions unchanged.

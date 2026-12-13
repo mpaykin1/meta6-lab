@@ -1,0 +1,92 @@
+// Actual original-scene integration, not a substitute renderer or game acceptance.
+const assert=require('node:assert/strict'),{writeFile}=require('node:fs/promises'),path=require('node:path');
+async function probeHostMesh(page,{engine,output,frame,worldColors}){
+  // Wait for the original title-to-play camera transition, never set its clock.
+  await page.waitForFunction(()=>window.__isle.G.time>=4,null,{timeout:90000});
+  await page.evaluate(async()=>{
+    const host=window.__isle.forgeHost,THREE=host.THREE;
+    const {build}=await import('/ascii-forge/voxel/parts.js');
+    const {createForgeVolume}=await import('/ascii-forge/f10/volume.mjs');
+    const {createForgeUploader}=await import('/ascii-forge/f10/upload.mjs');
+    const {createForgeSurfaces}=await import('/forge-surfaces.mjs');
+    const {createForgeMesh}=await import('/ascii-forge/f10/mesh.mjs');
+    const shader=await fetch('/forge-ray.json').then(r=>r.json());
+    const cells=build('city',[],'build',12,{cx:48,cz:39,y0:20,w:26,d:28,h:43}).cells;
+    const minimum=[0,1,2].map(i=>Math.min(...cells.map(c=>c[i])));
+    const size=minimum.map((n,i)=>Math.ceil((Math.max(...cells.map(c=>c[i]))-n+1)/8)*8);
+    const center=host.camera.getWorldPosition(new THREE.Vector3()).addScaledVector(host.camera.getWorldDirection(new THREE.Vector3()),12);
+    const anchor=center.toArray().map((n,i)=>n-(minimum[i]+size[i]/2)*.16);
+    const volume=createForgeVolume(THREE,cells,{sourceOrigin:[0,0,0],anchor});
+    const surfaces=createForgeSurfaces(THREE,volume),uploader=createForgeUploader(THREE,host.renderer,volume);
+    const layer=createForgeMesh(THREE,host,{volume,surfaces,uploader,shader,getTime:()=>window.__isle.G.time});
+    const renderer=host.renderer,gl=renderer.getContext(),nativeRender=renderer.render,records=[];
+    let active=null,savedBox,savedEnabled;
+    const before=layer.mesh.onBeforeRender,after=layer.mesh.onAfterRender;
+    layer.mesh.onBeforeRender=function(...args){
+      if(!active)throw Error('Forge mesh draw outside original scene submission');
+      savedBox=gl.getParameter(gl.SCISSOR_BOX);savedEnabled=gl.isEnabled(gl.SCISSOR_TEST);
+      before.apply(this,args);
+      const gpuViewport=gl.getParameter(gl.VIEWPORT),copied=layer.view.uniforms.f10Viewport.value;
+      if(!gpuViewport.every((v,i)=>v===copied.getComponent(i)))throw Error('Forge viewport differs from actual GPU');
+    };
+    layer.mesh.onAfterRender=function(...args){
+      after.apply(this,args);const actual=gl.getParameter(gl.SCISSOR_BOX);
+      if(!savedBox.every((v,i)=>v===actual[i])||savedEnabled!==gl.isEnabled(gl.SCISSOR_TEST))throw Error('Forge scissor state leaked');
+      active.meshDraws++;active.scissorRestored=true;
+    };
+    const wrapper=function(scene,camera,...args){
+      if(scene!==host.scene||camera!==host.camera)return nativeRender.call(this,scene,camera,...args);
+      if(active)throw Error('Unexpected recursive original scene submission');
+      const record={time:window.__isle.G.time,meshDraws:0,scissorRestored:false};active=record;
+      try{return nativeRender.call(this,scene,camera,...args);}finally{records.push(record);active=null;}
+    };
+    renderer.render=wrapper;host.scene.add(layer.mesh);
+    window.__f10SceneProbe={layer,volume,surfaces,uploader,records,
+      close(){
+        if(renderer.render!==wrapper)throw Error('Scene probe renderer ownership changed');renderer.render=nativeRender;
+        const textures=renderer.info.memory.textures,geometries=renderer.info.memory.geometries;
+        layer.dispose();surfaces.dispose();uploader.dispose();volume.dispose();
+        const released={textures:textures-renderer.info.memory.textures,geometries:geometries-renderer.info.memory.geometries};
+        delete window.__f10SceneProbe;return released;
+      }};
+  });
+  let report,released;
+  try{
+    for(let i=0;i<3;i++){
+      const png=await frame(page);await writeFile(path.join(output,engine+`-mesh-${i}.native.png`),png);
+      assert.ok(await worldColors(page,png)>=8,'Original scene with Forge mesh blank');
+    }
+    await page.evaluate(()=>{
+      const p=window.__f10SceneProbe,[w,h]=p.volume.size,data=p.volume.textures.cells.image.data;
+      const at=data.findIndex(v=>v>0),x=at%w,y=Math.floor(at/w)%h,z=Math.floor(at/(w*h)),material=data[at]%20+1;
+      if(!p.layer.put(x,y,z,material))throw Error('Mesh API edit did not change cell');
+      p.expectedEdit={x,y,z,material};
+    });
+    const edited=await frame(page);await writeFile(path.join(output,engine+'-mesh-edit.native.png'),edited);
+    await page.evaluate(()=>{
+      const p=window.__f10SceneProbe,renderer=window.__isle.forgeHost.renderer,gl=renderer.getContext(),e=p.expectedEdit;
+      const read=gl.getParameter(gl.READ_FRAMEBUFFER_BINDING),draw=gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING),fb=gl.createFramebuffer();
+      try{
+        if(p.volume.dirtyBricks!==0)throw Error('Original frame did not flush mesh edit');
+        gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+        gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,renderer.properties.get(p.volume.textures.cells).__webglTexture,0,e.z);
+        if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Mesh edit GPU layer incomplete');
+        const value=new Uint8Array(1);gl.readPixels(e.x,e.y,1,1,gl.RED_INTEGER,gl.UNSIGNED_BYTE,value);
+        if(value[0]!==e.material||gl.getError()!==gl.NO_ERROR)throw Error('Original-frame mesh edit GPU mismatch');
+      }finally{gl.bindFramebuffer(gl.READ_FRAMEBUFFER,read);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,draw);gl.deleteFramebuffer(fb);}
+    });
+    report=await page.evaluate(()=>{
+      const p=window.__f10SceneProbe;
+      return {records:p.records,submissions:p.layer.submissions,lastTime:p.layer.lastTime,
+        sourceCells:p.volume.textures.cells.image.data.reduce((n,v)=>n+Boolean(v),0),
+        sourceScene:true,sourceCamera:true,oneMesh:true,originalFrameEditGPUReadback:true,
+        scissor:p.layer.view.scissor.toArray(),base:p.volume.base,size:p.volume.size,eye:p.layer.view.uniforms.f10Eye.value.toArray(),
+        visibleObjectGate:'UNVERIFIED',depthOcclusionGate:'UNVERIFIED'};
+    });
+    assert.ok(report.records.length>=3&&report.submissions>=3);
+    assert.ok(report.records.every(r=>r.meshDraws===1&&r.scissorRestored),'Expected one state-safe voxel draw per original scene render');
+  }finally{released=await page.evaluate(()=>window.__f10SceneProbe.close());}
+  assert.deepEqual(released,{textures:6,geometries:1});
+  return {...report,released};
+}
+module.exports={probeHostMesh};

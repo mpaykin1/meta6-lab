@@ -31,7 +31,7 @@ jobs:
       - name: Voxel stamp assembly and growth contracts
         run: node --test ascii-forge/voxel/assembly.test.mjs ascii-forge/voxel/cathedral.test.mjs
       - name: F10 host volume data contracts
-        run: node --test ascii-forge/f10/volume.test.mjs ascii-forge/f10/view.test.mjs ascii-forge/f10/ray-shader.test.mjs ascii-forge/f10/surface-source.test.mjs
+        run: node --test ascii-forge/f10/volume.test.mjs ascii-forge/f10/view.test.mjs ascii-forge/f10/ray-shader.test.mjs ascii-forge/f10/surface-source.test.mjs ascii-forge/f10/mesh.test.mjs
       - run: node scripts/ascii-forge/mutate-artifacts.mjs
       - run: node ascii-forge/check-phrase-artifacts.test.mjs
       - run: node ascii-forge/parser.test.mjs

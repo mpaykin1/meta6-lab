@@ -5,12 +5,13 @@ const {createServer}=require('node:http');
 const path=require('node:path');
 const {chromium,webkit}=require(process.env.F10_PLAYWRIGHT||'playwright');
 const root=path.resolve(__dirname,'../..');
+const {probeHostMesh}=require('./host-mesh-probe.cjs');
 
 async function frame(page){
   await page.evaluate(()=>{
     const original=window.requestAnimationFrame,descriptor=Object.getOwnPropertyDescriptor(window,'requestAnimationFrame');
     const state={png:null,error:null},wrapper=callback=>original.call(window,time=>{
-      callback(time);if(state.png||state.error)return;
+      try{callback(time);}catch(error){state.error=error.message;throw error;}if(state.png||state.error)return;
       try{
         const renderer=window.__isle.forgeHost.renderer,gl=renderer.getContext();
         if(gl.isContextLost()||gl.getParameter(gl.FRAMEBUFFER_BINDING)!==null)throw Error('No completed host canvas frame');
@@ -177,6 +178,7 @@ async function main(){
             sourceCells:cells.length,hostGPUReadback:true,texturesReleased:true,originalCameraProjection:true,
             sourceSurfaceGPUReadback:true,surfaceTexturesReleased:true,sourceRayLinked:true,linkedUniforms,shaderResourcesReleased:true,raySourceSHA256:shader.sourceSHA256};
         });
+        result.sceneMesh=await probeHostMesh(page,{engine,output,frame,worldColors});
         const after=await frame(page);await writeFile(path.join(output,engine+'-after.native.png'),after);
         const screenshot=await page.screenshot({path:path.join(output,engine+'-page.png')});
         result.worldColors={before:await worldColors(page,before),after:await worldColors(page,after),page:await worldColors(page,screenshot)};

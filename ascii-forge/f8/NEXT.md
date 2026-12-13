@@ -1380,3 +1380,24 @@ NEXT: actual quality1/filtered motion coverage and visual continuity, fresh
 aggregate CI, trusted WebKit touch/retained driver memory/independent physical
 phone remain open. PR497 draft; schema checks do not establish these gates.
 
+## 13.12.2026 · final paired schema actual gameplay replay
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; own4b35dbd verified.
+  New actual portrait run, not artifact-only: isolated Playwright1.66/Chrome1259/
+  WebKit2405, FORGE_VIEWPORT390x844, FORGE_BROWSERSchromium,webkit,
+  FORGE_MOTION1/VISIBLE_MASK1/REQUIRE_OBJECT_AREA1/INITIAL_SEED36961/
+  GLYPH_DETAILS1/ROTATE1/RESIZE_PROFILE0,
+  FORGE_SCREENSHOTS../f8-schema-live-portrait
+  node ascii-forge/voxel/browser-extended.test.cjs
+  > ../f8-schema-live-portrait.log =>exit0, both engines complete.
+- Stricter finite source schemas now exercised with NEW trusted mouse input,
+  same-callback native/mask/glyph samples, original scene/visibility/occupied
+  globals/budget/rotation checks. No touch/profile flags in this bounded run;
+  do not claim fresh touch or180s resource measurement. Runtime delta0 KB.
+- Prior KONTUR49101250757 SUCCESS, full Forge49101250855 in_progress when read;
+  no complete CI declaration. This is own replay, not independent review.
+
+NEXT: actual quality1/filtered moving glyph and visual continuity, fresh full
+aggregate, WebKit trusted touch/retained driver memory/physical independent
+phone gates remain. PR497 draft; no full acceptance or publication.
+

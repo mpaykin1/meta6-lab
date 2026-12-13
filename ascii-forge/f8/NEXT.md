@@ -1108,3 +1108,55 @@ retained/driver memory/stalls, independent review and physical phone. Cancellati
 recovery is a bounded Chromium protocol test, not all interrupted-input behavior.
 No full F8 acceptance/merge/publication. F10 independent original-host context
 loss remains unchanged-baseline blocker; continue its own NEXT separately.
+
+## 13.12.2026 · F8-ci1 · parallel browser gates with required aggregate
+
+- Continued ownf34404cbce7992a7e98cbdc82632f6b11d5c7d9b; remote head checked.
+  Fresh prompt/DOSKA/owner/ray/NEXT read. Patch screenshot-regression search
+  returned unrelated forest system, no import/deploy/Blender. Existing shared
+  guard/PLAN GATE continued. This is workflow-only, no game/browser-test change.
+- Old Forge49074798572 Linux job150956789480 began06:06:46; strict portrait
+  began06:14:15, still running at first read; later advanced to landscape. Its
+  single25min job serializes old-game checks,180s profiles for both engines,
+  strict scenes/mouse/touch/cancel and both orientations. Windows job150956789243
+  SUCCESS. No timeout/failure or speedup claimed from those observations alone.
+- Split existing core commands into forge-core and expanded strict cases into
+  voxel matrix: portrait390x844/profile1,landscape844x390/profile0. Both use same
+ 1.66.0 package/version checks, full installed Chromium path, both engines and
+  exact strict flags/seed. fail-fast:false collects both orientations. Resource
+  duration180000ms/6rotations unchanged; no quality/scale or budgets weakened.
+- Required job id forge preserved as final aggregate needs forge-core+voxel+
+  windows-webkit-resize,if:always,explicit bash and success for EVERY result.
+  Failure/skipped/cancelled cannot yield green forge. Core25min/voxel25min/
+  Windows8min bounded as before; aggregate2min. Core+both orientations+Windows
+  can run independently on free public Actions. No new schedule or role.
+- Six original artifact names preserved, always-upload on both strict cases;
+  command/source thresholds unchanged. Triggers,concurrency,permissions exactly
+  equal old YAML. Original legacy/core,original voxel and GPU filter negative
+  controls retained. No browser/GPU replays repeated for workflow-only edit.
+- One-off PyYAML6.0.4 BaseLoader migration verification expanded old/new matrix
+  cases from git show f34404c:.github/workflows/ascii-forge.yml vs working YAML:
+  every original run command retained (setup duplicates allowed), all7browser
+  run+env cases IDENTICAL after normalizing existing defaults/output paths,
+  all6artifact names/counts IDENTICAL; exact required-needs/all-success checks,
+  fail-fastfalse,no continue-on-error,trigger/concurrency/permission equality PASS.
+  YAML parse command: python -c "import yaml,pathlib; d=yaml.load(pathlib.Path('.github/workflows/ascii-forge.yml').read_text(),Loader=yaml.BaseLoader); assert set(d['jobs']['forge']['needs'])=={'forge-core','voxel','windows-webkit-resize'}".
+  Review exact move with git diff f34404c -- .github/workflows/ascii-forge.yml.
+- Game runtime/code delta0bytes, canonical HTML123024bytes/closure165375bytes
+  unchanged. Workflow6466→7710bytes,+1244bytes(1.244KB); no measured wall-time
+  gain claimed until actual new CI. Original test files and accepted/reference
+  untouched. Full staged policy/reference checks before commit; PR497 draft.
+- Shared existing canonical+compat guard PR225 identical blob
+ c26fa5c19fa92f446f424e51ddc8e1cbefb18bbe, head
+ 3ba9453aaf5a872bc4d9e9943f33edd5528d9644; new CI pending,no new skill/catalog.
+  Previousf344 KONTUR49074801347/49074798511 SUCCESS. Fresh split workflow must
+  actually create both matrix jobs and strict final aggregate, then pass.
+- Waited for old sequential run before push; it advanced through landscape to
+  final resize and still reported in_progress at last read. Do not describe it
+  as passed or timed_out; subsequent push can cancel it under unchanged policy.
+
+NEXT: inspect new jobs and final forge aggregate; confirm all original gates,
+both orientations and Windows complete. Do not count forge-core alone as full
+PASS. Continue quality1/filtered moving glyph/visual continuity,WebKit trusted
+touch,retained/driver memory/stalls,independent review/physical phone. No full
+F8 acceptance/merge/publication. Keep F10 independent continuation separate.

@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 jobs:
-  forge:
+  forge-core:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -69,34 +69,6 @@ jobs:
         run: node ascii-forge/voxel/browser.test.cjs
         env:
           FORGE_SCREENSHOTS: ${{ runner.temp }}/voxel-original-screenshots
-      - name: Voxel Forge real phrase input and three seeded scenes
-        run: node ascii-forge/voxel/browser-extended.test.cjs
-        env:
-          FORGE_SCREENSHOTS: ${{ runner.temp }}/voxel-screenshots
-          FORGE_VISIBLE_MASK: '1'
-          FORGE_REQUIRE_OBJECT_AREA: '1'
-          FORGE_INITIAL_SEED: '36961'
-          FORGE_GLYPH_DETAILS: '1'
-          FORGE_ROTATE: '1'
-          FORGE_GPU_TIMING: '1'
-          FORGE_RESIZE_PROFILE: '1'
-          FORGE_MOTION: '1'
-          FORGE_TOUCH_MOTION: '1'
-          FORGE_PRESENTATION_TRACE: '1'
-      - name: Voxel Forge landscape and first-frame rotation
-        run: node ascii-forge/voxel/browser-extended.test.cjs
-        env:
-          FORGE_SCREENSHOTS: ${{ runner.temp }}/voxel-landscape-screenshots
-          FORGE_VIEWPORT: '844x390'
-          FORGE_MOTION: '1'
-          FORGE_TOUCH_MOTION: '1'
-          FORGE_PRESENTATION_TRACE: '1'
-          FORGE_VISIBLE_MASK: '1'
-          FORGE_REQUIRE_OBJECT_AREA: '1'
-          FORGE_INITIAL_SEED: '36961'
-          FORGE_GLYPH_DETAILS: '1'
-          FORGE_ROTATE: '1'
-          FORGE_GPU_TIMING: '1'
       - name: Original-callback resize presentation without diagnostic GPU wait
         if: always()
         run: node ascii-forge/voxel/browser-extended.test.cjs --resize-presentation-only
@@ -108,16 +80,6 @@ jobs:
         with:
           name: voxel-forge-resize-presentation
           path: ${{ runner.temp }}/voxel-resize-screenshots
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: voxel-forge-landscape
-          path: ${{ runner.temp }}/voxel-landscape-screenshots
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: voxel-forge-cathedrals
-          path: ${{ runner.temp }}/voxel-screenshots
       - run: node ascii-forge/check-phrase-artifacts.mjs "${{ runner.temp }}/forge-screenshots"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -128,6 +90,62 @@ jobs:
         with:
           name: ascii-forge-offline
           path: ascii-forge/standalone.html
+
+  voxel:
+    name: voxel-${{ matrix.orientation }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - orientation: portrait
+            viewport: 390x844
+            profile: '1'
+            artifact: voxel-forge-cathedrals
+          - orientation: landscape
+            viewport: 844x390
+            profile: '0'
+            artifact: voxel-forge-landscape
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false playwright@1.66.0
+      - run: node --test scripts/ascii-forge/check-playwright.test.mjs
+      - run: node scripts/ascii-forge/check-playwright.mjs
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Use the installed full Chromium binary
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const executable = require('playwright').chromium.executablePath();
+          if (!fs.existsSync(executable)) throw new Error('Installed Chromium missing');
+          fs.appendFileSync(process.env.GITHUB_ENV, 'CHROMIUM_PATH=' + executable + '\n');
+          fs.appendFileSync(process.env.GITHUB_ENV, 'FORGE_CHROMIUM=' + executable + '\n');
+          NODE
+      - name: Real phrase scenes, motion and first-frame rotation
+        run: node ascii-forge/voxel/browser-extended.test.cjs
+        env:
+          FORGE_SCREENSHOTS: ${{ runner.temp }}/voxel-screenshots
+          FORGE_VIEWPORT: ${{ matrix.viewport }}
+          FORGE_BROWSERS: chromium,webkit
+          FORGE_VISIBLE_MASK: '1'
+          FORGE_REQUIRE_OBJECT_AREA: '1'
+          FORGE_INITIAL_SEED: '36961'
+          FORGE_GLYPH_DETAILS: '1'
+          FORGE_ROTATE: '1'
+          FORGE_GPU_TIMING: '1'
+          FORGE_RESIZE_PROFILE: ${{ matrix.profile }}
+          FORGE_MOTION: '1'
+          FORGE_TOUCH_MOTION: '1'
+          FORGE_PRESENTATION_TRACE: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ runner.temp }}/voxel-screenshots
 
   windows-webkit-resize:
     runs-on: windows-latest
@@ -152,3 +170,20 @@ jobs:
         with:
           name: voxel-forge-windows-resize
           path: ${{ runner.temp }}/voxel-resize-windows
+
+  forge:
+    if: always()
+    needs: [forge-core, voxel, windows-webkit-resize]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require every original and voxel gate
+        shell: bash
+        env:
+          CORE_RESULT: ${{ needs.forge-core.result }}
+          VOXEL_RESULT: ${{ needs.voxel.result }}
+          WINDOWS_RESULT: ${{ needs.windows-webkit-resize.result }}
+        run: |
+          test "$CORE_RESULT" = success
+          test "$VOXEL_RESULT" = success
+          test "$WINDOWS_RESULT" = success

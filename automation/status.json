@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-12T15:07:13.246Z",
+  "generated_at": "2026-12-13T06:39:58.675Z",
   "sha": {
-    "lab": "e030c2e9fdfd6eaf0a7641c04384c56fcb51dc2f",
+    "lab": "f11ca1c30e80b38c230acd36576573d282f86111",
     "mg": "f3ef43d24820ad43b41e212c163ed7656897eb3a"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/48989345597",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/49077684880",
   "review": {
     "protected": [
       {
@@ -489,12 +489,12 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48988315180",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49077022270",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/48985471570",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49076371759",
         "step": "Check published public URLs"
       }
     ],
@@ -645,7 +645,7 @@
     }
   },
   "pr": {
-    "open": 9,
+    "open": 10,
     "conflicts": 4,
     "merged": 117,
     "closed": 206,
@@ -1715,7 +1715,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3813,
+      "count": 3817,
       "folders": "нет данных"
     },
     "mg": {
@@ -1781,12 +1781,12 @@
     },
     {
       "name": "veil-terraces",
-      "bot": "не прошла",
+      "bot": "прошла",
       "storefront": "да"
     },
     {
       "name": "wild-train-prologue",
-      "bot": "прошла",
+      "bot": "не прошла",
       "storefront": "да"
     }
   ],

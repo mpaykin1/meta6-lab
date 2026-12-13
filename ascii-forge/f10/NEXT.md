@@ -617,3 +617,32 @@ PR498 draft; no full F10 merge/publication.
 NEXT: fresh own SHA CI, final-native ownership/fitting >=15% and both-direction
 mesh/voxel depth controls in both orientations. PR498 draft, no full acceptance.
 
+## 13.12.2026 · F10 capture2 final landscape reproduction
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; remote own6d01d81 verified.
+- Filled missing final-capture landscape replay with isolated Playwright1.66:
+  F10_PLAYWRIGHT absolute ../f8-browser-upgrade/node_modules/playwright;
+  PLAYWRIGHT_BROWSERS_PATH absolute ../f8-browser-upgrade/browsers;
+  CHROMIUM_PATH absolute ../f8-browser-upgrade/browsers/chromium-1259/chrome-win64/chrome.exe;
+  F10_ISLAND_HTML absolute ../f10-host-source/pinned-ascii.html;
+  F10_BROWSERS=chromium F10_VIEWPORT=844x390
+  F10_SCREENSHOTS=../f10-capture2-landscape
+  node ascii-forge/f10/island-host-browser.test.cjs =>exit0.
+- Actual original scene83submissions,1mesh draw each/scissor restored;
+  queries true/false/true, color contributions8304/0/8354pixels,
+  fractions.0701327658/0/.0705550488,edge0. Six textures/one geometry released.
+  Native colors before19/after220/page341,errors[]/external[]. Source frame
+  capture actual final helper exercised. This7% source contribution is NOT
+  >=15% final-native ownership, no mutual-depth/FPS/phone acceptance.
+- Fresh6d01 CI Forge49099604997/job151034457867 RED: WebKit original host
+  before=1color, exact old>=8 assertion retained; Chromium errors[]. Linux
+  uses WebKit2336, local2405; no causal browser-version conclusion from that.
+  Artifact16669538734 retained by CI. Prior a1 Linux success does not clear
+  this fresh intermittent native visibility failure. KONTUR49099605148 SUCCESS.
+  No runtime/test change this step, delta0 KB; protected/accepted untouched.
+
+NEXT: inspect exact fresh WebKit artifact and source capture context to fix
+native blank before-frame without retry/threshold weakening or accepted-source
+changes. Then final-native fitting/mask>=15% and true mutual-depth controls.
+PR498 draft, no merge/publication. Landscape Chrome replay is own regression.
+

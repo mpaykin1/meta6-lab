@@ -1,11 +1,12 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-14T03:32:45.436Z | МГЛ: 4e86320db40f0b90cabc2e94fdbd1bfdd4fd969d | МГ: f3ef43d24820ad43b41e212c163ed7656897eb3a | https://github.com/mpaykin1/meta6-lab/actions/runs/49205913581
+UTC: 2026-12-14T10:16:14.802Z | МГЛ: dec2e013c607591b63b73092335f1760b937db10 | МГ: f3ef43d24820ad43b41e212c163ed7656897eb3a | https://github.com/mpaykin1/meta6-lab/actions/runs/49262885130
 ## ПРОВЕРИТЬ CLAUDE
 - PR #494 6ee427745c58a8e6e0a9566d7802df82c15c44f1: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #495 1ab9c49275b589922575c468d8d1b9bdd7d035fc: scripts/ascii-forge/mutate-voxel-upload.mjs
 - ещё 55: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/49181591832 | Run node scripts/dispetcher/run.mjs
-- МГЛ: META BOT | https://github.com/mpaykin1/meta6-lab/actions/runs/49121987501 | Play all games
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/49224128422 | Check published public URLs
+- МГЛ: Link Guard 200 | https://github.com/mpaykin1/meta6-lab/actions/runs/49223423564 | Diagnose URLs still failing
+- МГЛ: ещё 2: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
 - ещё 7: https://github.com/mpaykin1/meta6-lab/blob/main/automation/SLIYANIE.md
@@ -38,7 +39,7 @@ L4 — не готов: НЕТ в таблице FINISH
 #495 F8 voxel: verify sparse texture patches and brick masks | 1ab9c49275b589922575c468d8d1b9bdd7d035fc
 ещё 115: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3823 коммитов | нет данных
+МГЛ: 3825 коммитов | нет данных
 МГ: 122 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

@@ -1,11 +1,11 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-14T10:16:14.802Z | МГЛ: dec2e013c607591b63b73092335f1760b937db10 | МГ: f3ef43d24820ad43b41e212c163ed7656897eb3a | https://github.com/mpaykin1/meta6-lab/actions/runs/49262885130
+UTC: 2026-12-15T08:00:01.607Z | МГЛ: 5728a294d808e2147c262f770781fcb825f339ec | МГ: f3ef43d24820ad43b41e212c163ed7656897eb3a | https://github.com/mpaykin1/meta6-lab/actions/runs/49492853512
 ## ПРОВЕРИТЬ CLAUDE
 - PR #494 6ee427745c58a8e6e0a9566d7802df82c15c44f1: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #495 1ab9c49275b589922575c468d8d1b9bdd7d035fc: scripts/ascii-forge/mutate-voxel-upload.mjs
 - ещё 55: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/49224128422 | Check published public URLs
-- МГЛ: Link Guard 200 | https://github.com/mpaykin1/meta6-lab/actions/runs/49223423564 | Diagnose URLs still failing
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/49451892939 | Check published public URLs
+- МГЛ: Link Guard 200 | https://github.com/mpaykin1/meta6-lab/actions/runs/49451147126 | Diagnose URLs still failing
 - МГЛ: ещё 2: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
@@ -39,21 +39,21 @@ L4 — не готов: НЕТ в таблице FINISH
 #495 F8 voxel: verify sparse texture patches and brick masks | 1ab9c49275b589922575c468d8d1b9bdd7d035fc
 ещё 115: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3825 коммитов | нет данных
+МГЛ: 3828 коммитов | нет данных
 МГ: 122 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да
 asqura-ilya-reference — не запускалась | витрина: нет
 broken-city — не запускалась | витрина: да
 broken-city-copy — не запускалась | витрина: нет
-ostrov-aptekarya — не прошла | витрина: нет
+ostrov-aptekarya — прошла | витрина: нет
 rainbow-acceleration — не запускалась | витрина: нет
 skin-trainer — не запускалась | витрина: нет
 sumerki-i-pepel-2 — не запускалась | витрина: да
 sumerki-i-pepel-2-copy — не запускалась | витрина: нет
 twilight-isle-classic — не запускалась | витрина: да
 twilight-isles — не запускалась | витрина: да
-veil-terraces — не прошла | витрина: да
+veil-terraces — прошла | витрина: да
 wild-train-prologue — не прошла | витрина: да
 ## НОВЫЕ ОШИБКИ
 | 24 | 24.11.2026 | Bullet Car 1.2 на Playgama тормозил на телефонах: 18 ламп (7 выключенных), зеркало перерисовывало весь мир, ~270 отрисовок, ~600 КБ геометрии и большая текстура каждый кадр | Замер Claude 24.11 | [scripts/telefon-bez-tormozov-selftest.sh](s… (сокращено)

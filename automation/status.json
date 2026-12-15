@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-14T10:16:14.802Z",
+  "generated_at": "2026-12-15T08:00:01.607Z",
   "sha": {
-    "lab": "dec2e013c607591b63b73092335f1760b937db10",
+    "lab": "5728a294d808e2147c262f770781fcb825f339ec",
     "mg": "f3ef43d24820ad43b41e212c163ed7656897eb3a"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/49262885130",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/49492853512",
   "review": {
     "protected": [
       {
@@ -489,23 +489,23 @@
     "redLab": [
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49224128422",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49451892939",
         "step": "Check published public URLs"
       },
       {
         "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49223423564",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49451147126",
         "step": "Diagnose URLs still failing"
       },
       {
-        "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49181591832",
-        "step": "Run node scripts/dispetcher/run.mjs"
+        "workflow": "BEZ PATTERNOV",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49374851083",
+        "step": "Capture entire catalog on main and scheduled audits"
       },
       {
-        "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49121987501",
-        "step": "Play all games"
+        "workflow": "MG Dispatcher",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49310178676",
+        "step": "Run node scripts/dispetcher/run.mjs"
       }
     ],
     "redMg": [],
@@ -1725,7 +1725,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3825,
+      "count": 3828,
       "folders": "нет данных"
     },
     "mg": {
@@ -1756,7 +1756,7 @@
     },
     {
       "name": "ostrov-aptekarya",
-      "bot": "не прошла",
+      "bot": "прошла",
       "storefront": "нет"
     },
     {
@@ -1791,7 +1791,7 @@
     },
     {
       "name": "veil-terraces",
-      "bot": "не прошла",
+      "bot": "прошла",
       "storefront": "да"
     },
     {

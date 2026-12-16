@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-16T03:58:51.589Z",
+  "generated_at": "2026-12-16T15:40:41.388Z",
   "sha": {
-    "lab": "e07d28da1ec5624b9911fc00ff7f706510bf393d",
+    "lab": "59a547c3bfeaebb6c45b97d9309d2fc4609610b4",
     "mg": "f3ef43d24820ad43b41e212c163ed7656897eb3a"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/49714215271",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/49835482591",
   "review": {
     "protected": [
       {
@@ -489,22 +489,17 @@
     "redLab": [
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49679398694",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49818395779",
         "step": "Check published public URLs"
       },
       {
-        "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49678522492",
-        "step": "Diagnose URLs still failing"
-      },
-      {
         "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49639318774",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49797464747",
         "step": "Play all games"
       },
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49543822021",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/49740207021",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
@@ -660,10 +655,10 @@
     }
   },
   "pr": {
-    "open": 8,
-    "conflicts": "нет данных",
+    "open": 6,
+    "conflicts": 4,
     "merged": 117,
-    "closed": 208,
+    "closed": 210,
     "mergedItems": [
       {
         "number": 494,
@@ -1730,7 +1725,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3833,
+      "count": 3838,
       "folders": "нет данных"
     },
     "mg": {
@@ -1761,7 +1756,7 @@
     },
     {
       "name": "ostrov-aptekarya",
-      "bot": "не прошла",
+      "bot": "прошла",
       "storefront": "нет"
     },
     {

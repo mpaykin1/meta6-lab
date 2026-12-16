@@ -1,12 +1,12 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-15T08:00:01.607Z | МГЛ: 5728a294d808e2147c262f770781fcb825f339ec | МГ: f3ef43d24820ad43b41e212c163ed7656897eb3a | https://github.com/mpaykin1/meta6-lab/actions/runs/49492853512
+UTC: 2026-12-16T03:58:51.589Z | МГЛ: e07d28da1ec5624b9911fc00ff7f706510bf393d | МГ: f3ef43d24820ad43b41e212c163ed7656897eb3a | https://github.com/mpaykin1/meta6-lab/actions/runs/49714215271
 ## ПРОВЕРИТЬ CLAUDE
 - PR #494 6ee427745c58a8e6e0a9566d7802df82c15c44f1: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #495 1ab9c49275b589922575c468d8d1b9bdd7d035fc: scripts/ascii-forge/mutate-voxel-upload.mjs
 - ещё 55: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/49451892939 | Check published public URLs
-- МГЛ: Link Guard 200 | https://github.com/mpaykin1/meta6-lab/actions/runs/49451147126 | Diagnose URLs still failing
-- МГЛ: ещё 2: https://github.com/mpaykin1/meta6-lab/actions
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/49679398694 | Check published public URLs
+- МГЛ: Link Guard 200 | https://github.com/mpaykin1/meta6-lab/actions/runs/49678522492 | Diagnose URLs still failing
+- МГЛ: ещё 3: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
 - ещё 7: https://github.com/mpaykin1/meta6-lab/blob/main/automation/SLIYANIE.md
@@ -34,19 +34,19 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 10 | конфликт: нет данных | слито: 117 | закрыто: 206
+открыто: 8 | конфликт: нет данных | слито: 117 | закрыто: 208
 #494 F-voxel: start Forge voxel-ray renderer migration | 6ee427745c58a8e6e0a9566d7802df82c15c44f1
 #495 F8 voxel: verify sparse texture patches and brick masks | 1ab9c49275b589922575c468d8d1b9bdd7d035fc
 ещё 115: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3828 коммитов | нет данных
+МГЛ: 3833 коммитов | нет данных
 МГ: 122 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да
 asqura-ilya-reference — не запускалась | витрина: нет
 broken-city — не запускалась | витрина: да
 broken-city-copy — не запускалась | витрина: нет
-ostrov-aptekarya — прошла | витрина: нет
+ostrov-aptekarya — не прошла | витрина: нет
 rainbow-acceleration — не запускалась | витрина: нет
 skin-trainer — не запускалась | витрина: нет
 sumerki-i-pepel-2 — не запускалась | витрина: да

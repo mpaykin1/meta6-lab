@@ -7,7 +7,7 @@ async function recordForgeMotion(page,{name,output,captureFrame,worldColors,inpu
   const before=await page.evaluate(()=>window.Forge.state()),viewport=page.viewportSize();
   const creation={entity:before.entity,properties:before.properties,action:'build',seed:before.seed,variant:before.variant};
   const mask=async stage=>{
-    const result=await captureVisibleForgeMask(page,creation,{depthStorageHint:name==='webkit'?'depth24':'depth24-stencil8'});
+    const result=await captureVisibleForgeMask(page,creation,{depthStorageHint:name.startsWith('webkit')?'depth24':'depth24-stencil8'});
     const {png,...metrics}=result;assert.ok(metrics.areaFraction>=.15,'Motion endpoint object below15%');assert.equal(metrics.edgePixels,0,'Motion endpoint clips object');
     await writeFile(path.join(output,`${name}-motion-${stage}.mask.png`),png);return metrics;
   };
@@ -42,7 +42,7 @@ async function recordForgeMotion(page,{name,output,captureFrame,worldColors,inpu
   const frames=[],start=performance.now();let events,down=false;
   async function capture(phase){
     const index=frames.length;let native;
-    const pairedMask=await captureVisibleForgeMask(page,creation,{depthStorageHint:name==='webkit'?'depth24':'depth24-stencil8',nativeFrameOnly:true,
+    const pairedMask=await captureVisibleForgeMask(page,creation,{depthStorageHint:name.startsWith('webkit')?'depth24':'depth24-stencil8',nativeFrameOnly:true,
       onInstalled:async()=>{native=await captureFrame(page,true);}});
     const {png,camera}=native;
     const {png:maskPng,...visibleObjectMask}=pairedMask;

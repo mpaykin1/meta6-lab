@@ -158,6 +158,12 @@ async function main() {
         await page.evaluate(()=>window.__forgeSeedClockRestore?.());
         // Реальный ввод через меню ☰: собор, дракон, лес и второй вариант той же фразы (БЕЗ ПОВТОРОВ).
         await page.waitForFunction(() => window.Forge && !window.Forge.busy() && window.Forge.state().seed, null, {timeout:90000});
+        if(process.env.FORGE_EARLY_MOTION==='1'){
+          // Observe natural startup quality before the full matrix changes timing.
+          // Keep the ordinary late motion and every existing scene check below.
+          await page.waitForFunction(()=>window.Forge.state().entity&&window.Forge.state().cells>0&&!window.Forge.busy(),null,{timeout:90000});
+          await recordForgeMotion(page,{name:name+'-early',output,captureFrame:completedFrame,worldColors});
+        }
         if(process.argv.includes('--resize-presentation-only')){const report=await resizePresentation(page,{name,output,viewport,worldColors});assert.deepEqual(errors,[]);console.log(JSON.stringify({browser:name,...report}));continue;}
         const resources=process.env.FORGE_RESIZE_PROFILE==='1'?await resizeResourceProfile(page,viewport,name,output):null;
         if(resources)await writeFile(path.join(output,`${name}-resources.json`),JSON.stringify(resources,null,2));

@@ -147,6 +147,7 @@ jobs:
           FORGE_GPU_TIMING: '1'
           FORGE_RESIZE_PROFILE: ${{ matrix.profile }}
           FORGE_MOTION: '1'
+          FORGE_EARLY_MOTION: '1'
           FORGE_TOUCH_MOTION: '1'
           FORGE_PRESENTATION_TRACE: '1'
       - uses: actions/upload-artifact@v4

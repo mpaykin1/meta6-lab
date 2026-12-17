@@ -1478,7 +1478,7 @@ NEXT: aggregate CI is now confirmed, do not repeat it as an unresolved blocker. 
 - Crucially this run DOES NOT close requested WebKit filtered/quality1 coverage. Original adaptive settings/clock untouched, no forced quality or threshold changes. Runtime delta0 KB, HTML123.353 KB/closure165.704 KB unchanged; protected/reference unchanged. Own regression, not independent review or physical touch.
 
 NEXT: obtain genuine early quality1/WebKit filtered motion coverage without forcing quality, ideally add an earlier capture stage preserving existing full matrix. Current late motion stage follows all scene checks and lands at adaptive direct/quality0 again; avoid repeating the same late full scenario for this missing coverage. Retained/driver memory and independent physical phone remain open, PR497 draft.
- 
+
 ## 17.12.2026 · executor1 · natural early filtered/high-quality motion
 
 - Fresh prompt/DOSKA/owner/ray/NEXT unchanged; own ffcc400 continued after clean fast-forward. Added QA-only FORGE_EARLY_MOTION stage before expensive scene matrix/resource profiling; original late motion, all scene checks and thresholds retained. Waits actual completed nonempty initial entity, never forces time/scale/quality. WebKit early label retains depth24 selection. Existing both-orientation CI enables stage.

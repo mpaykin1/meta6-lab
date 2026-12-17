@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-17T13:50:35.004Z",
+  "generated_at": "2026-12-17T19:23:34.275Z",
   "sha": {
-    "lab": "afdc440965d17993dadf27840fcc187f441d997e",
+    "lab": "4ba628743b9cf1d36f5e49f14c465003f48d0393",
     "mg": "f3ef43d24820ad43b41e212c163ed7656897eb3a"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/50068008418",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/50137138268",
   "review": {
     "protected": [
       {
@@ -489,17 +489,17 @@
     "redLab": [
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50034739797",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50123246631",
         "step": "Check published public URLs"
       },
       {
         "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50033763057",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50122134188",
         "step": "Diagnose URLs still failing"
       },
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50011810557",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50104536838",
         "step": "Run node scripts/dispetcher/run.mjs"
       }
     ],
@@ -1720,7 +1720,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3845,
+      "count": 3847,
       "folders": "нет данных"
     },
     "mg": {

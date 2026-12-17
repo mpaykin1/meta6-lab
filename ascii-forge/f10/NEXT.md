@@ -842,3 +842,12 @@ draft, no publication or full acceptance.
 - Runtime delta0 KB; no protected/reference/source changes. Own artifact verification, not independent review or physical iPhone. Windows WebKit baseline failure stays separate.
 
 NEXT: Linux fade/artifact persistence blockers are resolved for this exact run; do not repeat their diagnosis. Continue world-supported visible placement, final-native ownership>=15%/edge0, both orientations and mutual occlusion. Fixed12m fixture remains; rejected8m/10m clipping and farther box-only occlusion must not be repeated. PR498 draft.
+
+## 17.12.2026 · executor2 · reject asynchronous dirty-packet acknowledgements
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; own cda5b775 continued after clean fast-forward. Patch toolbox effect query voxel returned0, no imports/assets/Blender/deploy. Existing source adapter reused.
+- Confirmed volume API bug: after put, dirtyBricks1; uploadDirty(()=>Promise.resolve()) returned1/cleared dirtyBricks0 although contract requires a synchronous consumer of the reused packet. Added thenable-result rejection BEFORE pending.clear; pending edits survive for synchronous retry. This does not support asynchronous sinks or wait for them.
+- Existing real-volume regression now checks native Promise and custom thenable rejection, pending2 retained, then successful synchronous retry. Full15 F10 unit tests PASS. Actual node ascii-forge/f10/volume-browser.test.cjs with isolated1.66/Chromium160/WebKit27.2 =>both PASS/errors[], source4769,3integer textures,577bytes/dirty brick, public uploader/unpack restoration/partial retry/multiple brick readback/disposal all retained. This GPU fixture is not original-world placement or physical-phone acceptance.
+- Canonical volume.mjs5935→6059bytes (+124bytes/.124KB); source runtime+ray56043→56167bytes (56.167KB), only data-adapter addition. Working CRLF bytes excluded from canonical comparison. Protected/reference/accepted games unchanged. OSHIBKI59 and existing CI regression cover rejection; no new schedule or lowered thresholds.
+
+NEXT: world-supported original-scene placement and final-native mask>=15%/edge0/mutual occlusion remain the main F10 task. New CI must validate adapter change; do not repeat already-confirmed Linux fade diagnosis. PR498 draft, no merge/publication.

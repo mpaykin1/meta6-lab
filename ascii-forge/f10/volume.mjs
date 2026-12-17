@@ -86,7 +86,8 @@ export function createForgeVolume(THREE, cells, {
           const a = x0 / 2 + x, b = y0 / 2 + y, c = z0 / 2 + z;
           packet.coarse[n++] = coarse[a + cw * (b + ch * c)] = reduce(a, b, c);
         }
-        write(packet);
+        const result = write(packet);
+        if (result && typeof result.then === 'function') throw Error('Synchronous brick uploader required');
       }
       const count = pending.size; pending.clear(); return count;
     },

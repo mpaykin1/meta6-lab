@@ -39,6 +39,10 @@ test('dirty edits reuse bounded brick packets, update mask/coarse and never mark
   assert.equal(v.dirtyBricks,2);
   assert.throws(()=>v.uploadDirty(()=>{throw Error('sink unavailable');}),/sink unavailable/);
   assert.equal(v.dirtyBricks,2,'failed sink retains pending edits for safe retry');
+  assert.throws(()=>v.uploadDirty(()=>Promise.resolve()),/Synchronous brick uploader/);
+  assert.equal(v.dirtyBricks,2,'Promise sink cannot acknowledge reusable packets');
+  assert.throws(()=>v.uploadDirty(()=>({then(){}})),/Synchronous brick uploader/);
+  assert.equal(v.dirtyBricks,2,'custom thenable sink cannot clear pending edits');
   assert.equal(v.uploadDirty(()=>{}),2);
   let disposed=0;for(const t of Object.values(v.textures))t.addEventListener('dispose',()=>disposed++);
   v.dispose();v.dispose();assert.equal(disposed,3);assert.throws(()=>v.put(0,0,0,1),/disposed/);

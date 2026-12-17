@@ -833,3 +833,12 @@ NEXT: inspect new Linux CI/artifact tuples and world-supported fit using saved
 placement. Final-native mask>=15%/edge0 and mutual depth still required; PR498
 draft, no publication or full acceptance.
 
+
+## 17.12.2026 · executor2 · Linux native capture / artifact regression
+
+- Fresh prompt/DOSKA/owner/ray/NEXT read; own fff7a6ae572afe5ff87914578f97c6c74671aa18 verified. Full Forge SUCCESS https://github.com/mpaykin1/meta6-lab/actions/runs/49104748523 ; KONTUR49104748537 and protected originals49104748666 SUCCESS. Earlier startup_failure49104745471 superseded by successful same-head run. No merge.
+- Downloaded actual artifact16671848518 (2597.653 KB ZIP), extracted to own scratch work/f10-linux-good; inspected original WebKit mesh native PNG. Linux Playwright1.62.1/Chromium151.0.7922.34/WebKit26.5, viewport390x844, served1311.477 KB SHA67334159f74e113df42721cb8cd48a82774a6e9110561e77f9b1916d87a0ac2f. Both first native captures now nonblank:212/220 colors,errors[]. Natural-fade readiness is verified on this Linux run, not all environments.
+- Executed reproducible Node strict assertions against both real engine artifact sets: before engine matches and >=8 colors/errors[], fragment passed tuple true/false/true, changedPixels positive/zero/positive, edgePixels0, each actual mask PNG IHDR width/height matches sample, placement JSON exists. Exit0; Chrome9072/0/9100 pixels, WebKit13327/0/13370. This exercises persisted fragment-observations integration missing from prior local module load. Query/source-draw contribution remains ~11%, NOT final-native ownership and below desired15% anyway. Native PNG examined is original gameplay, not generated review image.
+- Runtime delta0 KB; no protected/reference/source changes. Own artifact verification, not independent review or physical iPhone. Windows WebKit baseline failure stays separate.
+
+NEXT: Linux fade/artifact persistence blockers are resolved for this exact run; do not repeat their diagnosis. Continue world-supported visible placement, final-native ownership>=15%/edge0, both orientations and mutual occlusion. Fixed12m fixture remains; rejected8m/10m clipping and farther box-only occlusion must not be repeated. PR498 draft.

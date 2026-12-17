@@ -1462,3 +1462,11 @@ NEXT: quality1/WebKit filtered actual motion and visual continuity; preserve
 current live-capture/source-path counts, finish aggregate browser CI and remaining
 retained/driver memory/independent physical phone gates. PR497/225 stay draft.
 
+
+## 17.12.2026 · executor1 · completed aggregate validation
+
+- Fresh prompt/DOSKA/owner/ray/NEXT read; F-voxel remains merged, mandatory Atlas × Lithium reference unchanged. Own PR497 head verified 9b4569b55affc0a66b433159d59c1cc2a6aa464e.
+- Full ASCII Forge https://github.com/mpaykin1/meta6-lab/actions/runs/49103973999 completed SUCCESS on that head; KONTUR49103974023, protected originals49103974017, telefon49103974022 and B1 full-game opening49103974005 also SUCCESS. Earlier startup_failure49103971458 is superseded by successful protected-originals run on same head.
+- Reproducible local verification: node --test ascii-forge/voxel/scissor-bounds.test.mjs =>3/3 PASS, immutable LF/CRLF pin, 2048 exact projection cases and reused storage. node scripts/ascii-forge/mutate-motion-pair.mjs =>exit0, missing-schema and missing-pair-equality killed. Initial read-only sandbox EPERM at own temporary-directory creation; rerun with authorized workspace write passed. No game/source/reference change; runtime delta0 KB, HTML123.353 KB, closure165.704 KB.
+
+NEXT: aggregate CI is now confirmed, do not repeat it as an unresolved blocker. Continue actual quality1/WebKit filtered motion without forcing game settings, world-coordinate visual continuity, retained/driver memory and independent physical-phone gates. PR497 remains draft; successful CI does not complete those acceptance gates.

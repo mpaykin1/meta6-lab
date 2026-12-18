@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "taskId": "catalog-sources",
+  "worldFusionVersion": "0.84.0",
+  "status": "partial",
+  "worlds": [
+    {
+      "worldId": "knight-atlas-lithium",
+      "title": "Рыцарь в тумане",
+      "version": "v24",
+      "source": {
+        "provider": "chatgpt-library",
+        "fileName": "Knight_Atlas_Lithium_v24.html",
+        "libraryFileId": "libfile_1491509c212c8191a315a4781a9c5fce",
+        "backingFileId": "file_00000000cd4c824393eafb80971fb343",
+        "modifiedAt": "2026-12-17T10:07:05.875997Z",
+        "sizeBytes": 1606611,
+        "sha256": "0ee5986470d437cfb6592412bceb6082d66d8ac16234df1b15fd5751a850efda"
+      },
+      "staticInspection": {
+        "canvasCount": 1,
+        "inlineScriptCount": 1,
+        "inlineScriptSyntax": "pass",
+        "staticExternalSrcHref": [],
+        "rendererHint": "packed executable script/asset envelope; renderer binding pending",
+        "embeddedAssetsNotExtracted": true,
+        "dynamicDependencies": "unverified"
+      },
+      "status": "source_verified_runtime_pending",
+      "runtime": {
+        "launched": false,
+        "reason": "Local browser executable unavailable; cloud browser does not permit local file navigation. No visual or FPS verification."
+      },
+      "rights": {
+        "classification": "original project supplied by user",
+        "thirdPartyAssetLicenses": "not audited",
+        "redistribution": "not performed"
+      }
+    },
+    {
+      "worldId": "elven-kingdoms-monumental",
+      "title": "Real ASCII · Elven Kingdoms — Monumental v0.5",
+      "version": "v05",
+      "source": {
+        "provider": "chatgpt-library",
+        "fileName": "Elven-Kingdoms-Monumental-v05.html",
+        "libraryFileId": "libfile_af8c7b8318b88191918677daec268d82",
+        "backingFileId": "file_000000002f58821080c355a9da5bf791",
+        "modifiedAt": "2026-12-14T12:01:43.212450Z",
+        "sizeBytes": 2088098,
+        "sha256": "3a87e10d50c37e66748ca388b07432a6fabd7eaa7b7bd45dad97657cadbcc0ee"
+      },
+      "staticInspection": {
+        "canvasCount": 1,
+        "inlineScriptCount": 1,
+        "inlineScriptSyntax": "pass",
+        "staticExternalSrcHref": [],
+        "rendererHint": "direct canvas/WebGL JavaScript",
+        "embeddedAssetsNotExtracted": true,
+        "dynamicDependencies": "unverified"
+      },
+      "status": "source_verified_runtime_pending",
+      "runtime": {
+        "launched": false,
+        "reason": "Local browser executable unavailable; cloud browser does not permit local file navigation. No visual or FPS verification."
+      },
+      "rights": {
+        "classification": "original project supplied by user",
+        "thirdPartyAssetLicenses": "not audited",
+        "redistribution": "not performed"
+      }
+    }
+  ],
+  "protectedReferences": [
+    {
+      "worldId": "knight-atlas-lithium",
+      "featureIds": [
+        "original-stone-wall-material",
+        "original-old-wood-material",
+        "knight-armor-appearance"
+      ],
+      "selection": "user-selected historical reference",
+      "source": {
+        "provider": "chatgpt-library",
+        "fileName": "Рыцлучший.html",
+        "libraryFileId": "libfile_1ddfb065c5f08191b2b6d438a48f5d4e",
+        "sizeBytes": 2165746,
+        "sha256": "96397742b0fe5176aa28632fd5e664793cbd381b6ccf14ecc223eea3d2ee6b32"
+      },
+      "scope": "Retain for future whole-project historical-feature analysis; no individual game changes, extraction or transfer performed."
+    }
+  ],
+  "search": {
+    "library": "Title searches for Knight Atlas Lithium, Knight, Elven, Monumental, Kingdoms. v24 and v05 newest matching named candidates found in returned results. Not exhaustive full catalog.",
+    "github": {
+      "owner": "mpaykin1",
+      "defaultBranchTreesChecked": 20,
+      "emptyRepositories": [
+        "my-game",
+        "graf-local-runner"
+      ],
+      "otherNamedCandidate": {
+        "repository": "mpaykin1/World_server",
+        "branch": "master",
+        "path": "apps/kaykit-knight-standalone/index.html",
+        "blobSha": "698e08108bc2b29c8f363e823df2f6cd7ad1d43f",
+        "sizeBytes": 5586987,
+        "status": "separate candidate; lineage and date unconfirmed"
+      },
+      "coverageLimit": "Default branch trees and path-name matching; no complete history, content, or non-default branch scan. GitHub search queries for named worlds returned no matches."
+    }
+  }
+}

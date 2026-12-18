@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import * as THREE from '../../games/twilight-isles/lib/three.module.js';
 import {build} from '../../ascii-forge/voxel/parts.js';
 import {findGroundedFit} from '../../ascii-forge/f10/grounded-fit.mjs';
+import {findDryRoute} from '../../ascii-forge/f10/dry-route.mjs';
 const report=JSON.parse(await readFile(process.argv[2],'utf8'));
 for(const matrix of [report.projection,report.cameraMatrixWorld])assert.ok(Array.isArray(matrix)&&matrix.length===16&&matrix.every(Number.isFinite));
 const {size,heights}=report.originalTerrain;
@@ -31,4 +32,6 @@ if(report.originalTerrain.waterLevel!==undefined){
   }
   dryAreas.sort((a,b)=>a.distance-b.distance);
 }
-console.log(JSON.stringify({measurement:'offline projected box; not native visibility or walkable-path proof',capturedProposal:original,expandedCandidates:distances.length*offsets.length,expandedProposal:expanded,nearestDryAreas:dryAreas.slice(0,3)}));
+const nearestDryAreas=dryAreas.slice(0,3).map(area=>({...area,route:findDryRoute(report.originalTerrain,
+  [Math.floor(report.playerPosition[0]),Math.floor(report.playerPosition[2])],[area.x,area.z])}));
+console.log(JSON.stringify({measurement:'offline projected box and stand-map route; not native visibility or physics traversal proof',capturedProposal:original,expandedCandidates:distances.length*offsets.length,expandedProposal:expanded,nearestDryAreas}));

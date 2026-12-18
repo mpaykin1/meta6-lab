@@ -944,3 +944,12 @@ NEXT: use recorded original safety/collision state to choose a dry reachable rou
 - Hostcopy1311529→1311543bytes (+14bytes/.014KB), SHA1df3a09fb5aa7eba5ea000f1ae15662f34c4a5fae1a196498db75765917ace8e. Data/ray56.167KB unchanged. Accepted/reference untouched; own regression, not independent/physical phone.
 
 NEXT: plan a dry reachable route using ORIGINAL stand map/water threshold, then execute actual controls with safety/time samples; never target the underwater height1 patch again. Dry9×9area does not prove path/headroom/building clearance. Final grounded fit/native>=15%/edge0/mutual occlusion remain open; PR498 draft.
+
+## 18.12.2026 · executor1 · dry stand-map route proposal
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; own25d150a clean. Added offline dry-route.mjs using exact source stand heights/water threshold: bounded four-neighbor BFS, no diagonals/corner cutting, no underwater endpoints/tiles, rise/drop<=1m. Rejects invalid maps/endpoints, returns null rather than invented path; source arrays unchanged. This is a route PROPOSAL, not physical collision/headroom or jump acceptance.
+- Unit PASS: detours around water and cliff, no diagonal escape, preserves map, underwater start returnsnull, invalid endpoint rejects. Added separate existing CI unit step, all old tests retained.
+- Integrated into source snapshot analyzer; actual original-game artifact from preceding real Chromium run is consumed, not a fabricated scene. node scripts/ascii-forge/search-grounded-snapshot.mjs ../f10-dry-area-dec18/chromium-placement.json =>exit0, exact original63proposalnull reproduced,1147expandednull. Source dry stand map yields42tile route from[46,51] west along z51 to[29,51], then via[27,49]/[27,41]/[26,41] north to dry broad area[26,30]. Other two dry areas also yield routes. Full waypoints printed by reproducible command.
+- Runtime delta0 KB: helper currently QA/offline only; source/ray56.167KB/hostcopy1311.543KB unchanged. No accepted/reference edits or claims of physical traversal. No redundant original-game launch for unchanged artifact.
+
+NEXT: execute proposed waypoints with trusted keyboard and live position/safety samples. Read source rig.yaw (original MM uses it) to map world delta to W/S/A/D; do NOT set positions, camera or debug sim. Use short feedback-controlled holds to avoid coast drift, stop/replan on lost hp/respawn/water or stalled progress, use real jump only when justified. Then capture new pose and apply a valid grounded fit; final native gates open, PR498 draft.

@@ -34,6 +34,7 @@ jobs:
         run: node --test ascii-forge/f10/volume.test.mjs ascii-forge/f10/view.test.mjs ascii-forge/f10/ray-shader.test.mjs ascii-forge/f10/surface-source.test.mjs ascii-forge/f10/mesh.test.mjs ascii-forge/f10/color-readback.test.mjs ascii-forge/f10/host-frame-capture.test.mjs ascii-forge/f10/fit-placement.test.mjs ascii-forge/f10/ground-placement.test.mjs
       - run: node --test ascii-forge/f10/grounded-fit.test.mjs
       - run: node --test ascii-forge/f10/dry-route.test.mjs
+      - run: node --test ascii-forge/f10/capture-dimensions.test.mjs
       - run: node scripts/ascii-forge/mutate-artifacts.mjs
       - run: node ascii-forge/check-phrase-artifacts.test.mjs
       - run: node ascii-forge/parser.test.mjs

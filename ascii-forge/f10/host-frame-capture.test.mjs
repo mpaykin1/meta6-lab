@@ -7,13 +7,13 @@ test('probe arming belongs to the captured callback, excluding already queued an
   const window={requestAnimationFrame:callback=>queue.push(callback),__isle:{forgeHost:{renderer,scene,camera}}};
   // A source RAF already queued before interception must not arm a new probe.
   window.requestAnimationFrame(()=>renderer.render(scene,camera));
-  const capture=installHostFrameCapture(window,{beforeScene:()=>order.push('arm')});
+  const capture=installHostFrameCapture(window,{beforeScene:()=>order.push('arm'),afterFrame:()=>{order.push('after-png');return 19;}});
   try{
     queue.shift()(1);assert.deepEqual(order,['render']);assert.equal(capture.state.png,null);
     window.requestAnimationFrame(()=>renderer.render({},camera));queue.shift()(2);
     assert.deepEqual(order,['render','render']);assert.equal(capture.state.png,null);
     window.requestAnimationFrame(()=>renderer.render(scene,camera));queue.shift()(3);
-    assert.deepEqual(order,['render','render','arm','render','png']);assert.equal(capture.state.png,'unit');
+    assert.deepEqual(order,['render','render','arm','render','png','after-png']);assert.equal(capture.state.png,'unit');assert.equal(capture.state.extra,19);
   }finally{capture.restore();}
 });
 

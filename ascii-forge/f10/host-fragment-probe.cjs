@@ -1,6 +1,7 @@
 // QA witness inside the original scene draw. Boolean samples, not an area mask.
 const assert=require('node:assert/strict'),{writeFile}=require('node:fs/promises'),path=require('node:path');
 async function probeHostFragments(page,{frame,output,engine}){
+  const {captureDimensions}=await import('./capture-dimensions.mjs');
   await page.evaluate(async()=>{
     const {colorReadLayout}=await import('/ascii-forge/f10/color-readback.mjs');
     const p=window.__f10SceneProbe,mesh=p.layer.mesh,gl=window.__isle.forgeHost.renderer.getContext();
@@ -50,15 +51,26 @@ async function probeHostFragments(page,{frame,output,engine}){
   const samples=[];
   try{
     for(const reject of [false,true,false]){
-      const native=await frame(page,{fragmentReject:reject});
+      const captured=await frame(page,{fragmentReject:reject,finalContribution:!reject});
+      const native=reject?captured:captured.png;
       await page.waitForFunction(()=>window.__f10Fragments.ready(),null,{polling:100,timeout:30000});
       const {mask,...sample}=await page.evaluate(()=>window.__f10Fragments.take());
       assert.equal(native.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
-      assert.equal(native.readUInt32BE(16),sample.width,'Native/mask frame width differs');
-      assert.equal(native.readUInt32BE(20),sample.height,'Native/mask frame height differs');
+      sample.rasterMapping=captureDimensions(sample.viewport,native.readUInt32BE(16),native.readUInt32BE(20),page.viewportSize());
       sample.maskFile=engine+'-fragments-'+samples.length+'.mask.png';
       sample.nativeFile=engine+'-fragments-'+samples.length+'.native.png';
       await writeFile(path.join(output,sample.nativeFile),native);
+      if(!reject){
+        const hidden=Buffer.from(captured.extra.hidden.split(',')[1],'base64'),recovery=Buffer.from(captured.extra.recovery.split(',')[1],'base64');
+        sample.hiddenNativeFile=engine+'-fragments-'+samples.length+'.hidden.native.png';sample.recoveryNativeFile=engine+'-fragments-'+samples.length+'.recovery.native.png';
+        await writeFile(path.join(output,sample.hiddenNativeFile),hidden);await writeFile(path.join(output,sample.recoveryNativeFile),recovery);
+        assert.ok(recovery.equals(native),'Original ASCII path must recover exact native PNG at unchanged clock/camera');
+        sample.finalCounterfactual={time:captured.extra.time,renderPath:captured.extra.renderPath,extraSourceRenders:2,exactNativeRecovery:true,ownershipGate:'UNVERIFIED'};
+        const {mask:finalMask,...metrics}=await measureNativeContribution(page,native,hidden,mask);
+        sample.finalCounterfactual.contribution=metrics;
+        sample.finalCounterfactual.maskFile=engine+'-fragments-'+samples.length+'.native-contribution.mask.png';
+        await writeFile(path.join(output,sample.finalCounterfactual.maskFile),Buffer.from(finalMask.split(',')[1],'base64'));
+      }
       await writeFile(path.join(output,sample.maskFile),Buffer.from(mask.split(',')[1],'base64'));samples.push(sample);
     }
     await writeFile(path.join(output,engine+'-fragment-observations.json'),JSON.stringify({engine,samples,measurement:'source draw contribution; not final-native ownership'},null,2));
@@ -69,4 +81,22 @@ async function probeHostFragments(page,{frame,output,engine}){
     visibleFragmentWitness:'PASS',contributionGate:'PASS',measurement:'same-draw color contribution before later draws/postprocessing; equal-color hits excluded',
     ownershipAreaGate:'UNVERIFIED',mutualOcclusionGate:'UNVERIFIED'};
 }
-module.exports={probeHostFragments};
+async function measureNativeContribution(page,present,hidden,sourceMask){
+  return page.evaluate(async({present,hidden,sourceMask})=>{
+    // PNG inspection only. This canvas never draws the game.
+    const images=await Promise.all([present,hidden,sourceMask].map(async url=>{const image=new Image();image.src=url;await image.decode();return image;}));
+    const [width,height]=[images[0].width,images[0].height];
+    if(images[1].width!==width||images[1].height!==height)throw Error('Native contribution dimensions differ');
+    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const context=canvas.getContext('2d');
+    context.imageSmoothingEnabled=false;
+    const pixels=images.map(image=>{context.clearRect(0,0,width,height);context.drawImage(image,0,0,width,height);return context.getImageData(0,0,width,height).data;});
+    const mask=new Uint8ClampedArray(width*height*4);let nativeChangedPixels=0,sourceOverlapPixels=0;
+    for(let i=0;i<mask.length;i+=4){const changed=pixels[0][i]!==pixels[1][i]||pixels[0][i+1]!==pixels[1][i+1]||pixels[0][i+2]!==pixels[1][i+2];
+      if(changed)nativeChangedPixels++;mask[i+3]=255;
+      if(changed&&pixels[2][i]>0){sourceOverlapPixels++;mask[i]=mask[i+1]=mask[i+2]=255;}}
+    context.putImageData(new ImageData(mask,width,height),0,0);
+    return {width,height,nativeChangedPixels,sourceOverlapPixels,sourceOverlapFraction:sourceOverlapPixels/(width*height),mask:canvas.toDataURL('image/png'),
+      sourceMaskSize:[images[2].width,images[2].height],measurement:'native RGB effect intersected with nearest full-frame source color mask; not object-ID ownership'};
+  },{present:'data:image/png;base64,'+present.toString('base64'),hidden:'data:image/png;base64,'+hidden.toString('base64'),sourceMask});
+}
+module.exports={probeHostFragments,measureNativeContribution};

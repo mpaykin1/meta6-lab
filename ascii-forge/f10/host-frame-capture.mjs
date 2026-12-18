@@ -1,6 +1,7 @@
 // QA capture after a completed original-scene submission in the same callback.
-export function installHostFrameCapture(window,{beforeScene}={}){
+export function installHostFrameCapture(window,{beforeScene,afterFrame}={}){
   if(beforeScene!==undefined&&typeof beforeScene!=='function')throw Error('Invalid source capture hook');
+  if(afterFrame!==undefined&&typeof afterFrame!=='function')throw Error('Invalid completed-frame hook');
   const host=window.__isle.forgeHost,renderer=host.renderer;
   const original=window.requestAnimationFrame,rafDescriptor=Object.getOwnPropertyDescriptor(window,'requestAnimationFrame');
   const nativeRender=renderer.render,renderDescriptor=Object.getOwnPropertyDescriptor(renderer,'render');
@@ -21,6 +22,7 @@ export function installHostFrameCapture(window,{beforeScene}={}){
       const gl=renderer.getContext();
       if(gl.isContextLost()||gl.getParameter(gl.FRAMEBUFFER_BINDING)!==null)throw Error('No completed host canvas frame');
       gl.finish();state.png=renderer.domElement.toDataURL('image/png');
+      if(afterFrame)state.extra=afterFrame();
     }catch(error){state.error=error.message;}
   });
   renderer.render=renderWrapper;window.requestAnimationFrame=wrapper;

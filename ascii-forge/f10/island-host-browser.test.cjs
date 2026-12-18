@@ -9,17 +9,30 @@ const {probeHostMesh}=require('./host-mesh-probe.cjs');
 const {probeDryRoute}=require('./host-route.cjs');
 const {browserBundle,phoneViewport}=require('./browser-bundle.cjs');
 
-async function frame(page,{fragmentReject}={}){
-  await page.evaluate(async fragmentReject=>{
+async function frame(page,{fragmentReject,finalContribution=false}={}){
+  await page.evaluate(async({fragmentReject,finalContribution})=>{
     const {installHostFrameCapture}=await import('/ascii-forge/f10/host-frame-capture.mjs');
-    window.__f10Capture=installHostFrameCapture(window,fragmentReject===undefined?{}:{beforeScene:()=>window.__f10Fragments.arm(fragmentReject)});
-  },fragmentReject);
+    const options=fragmentReject===undefined?{}:{beforeScene:()=>window.__f10Fragments.arm(fragmentReject)};
+    if(finalContribution)options.afterFrame=()=>{
+      const host=window.__isle.forgeHost,mesh=window.__f10SceneProbe.layer.mesh,depth=mesh.material.depthFunc;
+      const time=window.__isle.G.time,matrix=host.camera.matrixWorld.toArray(),projection=host.camera.projectionMatrix.toArray(),gl=host.renderer.getContext();
+      if(typeof window.__realAscii?.captureView!=='function')throw Error('Original ASCII frame path unavailable');
+      let hidden,recovery;
+      try{mesh.material.depthFunc=host.THREE.NeverDepth;window.__realAscii.captureView(false);gl.finish();hidden=host.renderer.domElement.toDataURL('image/png');}
+      finally{mesh.material.depthFunc=depth;}
+      window.__realAscii.captureView(false);gl.finish();recovery=host.renderer.domElement.toDataURL('image/png');
+      if(time!==window.__isle.G.time||!matrix.every((v,i)=>v===host.camera.matrixWorld.elements[i])||!projection.every((v,i)=>v===host.camera.projectionMatrix.elements[i]))throw Error('Counterfactual changed original clock/camera');
+      return {hidden,recovery,time,renderPath:'original captureView(false) / Av(0)',extraSourceRenders:2};
+    };
+    window.__f10Capture=installHostFrameCapture(window,options);
+  },{fragmentReject,finalContribution});
   let state;
   try{
     await page.waitForFunction(()=>window.__f10Capture.state.png||window.__f10Capture.state.error,null,{polling:100,timeout:90000});
     state=await page.evaluate(()=>window.__f10Capture.state);
   }finally{await page.evaluate(()=>{window.__f10Capture.restore();delete window.__f10Capture;});}
-  assert.equal(state.error,null);return Buffer.from(state.png.split(',')[1],'base64');
+  assert.equal(state.error,null);const png=Buffer.from(state.png.split(',')[1],'base64');
+  return finalContribution?{png,extra:state.extra}:png;
 }
 async function worldColors(page,png){
   return page.evaluate(async encoded=>{

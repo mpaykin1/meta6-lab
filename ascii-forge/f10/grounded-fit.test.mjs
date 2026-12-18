@@ -18,3 +18,13 @@ test('lateral search escapes high ground blocking every forward-only candidate',
   const candidate=findGroundedFit(THREE,camera,cells,options);
   assert.ok(candidate);assert.notEqual(candidate.offset,0);
 });
+test('occupied mode keeps every real cell corner inside original projection',()=>{
+  const camera=new THREE.PerspectiveCamera(50,844/390,.1,200);camera.position.set(50,12,80);camera.lookAt(50,0,50);camera.updateMatrixWorld();
+  const cells=[[0,0,0,1],[4,8,4,3]],voxelSize=.5;
+  const fit=findGroundedFit(THREE,camera,cells,{terrainSize:[100,100],heightAt:()=>0,voxelSize,occupiedCorners:true});assert.ok(fit);
+  const point=new THREE.Vector3();
+  for(const c of cells)for(let i=0;i<8;i++){
+    point.set(fit.anchor[0]+(c[0]+(i&1?1:0))*voxelSize,fit.anchor[1]+(c[1]+(i&2?1:0))*voxelSize,fit.anchor[2]+(c[2]+(i&4?1:0))*voxelSize).project(camera);
+    assert.ok(Math.abs(point.x)<=.84+1e-12&&Math.abs(point.y)<=.84+1e-12&&point.z>=-1&&point.z<=1);
+  }
+});

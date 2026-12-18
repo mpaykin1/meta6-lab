@@ -20,6 +20,7 @@ assert.deepEqual(original,report.proposedGroundedFit,'Snapshot does not reproduc
 const distances=Array.from({length:37},(_,i)=>8+i*2),offsets=[0];
 for(let i=2;i<=30;i+=2)offsets.push(-i,i);
 const expanded=findGroundedFit(THREE,camera,cells,{...options,distances,offsets});
+const occupiedProposal=findGroundedFit(THREE,camera,cells,{...options,occupiedCorners:true});
 const dryAreas=[];
 if(report.originalTerrain.waterLevel!==undefined){
   assert.ok(Number.isFinite(report.originalTerrain.waterLevel));
@@ -34,4 +35,4 @@ if(report.originalTerrain.waterLevel!==undefined){
 }
 const nearestDryAreas=dryAreas.slice(0,3).map(area=>({...area,route:findDryRoute(report.originalTerrain,
   [Math.floor(report.playerPosition[0]),Math.floor(report.playerPosition[2])],[area.x,area.z])}));
-console.log(JSON.stringify({measurement:'offline projected box and stand-map route; not native visibility or physics traversal proof',capturedProposal:original,expandedCandidates:distances.length*offsets.length,expandedProposal:expanded,nearestDryAreas}));
+console.log(JSON.stringify({measurement:'offline projected bounds and stand-map route; not native visibility or physics traversal proof',capturedProposal:original,expandedCandidates:distances.length*offsets.length,expandedProposal:expanded,occupiedProposal,nearestDryAreas}));

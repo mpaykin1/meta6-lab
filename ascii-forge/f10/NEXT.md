@@ -963,3 +963,13 @@ NEXT: execute proposed waypoints with trusted keyboard and live position/safety 
 - QA helper3008bytes (3.008KB), published runtime delta0 KB; data/ray56.167KB/hostcopy1311.543KB unchanged. Protected/reference/accepted untouched.
 
 NEXT: stop route trials; observed original path succeeds. Replace conservative empty AABB-corner fitting with projection of actual occupied-cell corners (creation-time only), preserving original camera/terrain/depth. Then apply candidate experimentally and measure real final-native>=15%/edge0/mutual occlusion. Bounds proxy is not silhouette acceptance; PR498 draft.
+
+## 18.12.2026 · executor1 · actual occupied-cell projection mode
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; own e8f850e clean. Added optional occupiedCorners mode to grounded-fit: projects all8corners of EVERY actual material cell instead of empty corners of whole AABB. Creation-time only, same original camera/near/far/margin/terrain; default box mode preserved for exact old snapshot reproduction. Projected screen rectangle still NOT native silhouette ownership.
+- Third unit uses actual Three160 and independently checks every actual cell corner of returned candidate inside original ±.84NDC/near/far. Existing box/lateral/immutability tests retained;3/3PASS. Existing CI already runs this test file.
+- Source snapshot analyzer now also reports occupiedProposal on original63grid. Exact captured box proposal still reproduces before extra analysis. Both actual original-game snapshots (start dry-area capture and successfully reached plateau capture) return occupiedProposal:null; therefore empty AABB corners ALONE are not the demonstrated blocker at those poses. A separate1%search-margin experiment also yieldednull, reverted; committed margin remains8%, native>=15%/edge0 untouched.
+- Repro commands node --test ascii-forge/f10/grounded-fit.test.mjs; node scripts/ascii-forge/search-grounded-snapshot.mjs ../f10-dry-area-dec18/chromium-placement.json and ../f10-route-follow-dec18/chromium-placement.json =>exit0. These are new geometry tests against existing real snapshots, not new gameplay/independent review.
+- Helper remains QA/offline only; published runtime delta0 KB. Data/ray56.167KB/hostcopy1311.543KB unchanged; accepted/reference untouched.
+
+NEXT: stop blaming conservative AABB alone or retrying same player route. Inspect ORIGINAL camera zoom/orbit input controls and, if available, exercise real user controls to obtain a useful view after reached plateau; never write camera/rig fields. Then new exact snapshot and occupied candidate search before actual native placement/area/edge/mutual-depth tests. PR498 draft.

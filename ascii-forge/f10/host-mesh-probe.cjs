@@ -42,7 +42,7 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
       try{return nativeRender.call(this,scene,camera,...args);}finally{records.push(record);active=null;}
     };
     renderer.render=wrapper;host.scene.add(layer.mesh);
-    window.__f10SceneProbe={layer,volume,surfaces,uploader,records,
+    window.__f10SceneProbe={layer,volume,surfaces,uploader,records,sourceCells:cells,
       close(){
         if(renderer.render!==wrapper)throw Error('Scene probe renderer ownership changed');renderer.render=nativeRender;
         const textures=renderer.info.memory.textures,geometries=renderer.info.memory.geometries;
@@ -56,6 +56,7 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
   // Persist placement before GPU assertions can fail and dispose the probe.
   const placement=await page.evaluate(async()=>{
     const {fitPlacement}=await import('/ascii-forge/f10/fit-placement.mjs');
+    const {groundPlacement}=await import('/ascii-forge/f10/ground-placement.mjs');
     const p=window.__f10SceneProbe,host=window.__isle.forgeHost,camera=host.camera;
     const terrainFootprint=[];
     for(const x of [0,.5,1])for(const z of [0,.5,1]){
@@ -70,6 +71,9 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
     return {time:window.__isle.G.time,base:p.volume.base,size:p.volume.size,
       voxelSize:p.volume.voxelSize,eye:camera.getWorldPosition(new window.__isle.forgeHost.THREE.Vector3()).toArray(),
       projection:camera.projectionMatrix.toArray(),terrainFootprint,
+      proposedGroundPlacement:groundPlacement(p.sourceCells,{sourceOrigin:[0,0,0],
+        anchorXZ:[p.volume.base[0]-p.volume.sourceMinimum[0]*p.volume.voxelSize,p.volume.base[2]-p.volume.sourceMinimum[2]*p.volume.voxelSize],
+        terrainSize:host.terrainSize,heightAt:host.terrainHeight,voxelSize:p.volume.voxelSize}),
       proposedBoxFit:fitPlacement(window.__isle.forgeHost.THREE,camera,p.volume.size.map(n=>n*p.volume.voxelSize)),
       appliedPlacement:'original fixed12m fixture; proposed fit is diagnostic only'};
   });

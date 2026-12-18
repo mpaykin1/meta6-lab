@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-18T11:17:15.779Z",
+  "generated_at": "2026-12-18T11:31:19.269Z",
   "sha": {
-    "lab": "d184aece4ff2ff7d62fd057fac9a58997673f1b2",
+    "lab": "f51b9578f77ce00c6371847bbfc46a64f27be061",
     "mg": "f3ef43d24820ad43b41e212c163ed7656897eb3a"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/50283763272",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/50286163655",
   "review": {
     "protected": [
       {
@@ -629,9 +629,8 @@
         "url": "https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42656155211"
       },
       "B1": {
-        "value": "не подтверждено",
-        "reason": "нет успешного завершённого прогона main: https://github.com/mpaykin1/meta6-lab/actions/runs/42647943082",
-        "url": "https://api.github.com/repos/mpaykin1/meta6-lab/actions/runs/42647943082"
+        "value": "подтверждено",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50283763234"
       },
       "P1": {
         "value": "не подтверждено",
@@ -1711,7 +1710,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3867,
+      "count": 3869,
       "folders": "нет данных"
     },
     "mg": {

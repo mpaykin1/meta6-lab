@@ -298,5 +298,65 @@
     "normal": "generated-living-light/c2eb706ac6748369/normal.png",
     "cavity": "generated-living-light/c2eb706ac6748369/cavity.png",
     "height": "generated-living-light/c2eb706ac6748369/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/truth_machine/metal.png": {
+    "sha256": "99425cd96cbbe5a7fc7a6eecc9cf28e20abe91bc878c7bef4c330e4ff4cc44ec",
+    "normal": "generated-living-light/2877a1456dcf3156/normal.png",
+    "cavity": "generated-living-light/2877a1456dcf3156/cavity.png",
+    "height": "generated-living-light/2877a1456dcf3156/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/truth_machine/wall.png": {
+    "sha256": "59b957a8a28c651e68d6565d747be9ef1bb9c29155e34964353bd75351a4a604",
+    "normal": "generated-living-light/44a28eb9224782d1/normal.png",
+    "cavity": "generated-living-light/44a28eb9224782d1/cavity.png",
+    "height": "generated-living-light/44a28eb9224782d1/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/white_house/concrete.png": {
+    "sha256": "8cc7f0c6b575c1159fb1d8aebc70705aeb98e0e1ca58d846429521666899bb09",
+    "normal": "generated-living-light/f1f01efcd08d9f72/normal.png",
+    "cavity": "generated-living-light/f1f01efcd08d9f72/cavity.png",
+    "height": "generated-living-light/f1f01efcd08d9f72/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/white_house/ground_fill.png": {
+    "sha256": "cc66ea56c5e4cba2d297696b3bf0b3d20d2c9ab376afdbc458a9327a2aa4dbb6",
+    "normal": "generated-living-light/5eb741f9c98eaf7b/normal.png",
+    "cavity": "generated-living-light/5eb741f9c98eaf7b/cavity.png",
+    "height": "generated-living-light/5eb741f9c98eaf7b/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/white_house/ground_top.png": {
+    "sha256": "db27383b47c34e1e705934d8148731e86d53bcb195af3cce1d171cd7eff851ff",
+    "normal": "generated-living-light/6023c9da594a7488/normal.png",
+    "cavity": "generated-living-light/6023c9da594a7488/cavity.png",
+    "height": "generated-living-light/6023c9da594a7488/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/white_house/metal.png": {
+    "sha256": "99425cd96cbbe5a7fc7a6eecc9cf28e20abe91bc878c7bef4c330e4ff4cc44ec",
+    "normal": "generated-living-light/d55ad1caa160e8a6/normal.png",
+    "cavity": "generated-living-light/d55ad1caa160e8a6/cavity.png",
+    "height": "generated-living-light/d55ad1caa160e8a6/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/white_house/wall.png": {
+    "sha256": "5e9abf0a281a57c96f9cffaffd70901f977d5fc1feabc46f8cdf688dab56f6d1",
+    "normal": "generated-living-light/5e4f58635ac39987/normal.png",
+    "cavity": "generated-living-light/5e4f58635ac39987/cavity.png",
+    "height": "generated-living-light/5e4f58635ac39987/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/ui/icons/wall.png": {
+    "sha256": "7aad9000342a33e851803cc5ef779580e82582f28d297120935f7d842dfd0db2",
+    "normal": "generated-living-light/eb9d9cab92db5b0a/normal.png",
+    "cavity": "generated-living-light/eb9d9cab92db5b0a/cavity.png",
+    "height": "generated-living-light/eb9d9cab92db5b0a/height.png"
+  },
+  "reference/skins/rusty-robot.png": {
+    "sha256": "143d913ba86d16bc4a576033da5bb4240a68150d0a63d18b5ac9e50fedc43df5",
+    "normal": "generated-living-light/be3068e4c84c6fcc/normal.png",
+    "cavity": "generated-living-light/be3068e4c84c6fcc/cavity.png",
+    "height": "generated-living-light/be3068e4c84c6fcc/height.png"
+  },
+  "shared/components/pod-i-nad/textures/tiles/bark.png": {
+    "sha256": "29177aba0d6b09a946c3cdda32d801996979862c89c8294fbbf99fc395389e0f",
+    "normal": "generated-living-light/15087f9eee320784/normal.png",
+    "cavity": "generated-living-light/15087f9eee320784/cavity.png",
+    "height": "generated-living-light/15087f9eee320784/height.png"
   }
 }

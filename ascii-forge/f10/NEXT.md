@@ -916,3 +916,12 @@ NEXT: stop repeating these500ms A/D walks. Need larger justified reachable open 
 - Runtime delta0 KB; data/ray56.167KB/hostcopy1311.529KB unchanged. New snapshot and analyzer are QA artifacts/tooling, no game assets. Original/accepted/reference untouched.
 
 NEXT: do not rerun same pose/grid. Use original movement/jump controls to reach a broad level area (possibly uphill plateau, where camera follows player height), then capture new exact pose/terrain and reuse offline search before applying candidate. No debug teleports/camera edits/threshold changes. Final native>=15%/edge0/mutual occlusion still required, PR498 draft.
+
+## 18.12.2026 · executor2 · source-height area search and real S route
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; own3657886 clean. Used actual saved64×64 source height field to locate nearest9×9tile patch with height spread<=1: center[53,48]/[53,49],height1,6.52m from initial player. This geometric patch search is NOT a navigable-path or collision proof.
+- Temporarily changed existing trusted-navigation scenario to KeyS toward positive x:1500ms, then3000ms, both actual original-game Chromium landscape isolated1.66/Chrome1259/pinned source. F10_SCREENSHOTS../f10-open-ground-s-dec18 and ../f10-open-ground-s3-dec18 node ascii-forge/f10/island-host-browser.test.cjs =>both exit0 with original GPU/source/disposal assertions preserved and trusted down/up recorded.
+- Actual positions initial[46.5,4,48.5]→[49.7186257,2.4638784,47.7682761] (1.5s) and [49.6765432,2.5414836,47.6564381] (3s). Both fail to reach intended x53 area; proposedGroundedFit staysnull. Longer wall-clock hold is NOT evidence of proportionally more original simulation time or a diagnosed collision; current artifacts do not distinguish timing vs obstruction.
+- Rejected both route changes and restored EXACT accepted KeyA500ms navigation scenario; no runtime/test code diff retained. Source runtime+ray56.167KB/hostcopy1311.529KB unchanged, accepted/reference untouched. Own real-input experiments, not independent review/physical phone.
+
+NEXT: stop blind longer S holds. Add original G.time and position sampling during trusted input to distinguish simulation progress from blocked movement, then choose a reachable route/real jump if source collision requires it. Saved source-height area alone cannot establish accessibility. Keep original controls/camera/depth; final placement/native gates open, PR498 draft.

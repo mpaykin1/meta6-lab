@@ -1,0 +1,62 @@
+{
+  "asset-packs/incoming/make-lies-great-again/backgrounds/manhattan/far.png": {
+    "sha256": "58e645bf170cbd29355f78f5af277f85141f1e2c7c259995e89aff5990bd53e5",
+    "normal": "generated-living-light/6e14120fb8816257/normal.png",
+    "cavity": "generated-living-light/6e14120fb8816257/cavity.png",
+    "height": "generated-living-light/6e14120fb8816257/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/manhattan/mid.png": {
+    "sha256": "0d4c17ae48de8d820e5f33dc3960d2c71569415fba69cd98007fb700028790f9",
+    "normal": "generated-living-light/4863666bfa9b9b50/normal.png",
+    "cavity": "generated-living-light/4863666bfa9b9b50/cavity.png",
+    "height": "generated-living-light/4863666bfa9b9b50/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/manhattan/near.png": {
+    "sha256": "8552b028c44efd4c8017db1ac1460fd785eff644297ae100c3960dc6fd7c38d4",
+    "normal": "generated-living-light/0bdc54fe59530582/normal.png",
+    "cavity": "generated-living-light/0bdc54fe59530582/cavity.png",
+    "height": "generated-living-light/0bdc54fe59530582/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/moon_resort/far.png": {
+    "sha256": "158437dedf390dd2f223839e431c0913fb7d1cf3cfb44d2be1003194350b5d00",
+    "normal": "generated-living-light/2c7a9eb34a4657e6/normal.png",
+    "cavity": "generated-living-light/2c7a9eb34a4657e6/cavity.png",
+    "height": "generated-living-light/2c7a9eb34a4657e6/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/moon_resort/mid.png": {
+    "sha256": "7da09c7c7f238fd4ee66488710795f30c5b95d1c6d297b614869f8ce62783123",
+    "normal": "generated-living-light/562fbfa634af4b5d/normal.png",
+    "cavity": "generated-living-light/562fbfa634af4b5d/cavity.png",
+    "height": "generated-living-light/562fbfa634af4b5d/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/moon_resort/near.png": {
+    "sha256": "722264f50c25e12b810e5473be5b6aaf22fea3c2fada6f817269c824d892ae37",
+    "normal": "generated-living-light/167403ce9fae2d02/normal.png",
+    "cavity": "generated-living-light/167403ce9fae2d02/cavity.png",
+    "height": "generated-living-light/167403ce9fae2d02/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/rally/far.png": {
+    "sha256": "1a5790abb5b921b692207718ea28329e4ab04222c916f7936e3283a68af04b07",
+    "normal": "generated-living-light/9e8ffbac8ce0d39e/normal.png",
+    "cavity": "generated-living-light/9e8ffbac8ce0d39e/cavity.png",
+    "height": "generated-living-light/9e8ffbac8ce0d39e/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/rally/mid.png": {
+    "sha256": "66b8e80cc839f26f33aaa63895dfc9f6a6e1762287b90b75d36090483661fc3f",
+    "normal": "generated-living-light/c785ad616aa7caf4/normal.png",
+    "cavity": "generated-living-light/c785ad616aa7caf4/cavity.png",
+    "height": "generated-living-light/c785ad616aa7caf4/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/rally/near.png": {
+    "sha256": "c4b86ad1942ef13f497576158507ed1a6bfc65aad3eb1b19a95f9f96c7e74db5",
+    "normal": "generated-living-light/7d153f4d7e5925ac/normal.png",
+    "cavity": "generated-living-light/7d153f4d7e5925ac/cavity.png",
+    "height": "generated-living-light/7d153f4d7e5925ac/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/reptile_hq/far.png": {
+    "sha256": "e5a83b3d974e70fe6c78a7486ae71a12fe26da479b2abdfdbdf7fc22e3ee2394",
+    "normal": "generated-living-light/8fe632e397dd7a10/normal.png",
+    "cavity": "generated-living-light/8fe632e397dd7a10/cavity.png",
+    "height": "generated-living-light/8fe632e397dd7a10/height.png"
+  }
+}

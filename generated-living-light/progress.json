@@ -238,5 +238,65 @@
     "normal": "generated-living-light/2005f3ba8fd8f5d5/normal.png",
     "cavity": "generated-living-light/2005f3ba8fd8f5d5/cavity.png",
     "height": "generated-living-light/2005f3ba8fd8f5d5/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/reptile_hq/metal.png": {
+    "sha256": "99425cd96cbbe5a7fc7a6eecc9cf28e20abe91bc878c7bef4c330e4ff4cc44ec",
+    "normal": "generated-living-light/68ce73934dece1bf/normal.png",
+    "cavity": "generated-living-light/68ce73934dece1bf/cavity.png",
+    "height": "generated-living-light/68ce73934dece1bf/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/reptile_hq/wall.png": {
+    "sha256": "585a63e0e3f4e2803ac07f9a332c2cef4a99924b26ec2865aaf52eecc5e29f7c",
+    "normal": "generated-living-light/05cf73aa8320206b/normal.png",
+    "cavity": "generated-living-light/05cf73aa8320206b/cavity.png",
+    "height": "generated-living-light/05cf73aa8320206b/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/studio/concrete.png": {
+    "sha256": "8cc7f0c6b575c1159fb1d8aebc70705aeb98e0e1ca58d846429521666899bb09",
+    "normal": "generated-living-light/d06c122bcf4ee53d/normal.png",
+    "cavity": "generated-living-light/d06c122bcf4ee53d/cavity.png",
+    "height": "generated-living-light/d06c122bcf4ee53d/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/studio/ground_fill.png": {
+    "sha256": "5d0733f3bc9cd803aa7f4851a577ab4705c8cf16bd0da368b4df713c27b9e786",
+    "normal": "generated-living-light/f64f709c66dc6a41/normal.png",
+    "cavity": "generated-living-light/f64f709c66dc6a41/cavity.png",
+    "height": "generated-living-light/f64f709c66dc6a41/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/studio/ground_top.png": {
+    "sha256": "70897e0053584fc65bbde202e6d7044b5d4dc7e96273d15bce2a8dca190c08a3",
+    "normal": "generated-living-light/1b5d26eb41cef8ca/normal.png",
+    "cavity": "generated-living-light/1b5d26eb41cef8ca/cavity.png",
+    "height": "generated-living-light/1b5d26eb41cef8ca/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/studio/metal.png": {
+    "sha256": "99425cd96cbbe5a7fc7a6eecc9cf28e20abe91bc878c7bef4c330e4ff4cc44ec",
+    "normal": "generated-living-light/200177d8c97e0e78/normal.png",
+    "cavity": "generated-living-light/200177d8c97e0e78/cavity.png",
+    "height": "generated-living-light/200177d8c97e0e78/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/studio/wall.png": {
+    "sha256": "b3e4417fb201dcbacaeeb354eed8b851cb51f2ff1f82700a4fac559d851b364e",
+    "normal": "generated-living-light/3f680571eefb9559/normal.png",
+    "cavity": "generated-living-light/3f680571eefb9559/cavity.png",
+    "height": "generated-living-light/3f680571eefb9559/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/truth_machine/concrete.png": {
+    "sha256": "8cc7f0c6b575c1159fb1d8aebc70705aeb98e0e1ca58d846429521666899bb09",
+    "normal": "generated-living-light/35681e3acfcb65d7/normal.png",
+    "cavity": "generated-living-light/35681e3acfcb65d7/cavity.png",
+    "height": "generated-living-light/35681e3acfcb65d7/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/truth_machine/ground_fill.png": {
+    "sha256": "e2f494671d525c9e2e498ef790b225781e13666708ecb905e0290562cc96f0f8",
+    "normal": "generated-living-light/1fb841ad5510020e/normal.png",
+    "cavity": "generated-living-light/1fb841ad5510020e/cavity.png",
+    "height": "generated-living-light/1fb841ad5510020e/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/truth_machine/ground_top.png": {
+    "sha256": "385a746552d46cb9e9c454ce71a19028517342dffcd0a7e9f4601159099fd394",
+    "normal": "generated-living-light/c2eb706ac6748369/normal.png",
+    "cavity": "generated-living-light/c2eb706ac6748369/cavity.png",
+    "height": "generated-living-light/c2eb706ac6748369/height.png"
   }
 }

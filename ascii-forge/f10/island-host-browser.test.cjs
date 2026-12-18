@@ -213,20 +213,34 @@ async function main(){
         assert.ok(result.navigation.samples.every(s=>s.state==='play'&&Number.isFinite(s.time)&&s.position.every(Number.isFinite)),'Invalid live navigation sample');
         for(let i=1;i<result.navigation.samples.length;i++)assert.ok(result.navigation.samples[i].time>=result.navigation.samples[i-1].time,'Original navigation clock reversed');
         result.route=await probeDryRoute(page,{engine,output});
-        // Use the ORIGINAL wheel handler (9% steps, source clamp), no rig writes.
-        await page.evaluate(()=>{
-          const events=[],before=window.__isle.rig.distT,listener=e=>events.push({trusted:e.isTrusted,deltaY:e.deltaY,target:e.target.tagName});
-          window.addEventListener('wheel',listener,true);
-          window.__f10CameraInput={close(){window.removeEventListener('wheel',listener,true);const value={before,after:window.__isle.rig.distT,events};delete window.__f10CameraInput;return value;}};
-        });
+        // Mobile WebKit has no wheel API. Exercise its supported ORIGINAL
+        // pointer camera handler instead; this is mouse input in mobile emulation,
+        // not touch/physical-phone acceptance. Never synthesize DOM events.
+        const cameraMode=process.env.F10_CAMERA_INPUT||(engine==='webkit'?'drag':'wheel');
+        await page.evaluate(mode=>{
+          const events=[],rig=window.__isle.rig,before=mode==='drag'?rig.pitchT:rig.distT;
+          const types=mode==='drag'?['pointerdown','pointermove','pointerup']:['wheel'];
+          const listener=e=>events.push({type:e.type,trusted:e.isTrusted,buttons:e.buttons,deltaY:e.deltaY,target:e.target.tagName});
+          types.forEach(t=>window.addEventListener(t,listener,true));
+          window.__f10CameraInput={close(){types.forEach(t=>window.removeEventListener(t,listener,true));const value={mode,before,after:mode==='drag'?rig.pitchT:rig.distT,events};delete window.__f10CameraInput;return value;}};
+        },cameraMode);
         try{
-          await page.mouse.move(viewport.width*.5,viewport.height*.4);
-          for(let i=0;i<8;i++){await page.mouse.wheel(0,120);await page.waitForTimeout(40);}
-          await page.waitForFunction(()=>Math.abs(window.__isle.rig.dist-window.__isle.rig.distT)<.2,null,{timeout:15000});
+          await page.mouse.move(viewport.width*.5,viewport.height*.3);
+          if(cameraMode==='drag'){
+            await page.mouse.down({button:'right'});
+            try{await page.mouse.move(viewport.width*.5,viewport.height*.3+110,{steps:11});await page.waitForTimeout(250);}
+            finally{await page.mouse.up({button:'right'});}
+            await page.waitForFunction(()=>Math.abs(window.__isle.rig.pitch-window.__isle.rig.pitchT)<.02,null,{timeout:15000});
+          }else{
+            assert.equal(cameraMode,'wheel');
+            for(let i=0;i<8;i++){await page.mouse.wheel(0,120);await page.waitForTimeout(40);}
+            await page.waitForFunction(()=>Math.abs(window.__isle.rig.dist-window.__isle.rig.distT)<.2,null,{timeout:15000});
+          }
         }finally{result.cameraInput=await page.evaluate(()=>window.__f10CameraInput.close());}
         await writeFile(path.join(output,engine+'-camera-input.json'),JSON.stringify(result.cameraInput,null,2));
-        assert.ok(result.cameraInput.events.length>=8&&result.cameraInput.events.every(e=>e.trusted),'Original zoom needs trusted wheel input');
-        assert.ok(result.cameraInput.after>result.cameraInput.before,'Original camera zoom did not respond');
+        assert.ok(result.cameraInput.events.length>=8&&result.cameraInput.events.every(e=>e.trusted),'Original camera needs trusted input');
+        if(cameraMode==='drag')assert.ok(['pointerdown','pointermove','pointerup'].every(t=>result.cameraInput.events.some(e=>e.type===t)),'Original camera needs full pointer gesture');
+        assert.ok(result.cameraInput.after>result.cameraInput.before,'Original camera did not respond');
         result.sceneMesh=await probeHostMesh(page,{engine,output,frame,worldColors});
         const after=await frame(page);await writeFile(path.join(output,engine+'-after.native.png'),after);
         const screenshot=await page.screenshot({path:path.join(output,engine+'-page.png')});

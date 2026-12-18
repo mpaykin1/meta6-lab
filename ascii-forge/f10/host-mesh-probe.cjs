@@ -6,7 +6,7 @@ const {probeVoxelOcclusion}=require('./host-voxel-occlusion.cjs');
 async function probeHostMesh(page,{engine,output,frame,worldColors}){
   // Wait for the original title-to-play camera transition, never set its clock.
   await page.waitForFunction(()=>window.__isle.G.time>=4,null,{timeout:90000});
-  await page.evaluate(async()=>{
+  try{await page.evaluate(async()=>{
     const host=window.__isle.forgeHost,THREE=host.THREE;
     const {build}=await import('/ascii-forge/voxel/parts.js');
     const {createForgeVolume}=await import('/ascii-forge/f10/volume.mjs');
@@ -17,7 +17,10 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
     const shader=await fetch('/forge-ray.json').then(r=>r.json());
     const cells=build('city',[],'build',12,{cx:48,cz:39,y0:20,w:26,d:28,h:43}).cells;
     const fit=findGroundedFit(THREE,host.camera,cells,{terrainSize:host.terrainSize,heightAt:host.terrainHeight});
-    if(!fit)throw Error('No grounded original-camera creation candidate');
+    if(!fit){
+      window.__f10FailedPlacement={projection:host.camera.projectionMatrix.toArray(),cameraMatrixWorld:host.camera.matrixWorld.toArray(),near:host.camera.near,far:host.camera.far,voxelSize:.16,proposedGroundedFit:null,playerPosition:window.__isle.player.pos.toArray(),originalTerrain:{size:Array.from(host.terrainSize),heights:Array.from(window.__isle.world.hgt)}};
+      throw Error('No grounded original-camera creation candidate');
+    }
     const anchor=fit.anchor;
     const volume=createForgeVolume(THREE,cells,{sourceOrigin:[0,0,0],anchor});
     const surfaces=createForgeSurfaces(THREE,volume),uploader=createForgeUploader(THREE,host.renderer,volume);
@@ -53,6 +56,11 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
         delete window.__f10SceneProbe;return released;
       }};
   });
+  }catch(error){
+    const failed=await page.evaluate(()=>{const value=window.__f10FailedPlacement;delete window.__f10FailedPlacement;return value||null;});
+    if(failed)await writeFile(path.join(output,engine+'-failed-placement.json'),JSON.stringify(failed));
+    throw error;
+  }
   let report,released;
   try{
   // Persist placement before GPU assertions can fail and dispose the probe.

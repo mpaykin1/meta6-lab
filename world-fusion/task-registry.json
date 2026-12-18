@@ -4,10 +4,10 @@
   "tasks": [
     {
       "id": "catalog-sources",
-      "status": "claimed",
-      "owner": "world-fusion-catalog-j4rzk33tcod-mxswpm76",
+      "status": "open",
+      "owner": null,
       "implementationCommit": null,
-      "epoch": 1,
+      "epoch": 2,
       "priority": 1,
       "title": "Первые два подтверждённых оригинала",
       "dependencies": [],
@@ -16,7 +16,10 @@
       ],
       "work": "Найти в ChatGPT Library и доступных репозиториях GitHub две первые оригинальные игры из предварительного каталога; подтвердить фактическую свежую рабочую версию, путь/ID, SHA-256, HTML/ZIP, ресурсы и права. Это быстрый старт интеграции, не замена полному инвентарю catalog-html-all и catalog-models-all. Не извлекать 3D-модели из HTML.",
       "acceptance": "Два доступных оригинала имеют точные пути/версии, SHA-256 и открываются самостоятельно; найденные записи добавлены в общий инвентарь без объявления полного каталога готовым.",
-      "claimedAt": "2026-12-18T11:30:23.010Z"
+      "claimedAt": "2026-12-18T11:30:23.010Z",
+      "partialImplementationCommit": "844b63d50730dc5e8d6aeaedbf935ed01e55c447",
+      "note": "Два исходника и защищённый донор сохранены в world-fusion/inventory/initial/sources.json. Хеши, размер и синтаксис inline JS проверены; запуск локальных HTML в текущей среде недоступен. Следующий шаг — реально запустить оба исходника и проверить права/динамические зависимости, затем закрыть.",
+      "releasedAt": "2026-12-18T11:34:15.768Z"
     },
     {
       "id": "catalog-html-all",

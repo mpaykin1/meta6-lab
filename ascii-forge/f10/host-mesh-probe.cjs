@@ -56,10 +56,20 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
   // Persist placement before GPU assertions can fail and dispose the probe.
   const placement=await page.evaluate(async()=>{
     const {fitPlacement}=await import('/ascii-forge/f10/fit-placement.mjs');
-    const p=window.__f10SceneProbe,camera=window.__isle.forgeHost.camera;
+    const p=window.__f10SceneProbe,host=window.__isle.forgeHost,camera=host.camera;
+    const terrainFootprint=[];
+    for(const x of [0,.5,1])for(const z of [0,.5,1]){
+      const wx=p.volume.base[0]+x*p.volume.size[0]*p.volume.voxelSize;
+      const wz=p.volume.base[2]+z*p.volume.size[2]*p.volume.voxelSize;
+      const inside=wx>=0&&wz>=0&&wx<host.terrainSize[0]&&wz<host.terrainSize[1];
+      const ground=inside?host.terrainHeight(wx,wz):null;
+      if(inside&&!Number.isFinite(ground))throw Error('Original terrain height invalid');
+      if(inside&&ground!==window.__isle.world.hgt[Math.floor(wx)+Math.floor(wz)*host.terrainSize[0]])throw Error('Terrain query differs from original height map');
+      terrainFootprint.push({x:wx,z:wz,inside,ground,baseClearance:inside?p.volume.base[1]-ground:null});
+    }
     return {time:window.__isle.G.time,base:p.volume.base,size:p.volume.size,
       voxelSize:p.volume.voxelSize,eye:camera.getWorldPosition(new window.__isle.forgeHost.THREE.Vector3()).toArray(),
-      projection:camera.projectionMatrix.toArray(),
+      projection:camera.projectionMatrix.toArray(),terrainFootprint,
       proposedBoxFit:fitPlacement(window.__isle.forgeHost.THREE,camera,p.volume.size.map(n=>n*p.volume.voxelSize)),
       appliedPlacement:'original fixed12m fixture; proposed fit is diagnostic only'};
   });

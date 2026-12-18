@@ -49,12 +49,12 @@ async function worldColors(page,png){
 async function main(){
   const viewport=phoneViewport(process.env.F10_VIEWPORT),bundle=browserBundle(process.env.F10_PLAYWRIGHT);
   assert.ok(process.env.F10_ISLAND_HTML,'F10_ISLAND_HTML must name the pinned accepted ASCII distribution');
-  const {attachIslandForgeHost,acceptedIsland}=await import('./island-host.mjs');
+  const {attachIslandForgeControls,acceptedIsland}=await import('./island-host.mjs');
   const {extractForgeRayShader}=await import('./ray-shader.mjs');
   const {extractForgeSurfaceModule}=await import('./surface-source.mjs');
   const surfaceModule=extractForgeSurfaceModule(await readFile(path.join(root,'ascii-forge/voxel/index.html'),'utf8'));
   const rayShader=extractForgeRayShader(await readFile(path.join(root,'ascii-forge/voxel/index.html'),'utf8'));
-  const source=await readFile(process.env.F10_ISLAND_HTML),modified=attachIslandForgeHost(source);
+  const source=await readFile(process.env.F10_ISLAND_HTML),modified=attachIslandForgeControls(source);
   // Explicit diagnostic control, never used by the full CI integration gate.
   const baseline=process.argv.includes('--baseline-boot'),candidate=baseline?source:modified;
   const output=process.env.F10_SCREENSHOTS||path.resolve(root,'../f10-host-captures');await mkdir(output,{recursive:true});
@@ -214,12 +214,12 @@ async function main(){
         for(let i=1;i<result.navigation.samples.length;i++)assert.ok(result.navigation.samples[i].time>=result.navigation.samples[i-1].time,'Original navigation clock reversed');
         result.route=await probeDryRoute(page,{engine,output});
         // Mobile WebKit has no wheel API. Exercise its supported ORIGINAL
-        // pointer camera handler instead; this is mouse input in mobile emulation,
+        // accessible zoom buttons instead; this is input in mobile emulation,
         // not touch/physical-phone acceptance. Never synthesize DOM events.
-        const cameraMode=process.env.F10_CAMERA_INPUT||(engine==='webkit'?'drag':'wheel');
+        const cameraMode=process.env.F10_CAMERA_INPUT||(engine==='webkit'?'buttons':'wheel');
         await page.evaluate(mode=>{
           const events=[],rig=window.__isle.rig,before=mode==='drag'?rig.pitchT:rig.distT;
-          const types=mode==='drag'?['pointerdown','pointermove','pointerup']:['wheel'];
+          const types=mode==='drag'?['pointerdown','pointermove','pointerup']:mode==='buttons'?['click']:['wheel'];
           const listener=e=>events.push({type:e.type,trusted:e.isTrusted,buttons:e.buttons,deltaY:e.deltaY,target:e.target.tagName});
           types.forEach(t=>window.addEventListener(t,listener,true));
           window.__f10CameraInput={close(){types.forEach(t=>window.removeEventListener(t,listener,true));const value={mode,before,after:mode==='drag'?rig.pitchT:rig.distT,events};delete window.__f10CameraInput;return value;}};
@@ -231,6 +231,9 @@ async function main(){
             try{await page.mouse.move(viewport.width*.5,viewport.height*.3+110,{steps:11});await page.waitForTimeout(250);}
             finally{await page.mouse.up({button:'right'});}
             await page.waitForFunction(()=>Math.abs(window.__isle.rig.pitch-window.__isle.rig.pitchT)<.02,null,{timeout:15000});
+          }else if(cameraMode==='buttons'){
+            for(let i=0;i<8;i++)await page.getByRole('button',{name:'Отдалить',exact:true}).tap();
+            await page.waitForFunction(()=>Math.abs(window.__isle.rig.dist-window.__isle.rig.distT)<.2,null,{timeout:15000});
           }else{
             assert.equal(cameraMode,'wheel');
             for(let i=0;i<8;i++){await page.mouse.wheel(0,120);await page.waitForTimeout(40);}

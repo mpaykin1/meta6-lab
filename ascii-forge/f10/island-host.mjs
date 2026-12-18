@@ -19,3 +19,10 @@ export function attachIslandForgeHost(bytes) {
   return Buffer.from(html.replace(anchor,
     'window.__isle={forgeHost:Object.freeze({THREE:fh,renderer:Sa,composer:Kr,scene:At,camera:ot,terrainHeight:In,terrainSize:Object.freeze([Xe,bt]),waterLevel:Ut}),G:S,player:D,'));
 }
+
+export function attachIslandForgeControls(bytes){
+  const html=attachIslandForgeHost(bytes).toString('utf8');
+  const end='</body>',entry='<script type="module" src="/ascii-forge/f10/camera-controls-entry.mjs"></script>';
+  if(html.split(end).length!==2)throw Error('Accepted Island body drift');
+  return Buffer.from(html.replace(end,entry+end));
+}

@@ -178,5 +178,65 @@
     "normal": "generated-living-light/8d730307f1a14af9/normal.png",
     "cavity": "generated-living-light/8d730307f1a14af9/cavity.png",
     "height": "generated-living-light/8d730307f1a14af9/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/moon_resort/metal.png": {
+    "sha256": "99425cd96cbbe5a7fc7a6eecc9cf28e20abe91bc878c7bef4c330e4ff4cc44ec",
+    "normal": "generated-living-light/3c38c431eda6f751/normal.png",
+    "cavity": "generated-living-light/3c38c431eda6f751/cavity.png",
+    "height": "generated-living-light/3c38c431eda6f751/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/moon_resort/wall.png": {
+    "sha256": "580156de6f7faeb10448e4ac7dca6631ced9e8ac78463e46a177dd24d6a6ea1a",
+    "normal": "generated-living-light/536b10f9bd6fe50c/normal.png",
+    "cavity": "generated-living-light/536b10f9bd6fe50c/cavity.png",
+    "height": "generated-living-light/536b10f9bd6fe50c/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/rally/concrete.png": {
+    "sha256": "8cc7f0c6b575c1159fb1d8aebc70705aeb98e0e1ca58d846429521666899bb09",
+    "normal": "generated-living-light/7d3d8f6fa74ef1c4/normal.png",
+    "cavity": "generated-living-light/7d3d8f6fa74ef1c4/cavity.png",
+    "height": "generated-living-light/7d3d8f6fa74ef1c4/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/rally/ground_fill.png": {
+    "sha256": "a1475fe7baf43646b710598316716bf02e77aceef004ce1d5f52e53062327567",
+    "normal": "generated-living-light/b90184649d28e1fe/normal.png",
+    "cavity": "generated-living-light/b90184649d28e1fe/cavity.png",
+    "height": "generated-living-light/b90184649d28e1fe/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/rally/ground_top.png": {
+    "sha256": "95002cb9bf1152dc2c14d782f481bdb82a1eb8549a280443f6504472e144b0a2",
+    "normal": "generated-living-light/64a170409a754027/normal.png",
+    "cavity": "generated-living-light/64a170409a754027/cavity.png",
+    "height": "generated-living-light/64a170409a754027/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/rally/metal.png": {
+    "sha256": "99425cd96cbbe5a7fc7a6eecc9cf28e20abe91bc878c7bef4c330e4ff4cc44ec",
+    "normal": "generated-living-light/2e55abfb24976d77/normal.png",
+    "cavity": "generated-living-light/2e55abfb24976d77/cavity.png",
+    "height": "generated-living-light/2e55abfb24976d77/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/rally/wall.png": {
+    "sha256": "4d0bef5fb282cf986f02af137630f3cef4bc805acca1830153abc067de93ab6d",
+    "normal": "generated-living-light/27fc769887867abd/normal.png",
+    "cavity": "generated-living-light/27fc769887867abd/cavity.png",
+    "height": "generated-living-light/27fc769887867abd/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/reptile_hq/concrete.png": {
+    "sha256": "8cc7f0c6b575c1159fb1d8aebc70705aeb98e0e1ca58d846429521666899bb09",
+    "normal": "generated-living-light/9bc7c5f70d65588c/normal.png",
+    "cavity": "generated-living-light/9bc7c5f70d65588c/cavity.png",
+    "height": "generated-living-light/9bc7c5f70d65588c/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/reptile_hq/ground_fill.png": {
+    "sha256": "9def659bec3e853565ce753d8af4e6126f79bbb91f66e3e391c96d38dc8a24ac",
+    "normal": "generated-living-light/bc95bfbb50f2279c/normal.png",
+    "cavity": "generated-living-light/bc95bfbb50f2279c/cavity.png",
+    "height": "generated-living-light/bc95bfbb50f2279c/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/reptile_hq/ground_top.png": {
+    "sha256": "e6317dbd2d9cff8891cb440907582eff6768b0e1c356539cc9ee3c17af4ddb46",
+    "normal": "generated-living-light/2005f3ba8fd8f5d5/normal.png",
+    "cavity": "generated-living-light/2005f3ba8fd8f5d5/cavity.png",
+    "height": "generated-living-light/2005f3ba8fd8f5d5/height.png"
   }
 }

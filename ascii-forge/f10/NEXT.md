@@ -1058,3 +1058,10 @@ NEXT: original-scene GPU depth directions are now demonstrated in BOTH Chrome or
 - Local own regression, not Linux confirmation/independent/physical phone. Fresh Linux CI required before saying that run fixed. Published runtime delta0 KB; data/ray56.167KB/hostcopy1311.543KB unchanged; protected/accepted untouched.
 
 NEXT: inspect NEW SHA Linux Forge first, exact engine/error/artifacts, without treating local Chrome as Linux/WebKit proof. Then final-native ownership>=15%/visibility; current color-effect metric remains not object-ID ownership. PR498 OPEN DRAFT (previously bot-closed16Dec as abandoned, reopened18Dec after reading closure comment), no merge/publication.
+
+## 18.12.2026 · executor3 · actual Linux WebKit reproduction
+
+- Fresh cceaca5 run50271492702/job155054767895 executed real original-host scenario: Chromium PASS, including CURRENT GPU reverse-depth controls. WebKit errors[]/external[] then FAILED at island-host-browser.test.cjs:224:49: mouse.wheel is not supported in mobile WebKit. This is a QA input/platform failure before WebKit depth/native acceptance, not renderer failure. Saved exact reproduction in ci-mobile-wheel-reproduction.json.
+- Read pinned original handler: wheel changes Ge.distT with original9% steps/clamp5.5..20; no touchstart/touchmove zoom handler found. No synthetic wheel, mobile-mode weakening, camera writes or repeat Chrome run. Runtime delta0 KB; protected/source game unchanged. Own CI reproduction, not independent/physical phone.
+
+NEXT: resolve original supported mobile camera interaction/candidate control before rerunning full WebKit. Do not label current CI green; native object ownership>=15%, WebKit depth and physical phone remain open. PR498 stays draft.

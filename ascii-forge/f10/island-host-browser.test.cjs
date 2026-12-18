@@ -9,11 +9,11 @@ const {probeHostMesh}=require('./host-mesh-probe.cjs');
 const {probeDryRoute}=require('./host-route.cjs');
 const {browserBundle,phoneViewport}=require('./browser-bundle.cjs');
 
-async function frame(page){
-  await page.evaluate(async()=>{
+async function frame(page,{fragmentReject}={}){
+  await page.evaluate(async fragmentReject=>{
     const {installHostFrameCapture}=await import('/ascii-forge/f10/host-frame-capture.mjs');
-    window.__f10Capture=installHostFrameCapture(window);
-  });
+    window.__f10Capture=installHostFrameCapture(window,fragmentReject===undefined?{}:{beforeScene:()=>window.__f10Fragments.arm(fragmentReject)});
+  },fragmentReject);
   let state;
   try{
     await page.waitForFunction(()=>window.__f10Capture.state.png||window.__f10Capture.state.error,null,{polling:100,timeout:90000});

@@ -8,6 +8,7 @@ const folder=path.join(root,'ascii-forge/f10'),source=await readFile(path.join(f
 const run=file=>spawnSync(process.execPath,['--test',file],{encoding:'utf8',timeout:10000});
 if(run(path.join(folder,testName)).status!==0)throw Error('Capture baseline failed');
 for(const [name,from,to] of [['unrelated-callback','||state.sceneSubmissions===before',''],
+  ['queued-before-capture','callbackActive&&!prepared','!prepared'],
   ['foreign-scene','if(scene===host.scene&&camera===host.camera)','if(true)'],
   ['failed-submission','const result=nativeRender.call(this,scene,camera,...args);','state.sceneSubmissions++;const result=nativeRender.call(this,scene,camera,...args);']]){
   if(source.split(from).length!==2)throw Error('Capture mutation anchor drift');

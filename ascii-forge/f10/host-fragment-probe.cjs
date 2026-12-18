@@ -50,11 +50,15 @@ async function probeHostFragments(page,{frame,output,engine}){
   const samples=[];
   try{
     for(const reject of [false,true,false]){
-      await page.evaluate(reject=>window.__f10Fragments.arm(reject),reject);
-      await frame(page);
+      const native=await frame(page,{fragmentReject:reject});
       await page.waitForFunction(()=>window.__f10Fragments.ready(),null,{polling:100,timeout:30000});
       const {mask,...sample}=await page.evaluate(()=>window.__f10Fragments.take());
+      assert.equal(native.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+      assert.equal(native.readUInt32BE(16),sample.width,'Native/mask frame width differs');
+      assert.equal(native.readUInt32BE(20),sample.height,'Native/mask frame height differs');
       sample.maskFile=engine+'-fragments-'+samples.length+'.mask.png';
+      sample.nativeFile=engine+'-fragments-'+samples.length+'.native.png';
+      await writeFile(path.join(output,sample.nativeFile),native);
       await writeFile(path.join(output,sample.maskFile),Buffer.from(mask.split(',')[1],'base64'));samples.push(sample);
     }
     await writeFile(path.join(output,engine+'-fragment-observations.json'),JSON.stringify({engine,samples,measurement:'source draw contribution; not final-native ownership'},null,2));

@@ -1,6 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {installHostFrameCapture} from './host-frame-capture.mjs';
+test('probe arming belongs to the captured callback, excluding already queued and foreign submissions',()=>{
+  const queue=[],scene={},camera={},order=[];
+  const renderer={render(){order.push('render');},getContext:()=>({FRAMEBUFFER_BINDING:1,isContextLost:()=>false,getParameter:()=>null,finish(){}}),domElement:{toDataURL:()=>{order.push('png');return 'unit';}}};
+  const window={requestAnimationFrame:callback=>queue.push(callback),__isle:{forgeHost:{renderer,scene,camera}}};
+  // A source RAF already queued before interception must not arm a new probe.
+  window.requestAnimationFrame(()=>renderer.render(scene,camera));
+  const capture=installHostFrameCapture(window,{beforeScene:()=>order.push('arm')});
+  try{
+    queue.shift()(1);assert.deepEqual(order,['render']);assert.equal(capture.state.png,null);
+    window.requestAnimationFrame(()=>renderer.render({},camera));queue.shift()(2);
+    assert.deepEqual(order,['render','render']);assert.equal(capture.state.png,null);
+    window.requestAnimationFrame(()=>renderer.render(scene,camera));queue.shift()(3);
+    assert.deepEqual(order,['render','render','arm','render','png']);assert.equal(capture.state.png,'unit');
+  }finally{capture.restore();}
+});
 
 test('failed original submission is never counted or captured and hooks restore',()=>{
   const queue=[],scene={},camera={};let finishes=0,captures=0;

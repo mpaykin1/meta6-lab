@@ -1,17 +1,21 @@
 // QA capture after a completed original-scene submission in the same callback.
-export function installHostFrameCapture(window){
+export function installHostFrameCapture(window,{beforeScene}={}){
+  if(beforeScene!==undefined&&typeof beforeScene!=='function')throw Error('Invalid source capture hook');
   const host=window.__isle.forgeHost,renderer=host.renderer;
   const original=window.requestAnimationFrame,rafDescriptor=Object.getOwnPropertyDescriptor(window,'requestAnimationFrame');
   const nativeRender=renderer.render,renderDescriptor=Object.getOwnPropertyDescriptor(renderer,'render');
   const state={png:null,error:null,sceneSubmissions:0};
+  let callbackActive=false,prepared=false;
   const renderWrapper=function(scene,camera,...args){
+    if(callbackActive&&!prepared&&!state.png&&!state.error&&scene===host.scene&&camera===host.camera){prepared=true;beforeScene?.();}
     const result=nativeRender.call(this,scene,camera,...args);
     if(scene===host.scene&&camera===host.camera)state.sceneSubmissions++;
     return result;
   };
   const wrapper=callback=>original.call(window,time=>{
     const before=state.sceneSubmissions;
-    try{callback(time);}catch(error){state.error=error.message;throw error;}
+    prepared=false;callbackActive=true;
+    try{callback(time);}catch(error){state.error=error.message;throw error;}finally{callbackActive=false;}
     if(state.png||state.error||state.sceneSubmissions===before)return;
     try{
       const gl=renderer.getContext();

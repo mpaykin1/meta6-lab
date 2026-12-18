@@ -4,6 +4,7 @@ async function probeHostFragments(page,{frame,output,engine}){
   const {captureDimensions}=await import('./capture-dimensions.mjs');
   await page.evaluate(async()=>{
     const {colorReadLayout}=await import('/ascii-forge/f10/color-readback.mjs');
+    const {rayCellWitness}=await import('/ascii-forge/f10/ray-cell-witness.mjs');
     const p=window.__f10SceneProbe,mesh=p.layer.mesh,gl=window.__isle.forgeHost.renderer.getContext();
     if(!mesh.material.fragmentShader.includes('if(h.m==0)discard;'))throw Error('Source miss must discard before sample witness');
     const before=mesh.onBeforeRender,after=mesh.onAfterRender,depth=mesh.material.depthFunc;
@@ -27,15 +28,26 @@ async function probeHostFragments(page,{frame,output,engine}){
       query=gl.createQuery();gl.beginQuery(gl.ANY_SAMPLES_PASSED,query);active=true;requested=false;};
     const afterHook=function(...args){try{if(active){gl.endQuery(gl.ANY_SAMPLES_PASSED);active=false;
       const next=readColor();if(next.type!==pixels.type||next.format!==pixels.format||!next.viewport.every((v,i)=>v===pixels.viewport[i]))throw Error('Original draw viewport/read format changed');
-      const [,,width,height]=next.viewport,mask=new Uint8ClampedArray(width*height*4);let changedPixels=0,edgePixels=0;
+      const [,,width,height]=next.viewport,mask=new Uint8ClampedArray(width*height*4);let changedPixels=0,edgePixels=0,witness=null,bestDistance=Infinity;
       for(let i=0;i<width*height;i++){
         let changed=false;for(let c=0;c<next.wordsPerPixel;c++)if(next.data[i*next.wordsPerPixel+c]!==pixels.data[i*next.wordsPerPixel+c])changed=true;
         const x=i%width,y=Math.floor(i/width),at=((height-1-y)*width+x)*4;mask[at+3]=255;
-        if(changed){changedPixels++;mask[at]=mask[at+1]=mask[at+2]=255;if(x===0||y===0||x===width-1||y===height-1)edgePixels++;}
+        if(changed){changedPixels++;mask[at]=mask[at+1]=mask[at+2]=255;if(x===0||y===0||x===width-1||y===height-1)edgePixels++;
+          const distance=(x-width/2)**2+(y-height/2)**2;if(distance<bestDistance){bestDistance=distance;witness={pixel:[x,y]};}}
+      }
+      if(witness){
+        const host=window.__isle.forgeHost,caster=new host.THREE.Raycaster(),[x,y]=witness.pixel;
+        caster.setFromCamera(new host.THREE.Vector2((x+.5)/width*2-1,(y+.5)/height*2-1),host.camera);
+        witness.origin=caster.ray.origin.toArray();witness.direction=caster.ray.direction.toArray();
+        witness.hit=rayCellWitness({base:p.volume.base,size:p.volume.size,voxelSize:p.volume.voxelSize,cells:p.volume.textures.cells.image.data},witness.origin,witness.direction);
+        if(!witness.hit)throw Error('Source color contribution has no occupied voxel witness');
+        witness.time=window.__isle.G.time;
+        witness.projectedDepth=new host.THREE.Vector3().fromArray(witness.hit.point).project(host.camera).z*.5+.5;
+        witness.measurement='single analytic ray at a source-contributing GPU pixel; not GPU depth readback';
       }
       const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
       canvas.getContext('2d').putImageData(new ImageData(mask,width,height),0,0);
-      contribution={viewport:next.viewport,width,height,readFormat:next.format,readType:next.type,changedPixels,edgePixels,contributionFraction:changedPixels/(width*height),mask:canvas.toDataURL('image/png')};pixels=null;
+      contribution={viewport:next.viewport,width,height,readFormat:next.format,readType:next.type,changedPixels,edgePixels,witness,contributionFraction:changedPixels/(width*height),mask:canvas.toDataURL('image/png')};pixels=null;
     }}finally{after.apply(this,args);}};
     mesh.onBeforeRender=beforeHook;mesh.onAfterRender=afterHook;
     window.__f10Fragments={

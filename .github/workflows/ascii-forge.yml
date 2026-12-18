@@ -35,6 +35,7 @@ jobs:
       - run: node --test ascii-forge/f10/grounded-fit.test.mjs
       - run: node --test ascii-forge/f10/dry-route.test.mjs
       - run: node --test ascii-forge/f10/capture-dimensions.test.mjs
+      - run: node --test ascii-forge/f10/ray-cell-witness.test.mjs
       - run: node scripts/ascii-forge/mutate-artifacts.mjs
       - run: node ascii-forge/check-phrase-artifacts.test.mjs
       - run: node ascii-forge/parser.test.mjs

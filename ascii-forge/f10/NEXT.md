@@ -1016,3 +1016,14 @@ NEXT: do NOT repeat uncontrolled composer replay or accept native difference wit
 - Runtime delta0 KB; data/ray56.167KB/hostcopy1311.543KB unchanged, accepted/reference untouched. Own desktop Chrome regression; Linux WebKit/final aggregate CI and independent/physical phone remain open.
 
 NEXT: native color-effect measurement now has deterministic ORIGINAL-pipeline recovery, but is NOT object-ID ownership. Implement true final ownership/mutual occlusion or use clearly bounded contribution only for candidate ranking; current native effect~5.8% still supplies no>=15%acceptance. Preserve all gates; PR498 draft.
+
+## 18.12.2026 · executor1 · single-ray occupied voxel witness for depth controls
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; own0159f19 clean. Added ray-cell-witness.mjs: ONE analytic ray/volume intersection with bounded grid traversal, parallel-axis/outside/inside handling, no source data writes. This is QA geometry for a single control point, NOT CPU world rendering, a per-pixel ray renderer or an area/ownership mask.
+- Unit PASS: exact cell/material/entry point for known occupied cell, parallel-axis miss, inside start t0, ray-away miss, zero-direction rejection and source-data immutability. Added CI unit step; old tests retained.
+- Source GPU contribution probe selects one changed pixel nearest viewport center. At SAME source draw it derives original Three Raycaster ray, reads actual current volume bytes, requires an occupied geometric hit, and saves ray/hit alongside GPU sample. Negative NeverDepth sample has no witness. Does not claim CPU hit equals measured GPU depth; final metadata explicitly labels analytic rather than GPU depth readback.
+- Actual isolated1.66/Chrome1259/pinned source Chromium390x844 F10_SCREENSHOTS=../f10-ray-witness-dec18 node ascii-forge/f10/island-host-browser.test.cjs > ../f10-ray-witness-dec18.log =>exit0. Positive witness pixel[128,303], material1/cell[40,0,3], t20.41590653/point[45.8698993,6.1707824,51.2360959]; recovery pixel[105,253], material1/cell[40,0,4],t20.50342949. Query true/false/true retained; original controls/ground fit/native recovery/GPU edit/disposal gates pass.
+- Added time/projectedDepth/measurement LABEL fields after actual module load; syntax checked, not called fresh GPU depth proof. Existing source frame camera projection math unchanged; new CI must exercise final metadata version.
+- Published runtime delta0 KB; source/ray56.167KB/hostcopy1311.543KB unchanged, protected/accepted/reference untouched. Own regression, not independent or physical phone.
+
+NEXT: use this actual contributing-pixel analytic point to place diagnostic ordinary triangles just behind/in front of voxel surface, then query actual original depth with positive/negative/recovery controls. Keep original scene/camera and color output untouched for diagnostic occluders; do not call the analytic ray itself mutual-depth acceptance. Native ownership>=15% remains open, PR498 draft.

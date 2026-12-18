@@ -11,7 +11,7 @@ test('only the exact accepted distribution can expose its original host bindings
   assert.deepEqual(source,before,'build helper changed the accepted input');
   assert.equal(createHash('sha256').update(source).digest('hex'),acceptedIsland.sha256);
   // Remove the one port property: all original game bytes must remain identical.
-  const cleaned=candidate.toString('utf8').replace(/forgeHost:Object\.freeze\(\{THREE:[A-Za-z_$][\w$]*,renderer:[A-Za-z_$][\w$]*,composer:[A-Za-z_$][\w$]*,scene:[A-Za-z_$][\w$]*,camera:[A-Za-z_$][\w$]*,terrainHeight:In,terrainSize:Object\.freeze\(\[Xe,bt\]\)\}\),/,'');
+  const cleaned=candidate.toString('utf8').replace(/forgeHost:Object\.freeze\(\{THREE:[A-Za-z_$][\w$]*,renderer:[A-Za-z_$][\w$]*,composer:[A-Za-z_$][\w$]*,scene:[A-Za-z_$][\w$]*,camera:[A-Za-z_$][\w$]*,terrainHeight:In,terrainSize:Object\.freeze\(\[Xe,bt\]\),waterLevel:Ut\}\),/,'');
   assert.deepEqual(Buffer.from(cleaned),source);
   const drift=Buffer.from(source);drift[100]^=1;
   assert.throws(()=>attachIslandForgeHost(drift),/unchanged accepted/);

@@ -19,4 +19,16 @@ assert.deepEqual(original,report.proposedGroundedFit,'Snapshot does not reproduc
 const distances=Array.from({length:37},(_,i)=>8+i*2),offsets=[0];
 for(let i=2;i<=30;i+=2)offsets.push(-i,i);
 const expanded=findGroundedFit(THREE,camera,cells,{...options,distances,offsets});
-console.log(JSON.stringify({measurement:'offline projected box; not native visibility',capturedProposal:original,expandedCandidates:distances.length*offsets.length,expandedProposal:expanded}));
+const dryAreas=[];
+if(report.originalTerrain.waterLevel!==undefined){
+  assert.ok(Number.isFinite(report.originalTerrain.waterLevel));
+  assert.ok(Array.isArray(report.playerPosition)&&report.playerPosition.length===3&&report.playerPosition.every(Number.isFinite));
+  assert.equal(report.originalTerrain.stand.length,heights.length);assert.ok(report.originalTerrain.stand.every(Number.isFinite));
+  for(let z=4;z<size[1]-4;z++)for(let x=4;x<size[0]-4;x++){
+    let low=Infinity,high=-Infinity;
+    for(let dz=-4;dz<=4;dz++)for(let dx=-4;dx<=4;dx++){const h=heights[x+dx+(z+dz)*size[0]];low=Math.min(low,h);high=Math.max(high,h);}
+    if(low>report.originalTerrain.waterLevel&&high-low<=1)dryAreas.push({x,z,low,high,distance:Math.hypot(x-report.playerPosition[0],z-report.playerPosition[2])});
+  }
+  dryAreas.sort((a,b)=>a.distance-b.distance);
+}
+console.log(JSON.stringify({measurement:'offline projected box; not native visibility or walkable-path proof',capturedProposal:original,expandedCandidates:distances.length*offsets.length,expandedProposal:expanded,nearestDryAreas:dryAreas.slice(0,3)}));

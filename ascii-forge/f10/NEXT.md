@@ -934,3 +934,13 @@ NEXT: stop blind longer S holds. Add original G.time and position sampling durin
 - Runtime delta0 KB; source/ray56.167KB/hostcopy1311.529KB unchanged. New data is QA-only. Accepted/reference untouched. Own real-game regression, not independent or physical phone.
 
 NEXT: use recorded original safety/collision state to choose a dry reachable route or real jump; do not repeat S-to-shore holds or diagnose a time bottleneck. Then new terrain/camera snapshot/offline candidate search and actual native placement gates. PR498 draft.
+
+## 18.12.2026 · executor2 · original water threshold / dry-area filtering
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; own688ef6f clean. Read exact accepted MM movement: inWater uses original Ut-.05, deep water invokes original respawn path. Patch water-effect query0; no asset import/Blender/deploy.
+- Separate integration host now exposes ORIGINAL waterLevel:Ut (not a copied guess). Placement snapshot includes original world.stand and actual player position; accepted-source unit removes ONE precise port and recovers exact accepted bytes, unchanged drift rejection.
+- Offline snapshot analyzer now validates source water/player/stand data and filters9×9tile areas to low>ORIGINAL water level and height spread<=1. Keeps old snapshot compatibility when water field absent; never labels area as walkable path. The previous nearest height1 patch was underwater: actual Ut=3.8. This corrects the selection criterion instead of more holds toward that patch.
+- Actual isolated1.66/Chrome1259/pinned source, F10_BROWSERS=chromium F10_VIEWPORT=844x390 F10_SCREENSHOTS=../f10-dry-area-dec18 node ascii-forge/f10/island-host-browser.test.cjs > ../f10-dry-area-dec18.log =>exit0. Original64×64 stand4096 and water3.8 captured; existing input/source/GPU/disposal assertions retained. node scripts/ascii-forge/search-grounded-snapshot.mjs ../f10-dry-area-dec18/chromium-placement.json =>exit0: original null reproduced,1147expandednull; nearest dry areas [26,30],[25,31],[25,30],height6..7,~29.69m from actual post-input player.
+- Hostcopy1311529→1311543bytes (+14bytes/.014KB), SHA1df3a09fb5aa7eba5ea000f1ae15662f34c4a5fae1a196498db75765917ace8e. Data/ray56.167KB unchanged. Accepted/reference untouched; own regression, not independent/physical phone.
+
+NEXT: plan a dry reachable route using ORIGINAL stand map/water threshold, then execute actual controls with safety/time samples; never target the underwater height1 patch again. Dry9×9area does not prove path/headroom/building clearance. Final grounded fit/native>=15%/edge0/mutual occlusion remain open; PR498 draft.

@@ -17,5 +17,5 @@ export function attachIslandForgeHost(bytes) {
   const html=bytes.toString('utf8'),anchor='window.__isle={G:S,player:D,';
   if(html.split(anchor).length!==2)throw Error('Accepted Island host binding drift');
   return Buffer.from(html.replace(anchor,
-    'window.__isle={forgeHost:Object.freeze({THREE:fh,renderer:Sa,composer:Kr,scene:At,camera:ot,terrainHeight:In,terrainSize:Object.freeze([Xe,bt])}),G:S,player:D,'));
+    'window.__isle={forgeHost:Object.freeze({THREE:fh,renderer:Sa,composer:Kr,scene:At,camera:ot,terrainHeight:In,terrainSize:Object.freeze([Xe,bt]),waterLevel:Ut}),G:S,player:D,'));
 }

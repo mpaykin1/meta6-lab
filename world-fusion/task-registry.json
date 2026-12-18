@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "claimProtocol": "Fetch current blob SHA, select unclaimed task, update with SHA; on conflict refetch and retry. Do not start until commit succeeds. Complete only with implementation commit SHA.",
+  "tasks": [
+    {
+      "id": "world-adapter",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null
+    },
+    {
+      "id": "seamless-transition",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null
+    },
+    {
+      "id": "biome-morph",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null
+    },
+    {
+      "id": "atmosphere-bridge",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null
+    },
+    {
+      "id": "story-engine",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null
+    },
+    {
+      "id": "atlas-lithium",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null
+    },
+    {
+      "id": "runtime-validator-expansion",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null
+    }
+  ]
+}

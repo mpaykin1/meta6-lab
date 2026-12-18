@@ -180,17 +180,22 @@ async function main(){
         });
         // Real source-game input, never mutate player/camera coordinates.
         await page.evaluate(()=>{
-          const events=[],listener=e=>{if(e.code==='KeyA')events.push({type:e.type,trusted:e.isTrusted,code:e.code});};
+          const events=[],samples=[],start=performance.now(),listener=e=>{if(e.code==='KeyA')events.push({type:e.type,trusted:e.isTrusted,code:e.code});};
           const before=window.__isle.player.pos.toArray();
+          const sample=()=>{const p=window.__isle.player;samples.push({wallMs:performance.now()-start,time:window.__isle.G.time,state:window.__isle.G.state,
+            position:p.pos.toArray(),safe:p.safe.toArray(),hp:p.hp,inWater:p.inWater,respawn:p.respawn,onGround:p.onGround});};
+          sample();
           window.addEventListener('keydown',listener,true);window.addEventListener('keyup',listener,true);
-          window.__f10Walk={before,events,close(){window.removeEventListener('keydown',listener,true);window.removeEventListener('keyup',listener,true);
-            const value={before,after:window.__isle.player.pos.toArray(),events};delete window.__f10Walk;return value;}};
+          window.__f10Walk={sample,close(){sample();window.removeEventListener('keydown',listener,true);window.removeEventListener('keyup',listener,true);
+            const value={before,after:window.__isle.player.pos.toArray(),events,samples};delete window.__f10Walk;return value;}};
         });
-        try{await page.keyboard.down('a');await page.waitForTimeout(500);}
+        try{await page.keyboard.down('a');for(let i=0;i<5;i++){await page.waitForTimeout(100);await page.evaluate(()=>window.__f10Walk.sample());}}
         finally{try{await page.keyboard.up('a');}finally{result.navigation=await page.evaluate(()=>window.__f10Walk.close());}}
         await writeFile(path.join(output,engine+'-navigation.json'),JSON.stringify(result.navigation,null,2));
         assert.ok(result.navigation.events.some(e=>e.type==='keydown'&&e.trusted)&&result.navigation.events.some(e=>e.type==='keyup'&&e.trusted),'Original game needs trusted key press/release');
         assert.ok(Math.hypot(result.navigation.after[0]-result.navigation.before[0],result.navigation.after[2]-result.navigation.before[2])>.05,'Original player did not move horizontally under real input');
+        assert.ok(result.navigation.samples.every(s=>s.state==='play'&&Number.isFinite(s.time)&&s.position.every(Number.isFinite)),'Invalid live navigation sample');
+        for(let i=1;i<result.navigation.samples.length;i++)assert.ok(result.navigation.samples[i].time>=result.navigation.samples[i-1].time,'Original navigation clock reversed');
         result.sceneMesh=await probeHostMesh(page,{engine,output,frame,worldColors});
         const after=await frame(page);await writeFile(path.join(output,engine+'-after.native.png'),after);
         const screenshot=await page.screenshot({path:path.join(output,engine+'-page.png')});

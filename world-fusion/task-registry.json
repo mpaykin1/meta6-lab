@@ -1,48 +1,611 @@
 {
   "schema": 1,
-  "claimProtocol": "Fetch current blob SHA, select unclaimed task, update with SHA; on conflict refetch and retry. Do not start until commit succeeds. Complete only with implementation commit SHA.",
+  "claimProtocol": "Read current GitHub blob SHA and latest plan, select open dependency-ready task with nonoverlapping paths, CAS update with SHA and unique owner + epoch; on conflict refetch and choose again. Do not start shared work until write succeeds and read-back confirms owner/epoch. Recheck ownership before publication and completion; complete only with verified implementation commit SHA. Never reclaim without confirming old worker stopped; isolated local candidates only when registry unavailable.",
   "tasks": [
+    {
+      "id": "catalog-sources",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 1,
+      "title": "Подтвердить оригиналы и версии",
+      "dependencies": [],
+      "paths": [
+        "world-fusion/inventory"
+      ],
+      "work": "Найти игры по каталогу в Library и meta6/meta6-lab (только чтение исходников); сгруппировать дублеты по проекту, версии и хешу; определить последнюю реально запускаемую версию, HTML/ZIP, ассеты, лицензию и отдельные режимы ASCII. Отдельно учесть standalone-модели без извлечения моделей из HTML.",
+      "acceptance": "Два доступных оригинала имеют точные пути/версии, SHA-256 и открываются самостоятельно; неизвестные записи остаются кандидатами."
+    },
+    {
+      "id": "engine-baseline",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 1,
+      "title": "Свести версии движка и устранить несовместимости",
+      "dependencies": [],
+      "paths": [
+        "world-fusion/engine/modules",
+        "world-fusion/engine/vendor"
+      ],
+      "work": "Сохранить всё из v80 и дополнительные модули установленной ветки v53. Проверить экспорт/импорт и контракты; устранить дублирование авторитетов runtime, narrative, streaming, GPU и транзакций, исправить открытые ошибки асинхронных ресурсов и отката. Не заменять проверенный алгоритм на заглушку.",
+      "acceptance": "Единый канонический движок, разрешены все зависимости; старые функции сохранены или совместимо обёрнуты; нет параллельных владельцев состояния."
+    },
+    {
+      "id": "source-profiles",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 1,
+      "title": "Паспорта двух исходных игр",
+      "dependencies": [
+        "catalog-sources"
+      ],
+      "paths": [
+        "world-fusion/source-profiles"
+      ],
+      "work": "Разобрать исходные JS/GLSL, циклы RAF, сцены, камеры, ресурсы, глобалы, инпут, столкновения, события, движение, сохранения и аудио. Первые кандидаты Knight Atlas Lithium и Elven Kingdoms; если недоступны — выбрать подтверждённые близкие миры, например Afterlight. Не реконструировать отсутствующий оригинал.",
+      "acceptance": "Для каждого из 2 реальных исходников известно, какие функции и ресурсы нужно связать, зафиксированы контрольные сцены и неизменяемые свойства."
+    },
+    {
+      "id": "baseline-player",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 1,
+      "title": "Воспроизводимый запуск исходников",
+      "dependencies": [
+        "source-profiles"
+      ],
+      "paths": [
+        "world-fusion/preview/baseline"
+      ],
+      "work": "Запустить реальные автономные HTML без изменения; выбрать маршрут, камеру, время/seed, мобильное и настольное управление; снять кадры, интервалы кадров, загрузку и доступные показатели памяти на одинаковом профиле.",
+      "acceptance": "Есть сопоставимый запуск двух исходников и известные исходные дефекты. Отсутствующий замер обозначен как неизвестный."
+    },
+    {
+      "id": "host-contract",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 1,
+      "title": "Общий хост runtime",
+      "dependencies": [
+        "engine-baseline",
+        "source-profiles"
+      ],
+      "paths": [
+        "world-fusion/host"
+      ],
+      "work": "Реализовать общий цикл, жизненный цикл, карту координат, renderer/physics/input/camera/clock, GPU pool, журнал ресурсов, шины событий и аудио, staging/freeze/resume/recovery; shared Three.js там, где совместим, для raw WebGL отдельный контролируемый render pass с общими камерой/глубиной/линейным цветом. Исключить iframe-подмену и независимые RAF.",
+      "acceptance": "Хост реально загружает и выгружает сцену, управляет кадром и временем; несовместимость блокируется безопасно."
+    },
     {
       "id": "world-adapter",
       "status": "open",
       "owner": null,
-      "implementationCommit": null
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 1,
+      "title": "Реальная привязка первого оригинала",
+      "dependencies": [
+        "host-contract",
+        "baseline-player"
+      ],
+      "paths": [
+        "world-fusion/adapters/world-a",
+        "world-fusion/preview/world-a"
+      ],
+      "work": "Подключить настоящие build/tick/destroy, ресурсы, материалы, анимации, input и физику первого исходника посредством source-world-binding/shared-scene-adapter либо совместимого адаптера raw WebGL. Переиспользовать оригинал, не делать приближённый макет.",
+      "acceptance": "Игрок управляется в первой оригинальной локации на общем хосте; внешний вид, рельеф, анимации и механики соответствуют исходнику."
     },
     {
-      "id": "seamless-transition",
+      "id": "second-world-adapter",
       "status": "open",
       "owner": null,
-      "implementationCommit": null
-    },
-    {
-      "id": "biome-morph",
-      "status": "open",
-      "owner": null,
-      "implementationCommit": null
-    },
-    {
-      "id": "atmosphere-bridge",
-      "status": "open",
-      "owner": null,
-      "implementationCommit": null
-    },
-    {
-      "id": "story-engine",
-      "status": "open",
-      "owner": null,
-      "implementationCommit": null
-    },
-    {
-      "id": "atlas-lithium",
-      "status": "open",
-      "owner": null,
-      "implementationCommit": null
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 1,
+      "title": "Реальная привязка второго оригинала",
+      "dependencies": [
+        "host-contract",
+        "baseline-player"
+      ],
+      "paths": [
+        "world-fusion/adapters/world-b",
+        "world-fusion/preview/world-b"
+      ],
+      "work": "Привязать второй оригинал независимо; сохранить его шейдеры, модели, проигрывание анимаций и собственные механики при общем времени. Проверить особенности packed Three.js или raw WebGL по факту.",
+      "acceptance": "Две независимо работающие оригинальные сцены на одном контракте; нет новых глобальных конфликтов."
     },
     {
       "id": "runtime-validator-expansion",
       "status": "open",
       "owner": null,
-      "implementationCommit": null
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 1,
+      "title": "Встроенная проверка реального runtime",
+      "dependencies": [
+        "host-contract"
+      ],
+      "paths": [
+        "world-fusion/runtime-validator.mjs",
+        "world-fusion/quality/runtime"
+      ],
+      "work": "Расширить существующий runtime-validator и RegressionGuard: конечные параметры, единственный цикл, загруженные коллизии, опора, лимиты ресурсов, ошибки WebGL, неподвижная симуляция при сбое, состояние до и после rollback. Проверки используются внутри разработки, без самостоятельных отчётов.",
+      "acceptance": "При ошибке не происходит падения в пустоту/порчи сохранения; возврат к рабочей сцене или честная блокировка."
+    },
+    {
+      "id": "shared-coordinate-collision",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 1,
+      "title": "Единые координаты и физическая карта",
+      "dependencies": [
+        "world-adapter",
+        "second-world-adapter"
+      ],
+      "paths": [
+        "world-fusion/integration/physics"
+      ],
+      "work": "Согласовать единицы, up-axis, yaw, transforms, floating origin при необходимости, высоты, единый capsule sweep, slope/step, прыжок, падение, опору, препятствия, collision readiness; использовать world-frame/shared-physics/seam-collision/terrain-height-bridge.",
+      "acceptance": "Игрок и камера не перескакивают при смене координат; обе сцены и шов используют одну пространственную систему и фактические коллайдеры."
+    },
+    {
+      "id": "seamless-transition",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 1,
+      "title": "Первый проходимый бесшовный переход",
+      "dependencies": [
+        "shared-coordinate-collision",
+        "runtime-validator-expansion"
+      ],
+      "paths": [
+        "world-fusion/integration/corridor",
+        "world-fusion/preview/fusion"
+      ],
+      "work": "Сгенерировать органический переход с terrain-stitching, spatial-transition-field, transition-architect, topology, corridor-navigation. Плавно подгружать обе сцены, применять один вес и безопасные двусторонние маршруты. Коммит/отмена и удержание ресурсов — транзакционно.",
+      "acceptance": "Автономный HTML или sandbox URL: игрок проходит из оригинала A в B и обратно без меню, телепорта, чёрного кадра, провала и потери управления."
+    },
+    {
+      "id": "biome-morph",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Органическая среда и геометрия шва",
+      "dependencies": [
+        "seamless-transition"
+      ],
+      "paths": [
+        "world-fusion/integration/biome"
+      ],
+      "work": "Семантические пары камни/стены, деревья/колонны, реки/каналы только при совместимости; непрерывные высоты/нормали, натуральная береговая линия, стабильные маски в depth/color/shadow; исходные ассеты без грубой подмены.",
+      "acceptance": "На двустороннем маршруте нет дыр, скачков текстур, дублирующихся препятствий или мерцания, граница естественна."
+    },
+    {
+      "id": "atmosphere-bridge",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Непрерывный свет, туман, небо, материалы",
+      "dependencies": [
+        "seamless-transition"
+      ],
+      "paths": [
+        "world-fusion/integration/atmosphere"
+      ],
+      "work": "Подключить atmosphere-morph, sky-shadow-morph, pbr-morph/three-pbr-host, shader-bridge. Линейное HDR смешивание, единый tone mapping, тени, экспозиция, цвет, туман, облака; несовместимые материалы оставлять оригинальными вне шва. Раздельные слои: фон, средний, ближний, экран.",
+      "acceptance": "Переход читается как один атмосферный мир; оригинальные материалы и силуэты сохранены, GLSL реально компилируется и нет визуального скачка."
+    },
+    {
+      "id": "player-camera",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Единый герой, камера и управление",
+      "dependencies": [
+        "seamless-transition"
+      ],
+      "paths": [
+        "world-fusion/integration/player"
+      ],
+      "work": "Подключить seamless-camera, unified-player-control, contextual-action-routing, unified-interaction; перенос позы, масштаба, направления, скорости, здоровья, действия; мобильный джойстик и интерактивные подсказки, camera collision, touch и keyboard.",
+      "acceptance": "На мобильном/desktop одинаково понятно идти, прыгать, взаимодействовать и возвращаться, камера не застревает и не сбрасывается."
+    },
+    {
+      "id": "living-animation",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Живые персонажи и окружение",
+      "dependencies": [
+        "player-camera"
+      ],
+      "paths": [
+        "world-fusion/integration/animation"
+      ],
+      "work": "Подключить animation-retargeting и совместимые HYBRID Living Engine/animation-quality/Hero Animator/Sprite Stacking; фазы шага, контакт стоп, root motion, IK где уместно, ткань, дыхание, трава, вода, ветер, механизмы и частицы. Сохранять индивидуальный характер анимаций.",
+      "acceptance": "В кадре одновременно живут герой и мир, движение не перескакивает при смене локации, эффекты не заслоняют управление."
+    },
+    {
+      "id": "time-audio",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Непрерывное время, погода и звук",
+      "dependencies": [
+        "seamless-transition"
+      ],
+      "paths": [
+        "world-fusion/integration/time-audio"
+      ],
+      "work": "Подключить TemporalContinuity, AudioContinuity, единый clock, погодные поля, цикл света и сохранение фаз эффектов; шины звуков, равномощный crossfade без рестарта; управление аудио после жеста пользователя.",
+      "acceptance": "Аудио, свет и анимационные фазы сохраняются вперёд/назад и при загрузке сохранения."
+    },
+    {
+      "id": "inventory-vehicle",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Предметы, здоровье, транспорт",
+      "dependencies": [
+        "player-camera"
+      ],
+      "paths": [
+        "world-fusion/integration/state"
+      ],
+      "work": "Определить стабильные ID предметов, физические состояния, движение транспорта, совместимость и правила переносимости; подключить VehicleContinuity, canonical inventory и transactional snapshots. Не выдавать лишних предметов при возврате.",
+      "acceptance": "Инвентарь, здоровье, скорость и допустимый транспорт переживают переход/отмену без потери или дублирования."
+    },
+    {
+      "id": "story-engine",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Связать реальные сюжеты и причинность",
+      "dependencies": [
+        "world-adapter",
+        "second-world-adapter"
+      ],
+      "paths": [
+        "world-fusion/integration/story"
+      ],
+      "work": "Извлечь реальные события и диалоги без подмены; привязать canonical CausalityEngine/StoryCompiler/QuestFusion/NarrativeDirector/WorldEvolution через стабильные namespace ID. Миры — части одной реальности; многомаршрутная история, изменение мира от действий, журнал знаний, повторный вход. Устаревший UnifiedStoryEngine не назначать второй властью.",
+      "acceptance": "Есть хотя бы одна реальная цепочка событий через обе локации и альтернативный маршрут; отсутствуют тупики, дубли наград и противоречивые факты."
+    },
+    {
+      "id": "persist-recovery",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Сохранение, миграция и атомарный откат",
+      "dependencies": [
+        "inventory-vehicle",
+        "story-engine",
+        "time-audio"
+      ],
+      "paths": [
+        "world-fusion/integration/persistence"
+      ],
+      "work": "Связать WorldMemory, ErrorRecovery, TransitionStateTransaction/ResourceTransaction, историю событий, состояние миров, clock и canonical inventory; восстановление сцен/ресурсов/физики по стабильным ID; отдельная миграция старых сохранений; одна очередь операций, исключить stale load.",
+      "acceptance": "После перезапуска и отказа на любом этапе состояние корректно, ранее выданные награды не дублируются; при неудаче восстановления симуляция не продолжается."
+    },
+    {
+      "id": "atlas-lithium",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Общий Atlas Lithium и экономия ресурсов",
+      "dependencies": [
+        "seamless-transition"
+      ],
+      "paths": [
+        "world-fusion/performance/atlas"
+      ],
+      "work": "Встроить GPU pool/ResourceRegistry/SharedResourceAtlas в реальные хосты; дедупликация по хешу и параметрам, текстурный атлас только при целесообразности, instancing, компрессия, LOD, occlusion, batching; защищённые модели/текстуры не ухудшать без подтверждения.",
+      "acceptance": "Измеримое снижение размера, draw calls или памяти на том же маршруте без неприемлемой потери качества."
+    },
+    {
+      "id": "streaming-performance",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Стриминг и мобильный FPS",
+      "dependencies": [
+        "atlas-lithium",
+        "persist-recovery"
+      ],
+      "paths": [
+        "world-fusion/performance/streaming"
+      ],
+      "work": "Встроить PredictiveStreaming, adaptive-performance и LOD hysteresis; предзагрузка вектором движения, лимиты RAM/ресурсов, cancel при развороте, pinned активные зоны, context loss recovery, динамическое разрешение/тени/частицы. Определить профили устройств, p50/p95 frame time и бюджеты.",
+      "acceptance": "Непрерывная ходьба и повторные переходы без роста ресурсов или скачков; стремиться к 60 FPS, поддержать стабильный мобильный профиль 30 FPS, не утверждать достижение без замеров."
+    },
+    {
+      "id": "effect-inventory",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Каталог лучших эффектов всех исходников",
+      "dependencies": [
+        "catalog-sources",
+        "engine-baseline"
+      ],
+      "paths": [
+        "world-fusion/effects/inventory"
+      ],
+      "work": "Проверить весь каталог игр на свет, тени, воду, отражения, туман, PBR, частицы, ветер, анимации, sprite stacking, рельеф, ASCII/гибрид, камеру, инпут и оптимизации. Ранжировать кандидаты по полезности; сохранить точный донор, версию, диапазон кода, лицензию, зависимости и ограничения.",
+      "acceptance": "Есть переиспользуемый каталог с реальными локаторами; найденный эффект ещё не считается проверенным или установленным."
+    },
+    {
+      "id": "effect-extractor",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Выделение переносимого кода",
+      "dependencies": [
+        "effect-inventory"
+      ],
+      "paths": [
+        "world-fusion/effects/extraction"
+      ],
+      "work": "Соединить HTML importer → discovery → Acorn AST → units/scope/linker/dependencies → extraction → package; расширить безопасный разбор ES-модулей, IIFE/bundles и GLSL uniform/include; обработать ресурсы, импорты и побочные эффекты. Неразрешённые глобалы, eval, динамический код и непонятная лицензия блокируют автоматический перенос.",
+      "acceptance": "Из реального донора получен автономный кандидат с точными зависимостями; исходник не исполняется при анализе."
+    },
+    {
+      "id": "effect-target-host",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Адаптация эффектов к реальной игре",
+      "dependencies": [
+        "effect-extractor",
+        "world-adapter",
+        "second-world-adapter"
+      ],
+      "paths": [
+        "world-fusion/effects/host"
+      ],
+      "work": "Implement explicit per-target bindings for scene/materials, GL context, shaders, global uniforms, update/disposal, resources and quality controls; map required capabilities and versions, preserve namespace, apply only in appropriate atmosphere, no duplicate loop; stage without mutating live scene.",
+      "acceptance": "Один реальный кандидат запускается в изолированной staging-сцене каждой совместимой игры; несовместимость возвращает понятную причину."
+    },
+    {
+      "id": "effect-benchmark",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Измерение реального визуального выигрыша",
+      "dependencies": [
+        "effect-target-host",
+        "baseline-player"
+      ],
+      "paths": [
+        "world-fusion/effects/benchmark"
+      ],
+      "work": "Связать effect-measurement, frame-capture, visual-comparison, frame-evaluation и ranking: одинаковые camera, time, seed, exposure, resolution, device, workload; matched baseline/candidate/reference в нескольких сценах, warm-up, repeated measurements, p50/p95, memory with metric label. Защитить стиль, читаемость, анимацию и геймплей; pixel score не равен красоте.",
+      "acceptance": "Кандидат реально выглядит лучше/уместнее и укладывается в профиль; худшая сцена не имеет недопустимого ухудшения; недоступный замер = не одобрен."
+    },
+    {
+      "id": "effect-transaction",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 2,
+      "title": "Установка и откат в играх",
+      "dependencies": [
+        "effect-benchmark",
+        "persist-recovery"
+      ],
+      "paths": [
+        "world-fusion/effects/installation"
+      ],
+      "work": "Связать effect-adapter/install/distribution/pipeline с оригинальными хостами; изолированная staging, пер-target validate, commit/rollback, защита от гонок, стабильная identity; исключить выдачу утверждений от фиктивной функции host.validate. При неудачной компенсации карантин.",
+      "acceptance": "Один эффект перенесён с донора в другую оригинальную игру, виден в работающем HTML, откат сохраняет прежнее состояние."
+    },
+    {
+      "id": "effect-shared-library",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 3,
+      "title": "Распространение по всему каталогу",
+      "dependencies": [
+        "effect-transaction"
+      ],
+      "paths": [
+        "world-fusion/effects/library"
+      ],
+      "work": "Подключить KnowledgeRegistry/Effect Exchange: версии утверждённых решений, лицензия, capabilities, budgets, совместимость с художественным стилем, откат, зависимости и конфликты. Для каждой игры и каждого approved эффекта вести статус installed/incompatible/deferred/failed с причиной; повторный запуск не дублирует эффект. Улучшение должно быть доступно всем совместимым играм, не обязательно включено во всех.",
+      "acceptance": "Два и более различных совместимых реальных target используют одно решение; неподходящая игра не повреждается. Новые игры получают проверенные общие решения по умолчанию."
+    },
+    {
+      "id": "visual-quality",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 3,
+      "title": "Сохранение индивидуального качества всех миров",
+      "dependencies": [
+        "biome-morph",
+        "atmosphere-bridge",
+        "living-animation",
+        "streaming-performance"
+      ],
+      "paths": [
+        "world-fusion/quality/visual"
+      ],
+      "work": "Использовать доступные скиллы света, ракурса, текстур, animation-quality, game-style-forge, Real ASCII и Hybrid по показаниям. Каталог защищённых деталей: доспехи/камень Knight, STRATA Mayhem, Afterlight механизмы, туман GiantMist, уникальная архитектура. Сравнить кадры/анимации и пользовательский контрольный материал; не копировать чужую игру.",
+      "acceptance": "Каждый мир сохраняет стиль, освещение, материалы и целостность героя/окружения; видимый прогресс в оригинальном HTML."
+    },
+    {
+      "id": "expand-compatible-worlds",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 3,
+      "title": "Расширить связанный мир",
+      "dependencies": [
+        "visual-quality",
+        "persist-recovery",
+        "effect-shared-library"
+      ],
+      "paths": [
+        "world-fusion/expansion/compatible"
+      ],
+      "work": "Подключать по одному подтверждённому оригиналу из близких графически миров: Atlas Lithium/Elven Kingdoms/Path to Sky, Organic Cascades, Night Forest, GiantMist/Winter Noir и далее по фактическому каталогу. Для каждого: профиль, адаптер, seam, state, visual/performance и effect coverage.",
+      "acceptance": "Каждый новый мир реально достижим и обратимо проходим; предыдущие не сломаны. Список оставшихся игр берётся из инвентаря."
+    },
+    {
+      "id": "expand-cross-style",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 3,
+      "title": "Связать графически и механически разные миры",
+      "dependencies": [
+        "expand-compatible-worlds"
+      ],
+      "paths": [
+        "world-fusion/expansion/cross-style"
+      ],
+      "work": "Afterlight, Mayhem City, Sand Throne, Echo Infinity, Carved Worlds, NOCTURNE, BLOCKWILD и прочие подтверждённые оригиналы. Строить тематические непрерывные переходы, не навязывать один renderer или общую механику несовместимым сценам; отдельные осознанные режимы только при необходимости.",
+      "acceptance": "Сюжет и управление сохраняются, разные стили сочетаются через реальные пространственные переходы; трудные миры остаются явно незакрытыми."
+    },
+    {
+      "id": "portal-hall",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 3,
+      "title": "Общий холл и социальный мир",
+      "dependencies": [
+        "expand-compatible-worlds",
+        "story-engine"
+      ],
+      "paths": [
+        "world-fusion/expansion/hub"
+      ],
+      "work": "Создать оригинальный живой холл с индивидуальными порталами и естественным приближением вместо меню; связать с графом бесшовного мира. Сезонное совместное строительство, традиции, общий прогресс и вклад игроков. Сетевые функции только после определения серверной модели, изоляции и прав доступа.",
+      "acceptance": "Рабочий автономный холл, из которого можно войти в связанные миры; multiplayer не заявлен без реального сервера."
+    },
+    {
+      "id": "shared-world-server",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 4,
+      "title": "Постоянное общее пространство сообщества",
+      "dependencies": [
+        "portal-hall",
+        "persist-recovery"
+      ],
+      "paths": [
+        "world-fusion/server-integration"
+      ],
+      "work": "При доступных ресурсах связать World_server/MCP с ограниченным API: идентичность игрока, авторитетный серверный state, синхронизация вкладов, конфликты, сохранения, модерация и rate limits. Без сети сохранять локальный режим.",
+      "acceptance": "Несколько пользователей действительно видят согласованный мир, либо функция честно остаётся заблокированной."
+    },
+    {
+      "id": "full-world-validation",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 4,
+      "title": "Сквозная проверка всех подключённых миров",
+      "dependencies": [
+        "expand-cross-style",
+        "effect-shared-library",
+        "portal-hall"
+      ],
+      "paths": [
+        "world-fusion/quality/end-to-end"
+      ],
+      "work": "Пройти граф в обе стороны, проверить все развилки, сохранения, управление, сцены, разные мобильные профили, отказ ресурсов/context loss, FPS/память, инвентарь и эффектные решения; устранить исходные и новые блокеры по одному. Сверять полный каталог, не только удачные игры.",
+      "acceptance": "Нет известных блокирующих дефектов; каждая включённая игра имеет реальный прохóд и проверку на регрессии."
+    },
+    {
+      "id": "package-release",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 4,
+      "title": "Собрать и сохранить воспроизводимый общий мир",
+      "dependencies": [
+        "full-world-validation"
+      ],
+      "paths": [
+        "world-fusion/release"
+      ],
+      "work": "Собрать самодостаточный HTML/ZIP или минимальное локальное приложение с исходными правами и ресурсами; не привязывать его к протухшим URL. Запуск в браузере/на мобильном, контроль версии, rollback к последнему рабочему релизу, ссылка на sandbox или Library. Синхронизировать схему скилла и код в допустимых местах.",
+      "acceptance": "Есть рабочая ссылка на игру, единый архив, реальный размер и контрольный запуск. meta6 не изменён."
+    },
+    {
+      "id": "continue-improvement",
+      "status": "open",
+      "owner": null,
+      "implementationCommit": null,
+      "epoch": 0,
+      "priority": 4,
+      "title": "Постоянный FINISH и тиражирование",
+      "dependencies": [
+        "package-release"
+      ],
+      "paths": [
+        "world-fusion/maintenance"
+      ],
+      "work": "Каждый следующий цикл выбирает один ощутимый дефект/улучшение, доводит до рабочего результата, регистрирует решение в общей библиотеке и переносит на совместимые игры. Новые задачи и зависимости пополняют реестр; новых глав и миров не добавлять вместо завершения текущего дефекта.",
+      "acceptance": "Последующие итерации не повторяют занятый участок и сохраняют предыдущий результат; новый игровой билд только после реальных проверок."
     }
-  ]
+  ],
+  "planVersion": "0.81.0",
+  "sourceBaseline": "0.80.0 + preserved installed 0.53 supplementary modules",
+  "planPath": "world-fusion/DEVELOPMENT_PLAN.md"
 }

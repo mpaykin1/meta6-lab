@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict'),{writeFile}=require('node:fs/promises'),path=require('node:path');
 const {probeHostFragments}=require('./host-fragment-probe.cjs');
 const {probeTriangleOcclusion}=require('./host-triangle-occlusion.cjs');
+const {probeVoxelOcclusion}=require('./host-voxel-occlusion.cjs');
 async function probeHostMesh(page,{engine,output,frame,worldColors}){
   // Wait for the original title-to-play camera transition, never set its clock.
   await page.waitForFunction(()=>window.__isle.G.time>=4,null,{timeout:90000});
@@ -109,6 +110,7 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
     });
     const fragments=await probeHostFragments(page,{frame,output,engine});
     const triangleOcclusion=await probeTriangleOcclusion(page,{frame,output,engine});
+    const voxelOcclusion=await probeVoxelOcclusion(page,{frame,output,engine,sourceSample:fragments.samples[0]});
     report=await page.evaluate(()=>{
       const p=window.__f10SceneProbe;
       return {records:p.records,submissions:p.layer.submissions,lastTime:p.layer.lastTime,
@@ -119,6 +121,9 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
     });
     report.fragments=fragments;
     report.triangleOcclusion=triangleOcclusion;
+    report.voxelOcclusion=voxelOcclusion;
+    report.depthOcclusionGate='PASS_GPU_CONTROLS_AT_WITNESS';
+    report.mutualOcclusionScope='near-camera ordinary triangles before voxels; ordinary triangles 2mm behind one contributing occupied-surface ray; not native ownership area';
     assert.ok(report.records.length>=3&&report.submissions>=3);
     assert.ok(report.records.every(r=>r.meshDraws===1&&r.scissorRestored),'Expected one state-safe voxel draw per original scene render');
   }finally{released=await page.evaluate(()=>window.__f10SceneProbe.close());}

@@ -418,5 +418,65 @@
     "normal": "generated-living-light/2e954a0f0df6855f/normal.png",
     "cavity": "generated-living-light/2e954a0f0df6855f/cavity.png",
     "height": "generated-living-light/2e954a0f0df6855f/height.png"
+  },
+  "shared/modules/organic-ascii-terrain/evidence/pc-west.jpg": {
+    "sha256": "8372816f56493f9c599a6ec722997a75d2562f833954e7c37e8f56fff045c19b",
+    "normal": "generated-living-light/d1a3d525d8cc0883/normal.png",
+    "cavity": "generated-living-light/d1a3d525d8cc0883/cavity.png",
+    "height": "generated-living-light/d1a3d525d8cc0883/height.png"
+  },
+  "shared/modules/organic-ascii-terrain/evidence/phone-center.jpg": {
+    "sha256": "bc8ef3748f220418c89a3c1adf67ae5ca43277bf491ccd9147c0cce4a9710fda",
+    "normal": "generated-living-light/bcdfb01cd8c4e5c5/normal.png",
+    "cavity": "generated-living-light/bcdfb01cd8c4e5c5/cavity.png",
+    "height": "generated-living-light/bcdfb01cd8c4e5c5/height.png"
+  },
+  "shared/modules/organic-ascii-terrain/evidence/phone-east.jpg": {
+    "sha256": "f9010353a7ed3fae56f708cdb87895594a6db6d0858a408888ceb6322d41cb33",
+    "normal": "generated-living-light/af3f3c3f2cabc41e/normal.png",
+    "cavity": "generated-living-light/af3f3c3f2cabc41e/cavity.png",
+    "height": "generated-living-light/af3f3c3f2cabc41e/height.png"
+  },
+  "shared/modules/organic-ascii-terrain/evidence/phone-far.jpg": {
+    "sha256": "880edaf72130341d2b5ef590b583d6adda0d534e7a97c3373685885b81c2ca6c",
+    "normal": "generated-living-light/c1a3cb5b219e1c9f/normal.png",
+    "cavity": "generated-living-light/c1a3cb5b219e1c9f/cavity.png",
+    "height": "generated-living-light/c1a3cb5b219e1c9f/height.png"
+  },
+  "shared/modules/organic-ascii-terrain/evidence/phone-north.jpg": {
+    "sha256": "9199d8d9a7ab47cdeba821f622bbe634e5bb8b29c6254b79705ea9b2a2f1025c",
+    "normal": "generated-living-light/d8f08bb4abb175a6/normal.png",
+    "cavity": "generated-living-light/d8f08bb4abb175a6/cavity.png",
+    "height": "generated-living-light/d8f08bb4abb175a6/height.png"
+  },
+  "shared/modules/organic-ascii-terrain/evidence/phone-south.jpg": {
+    "sha256": "72b20c9c7c31c9a2e87148e34cc50a3f5491acfa6d36b9ea98b9030abb35cb8e",
+    "normal": "generated-living-light/9883d5b13bfb0ecf/normal.png",
+    "cavity": "generated-living-light/9883d5b13bfb0ecf/cavity.png",
+    "height": "generated-living-light/9883d5b13bfb0ecf/height.png"
+  },
+  "shared/modules/organic-ascii-terrain/evidence/phone-west.jpg": {
+    "sha256": "0a075407addc0ef985afbedef6e392538fbd1056c6639658c0f6e96f10ac5f7a",
+    "normal": "generated-living-light/189632991f51346b/normal.png",
+    "cavity": "generated-living-light/189632991f51346b/cavity.png",
+    "height": "generated-living-light/189632991f51346b/height.png"
+  },
+  "symphonia/game/a/ext/stone.jpg": {
+    "sha256": "4d26a4954f9b026c935c0921fc12557b932fbe7001da9e13b08adda123b67b7d",
+    "normal": "generated-living-light/7d482ddf634ed784/normal.png",
+    "cavity": "generated-living-light/7d482ddf634ed784/cavity.png",
+    "height": "generated-living-light/7d482ddf634ed784/height.png"
+  },
+  "symphonia/game/a/ext/wood.png": {
+    "sha256": "168f1b65ce2381abdcabd46ad415d0bb198a2a278ea42c6e25c322fda82d3c12",
+    "normal": "generated-living-light/4775e61030d490bf/normal.png",
+    "cavity": "generated-living-light/4775e61030d490bf/cavity.png",
+    "height": "generated-living-light/4775e61030d490bf/height.png"
+  },
+  "symphonia/game/a/mz/rock1.webp": {
+    "sha256": "9bfd9a5556bc6049c8313a8883d898d9bf8a8ce2b4a9f52bce54e7a7842c8f9a",
+    "normal": "generated-living-light/6fe0b76ccc3cf00f/normal.png",
+    "cavity": "generated-living-light/6fe0b76ccc3cf00f/cavity.png",
+    "height": "generated-living-light/6fe0b76ccc3cf00f/height.png"
   }
 }

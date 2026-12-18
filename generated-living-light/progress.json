@@ -58,5 +58,65 @@
     "normal": "generated-living-light/8fe632e397dd7a10/normal.png",
     "cavity": "generated-living-light/8fe632e397dd7a10/cavity.png",
     "height": "generated-living-light/8fe632e397dd7a10/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/reptile_hq/mid.png": {
+    "sha256": "00c2ac81486e8ca890845dfd8631d58ab9fd7c6e808f121be9fdf57fe6b44a82",
+    "normal": "generated-living-light/4e6604b7f6a04a7c/normal.png",
+    "cavity": "generated-living-light/4e6604b7f6a04a7c/cavity.png",
+    "height": "generated-living-light/4e6604b7f6a04a7c/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/reptile_hq/near.png": {
+    "sha256": "70bbcc050c2170bc2656611863582f2497fa0d2ae4f5faf9f0ae069884965471",
+    "normal": "generated-living-light/5c7d8e0db7358b93/normal.png",
+    "cavity": "generated-living-light/5c7d8e0db7358b93/cavity.png",
+    "height": "generated-living-light/5c7d8e0db7358b93/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/studio/far.png": {
+    "sha256": "4283f57765c317d6626c2988954a372c44bf6f7525cb5627a1c9cc3739576027",
+    "normal": "generated-living-light/078ffdf0687c0aa2/normal.png",
+    "cavity": "generated-living-light/078ffdf0687c0aa2/cavity.png",
+    "height": "generated-living-light/078ffdf0687c0aa2/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/studio/mid.png": {
+    "sha256": "1a844feb47c23d3a3fb4d561150cb9a00e5cb4662ed71dbd6974d18881396380",
+    "normal": "generated-living-light/20d7591245bfa776/normal.png",
+    "cavity": "generated-living-light/20d7591245bfa776/cavity.png",
+    "height": "generated-living-light/20d7591245bfa776/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/studio/near.png": {
+    "sha256": "e6f4e0c734dd78399bc95079a6dd2b9980a4cc3eac5ad453a4330ab3e175473c",
+    "normal": "generated-living-light/935802bd4ce1c7f7/normal.png",
+    "cavity": "generated-living-light/935802bd4ce1c7f7/cavity.png",
+    "height": "generated-living-light/935802bd4ce1c7f7/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/truth_machine/far.png": {
+    "sha256": "57ce7a62fb004546266c7a500d4f1c8dab17cc67a33bea9fa6dd609dc8b119e4",
+    "normal": "generated-living-light/af50839bc7696e9e/normal.png",
+    "cavity": "generated-living-light/af50839bc7696e9e/cavity.png",
+    "height": "generated-living-light/af50839bc7696e9e/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/truth_machine/mid.png": {
+    "sha256": "1424bb52451f53cc0f730e706ac6b0d3d8af3e83c96d7710c79e60776bbca9b7",
+    "normal": "generated-living-light/309dab4959c44ff3/normal.png",
+    "cavity": "generated-living-light/309dab4959c44ff3/cavity.png",
+    "height": "generated-living-light/309dab4959c44ff3/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/truth_machine/near.png": {
+    "sha256": "30454de8d8a5ec90027d436ef7163fa832a9171764d28f32e48fc4e953e8464a",
+    "normal": "generated-living-light/c114e77a3b01d484/normal.png",
+    "cavity": "generated-living-light/c114e77a3b01d484/cavity.png",
+    "height": "generated-living-light/c114e77a3b01d484/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/white_house/far.png": {
+    "sha256": "7f28301d7663490bcd5e8b9659f241055b9aae691ee102d5ff6702e5ded84407",
+    "normal": "generated-living-light/20b5ee44b05a5e15/normal.png",
+    "cavity": "generated-living-light/20b5ee44b05a5e15/cavity.png",
+    "height": "generated-living-light/20b5ee44b05a5e15/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/white_house/mid.png": {
+    "sha256": "ed3a60b27d1a57d0a3d23b3b18e307ffdec1279098747a6a6c255ae7165fc539",
+    "normal": "generated-living-light/2de30b1565177052/normal.png",
+    "cavity": "generated-living-light/2de30b1565177052/cavity.png",
+    "height": "generated-living-light/2de30b1565177052/height.png"
   }
 }

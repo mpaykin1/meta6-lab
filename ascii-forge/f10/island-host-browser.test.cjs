@@ -6,6 +6,7 @@ const path=require('node:path');
 const {chromium,webkit}=require(process.env.F10_PLAYWRIGHT||'playwright');
 const root=path.resolve(__dirname,'../..');
 const {probeHostMesh}=require('./host-mesh-probe.cjs');
+const {probeDryRoute}=require('./host-route.cjs');
 const {browserBundle,phoneViewport}=require('./browser-bundle.cjs');
 
 async function frame(page){
@@ -196,6 +197,7 @@ async function main(){
         assert.ok(Math.hypot(result.navigation.after[0]-result.navigation.before[0],result.navigation.after[2]-result.navigation.before[2])>.05,'Original player did not move horizontally under real input');
         assert.ok(result.navigation.samples.every(s=>s.state==='play'&&Number.isFinite(s.time)&&s.position.every(Number.isFinite)),'Invalid live navigation sample');
         for(let i=1;i<result.navigation.samples.length;i++)assert.ok(result.navigation.samples[i].time>=result.navigation.samples[i-1].time,'Original navigation clock reversed');
+        result.route=await probeDryRoute(page,{engine,output});
         result.sceneMesh=await probeHostMesh(page,{engine,output,frame,worldColors});
         const after=await frame(page);await writeFile(path.join(output,engine+'-after.native.png'),after);
         const screenshot=await page.screenshot({path:path.join(output,engine+'-page.png')});

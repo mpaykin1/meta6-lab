@@ -118,5 +118,65 @@
     "normal": "generated-living-light/2de30b1565177052/normal.png",
     "cavity": "generated-living-light/2de30b1565177052/cavity.png",
     "height": "generated-living-light/2de30b1565177052/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/backgrounds/white_house/near.png": {
+    "sha256": "f1362bf75243d49827a1c28e2a164dc6bcfc3d8ae04f737b529587baec50f514",
+    "normal": "generated-living-light/bce36343c9d700e1/normal.png",
+    "cavity": "generated-living-light/bce36343c9d700e1/cavity.png",
+    "height": "generated-living-light/bce36343c9d700e1/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/effects/giant_wall.png": {
+    "sha256": "d34406adb479f4f172a0b7d2d397fe0be5d533cbb2c087812fc74aa5706d951c",
+    "normal": "generated-living-light/d95cabe7d6e2302b/normal.png",
+    "cavity": "generated-living-light/d95cabe7d6e2302b/cavity.png",
+    "height": "generated-living-light/d95cabe7d6e2302b/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/manhattan/concrete.png": {
+    "sha256": "8cc7f0c6b575c1159fb1d8aebc70705aeb98e0e1ca58d846429521666899bb09",
+    "normal": "generated-living-light/a8d6fd0fecd897c5/normal.png",
+    "cavity": "generated-living-light/a8d6fd0fecd897c5/cavity.png",
+    "height": "generated-living-light/a8d6fd0fecd897c5/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/manhattan/ground_fill.png": {
+    "sha256": "9bbf45e96f025a8add6a1ae008deb18d0b780cb1e7040dd4de945aaae5b7b424",
+    "normal": "generated-living-light/767c9d234636d926/normal.png",
+    "cavity": "generated-living-light/767c9d234636d926/cavity.png",
+    "height": "generated-living-light/767c9d234636d926/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/manhattan/ground_top.png": {
+    "sha256": "31f0304c2b80f3e4606427ae8a29550f0858b8c33902e8e86497f0b39cc80a51",
+    "normal": "generated-living-light/590ed0d0099e5fe6/normal.png",
+    "cavity": "generated-living-light/590ed0d0099e5fe6/cavity.png",
+    "height": "generated-living-light/590ed0d0099e5fe6/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/manhattan/metal.png": {
+    "sha256": "99425cd96cbbe5a7fc7a6eecc9cf28e20abe91bc878c7bef4c330e4ff4cc44ec",
+    "normal": "generated-living-light/7f0f4120e560247a/normal.png",
+    "cavity": "generated-living-light/7f0f4120e560247a/cavity.png",
+    "height": "generated-living-light/7f0f4120e560247a/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/manhattan/wall.png": {
+    "sha256": "797ed165c47d41aad8fea537ad1d98a1c52a12a1a733dd506616db9d54909e2f",
+    "normal": "generated-living-light/a9611f0af258dfb8/normal.png",
+    "cavity": "generated-living-light/a9611f0af258dfb8/cavity.png",
+    "height": "generated-living-light/a9611f0af258dfb8/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/moon_resort/concrete.png": {
+    "sha256": "8cc7f0c6b575c1159fb1d8aebc70705aeb98e0e1ca58d846429521666899bb09",
+    "normal": "generated-living-light/df4e3eee4fc35e94/normal.png",
+    "cavity": "generated-living-light/df4e3eee4fc35e94/cavity.png",
+    "height": "generated-living-light/df4e3eee4fc35e94/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/moon_resort/ground_fill.png": {
+    "sha256": "7ca49dc6c515fd7d870991d994ae6f875f6c0217d56a85cc478a5dcb38b1260c",
+    "normal": "generated-living-light/682da50f77bec838/normal.png",
+    "cavity": "generated-living-light/682da50f77bec838/cavity.png",
+    "height": "generated-living-light/682da50f77bec838/height.png"
+  },
+  "asset-packs/incoming/make-lies-great-again/tiles/moon_resort/ground_top.png": {
+    "sha256": "9ddbc59bce687b48e8a0e7d2e8ef66d5512cd0ea815bf094d6e388842c96f5f7",
+    "normal": "generated-living-light/8d730307f1a14af9/normal.png",
+    "cavity": "generated-living-light/8d730307f1a14af9/cavity.png",
+    "height": "generated-living-light/8d730307f1a14af9/height.png"
   }
 }

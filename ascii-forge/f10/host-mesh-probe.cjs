@@ -1,6 +1,7 @@
 // Actual original-scene integration, not a substitute renderer or game acceptance.
 const assert=require('node:assert/strict'),{writeFile}=require('node:fs/promises'),path=require('node:path');
 const {probeHostFragments}=require('./host-fragment-probe.cjs');
+const {probeTriangleOcclusion}=require('./host-triangle-occlusion.cjs');
 async function probeHostMesh(page,{engine,output,frame,worldColors}){
   // Wait for the original title-to-play camera transition, never set its clock.
   await page.waitForFunction(()=>window.__isle.G.time>=4,null,{timeout:90000});
@@ -107,6 +108,7 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
       }finally{gl.bindFramebuffer(gl.READ_FRAMEBUFFER,read);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,draw);gl.deleteFramebuffer(fb);}
     });
     const fragments=await probeHostFragments(page,{frame,output,engine});
+    const triangleOcclusion=await probeTriangleOcclusion(page,{frame,output,engine});
     report=await page.evaluate(()=>{
       const p=window.__f10SceneProbe;
       return {records:p.records,submissions:p.layer.submissions,lastTime:p.layer.lastTime,
@@ -116,6 +118,7 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
         visibleObjectGate:'UNVERIFIED',depthOcclusionGate:'UNVERIFIED'};
     });
     report.fragments=fragments;
+    report.triangleOcclusion=triangleOcclusion;
     assert.ok(report.records.length>=3&&report.submissions>=3);
     assert.ok(report.records.every(r=>r.meshDraws===1&&r.scissorRestored),'Expected one state-safe voxel draw per original scene render');
   }finally{released=await page.evaluate(()=>window.__f10SceneProbe.close());}

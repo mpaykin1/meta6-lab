@@ -9,10 +9,11 @@ const {probeHostMesh}=require('./host-mesh-probe.cjs');
 const {probeDryRoute}=require('./host-route.cjs');
 const {browserBundle,phoneViewport}=require('./browser-bundle.cjs');
 
-async function frame(page,{fragmentReject,finalContribution=false}={}){
-  await page.evaluate(async({fragmentReject,finalContribution})=>{
+async function frame(page,{fragmentReject,finalContribution=false,triangleBlocked}={}){
+  await page.evaluate(async({fragmentReject,finalContribution,triangleBlocked})=>{
     const {installHostFrameCapture}=await import('/ascii-forge/f10/host-frame-capture.mjs');
     const options=fragmentReject===undefined?{}:{beforeScene:()=>window.__f10Fragments.arm(fragmentReject)};
+    if(triangleBlocked!==undefined)options.beforeScene=()=>window.__f10Triangles.arm(triangleBlocked);
     if(finalContribution)options.afterFrame=()=>{
       const host=window.__isle.forgeHost,mesh=window.__f10SceneProbe.layer.mesh,depth=mesh.material.depthFunc;
       const time=window.__isle.G.time,matrix=host.camera.matrixWorld.toArray(),projection=host.camera.projectionMatrix.toArray(),gl=host.renderer.getContext();
@@ -25,7 +26,7 @@ async function frame(page,{fragmentReject,finalContribution=false}={}){
       return {hidden,recovery,time,renderPath:'original captureView(false) / Av(0)',extraSourceRenders:2};
     };
     window.__f10Capture=installHostFrameCapture(window,options);
-  },{fragmentReject,finalContribution});
+  },{fragmentReject,finalContribution,triangleBlocked});
   let state;
   try{
     await page.waitForFunction(()=>window.__f10Capture.state.png||window.__f10Capture.state.error,null,{polling:100,timeout:90000});

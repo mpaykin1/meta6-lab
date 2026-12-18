@@ -178,6 +178,19 @@ async function main(){
             sourceCells:cells.length,hostGPUReadback:true,texturesReleased:true,originalCameraProjection:true,
             sourceSurfaceGPUReadback:true,surfaceTexturesReleased:true,sourceRayLinked:true,linkedUniforms,shaderResourcesReleased:true,raySourceSHA256:shader.sourceSHA256};
         });
+        // Real source-game input, never mutate player/camera coordinates.
+        await page.evaluate(()=>{
+          const events=[],listener=e=>{if(e.code==='KeyA')events.push({type:e.type,trusted:e.isTrusted,code:e.code});};
+          const before=window.__isle.player.pos.toArray();
+          window.addEventListener('keydown',listener,true);window.addEventListener('keyup',listener,true);
+          window.__f10Walk={before,events,close(){window.removeEventListener('keydown',listener,true);window.removeEventListener('keyup',listener,true);
+            const value={before,after:window.__isle.player.pos.toArray(),events};delete window.__f10Walk;return value;}};
+        });
+        try{await page.keyboard.down('a');await page.waitForTimeout(500);}
+        finally{try{await page.keyboard.up('a');}finally{result.navigation=await page.evaluate(()=>window.__f10Walk.close());}}
+        await writeFile(path.join(output,engine+'-navigation.json'),JSON.stringify(result.navigation,null,2));
+        assert.ok(result.navigation.events.some(e=>e.type==='keydown'&&e.trusted)&&result.navigation.events.some(e=>e.type==='keyup'&&e.trusted),'Original game needs trusted key press/release');
+        assert.ok(Math.hypot(result.navigation.after[0]-result.navigation.before[0],result.navigation.after[2]-result.navigation.before[2])>.05,'Original player did not move horizontally under real input');
         result.sceneMesh=await probeHostMesh(page,{engine,output,frame,worldColors});
         const after=await frame(page);await writeFile(path.join(output,engine+'-after.native.png'),after);
         const screenshot=await page.screenshot({path:path.join(output,engine+'-page.png')});

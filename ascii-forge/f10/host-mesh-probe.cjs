@@ -57,6 +57,7 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
   const placement=await page.evaluate(async()=>{
     const {fitPlacement}=await import('/ascii-forge/f10/fit-placement.mjs');
     const {groundPlacement}=await import('/ascii-forge/f10/ground-placement.mjs');
+    const {findGroundedFit}=await import('/ascii-forge/f10/grounded-fit.mjs');
     const p=window.__f10SceneProbe,host=window.__isle.forgeHost,camera=host.camera;
     const terrainFootprint=[];
     for(const x of [0,.5,1])for(const z of [0,.5,1]){
@@ -71,6 +72,7 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
     return {time:window.__isle.G.time,base:p.volume.base,size:p.volume.size,
       voxelSize:p.volume.voxelSize,eye:camera.getWorldPosition(new window.__isle.forgeHost.THREE.Vector3()).toArray(),
       projection:camera.projectionMatrix.toArray(),terrainFootprint,
+      proposedGroundedFit:findGroundedFit(host.THREE,camera,p.sourceCells,{terrainSize:host.terrainSize,heightAt:host.terrainHeight,voxelSize:p.volume.voxelSize}),
       proposedGroundPlacement:groundPlacement(p.sourceCells,{sourceOrigin:[0,0,0],
         anchorXZ:[p.volume.base[0]-p.volume.sourceMinimum[0]*p.volume.voxelSize,p.volume.base[2]-p.volume.sourceMinimum[2]*p.volume.voxelSize],
         terrainSize:host.terrainSize,heightAt:host.terrainHeight,voxelSize:p.volume.voxelSize}),

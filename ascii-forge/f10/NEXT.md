@@ -851,3 +851,11 @@ NEXT: Linux fade/artifact persistence blockers are resolved for this exact run; 
 - Canonical volume.mjs5935→6059bytes (+124bytes/.124KB); source runtime+ray56043→56167bytes (56.167KB), only data-adapter addition. Working CRLF bytes excluded from canonical comparison. Protected/reference/accepted games unchanged. OSHIBKI59 and existing CI regression cover rejection; no new schedule or lowered thresholds.
 
 NEXT: world-supported original-scene placement and final-native mask>=15%/edge0/mutual occlusion remain the main F10 task. New CI must validate adapter change; do not repeat already-confirmed Linux fade diagnosis. PR498 draft, no merge/publication.
+
+## 18.12.2026 · executor2 · corrected sink original-host integration
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; own408dc35 clean. KONTUR checkDiff of full origin/main..HEAD with current PR498 title/body =>[] (exit0), including new OSHIBKI59; checker unchanged.
+- Reproduced FINAL corrected volume adapter inside actual accepted-source integration copy: isolated Playwright1.66/Chrome1259, F10_ISLAND_HTML=../f10-host-source/pinned-ascii.html F10_BROWSERS=chromium F10_VIEWPORT=844x390 F10_SCREENSHOTS=../f10-sync-sink-host-dec18 node ascii-forge/f10/island-host-browser.test.cjs > ../f10-sync-sink-host-dec18.log =>exit0. Original scene/renderer/camera/composer, real original-frame sparse cell upload/GPU readback, source rays and disposal retained. Native colors before255/after221/page336,errors[]. Six textures/one geometry released. Actual fragment tuple true/false/true, changed8341/0/5830,edge0. Not a final-native ownership/mutual-depth proof.
+- This is new adapter integration regression, not a repetition of obsolete fade diagnosis, not independent review/physical phone. Windows WebKit original-source baseline limitation remains separate; both-engine texture fixture already passed at408dc35. Runtime addition remains .124 KB, source runtime+ray56.167 KB; protected/reference unchanged.
+
+NEXT: STOP further unchanged uploader/fade/12m regressions; actual next code should solve world-supported original-scene placement and final-native ownership>=15%/edge0 with mutual occlusion. Fresh CI still needed for408dc35; PR498 draft.

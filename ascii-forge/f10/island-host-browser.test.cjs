@@ -198,6 +198,20 @@ async function main(){
         assert.ok(result.navigation.samples.every(s=>s.state==='play'&&Number.isFinite(s.time)&&s.position.every(Number.isFinite)),'Invalid live navigation sample');
         for(let i=1;i<result.navigation.samples.length;i++)assert.ok(result.navigation.samples[i].time>=result.navigation.samples[i-1].time,'Original navigation clock reversed');
         result.route=await probeDryRoute(page,{engine,output});
+        // Use the ORIGINAL wheel handler (9% steps, source clamp), no rig writes.
+        await page.evaluate(()=>{
+          const events=[],before=window.__isle.rig.distT,listener=e=>events.push({trusted:e.isTrusted,deltaY:e.deltaY,target:e.target.tagName});
+          window.addEventListener('wheel',listener,true);
+          window.__f10CameraInput={close(){window.removeEventListener('wheel',listener,true);const value={before,after:window.__isle.rig.distT,events};delete window.__f10CameraInput;return value;}};
+        });
+        try{
+          await page.mouse.move(viewport.width*.5,viewport.height*.4);
+          for(let i=0;i<8;i++){await page.mouse.wheel(0,120);await page.waitForTimeout(40);}
+          await page.waitForFunction(()=>Math.abs(window.__isle.rig.dist-window.__isle.rig.distT)<.2,null,{timeout:15000});
+        }finally{result.cameraInput=await page.evaluate(()=>window.__f10CameraInput.close());}
+        await writeFile(path.join(output,engine+'-camera-input.json'),JSON.stringify(result.cameraInput,null,2));
+        assert.ok(result.cameraInput.events.length>=8&&result.cameraInput.events.every(e=>e.trusted),'Original zoom needs trusted wheel input');
+        assert.ok(result.cameraInput.after>result.cameraInput.before,'Original camera zoom did not respond');
         result.sceneMesh=await probeHostMesh(page,{engine,output,frame,worldColors});
         const after=await frame(page);await writeFile(path.join(output,engine+'-after.native.png'),after);
         const screenshot=await page.screenshot({path:path.join(output,engine+'-page.png')});

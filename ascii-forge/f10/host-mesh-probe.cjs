@@ -11,12 +11,12 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
     const {createForgeUploader}=await import('/ascii-forge/f10/upload.mjs');
     const {createForgeSurfaces}=await import('/forge-surfaces.mjs');
     const {createForgeMesh}=await import('/ascii-forge/f10/mesh.mjs');
+    const {findGroundedFit}=await import('/ascii-forge/f10/grounded-fit.mjs');
     const shader=await fetch('/forge-ray.json').then(r=>r.json());
     const cells=build('city',[],'build',12,{cx:48,cz:39,y0:20,w:26,d:28,h:43}).cells;
-    const minimum=[0,1,2].map(i=>Math.min(...cells.map(c=>c[i])));
-    const size=minimum.map((n,i)=>Math.ceil((Math.max(...cells.map(c=>c[i]))-n+1)/8)*8);
-    const center=host.camera.getWorldPosition(new THREE.Vector3()).addScaledVector(host.camera.getWorldDirection(new THREE.Vector3()),12);
-    const anchor=center.toArray().map((n,i)=>n-(minimum[i]+size[i]/2)*.16);
+    const fit=findGroundedFit(THREE,host.camera,cells,{terrainSize:host.terrainSize,heightAt:host.terrainHeight});
+    if(!fit)throw Error('No grounded original-camera creation candidate');
+    const anchor=fit.anchor;
     const volume=createForgeVolume(THREE,cells,{sourceOrigin:[0,0,0],anchor});
     const surfaces=createForgeSurfaces(THREE,volume),uploader=createForgeUploader(THREE,host.renderer,volume);
     const layer=createForgeMesh(THREE,host,{volume,surfaces,uploader,shader,getTime:()=>window.__isle.G.time});
@@ -42,7 +42,7 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
       try{return nativeRender.call(this,scene,camera,...args);}finally{records.push(record);active=null;}
     };
     renderer.render=wrapper;host.scene.add(layer.mesh);
-    window.__f10SceneProbe={layer,volume,surfaces,uploader,records,sourceCells:cells,
+    window.__f10SceneProbe={layer,volume,surfaces,uploader,records,sourceCells:cells,placement:fit,
       close(){
         if(renderer.render!==wrapper)throw Error('Scene probe renderer ownership changed');renderer.render=nativeRender;
         const textures=renderer.info.memory.textures,geometries=renderer.info.memory.geometries;
@@ -79,7 +79,8 @@ async function probeHostMesh(page,{engine,output,frame,worldColors}){
         anchorXZ:[p.volume.base[0]-p.volume.sourceMinimum[0]*p.volume.voxelSize,p.volume.base[2]-p.volume.sourceMinimum[2]*p.volume.voxelSize],
         terrainSize:host.terrainSize,heightAt:host.terrainHeight,voxelSize:p.volume.voxelSize}),
       proposedBoxFit:fitPlacement(window.__isle.forgeHost.THREE,camera,p.volume.size.map(n=>n*p.volume.voxelSize)),
-      appliedPlacement:'original fixed12m fixture; proposed fit is diagnostic only'};
+      initialGroundedFit:p.placement,
+      appliedPlacement:'original terrain/camera bounded candidate; native ownership remains unverified'};
   });
   await writeFile(path.join(output,engine+'-placement.json'),JSON.stringify(placement,null,2));
     for(let i=0;i<3;i++){

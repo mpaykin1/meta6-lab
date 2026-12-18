@@ -879,3 +879,11 @@ NEXT: construct ground-supported candidate using ORIGINAL height field over actu
 - New standalone helper1852bytes (1.852KB); currently imported by diagnostic only, published game/runtime delta0 KB. Source runtime+ray56.167 KB and original-host copy1311.529 KB unchanged; protected/accepted untouched.
 
 NEXT: connect proposed ground anchor experimentally, measure actual final-native area/edge and source fragments, then combine support with original-camera fit if clipping occurs. Do not assume terrain clearance proves buildings/mutual occlusion or >=15%. Original fixed12m fixture remains unaccepted; PR498 draft.
+
+## 18.12.2026 · executor2 · applied ground proposal rejected by clipping
+
+- Fresh prompt/DOSKA/owner/ray/NEXT unchanged; own697782a clean. Temporarily imported groundPlacement into actual mesh creation and applied its anchorY, preserving original x/z/camera/time/scene, then ran real original-host Chromium landscape. Same isolated1.66/Chrome1259/pinned source, F10_BROWSERS=chromium F10_VIEWPORT=844x390 F10_SCREENSHOTS=../f10-grounded-applied-dec18 node ascii-forge/f10/island-host-browser.test.cjs > ../f10-grounded-applied-dec18.log =>exit0 under existing integration checks. Those checks DO NOT accept final framing.
+- Actual grounded volume base y6.2 instead of original~1.84; positive/negative/recovery query retained, source contribution .166295/.166812 but EDGE164/137 pixels. Original native mesh0 PNG examined: cathedral top clips viewport. Thus merely raising terrain-clear placement fails framing despite >15% source contribution; no native-ownership acceptance.
+- Rejected candidate and reverted EXACT experimental import/anchor application; git diff --stat empty before this note. Ground helper remains proposal-only as committed; no rejected placement retained. Runtime delta0 KB; source runtime+ray56.167 KB/hostcopy1311.529 KB unchanged, accepted/reference untouched. Own replay, not independent or physical phone.
+
+NEXT: do NOT repeat ground-only raise at fixed12m. Search candidate horizontal placements (distance AND lateral offset) jointly with original-camera projected occupied bounds and original terrain; forward-only fits already failed, so lateral low-ground candidates matter. Then actual native ownership>=15%/edge0 and mutual occlusion. Keep camera/depth/thresholds unchanged; PR498 draft.

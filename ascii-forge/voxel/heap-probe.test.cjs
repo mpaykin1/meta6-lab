@@ -32,3 +32,13 @@ test('WebKit reports unavailable without attempting CDP and summaries never clai
   assert.equal(result.minimumUsedBytes,300);assert.equal(result.maximumUsedBytes,700);assert.equal(result.finalMinusBaselineBytes,-100);
   assert.equal(result.observedDecreases,1);assert.equal(result.forcedGC,false);assert.equal(result.leakVerdict,'UNVERIFIED');
 });
+
+test('explicit collection precedes counters and collected summaries cannot mix modes',async()=>{
+  const state=mock(),probe=await createHeapProbe(state.page,'chromium',{collectBeforeSnapshot:true});
+  const first=await probe.snapshot(),last=await probe.snapshot();await probe.close();
+  assert.deepEqual(state.commands.slice(1,4),['HeapProfiler.collectGarbage','Performance.getMetrics','Memory.getDOMCounters']);
+  assert.equal(state.commands.filter(x=>x==='HeapProfiler.collectGarbage').length,2);
+  assert.equal(first.forcedGC,true);const summary=summarizeHeapSamples(first,[last]);
+  assert.equal(summary.forcedGC,true);assert.equal(summary.leakVerdict,'UNVERIFIED');assert.equal(summary.driverMemoryGate,'UNVERIFIED');
+  assert.throws(()=>summarizeHeapSamples(first,[{...last,forcedGC:false}]),/mix/);
+});

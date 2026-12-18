@@ -66,7 +66,7 @@ async function worldColors(page,png) {
 }
 
 async function resizeResourceProfile(page,viewport,name,output){
-  const memory=await createHeapProbe(page,name);let result;
+  const memory=await createHeapProbe(page,name,{collectBeforeSnapshot:process.env.FORGE_RETAINED_HEAP==='1'});let result;
   try{result=await resizeResources(page,viewport,name,output,memory);}finally{await memory.close();}
   result.memory.probeClosed=true;result.memory.cdpSessionDetached=memory.supported;return result;
 }

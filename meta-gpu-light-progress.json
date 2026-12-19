@@ -335,5 +335,35 @@
   },
   "playgama-catalog/genres/adventure/index.html": {
     "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/genres/arcade/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/genres/horror/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/genres/story/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/google7674f6c912eae8bc.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/ja/genres/action/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/ja/genres/adventure/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/ja/genres/arcade/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/ja/genres/horror/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/ja/genres/story/index.html": {
+    "status": "skipped_no_compatible_lights"
   }
 }

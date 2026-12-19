@@ -513,5 +513,16 @@
     "status": "candidate_needs_visual_review",
     "edits": 1,
     "skill_lesson": "Subtle reduction in ambient light intensity for better shadow definition and silhouette contrast."
+  },
+  "symphonia/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "telegram-mini-app/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "three-worlds-game/index.html": {
+    "status": "candidate_needs_visual_review",
+    "edits": 4,
+    "skill_lesson": "Adjust light intensities for better directional modeling, legible shadows, silhouettes, and material depth while maintaining the original mood."
   }
 }

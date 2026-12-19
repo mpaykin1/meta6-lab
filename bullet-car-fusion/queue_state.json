@@ -2,10 +2,11 @@
   "project": "Bullet Car Fusion",
   "completed": [
     "02_animation_hooks",
-    "03_mayhem_controls"
+    "03_mayhem_controls",
+    "04_living_flock"
   ],
-  "version": "BulletCarFusion_v03_mayhem_controls.html",
-  "sha256": "335d0f900bdb3883f046130b62a6fb5b4f608cb25838194ae09bd1f5ab59c73a",
+  "version": "BulletCarFusion_v04_living_flock.html",
+  "sha256": "c27e412769120b374cc4fe35240c941bb1433187385dd3f5704d885bfa4f30e5",
   "validation": "JavaScript syntax and packed payload; visual runtime not verified",
   "next": [
     "Reference camera and top-down combat aiming",

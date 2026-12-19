@@ -147,11 +147,11 @@ try {
   renderer.setSize(innerWidth, innerHeight);
   renderer.domElement.style.pointerEvents = 'none';
   stage.appendChild(renderer.domElement);
-  scene.add(new THREE.HemisphereLight('#fff8ed', '#849b98', 3.0));
-  const key = new THREE.DirectionalLight('#fff7df', 2.65);
+  scene.add(new THREE.HemisphereLight('#fff8ed', '#849b98', 3.3));
+  const key = new THREE.DirectionalLight('#fff7df', 2.385);
   key.position.set(-3.5, 8, 6.5);
   scene.add(key);
-  const rim = new THREE.DirectionalLight('#c4deda', 1.5);
+  const rim = new THREE.DirectionalLight('#c4deda', 1.575);
   rim.position.set(5, 3, -5);
   scene.add(rim);
   const ground = new THREE.Mesh(

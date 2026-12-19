@@ -28,5 +28,35 @@
     "status": "candidate_needs_visual_review",
     "edits": 2,
     "skill_lesson": "Adjust light intensities for better shadow definition and silhouette contrast."
+  },
+  "automation/telefon-bez-tormozov/fixtures/bad.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "automation/telefon-bez-tormozov/fixtures/good.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "bullet-car/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "demos/living-watercolor/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "demos/organic-ascii-terrain/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "demos/stegu-noise/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "en/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "fix/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "g/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "games/archer-in-the-fog/index.html": {
+    "status": "skipped_no_compatible_lights"
   }
 }

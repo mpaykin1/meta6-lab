@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "scope": "visual and sound feedback only; production integrations must preserve original combat and ammo rules",
+  "donor_sha256": "a87dfa6fe3a40c728596f4611e26904eae14ce94954f9ba5cb0f1d9093468bca",
+  "hud": {
+    "anchor": "upper right, safe-area aware, never over the target",
+    "source": ["activeWeapon().name", "ammo", "BC3.reserve[weaponIndex]", "reload", "weaponChanging", "weaponBroken"],
+    "states": ["ready", "switching", "reloading", "empty", "jammed"],
+    "rule": "Always display actual loaded rounds and reserve separately. Empty, jammed and no-reserve require distinct copy. Role switching must not reset ammo."
+  },
+  "profiles": [
+    {"id":"machinegun","name":"Пулемёт","audio":"Short individually capped repeating pulses with a separate light mechanical layer","shot":"Thin alternating tracers and tightly localized short muzzle light; short barrel smoke envelope at sustained fire","impact":"A fast rhythm of brief point glints and small original monster reactions, rate limited","source_effect":"Mayhem rapid-fire envelope, tracer, shell, limited light"},
+    {"id":"crossbow","name":"Арбалет","audio":"Dry string release and quiet bolt sound without explosion tone","shot":"Visible original bolt from the actual muzzle; no powder flash, shell or firearm tracer","impact":"Muted impact at confirmed contact, a brief directional motion, existing damage only","source_effect":"Original Bullet Car bolt; Mayhem event-anchored one-shot sound design only"},
+    {"id":"pistol","name":"Пистолет","audio":"Short crisp pop with fast decay and tiny room or outdoor tail","shot":"One compact flash, one short tracer, one subtle casing","impact":"A single small fitted spark or dust effect per confirmed hit","source_effect":"Mayhem Sfx.shot pistol + FX.muzzle/shell and surface impact pattern"},
+    {"id":"rifle","name":"Винтовка","audio":"One sharp onset with deeper longer outdoor decay, limited to avoid overpowering the room","shot":"Narrow decisive trace and slightly longer local reflection without changing aim or simulation","impact":"One readable impact impulse and small recoil animation on target without moving collider","source_effect":"Mayhem layered shot envelope and narrow tracer; adapted visual profile, not a direct rifle sound"},
+    {"id":"shotgun","name":"Дробовик","audio":"Short bass-heavy crack and separate soft recovery sound","shot":"Wide brief light with a subset of actual pellet paths shown in a fan, not extra pellets","impact":"Several synchronized but capped contact points; no extra damage or enemy displacement","source_effect":"Mayhem shotgun envelope, multiple scattered traces and batched sparks"}
+  ],
+  "negative_cases": [
+    "No flash, projectile, recoil or hit on dry fire or jam. HUD must explain reason.",
+    "Miss can show a trace and surface contact; never show a monster hit response.",
+    "Never use a grenade-style explosion to depict an ordinary weapon hit.",
+    "Real explosions use short local light, ground ring, delayed smoke, debris and optional scorch with existing event unchanged.",
+    "Desktop and both mobile orientations: switch, fire, miss, hit, reload and jam; muzzle/aim/hit share the visible camera.",
+    "Same seeded gameplay before/after: equal shot serials, ammo, reserve, damage, target choice and original collision decisions."
+  ]
+}

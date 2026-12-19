@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "profile coverage only, no runtime or audio claim",
+  "sha256": "676facf08dd27ac1884610558a26bcbf23b7b121c06a8485d5f22bd8d4d495ae",
+  "weapon_ids": [
+    "machinegun",
+    "crossbow",
+    "pistol",
+    "rifle",
+    "shotgun"
+  ],
+  "hud_authority": [
+    "activeWeapon().name",
+    "ammo",
+    "BC3.reserve[weaponIndex]",
+    "reload",
+    "weaponChanging",
+    "weaponBroken"
+  ]
+}

@@ -275,5 +275,35 @@
   },
   "playgama-catalog/fr/genres/arcade/index.html": {
     "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/fr/genres/horror/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/fr/genres/story/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/fr/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/fr/lore.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/abyss-glow/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/archer-in-the-fog/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/asqura-office/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/broken-city/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/dreamverse/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/endless-valleys/index.html": {
+    "status": "skipped_no_compatible_lights"
   }
 }

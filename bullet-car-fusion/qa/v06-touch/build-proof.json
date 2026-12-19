@@ -1,0 +1,12 @@
+{
+  "base_sha256": "4f63c8413f01fff67b4e41a6604d7467dfe885226ad890186fa4fac2e0475ef9",
+  "base_bytes": 3193338,
+  "result_sha256": "676facf08dd27ac1884610558a26bcbf23b7b121c06a8485d5f22bd8d4d495ae",
+  "result_bytes": 3193398,
+  "base_script_sha256": "965976b0ee4b733f455dc505741c4f078509168fb7833ed22ff7aa509e880474",
+  "result_script_sha256": "cfe01ceda303e583531710dc329ffb68426c6483726e3c51df8a515e882353ab",
+  "unchanged_prefix_and_suffix": true,
+  "source_change_lines": 2,
+  "all_other_source_bytes_identical": true,
+  "zlib_version": "1.4"
+}

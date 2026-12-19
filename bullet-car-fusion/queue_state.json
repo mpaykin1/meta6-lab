@@ -4,16 +4,18 @@
     "02_animation_hooks",
     "03_mayhem_controls",
     "04_living_flock",
-    "05_topdown_combat"
+    "05_topdown_combat",
+    "06_touch_joystick"
   ],
-  "version": "BulletCarFusion_v05_topdown_combat.html",
-  "sha256": "4f63c8413f01fff67b4e41a6604d7467dfe885226ad890186fa4fac2e0475ef9",
-  "validation": "JavaScript syntax and packed payload; visual runtime not verified",
+  "version": "BulletCarFusion_v06_touch_joystick.html",
+  "sha256": "676facf08dd27ac1884610558a26bcbf23b7b121c06a8485d5f22bd8d4d495ae",
+  "validation": "v06 joystick/input gate passed in three cold offline Chromium WebGL2 profiles (desktop and two emulated touch orientations); reference appearance, full campaign and physical phones remain unverified.",
   "next": [
     "Reference camera alignment and visual validation",
     "Reuse compatible Mayhem City and Monster Atlas assets",
     "Transfer remaining applicable Living Fields animations",
     "Precision Guard collision/math/story",
     "Living light and Atlas Lithium"
-  ]
+  ],
+  "validation_report": "qa/v06-touch/v06-gate.json"
 }

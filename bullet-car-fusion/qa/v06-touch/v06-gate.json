@@ -1,0 +1,142 @@
+{
+  "gate": "v06-mobile-joystick-smoke",
+  "status": "PASS",
+  "base_commit": "6f9ec3073b515f3601ecf77a249bfdd54a9d1f58",
+  "sha256": "676facf08dd27ac1884610558a26bcbf23b7b121c06a8485d5f22bd8d4d495ae",
+  "bytes": 3193398,
+  "git_blob": "981d9ca6d92115653cadc27e61ed21f1b6a40294",
+  "source_lines_changed": 2,
+  "base_js_restorable_byte_for_byte": true,
+  "scope": "Input/controls regression only: local file, new offline Chromium contexts, ANGLE/SwiftShader WebGL2 with native browser input; no gameplay state injection. Not a whole-campaign, FPS, iOS WebKit or physical-device certification.",
+  "profiles": {
+    "desktop": {
+      "resolution": {
+        "width": 760,
+        "height": 480
+      },
+      "chromium": "143.0.7499.0",
+      "webgl": "webgl2",
+      "softwareRenderer": "ANGLE SwiftShader",
+      "actualGlDrawCalls": 3938,
+      "overheadCamera": {
+        "n": 2,
+        "height": 20,
+        "z": 8,
+        "downDegrees": 52.2,
+        "fov": 53
+      },
+      "shotAmmoBeforeAfter": [
+        60,
+        59
+      ],
+      "networkRequests": 0,
+      "jsWebGLErrors": 0,
+      "consoleWarnings": 0,
+      "tests": [
+        "coldOfflineTopdown",
+        "keyboard",
+        "viewToggle",
+        "roleAndFire",
+        "pauseResume"
+      ],
+      "gameplayScreenshotSha256": "5c652d2cf954908688700de7e91b6b77a6717259833ffdd4e2f5a208d24d70db",
+      "traceSha256": "144629784be02f39565f80f5cd9e69036b34ead6491f5840428124c91e32b81d",
+      "xBeforeAfterKeys": [
+        0,
+        0.11992856801959093
+      ]
+    },
+    "mobile": {
+      "resolution": {
+        "width": 390,
+        "height": 730
+      },
+      "chromium": "143.0.7499.0",
+      "webgl": "webgl2",
+      "softwareRenderer": "ANGLE SwiftShader",
+      "actualGlDrawCalls": 8234,
+      "overheadCamera": {
+        "n": 2,
+        "height": 24,
+        "z": 8,
+        "downDegrees": 57.3,
+        "fov": 60
+      },
+      "shotAmmoBeforeAfter": [
+        60,
+        59
+      ],
+      "networkRequests": 0,
+      "jsWebGLErrors": 0,
+      "consoleWarnings": 0,
+      "tests": [
+        "coldOfflineTopdown",
+        "realTouchGasAndSteer",
+        "directionReverses",
+        "releaseRecentersAndStopsSteering",
+        "pointerCancelClearsStick",
+        "roleAndFire",
+        "roleRoundTripRestoresStick"
+      ],
+      "gameplayScreenshotSha256": "5239ac1c24d0026c356f1cb3814465d95f0bfcad7d911ae57cf7812240f09229",
+      "traceSha256": "07189b18175e184637bc6138f8f7858300d8fa253c0731cc076ecbe22031ba0d",
+      "actualHitTarget": "fusion-left-zone",
+      "xBeforeRightLeft": [
+        0,
+        0.11296620538594623,
+        -0.022509772256953005
+      ],
+      "deltaXDuringGasWithoutSteer": 0.0,
+      "nubAfterRelease": "",
+      "nubAfterCancel": "",
+      "stickHiddenOnGunner": true,
+      "stickReturnsOnDriver": true
+    },
+    "landscape": {
+      "resolution": {
+        "width": 844,
+        "height": 390
+      },
+      "chromium": "143.0.7499.0",
+      "webgl": "webgl2",
+      "softwareRenderer": "ANGLE SwiftShader",
+      "actualGlDrawCalls": 6115,
+      "overheadCamera": {
+        "n": 3,
+        "height": 20,
+        "z": 8,
+        "downDegrees": 52.2,
+        "fov": 53
+      },
+      "shotAmmoBeforeAfter": [
+        60,
+        59
+      ],
+      "networkRequests": 0,
+      "jsWebGLErrors": 0,
+      "consoleWarnings": 0,
+      "tests": [
+        "coldOfflineTopdown",
+        "realTouchGasAndSteer",
+        "directionReverses",
+        "releaseRecentersAndStopsSteering",
+        "pointerCancelClearsStick",
+        "roleAndFire",
+        "roleRoundTripRestoresStick"
+      ],
+      "gameplayScreenshotSha256": "c8d0c05c4fdf47c3f323bae65e171c5fd2d3be94f86e74b0f9a5dc44ff786fa1",
+      "traceSha256": "bb7dabaa20e97d9d05cbf5c2cc8d04b96944ac59fac1f12b0005912d6df615ae",
+      "actualHitTarget": "fusion-left-zone",
+      "xBeforeRightLeft": [
+        0,
+        0.11296620538594623,
+        -0.00195849460900744
+      ],
+      "deltaXDuringGasWithoutSteer": 0.0,
+      "nubAfterRelease": "",
+      "nubAfterCancel": "",
+      "stickHiddenOnGunner": true,
+      "stickReturnsOnDriver": true
+    }
+  }
+}

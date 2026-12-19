@@ -11,13 +11,13 @@
     "09_weapon_feedback",
     "10_small_canopies_ground_support_scoped",
     "11_warm_audio_mix",
-    "11_1_clinger_silence"
+    "11_1_clinger_silence",
+    "12_original_pickup_dual_control"
   ],
-  "version": "BulletCarFusion_v11_1_clinger_silent.html",
-  "sha256": "056b5ad6368cb72384096c283474f5fbfe454e0d1acf93ea58bd5a7c57be9bb2",
-  "validation": "Scoped v11.1: actual attachment-only sound routes removed with no replacement and qualified A/B; expiry damage/jam/repair, ambient and weapon sound preserved. Dual-control, approved single truck exterior and light beams remain next.",
+  "version": "BulletCarFusion_v12_original_pickup_dual_control.html",
+  "sha256": "a084d1989567b11eaf9f89393a8ffd56425d4fe43ad3f1e3624be764b78f3185",
+  "validation": "Offline native WebGL2: sole original exterior, desktop concurrent on-foot control and mouse hit, exit and reboarding, independent lights, landscape touch. Full campaign not certified.",
   "next": [
-    "Simultaneous on-foot driving-character movement and manual covering-gunner aim/fire; consistent original open-bed truck, visible gunner, distinct functional headlight and flashlight",
     "Rare boss, rooftop and hanging monster contact; additional forest biomes",
     "Reference camera alignment and visual validation",
     "Reuse compatible Mayhem City effects and Monster Atlas assets",
@@ -25,5 +25,5 @@
     "Precision Guard collision/math/story",
     "Living light and Atlas Lithium"
   ],
-  "validation_report": "qa/v11-1-clinger/QA_SUMMARY.md"
+  "validation_report": "qa/v12/QA_FINAL.md"
 }

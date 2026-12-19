@@ -78,5 +78,19 @@
     "status": "candidate_needs_visual_review",
     "edits": 4,
     "skill_lesson": "Adjust light intensities for better directional modeling, legible shadows, silhouettes, and material depth while maintaining the original mood."
+  },
+  "games/ostrov-aptekarya/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "games/rainbow-acceleration/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "games/rainbow-acceleration/source-upload.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "games/skin-trainer/index.html": {
+    "status": "candidate_needs_visual_review",
+    "edits": 4,
+    "skill_lesson": "Adjust light intensities for better directional modeling, legible shadows, silhouettes, and material depth while maintaining the original mood."
   }
 }

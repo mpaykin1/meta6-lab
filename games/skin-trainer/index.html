@@ -100,8 +100,8 @@ const FOG=new THREE.Color(0x2a2030);
 scene.background=FOG;scene.fog=new THREE.FogExp2(FOG,0.045);
 const cam=new THREE.PerspectiveCamera(60,1,0.1,200);
 
-scene.add(new THREE.HemisphereLight(0x9a88b8,0x201418,0.9));
-const moon=new THREE.DirectionalLight(0xffd6b0,0.5);moon.position.set(-5,10,-6);scene.add(moon);
+scene.add(new THREE.HemisphereLight(0x9a88b8,0x201418,0.99));
+const moon=new THREE.DirectionalLight(0xffd6b0,0.45);moon.position.set(-5,10,-6);scene.add(moon);
 
 // земля — процедурный шейдер
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShaderMaterial({
@@ -142,7 +142,7 @@ for(let i=0;i<6;i++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.06,.18,3
 const core=new THREE.Mesh(new THREE.SphereGeometry(.7,16,12),new THREE.MeshBasicMaterial({color:0xffb070}));core.position.y=5.6;tree.add(core);
 const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex(),color:0xff9a50,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));
 halo.scale.set(9,9,1);halo.position.y=5.6;tree.add(halo);
-const treeL=new THREE.PointLight(0xff9050,2,30,1.6);treeL.position.y=5;tree.add(treeL);
+const treeL=new THREE.PointLight(0xff9050,2.4,30,1.6);treeL.position.y=5;tree.add(treeL);
 
 // пыль — частицы
 const DU=650,dG=new THREE.BufferGeometry(),dP=new Float32Array(DU*3),dS=new Float32Array(DU);
@@ -176,7 +176,7 @@ function limb(x,y,len){const g=new THREE.Group();g.position.set(x,y,0);const m=n
 const legL=limb(-.15,.62,.6),legR=limb(.15,.62,.6),armL=limb(-.38,1.32,.55),armR=limb(.38,1.32,.55);
 const antenna=[],antennaMeshes=[];{let prev=head;for(let s=0;s<4;s++){const g=new THREE.Group();g.position.y=s?.14:.3;const m=new THREE.Mesh(new THREE.SphereGeometry(.035,6,4),skin);g.add(m);antennaMeshes.push(m);prev.add(g);antenna.push(g);prev=g;}
  const tip=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:0xffc080}));tip.position.y=.08;prev.add(tip);antennaMeshes.push(tip);}
-const heroL=new THREE.PointLight(0xffa060,.8,5,2);heroL.position.y=1.5;hero.add(heroL);
+const heroL=new THREE.PointLight(0xffa060,0.64,5,2);heroL.position.y=1.5;hero.add(heroL);
 
 /* SKIN: скелет героя для движка скинов (кости и базовые меши). Сам герой не меняется. */
 const RIG={root:hero,

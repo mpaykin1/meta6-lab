@@ -161,5 +161,35 @@
   },
   "killklan/music/releases/time-to/index.html": {
     "status": "skipped_no_compatible_lights"
+  },
+  "killklan/music/releases/virus/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "killklan/music/releases/without-ai/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "killklan/v1.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "killklan/v2.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "killklan/v3.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "meta-games-worlds/generated-confluence-vault/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "meta-games-worlds/veil-terraces/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "meta-games-worlds/witness-vault/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "meta-games/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "observer-world-en-v2-audio/index.html": {
+    "status": "skipped_no_compatible_lights"
   }
 }

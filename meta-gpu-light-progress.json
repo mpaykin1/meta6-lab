@@ -12,5 +12,16 @@
     "status": "candidate_needs_visual_review",
     "edits": 2,
     "skill_lesson": "Adjusting light intensities for better shadow definition and silhouette contrast while maintaining the overall mood."
+  },
+  "ascii-forge/voxel/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "ashen-sumerek/ashen-source-a8cc7bde.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "ashen-sumerek/base-artifact-b94ef394.html": {
+    "status": "candidate_needs_visual_review",
+    "edits": 2,
+    "skill_lesson": "Adjust light intensities for better shadow definition and silhouette contrast."
   }
 }

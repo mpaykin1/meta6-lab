@@ -1,0 +1,16 @@
+{
+  "abyss-glow/game/ABYSS_GLOW_v2_2026-10-23.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "abyss-glow/play/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "abyss-glow/stand/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "ascii-forge/index.html": {
+    "status": "candidate_needs_visual_review",
+    "edits": 2,
+    "skill_lesson": "Adjusting light intensities for better shadow definition and silhouette contrast while maintaining the overall mood."
+  }
+}

@@ -36,8 +36,8 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.setClearColor(0x302b3d);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x302b3d);scene.fog=new THREE.FogExp2(0x3d354a,.021);
 const camera=new THREE.PerspectiveCamera(43,1,.1,180);
-const hemisphere=new THREE.HemisphereLight(0xd5c2da,0x36283d,1.6);scene.add(hemisphere);
-const sun=new THREE.DirectionalLight(0xffcba2,1.7);sun.position.set(-35,50,-18);scene.add(sun);
+const hemisphere=new THREE.HemisphereLight(0xd5c2da,0x36283d,1.76);scene.add(hemisphere);
+const sun=new THREE.DirectionalLight(0xffcba2,1.53);sun.position.set(-35,50,-18);scene.add(sun);
 const skyGeo=new THREE.SphereGeometry(110,40,20),skyPos=skyGeo.attributes.position,skyRGB=[];
 const horizon=new THREE.Color(0x554451),zenith=new THREE.Color(0x201c36),low=new THREE.Color(0x302b3d),col=new THREE.Color();
 for(let i=0;i<skyPos.count;i++){const q=skyPos.getY(i)/110;col.copy(q<0?low:horizon).lerp(q<0?horizon:zenith,q<0?Math.max(0,1+q*4):Math.pow(q,.65));skyRGB.push(col.r,col.g,col.b);}

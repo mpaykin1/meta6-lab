@@ -92,5 +92,10 @@
     "status": "candidate_needs_visual_review",
     "edits": 4,
     "skill_lesson": "Adjust light intensities for better directional modeling, legible shadows, silhouettes, and material depth while maintaining the original mood."
+  },
+  "games/sumerki-i-pepel-2-copy/index.html": {
+    "status": "candidate_needs_visual_review",
+    "edits": 2,
+    "skill_lesson": "Adjust light intensities for better shadow definition and silhouette contrast."
   }
 }

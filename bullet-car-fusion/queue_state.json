@@ -1,9 +1,11 @@
 {
   "project": "Bullet Car Fusion",
-  "completed": [],
-  "version": "BulletCarFusion_v01_Overhead.html",
-  "sha256": "fe0218093607ffe60a42728ce8ead470a321095166bf69682a8780bae26e6d96",
-  "validation": "JavaScript syntax; visual runtime not verified",
+  "completed": [
+    "02_animation_hooks"
+  ],
+  "version": "BulletCarFusion_v02_animation_hooks.html",
+  "sha256": "e1fe7005e275259ca5e0ecbeba52e1bae8b283282d1b44b599524e242427310f",
+  "validation": "JavaScript syntax and packed payload; visual runtime not verified",
   "next": [
     "Reference camera and top-down combat aiming",
     "Reuse compatible Mayhem City and Monster Atlas assets",

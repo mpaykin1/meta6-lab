@@ -1,0 +1,183 @@
+{
+  "schema": "GSF-VOLUME-002/1",
+  "subject": "Mayhem City: cars and people",
+  "important": "Fixed pre-edit evaluation proposal. No measurements are supplied. Do not average this into the pre-existing whole-game benchmark.",
+  "grades": [
+    0,
+    0.5,
+    1
+  ],
+  "target": 80,
+  "scoreFormula": "Only when every required axis has a source-grounded comparison and every hard gate passes: sum(weight * grade). Record unknown as null; no reweighting. Target applies to each required comparable view, not a cross-scene average.",
+  "directCars": {
+    "evidence": "Reference clip 878×512 ~5.83s, urban night chase. Use real game state and matched scale/camera.",
+    "modes": [
+      "straight",
+      "drift_entry_or_middle",
+      "side_or_exit"
+    ],
+    "rubrics": {
+      "sports": [
+        {
+          "id": "profile",
+          "weight": 25,
+          "criterion": "distinct nose, bulging shoulders, lower waist and transverse rear wing remain legible at gameplay scale"
+        },
+        {
+          "id": "wheels",
+          "weight": 20,
+          "criterion": "near wheel pair and hubs read inside arches at oblique/side angle; correct end-on occlusion on straight"
+        },
+        {
+          "id": "cabin",
+          "weight": 15,
+          "criterion": "dark raised cabin, three SHORT red ribs, distinguishable neighboring hood and wing"
+        },
+        {
+          "id": "materials",
+          "weight": 10,
+          "criterion": "separate enamel, dark glazing and tyre response under motivated light, no opaque overwrite"
+        },
+        {
+          "id": "contact",
+          "weight": 15,
+          "criterion": "contact at the tyres; source-consistent cast; ground tracks stay at the road"
+        },
+        {
+          "id": "temporal",
+          "weight": 15,
+          "criterion": "turn reveals the proper side/end without pop, double wheels or rotating shadow"
+        }
+      ],
+      "police": [
+        {
+          "id": "profile",
+          "weight": 25,
+          "criterion": "patrol silhouette, cabin and independent panels distinguishable from player vehicle"
+        },
+        {
+          "id": "wheels",
+          "weight": 20,
+          "criterion": "near wheel arch and hub/occlusion match visible source view"
+        },
+        {
+          "id": "livery",
+          "weight": 20,
+          "criterion": "separate locked light/dark panel distributions and raised two-part red/blue bar"
+        },
+        {
+          "id": "materials",
+          "weight": 10,
+          "criterion": "bar halo does not erase underlying roof; distinct glass/paint"
+        },
+        {
+          "id": "contact",
+          "weight": 10,
+          "criterion": "falls on road, not a disembodied rotating sticker"
+        },
+        {
+          "id": "temporal",
+          "weight": 15,
+          "criterion": "flashing origin and moving receiver follow the real vehicle; independent of player car"
+        }
+      ],
+      "taxi": [
+        {
+          "id": "profile",
+          "weight": 25,
+          "criterion": "side silhouette reads as the short traffic taxi visible in the clip"
+        },
+        {
+          "id": "wheels",
+          "weight": 20,
+          "criterion": "round visible near wheels in side view, separated from body"
+        },
+        {
+          "id": "cab",
+          "weight": 20,
+          "criterion": "dark glass band readable below yellow elevated roof sign"
+        },
+        {
+          "id": "materials",
+          "weight": 10,
+          "criterion": "warm shell remains distinct from dark glazing and tyres"
+        },
+        {
+          "id": "contact",
+          "weight": 10,
+          "criterion": "footprint and tyre contact align on ground"
+        },
+        {
+          "id": "temporal",
+          "weight": 15,
+          "criterion": "side pass, occlusion and response are checked only while visible in source"
+        }
+      ]
+    },
+    "hardGates": [
+      "matched original playable route plus comparable camera; native-scale clip AND no-FX geometry pass",
+      "no geometry score from code or an enlarged still only",
+      "wrong silhouette/near-wheel layering, substituted screenshot or unstable livery => hold affected view",
+      "obscured/unsupported axes => incomplete, not guessed 100%"
+    ],
+    "results": null
+  },
+  "peopleTransfer": {
+    "evidence": "Transfer of the reference's depth cues; small pedestrians in the clip do not support a close-up face/body likeness claim.",
+    "required": [
+      "hero",
+      "distinct civilian",
+      "relevant story companion or child",
+      "police/other actual local roles"
+    ],
+    "rubric": [
+      {
+        "id": "identity",
+        "weight": 20,
+        "criterion": "author's proportions, palette, role and action survive at normal zoom"
+      },
+      {
+        "id": "silhouette",
+        "weight": 20,
+        "criterion": "crown/head, shoulder/torso, pelvis, articulated lower limbs read in multiple orientations"
+      },
+      {
+        "id": "occlusion",
+        "weight": 20,
+        "criterion": "leg/arm switches respect camera and pose without joint gaps, doubled silhouette or detached cuffs"
+      },
+      {
+        "id": "support",
+        "weight": 20,
+        "criterion": "stance foot, contact and original gait remain coherent over native frames"
+      },
+      {
+        "id": "material",
+        "weight": 10,
+        "criterion": "fabric, skin, hair, footwear have restrained material-specific response"
+      },
+      {
+        "id": "transitions",
+        "weight": 10,
+        "criterion": "original actual idle/move/vehicle and applicable scripted poses retain identity and continuity"
+      }
+    ],
+    "hardGates": [
+      "do not alter root, simulation, hitboxes, input, mission or save",
+      "never label a transfer score as percent likeness to unobserved human design",
+      "unseen/unverified pose, renderer or scale remains unknown"
+    ],
+    "results": null
+  },
+  "runtimeAndRelease": {
+    "separateGates": [
+      "renderer coverage",
+      "cold offline load and real interaction",
+      "physical iPhone Files → Documents handoff and play",
+      "protected state/scene checks",
+      "performance on identical devices and workload",
+      "identical standalone artifact in skill, GitHub and delivery"
+    ],
+    "status": "not measured by this rubric"
+  }
+}

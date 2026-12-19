@@ -544,5 +544,20 @@
     "status": "candidate_needs_visual_review",
     "edits": 2,
     "skill_lesson": "Adjust light intensities for better shadow definition and silhouette contrast without overwhelming the scene."
+  },
+  "weather-showcase-graf-20261017/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "weather-wind-graf-20261017/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "world-inside-test/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "zhivye-polya/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "zhivye-polya/osnova/AtlasLivingWorlds_2.html": {
+    "status": "skipped_no_compatible_lights"
   }
 }

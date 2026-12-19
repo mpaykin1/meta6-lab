@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "batch": 2,
+  "release": false,
+  "scope": "Archival copies of independent HTML builds on a sandbox branch; not deployments.",
+  "entries": [
+    {
+      "project": "Echo Infinity",
+      "version": "v4",
+      "path": "archive/fresh-builds/echo-infinity/v4.html",
+      "status": "explorable-world",
+      "bytes": 310465,
+      "sha256": "fcbb9b9ebb61a97167c91665d34cd7fe2ed857411a3aeb09dc0dcc8233057ee5",
+      "git_blob": "1d866a7540267e9c4ef1d810ae4e2abd867204c8"
+    },
+    {
+      "project": "META Micro AI Learning",
+      "version": "v2",
+      "path": "archive/fresh-builds/meta-micro-ai/learning-v2.html",
+      "status": "authoring-tool",
+      "bytes": 990717,
+      "sha256": "1fc4dc45567510d7db813501527bfc058dfd077bfa828807e9f03f2377d3228b",
+      "git_blob": "147b793ef9692006ed050cd58671a25c68ed8d93"
+    },
+    {
+      "project": "Consequences: AI Evolution",
+      "version": "v2.4",
+      "path": "archive/fresh-builds/consequences/ai-evolution-v2.4.html",
+      "status": "game-archive",
+      "bytes": 2789701,
+      "sha256": "3cf6bc0c2e1a35ed99c98489d4a608d69aa7d5cf394dbc148fb85804b6f36164",
+      "git_blob": "a87c73815e2d85ed3b83fafbab3d2a1abd5e3dec"
+    }
+  ]
+}

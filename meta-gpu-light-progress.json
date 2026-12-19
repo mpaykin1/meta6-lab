@@ -245,5 +245,35 @@
   },
   "playgama-catalog/de/lore.html": {
     "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/es/genres/action/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/es/genres/adventure/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/es/genres/arcade/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/es/genres/horror/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/es/genres/story/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/es/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/es/lore.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/fr/genres/action/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/fr/genres/adventure/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/fr/genres/arcade/index.html": {
+    "status": "skipped_no_compatible_lights"
   }
 }

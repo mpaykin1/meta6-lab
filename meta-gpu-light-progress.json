@@ -102,5 +102,10 @@
     "status": "candidate_needs_visual_review",
     "edits": 2,
     "skill_lesson": "Adjust light intensities for better shadow definition and silhouette contrast."
+  },
+  "games/twilight-isle-classic/index.html": {
+    "status": "candidate_needs_visual_review",
+    "edits": 2,
+    "skill_lesson": "Adjust light intensities for better shadow definition and silhouette contrast."
   }
 }

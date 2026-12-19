@@ -9,13 +9,14 @@
     "07_overhead_gameplay",
     "08_roadside_exit_loot",
     "09_weapon_feedback",
-    "10_small_canopies_ground_support_scoped"
+    "10_small_canopies_ground_support_scoped",
+    "11_warm_audio_mix"
   ],
-  "version": "BulletCarFusion_v10_small_canopies_grounded_creatures.html",
-  "sha256": "03271e2c1a718158c008c4bfe05b3f24400c326739eff5fc5d7a5f76c5c11086",
-  "validation": "Scoped v10: rendered small canopies and native rig support samples in seven species / three road sectors; exact landscape touch smoke across five weapons. Rare encounters, full campaign, visual reference fit, and device performance open.",
+  "version": "BulletCarFusion_v11_warm_mix.html",
+  "sha256": "7b6443c0fb364e6de314ef98dd0f4b2daf68ddf73c58ceba0a2319931c8db9a0",
+  "validation": "Scoped v11: actual combined audio PCM and native cold WebGL roadside exit and original crate. Scope excludes full campaign, rare encounters, every weather, and physical iPhone.",
   "next": [
-    "Warm varied full-game audio mix and regression on this visual base",
+    "Simultaneous on-foot driving-character movement and manual covering-gunner aim/fire; consistent original open-bed truck, visible gunner, distinct functional headlight and flashlight",
     "Rare boss, rooftop and hanging monster contact; additional forest biomes",
     "Reference camera alignment and visual validation",
     "Reuse compatible Mayhem City effects and Monster Atlas assets",
@@ -23,5 +24,5 @@
     "Precision Guard collision/math/story",
     "Living light and Atlas Lithium"
   ],
-  "validation_report": "qa/v10-visual/QA_SUMMARY.md"
+  "validation_report": "qa/v11-warm/QA_SUMMARY.md"
 }

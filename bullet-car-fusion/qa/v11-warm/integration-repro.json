@@ -1,0 +1,8 @@
+{
+  "v09_baseline": "4bebf9d86ff5c428ed8e277bf11238e8ff6365382e4d0c082a93fad017ed1220",
+  "v09_sound_only": "66ab11db7e47b41f000ba2f5ab7c3af06b8ae7aaddaa800af7be88da47f5a9bf",
+  "v10_asset_geometry": "41aa402c039052f2074b18a6a189acbb3b363ce027845156fc4cb754106bbc8a",
+  "v11_integration": "57e9f8b637bb01153ea7d599823ff57ac7255cca5b166b88befbfebffa127509",
+  "commutative_exact_script": true,
+  "scope": "Both render patch and audio-only patch commute exactly; applying audio before or after art results in identical executable script. This safeguards both scoped edits but does not replace runtime acceptance."
+}

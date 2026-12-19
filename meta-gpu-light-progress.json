@@ -68,5 +68,10 @@
     "status": "candidate_needs_visual_review",
     "edits": 4,
     "skill_lesson": "Adjust light intensities for better directional modeling, legible shadows, silhouettes, and material depth while maintaining the original mood."
+  },
+  "games/broken-city-copy/source-upload.html": {
+    "status": "candidate_needs_visual_review",
+    "edits": 4,
+    "skill_lesson": "Adjust light intensities for better directional modeling, legible shadows, silhouettes, and material depth while maintaining the original mood."
   }
 }

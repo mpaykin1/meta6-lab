@@ -1,0 +1,18 @@
+{
+  "stage": "cpu_checkpoint_audit",
+  "status": "PASS",
+  "version": "BulletCarFusion_v06_touch_joystick.html",
+  "sha256": "676facf08dd27ac1884610558a26bcbf23b7b121c06a8485d5f22bd8d4d495ae",
+  "html_bytes": 3193398,
+  "script_sha256": "cfe01ceda303e583531710dc329ffb68426c6483726e3c51df8a515e882353ab",
+  "embedded_js_bytes": 502226,
+  "node_syntax": true,
+  "runtime_tested": false,
+  "next_unverified": [
+    "Reference camera alignment and visual validation",
+    "Reuse compatible Mayhem City and Monster Atlas assets",
+    "Transfer remaining applicable Living Fields animations",
+    "Precision Guard collision/math/story",
+    "Living light and Atlas Lithium"
+  ]
+}

@@ -191,5 +191,19 @@
   },
   "observer-world-en-v2-audio/index.html": {
     "status": "skipped_no_compatible_lights"
+  },
+  "observer-world-en-v2/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "observer-world-en-v3/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "observer-world-en-v4/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "observer-world-en-v5/index.html": {
+    "status": "candidate_needs_visual_review",
+    "edits": 2,
+    "skill_lesson": "Adjust light intensities for better shadow definition and silhouette contrast."
   }
 }

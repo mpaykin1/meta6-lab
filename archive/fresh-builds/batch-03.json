@@ -1,0 +1,43 @@
+{
+  "batch": 3,
+  "kind": "source-build-archive",
+  "scope": "Standalone HTML snapshots. Archive only; not a deployment or release certification.",
+  "builds": [
+    {
+      "name": "Sluice 07",
+      "version": "Noir v4",
+      "kind": "interactive game",
+      "path": "archive/fresh-builds/sluice-07/noir-v4.html",
+      "bytes": 61664,
+      "sha256": "6f25ff77fc6a7ce5c94c532b4eabb85d19498b6b9aac5bca16aa96a8ab5110aa",
+      "git_blob": "ddeb88664cf0ec9559bb481f20796885366ad695"
+    },
+    {
+      "name": "Sunset Laundry World",
+      "version": "v2",
+      "kind": "procedural world",
+      "path": "archive/fresh-builds/sunset-laundry-world/v2.html",
+      "bytes": 28295,
+      "sha256": "21354230795dacc8440b9217b6a64e5d571136665d43d2f598b8fc1df069b35e",
+      "git_blob": "46bafce68dfb72ae474e2464662f2260424d7415"
+    },
+    {
+      "name": "Stable Pixel: The Drowned Abbey",
+      "version": "v0.1.0",
+      "kind": "renderer demo",
+      "path": "archive/fresh-builds/stable-pixel/the-drowned-abbey-v0.1.0.html",
+      "bytes": 9393,
+      "sha256": "27d3e09ae564be343a3ec732652f2c8c042d548e135bd2d8e961ef921a4043b3",
+      "git_blob": "adc162c1666acb6cece3248d708ae4baed40a785"
+    },
+    {
+      "name": "META Cinematic Camera",
+      "version": "v0.1",
+      "kind": "camera analysis tool demo",
+      "path": "archive/fresh-builds/meta-cinematic-camera/analyzer-v0.1.html",
+      "bytes": 11101,
+      "sha256": "abafdf94bb3fca16fec174924b1008f6bc32350fd768743c9c6a14ee64b4f2eb",
+      "git_blob": "7748208940596873884b72a9afa5bd25c6727105"
+    }
+  ]
+}

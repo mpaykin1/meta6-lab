@@ -58,5 +58,10 @@
   },
   "games/archer-in-the-fog/index.html": {
     "status": "skipped_no_compatible_lights"
+  },
+  "games/asqura-ilya-reference/index.html": {
+    "status": "candidate_needs_visual_review",
+    "edits": 3,
+    "skill_lesson": "Adjusting light intensities for better shadow definition and material depth while maintaining the overall mood."
   }
 }

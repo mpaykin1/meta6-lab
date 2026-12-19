@@ -835,7 +835,7 @@ function initRide(){
   const ren=new T3.WebGLRenderer({canvas:$('c3d'),antialias:false,powerPreference:'high-performance'});ren.setPixelRatio(1);
   const sc=new T3.Scene();sc.background=new T3.Color(0x05070f);sc.fog=new T3.FogExp2(0x05070f,.016);
   const cam=new T3.PerspectiveCamera(46,1,.1,500);
-  sc.add(new T3.AmbientLight(0x7a86aa,1.1));const dl=new T3.DirectionalLight(0xbfd0ff,.4);dl.position.set(12,30,20);sc.add(dl);
+  sc.add(new T3.AmbientLight(0x7a86aa,1.155));const dl=new T3.DirectionalLight(0xbfd0ff,0.44);dl.position.set(12,30,20);sc.add(dl);
   const near=t=>{t.magFilter=T3.NearestFilter;t.minFilter=T3.NearestFilter;return t};
   const wc=mk(32,32,g=>{g.fillStyle='#121829';g.fillRect(0,0,32,32);g.fillStyle='#1b2338';g.fillRect(1,1,14,14);g.fillRect(17,1,14,14);g.fillRect(1,17,14,14);g.fillRect(17,17,14,14);g.fillStyle='#3b4868';[[2,2],[13,2],[2,13],[13,13],[18,18],[29,18],[18,29],[29,29]].forEach(([x,y])=>g.fillRect(x,y,1,1))});
   const mkWall=(w,rep,x,z,ry,shade)=>{const t=near(new T3.CanvasTexture(wc));t.wrapS=t.wrapT=T3.RepeatWrapping;t.repeat.set(rep,60);const m=new T3.Mesh(new T3.PlaneGeometry(w,480),new T3.MeshLambertMaterial({map:t,color:shade}));m.position.set(x,0,z);m.rotation.y=ry;sc.add(m)};
@@ -859,7 +859,7 @@ function initRide(){
   const win=new T3.Mesh(new T3.PlaneGeometry(11,10),new T3.MeshBasicMaterial({map:winT}));win.position.set(0,.5,5.05);car.add(win);
   const roof=new T3.Mesh(new T3.BoxGeometry(4,.6,3),new T3.MeshBasicMaterial({color:0xfff1c4}));roof.position.set(0,9.2,0);car.add(roof);
   [-2.5,2.5].forEach(x=>{const c=new T3.Mesh(new T3.BoxGeometry(.25,240,.25),metal);c.position.set(x,129,0);car.add(c)});
-  const carL=new T3.PointLight(0xffd59a,1.6,46);carL.position.set(0,2,9);car.add(carL);sc.add(car);
+  const carL=new T3.PointLight(0xffd59a,1.52,46);carL.position.set(0,2,9);car.add(carL);sc.add(car);
   const cw=new T3.Mesh(new T3.BoxGeometry(3,10,3),metal);cw.position.set(-14,0,-2);sc.add(cw);
   const N=700,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=R(-17,17);pos[i*3+1]=R(-120,120);pos[i*3+2]=R(-7,14)}
   const pg=new T3.BufferGeometry();pg.setAttribute('position',new T3.BufferAttribute(pos,3));

@@ -1,0 +1,30 @@
+{
+  "batch": 4,
+  "purpose": "Standalone source archive; not a release or deployment.",
+  "artifacts": [
+    {
+      "title": "MIST — STRATA v1",
+      "path": "archive/fresh-builds/mist-strata/v1.html",
+      "git_blob": "c2559a37abd1a6601f082a6e5b809fb2ffb44f84",
+      "sha256": "be0cf60a89f9ecc3b69b3613448fb15806bb57d9b113632b6228cd5e44a17660",
+      "bytes": 20795,
+      "kind": "animated-scene"
+    },
+    {
+      "title": "HYBRID FOLIAGE — Rooted Wind",
+      "path": "archive/fresh-builds/hybrid-foliage/rooted-wind.html",
+      "git_blob": "6fc9ff7a6253a4f704d2798a3e991027e72ab67a",
+      "sha256": "0c1c381e81ec2fa24b50589dcd0b2f85818d163602d506e139491add1b4b6b57",
+      "bytes": 16617,
+      "kind": "host-integration-demo"
+    },
+    {
+      "title": "META GEOLOGY · Canyon v0.1.0",
+      "path": "archive/fresh-builds/meta-geology/canyon-v0.1.0.html",
+      "git_blob": "e75c86e5255894dcc43f27e6c4430f06d3628b5e",
+      "sha256": "e95e016ba46aeb26c8c3ee18bbe4b5e41d4614890c62e277a42fda736b9fb14c",
+      "bytes": 16717,
+      "kind": "terrain-tool-demo"
+    }
+  ]
+}

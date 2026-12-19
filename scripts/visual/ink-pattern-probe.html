@@ -37,8 +37,8 @@ const style=createWatercolorStyle({
 const watercolor=createLivingWatercolor3D({
   THREE,renderer,scene,camera,style,autoQuality:false
 });
-scene.add(new THREE.HemisphereLight(0xffffff,0xa8b0ba,2.9));
-const lamp=new THREE.DirectionalLight(0xffffff,.72);
+scene.add(new THREE.HemisphereLight(0xffffff,0xa8b0ba,3.19));
+const lamp=new THREE.DirectionalLight(0xffffff,0.612);
 lamp.position.set(4,8,15);
 scene.add(lamp);
 const surface=new THREE.Mesh(

@@ -1,0 +1,14 @@
+{
+  "project": "Bullet Car Fusion",
+  "completed": [],
+  "version": "BulletCarFusion_v01_Overhead.html",
+  "sha256": "fe0218093607ffe60a42728ce8ead470a321095166bf69682a8780bae26e6d96",
+  "validation": "JavaScript syntax; visual runtime not verified",
+  "next": [
+    "Reference camera and top-down combat aiming",
+    "Reuse compatible Mayhem City and Monster Atlas assets",
+    "Transfer remaining applicable Living Fields animations",
+    "Precision Guard collision/math/story",
+    "Living light and Atlas Lithium"
+  ]
+}

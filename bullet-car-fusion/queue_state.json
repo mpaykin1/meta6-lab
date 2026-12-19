@@ -8,18 +8,20 @@
     "06_touch_joystick",
     "07_overhead_gameplay",
     "08_roadside_exit_loot",
-    "09_weapon_feedback"
+    "09_weapon_feedback",
+    "10_small_canopies_ground_support_scoped"
   ],
-  "version": "BulletCarFusion_v09_weapon_feedback.html",
-  "sha256": "fe586fb8f708cc24c240fe17a2ca06015b57c22749a652b7f4c70bcb80f190cf",
-  "validation": "Scoped v09: live HUD, all five weapon profiles on desktop and both Chromium touch orientations, reload/role and controlled hit/jam/empty checks. Inherits scoped v08, not complete campaign/physical iPhone. Monster support and foliage remain open.",
+  "version": "BulletCarFusion_v10_small_canopies_grounded_creatures.html",
+  "sha256": "03271e2c1a718158c008c4bfe05b3f24400c326739eff5fc5d7a5f76c5c11086",
+  "validation": "Scoped v10: rendered small canopies and native rig support samples in seven species / three road sectors; exact landscape touch smoke across five weapons. Rare encounters, full campaign, visual reference fit, and device performance open.",
   "next": [
-    "Terrain support per monster and split grounded/intentional-air/attached states; smaller foliage at both LODs",
+    "Warm varied full-game audio mix and regression on this visual base",
+    "Rare boss, rooftop and hanging monster contact; additional forest biomes",
     "Reference camera alignment and visual validation",
     "Reuse compatible Mayhem City effects and Monster Atlas assets",
     "Transfer remaining applicable Living Fields animations",
     "Precision Guard collision/math/story",
     "Living light and Atlas Lithium"
   ],
-  "validation_report": "qa/v09-weapon-feedback/v09-gate.json"
+  "validation_report": "qa/v10-visual/QA_SUMMARY.md"
 }

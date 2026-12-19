@@ -1,0 +1,171 @@
+{
+  "sha256": "03271e2c1a718158c008c4bfe05b3f24400c326739eff5fc5d7a5f76c5c11086",
+  "profile": "foliage",
+  "scope": "Actual rendered scene and observed geometry; software WebGL2. Source-owner assets. Not device FPS. Fixed initial RNG seed for comparable scene. No new draw object.",
+  "errors": [],
+  "network": [],
+  "samples": {
+    "roll": 8,
+    "leafFrames": {
+      "cab_1": {
+        "draws": 2,
+        "puffs": 1003,
+        "triangles": 70278,
+        "layers": {
+          "bc3-crowns-0": {
+            "puffs": 14,
+            "triangles": 8960,
+            "leafScale": 1,
+            "shape": 0
+          },
+          "bc3-crowns-1": {
+            "puffs": 989,
+            "triangles": 61318,
+            "leafScale": 2.3,
+            "shape": 0
+          }
+        }
+      },
+      "cab_2": {
+        "draws": 2,
+        "puffs": 1012,
+        "triangles": 70836,
+        "layers": {
+          "bc3-crowns-0": {
+            "puffs": 14,
+            "triangles": 8960,
+            "leafScale": 1,
+            "shape": 0
+          },
+          "bc3-crowns-1": {
+            "puffs": 998,
+            "triangles": 61876,
+            "leafScale": 2.3,
+            "shape": 0
+          }
+        }
+      },
+      "top_3": {
+        "draws": 2,
+        "puffs": 398,
+        "triangles": 85236,
+        "layers": {
+          "bc3-crowns-0": {
+            "puffs": 25,
+            "triangles": 36000,
+            "leafScale": 0.94,
+            "shape": 1
+          },
+          "bc3-crowns-1": {
+            "puffs": 373,
+            "triangles": 49236,
+            "leafScale": 1.62,
+            "shape": 2
+          }
+        }
+      },
+      "top_4": {
+        "draws": 2,
+        "puffs": 398,
+        "triangles": 85236,
+        "layers": {
+          "bc3-crowns-0": {
+            "puffs": 25,
+            "triangles": 36000,
+            "leafScale": 0.94,
+            "shape": 1
+          },
+          "bc3-crowns-1": {
+            "puffs": 373,
+            "triangles": 49236,
+            "leafScale": 1.62,
+            "shape": 2
+          }
+        }
+      },
+      "top_5": {
+        "draws": 2,
+        "puffs": 398,
+        "triangles": 85236,
+        "layers": {
+          "bc3-crowns-0": {
+            "puffs": 25,
+            "triangles": 36000,
+            "leafScale": 0.94,
+            "shape": 1
+          },
+          "bc3-crowns-1": {
+            "puffs": 373,
+            "triangles": 49236,
+            "leafScale": 1.62,
+            "shape": 2
+          }
+        }
+      },
+      "top_6": {
+        "draws": 2,
+        "puffs": 398,
+        "triangles": 85236,
+        "layers": {
+          "bc3-crowns-0": {
+            "puffs": 25,
+            "triangles": 36000,
+            "leafScale": 0.94,
+            "shape": 1
+          },
+          "bc3-crowns-1": {
+            "puffs": 373,
+            "triangles": 49236,
+            "leafScale": 1.62,
+            "shape": 2
+          }
+        }
+      },
+      "top_7": {
+        "draws": 2,
+        "puffs": 398,
+        "triangles": 85236,
+        "layers": {
+          "bc3-crowns-0": {
+            "puffs": 25,
+            "triangles": 36000,
+            "leafScale": 0.94,
+            "shape": 1
+          },
+          "bc3-crowns-1": {
+            "puffs": 373,
+            "triangles": 49236,
+            "leafScale": 1.62,
+            "shape": 2
+          }
+        }
+      },
+      "top_8": {
+        "draws": 2,
+        "puffs": 398,
+        "triangles": 85236,
+        "layers": {
+          "bc3-crowns-0": {
+            "puffs": 25,
+            "triangles": 36000,
+            "leafScale": 0.94,
+            "shape": 1
+          },
+          "bc3-crowns-1": {
+            "puffs": 373,
+            "triangles": 49236,
+            "leafScale": 1.62,
+            "shape": 2
+          }
+        }
+      }
+    },
+    "current": {
+      "overhead": true,
+      "y": 20.67498604024118,
+      "pitch": -0.9337259975192129
+    },
+    "roadGrade": -0.10280442237854004
+  },
+  "pass": true
+}

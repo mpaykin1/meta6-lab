@@ -461,5 +461,35 @@
     "status": "candidate_needs_visual_review",
     "edits": 3,
     "skill_lesson": "Adjust light intensities for better shadow definition and silhouette contrast."
+  },
+  "preview/sprite-stacking-world/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "references/sunken-city/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "reports/investigation/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "rules/primery-koda/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "rules/primery-koda/perenos/primer/igra.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "rules/primery-koda/pogonya-i-sezony/istochnik/maki.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "rules/primery-koda/pogonya-i-sezony/istochnik/proshel-god.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "rules/primery-koda/pogonya-i-sezony/istochnik/viaduki.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "rules/primery-koda/smeshat-miry/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "rules/primery-koda/zhivye-massy/index.html": {
+    "status": "skipped_no_compatible_lights"
   }
 }

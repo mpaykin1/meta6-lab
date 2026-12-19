@@ -305,5 +305,35 @@
   },
   "playgama-catalog/games/endless-valleys/index.html": {
     "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/foggy-awakening/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/king-of-ash/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/rainbow-rush/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/sunken-city/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/twilight-archipelago/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/twilight-isle-classic/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/twilight-isle/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/games/under-and-above/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/genres/action/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/genres/adventure/index.html": {
+    "status": "skipped_no_compatible_lights"
   }
 }

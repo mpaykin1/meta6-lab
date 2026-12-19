@@ -502,5 +502,16 @@
     "status": "candidate_needs_visual_review",
     "edits": 2,
     "skill_lesson": "Adjusting light intensities for better shadow definition and silhouette contrast while maintaining the overall mood."
+  },
+  "smeshat-miry/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "symphonia/game/chapters/overture/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "symphonia/game/index.html": {
+    "status": "candidate_needs_visual_review",
+    "edits": 1,
+    "skill_lesson": "Subtle reduction in ambient light intensity for better shadow definition and silhouette contrast."
   }
 }

@@ -1376,7 +1376,7 @@ let memT=0,finT=0;let FRN=0,DTM=1;
 async function boot(){
   geoB=new THREE.PlaneGeometry(1,1);geoB.translate(0,.5,0);
   geoC=new THREE.PlaneGeometry(1,1);
-  wScene.add(new THREE.AmbientLight(0xffffff,1));
+  wScene.add(new THREE.AmbientLight(0xffffff,0.9));
   Object.assign(man,await (await fetch('a/manifest.json')).json());
   const extMeta=await (await fetch('a/ext/ext_meta.json')).json();wInfo=await (await fetch('a/st/weapons.json')).json();
   const bar=$('load').firstChild;const jobs=[];let done=0;const tick=()=>{done++;bar.style.width=Math.min(100,done/(jobs.length||1)*100)+'%';};

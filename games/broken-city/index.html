@@ -429,7 +429,7 @@ function makeLamp() {
   bulb.position.set(-2.5, 9.0, 0);
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff9a30, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
   halo.scale.set(2.6, 2.6, 1); halo.position.copy(bulb.position);
-  const light = new THREE.PointLight(0xffa040, 7, 14, 1.4); light.position.copy(bulb.position).y -= .3;
+  const light = new THREE.PointLight(0xffa040, 7.7, 14, 1.4); light.position.copy(bulb.position).y -= .3;
   grp.add(pole, head, bulb, halo, light);
   grp.userData = { halo, light, bulb };
   return grp;
@@ -507,8 +507,8 @@ setLoad(.55);
 /* ============ MAIN SCENE (assembled from the pack) ============ */
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a1724);
 const camera = new THREE.PerspectiveCamera(62, 1, .1, 420);
-scene.add(new THREE.AmbientLight(0x1d3a4a, 1.0));
-const farLight = new THREE.PointLight(0x9cf6ea, 2.2, 0, 0); farLight.position.copy(U.uLightPos.value); scene.add(farLight);
+scene.add(new THREE.AmbientLight(0x1d3a4a, 0.9));
+const farLight = new THREE.PointLight(0x9cf6ea, 2.31, 0, 0); farLight.position.copy(U.uLightPos.value); scene.add(farLight);
 const backLight = new THREE.PointLight(0x9cf6ea, 60, 32, 1.3); backLight.position.set(0, 5, -9); scene.add(backLight);
 const fillLight = new THREE.PointLight(0x4fa8b4, 26, 26, 1.2); fillLight.position.set(-3, 2.5, 9); scene.add(fillLight);
 
@@ -555,7 +555,7 @@ setLoad(.75);
 
 /* ============ GALLERY (each asset alone, same render pipeline) ============ */
 const gscene = new THREE.Scene(); gscene.background = new THREE.Color(0x0a1724);
-gscene.add(new THREE.AmbientLight(0x1d3a4a, 1.2));
+gscene.add(new THREE.AmbientLight(0x1d3a4a, 1.02));
 const gLight = new THREE.PointLight(0x9cf6ea, 120, 40, 1.2); gLight.position.set(-4, 6, -8); gscene.add(gLight);
 const gFront = new THREE.PointLight(0x5fb8c0, 18, 30, 1.2); gFront.position.set(5, 4, 9); gscene.add(gFront);
 const gfloor = new THREE.Mesh(new THREE.CircleGeometry(9, 48).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x0f1e2a })); gfloor.position.y = -.02; gscene.add(gfloor);

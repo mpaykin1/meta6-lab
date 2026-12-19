@@ -1,0 +1,402 @@
+{
+  "scope": "Real WebGL2/Chromium on desktop, mobile portrait and mobile landscape. Five weapons in each runtime profile. Tests observe live control, draw submission and scheduled Web Audio. Not a physical iPhone, subjective audio or full campaign certification. Fixture setup distinguished.",
+  "sha256": "fe586fb8f708cc24c240fe17a2ca06015b57c22749a652b7f4c70bcb80f190cf",
+  "bytes": 3202770,
+  "git_blob": "581e5624a0f72bf36a0466d4d5c20c31cc092f82",
+  "base_sha256": "fa65ea0a2f075b17878d367daeaaf02b68e500c63b4e42f8c303d3006f897df8",
+  "html_shell_and_non_game_assets_identical": true,
+  "native_desktop": {
+    "machinegun": {
+      "authoritativeAmmo": [
+        60,
+        59
+      ],
+      "shownAfter": "59 / 240",
+      "shotsDelta": 1,
+      "hitDelta": 0,
+      "worldFlashDraws": 2,
+      "audio": [
+        {
+          "seq": 5,
+          "cutoff": 2350,
+          "filter": "lowpass",
+          "offset": 0.16584553771265367,
+          "sampleSeconds": 0.125,
+          "context": "running"
+        }
+      ]
+    },
+    "crossbow": {
+      "authoritativeAmmo": [
+        1,
+        0
+      ],
+      "shownAfter": "0 / 8",
+      "shotsDelta": 1,
+      "hitDelta": 0,
+      "worldFlashDraws": 0,
+      "audio": [
+        {
+          "seq": 7,
+          "cutoff": 957.5401000976562,
+          "filter": "bandpass",
+          "offset": 0.17,
+          "sampleSeconds": 0.074,
+          "context": "running"
+        }
+      ]
+    },
+    "pistol": {
+      "authoritativeAmmo": [
+        12,
+        11
+      ],
+      "shownAfter": "11 / 48",
+      "shotsDelta": 1,
+      "hitDelta": 0,
+      "worldFlashDraws": 1,
+      "audio": [
+        {
+          "seq": 11,
+          "cutoff": 3450,
+          "filter": "lowpass",
+          "offset": 0.1905597114847598,
+          "sampleSeconds": 0.085,
+          "context": "running"
+        }
+      ]
+    },
+    "rifle": {
+      "authoritativeAmmo": [
+        5,
+        4
+      ],
+      "shownAfter": "4 / 20",
+      "shotsDelta": 1,
+      "hitDelta": 0,
+      "worldFlashDraws": 1,
+      "audio": [
+        {
+          "seq": 13,
+          "cutoff": 3100,
+          "filter": "lowpass",
+          "offset": 0.11659431021343387,
+          "sampleSeconds": 0.184,
+          "context": "running"
+        }
+      ]
+    },
+    "shotgun": {
+      "authoritativeAmmo": [
+        6,
+        5
+      ],
+      "shownAfter": "5 / 24",
+      "shotsDelta": 1,
+      "hitDelta": 0,
+      "worldFlashDraws": 1,
+      "audio": [
+        {
+          "seq": 15,
+          "cutoff": 1400,
+          "filter": "lowpass",
+          "offset": 0.6468925426219521,
+          "sampleSeconds": 0.242,
+          "context": "running"
+        }
+      ]
+    }
+  },
+  "native_network_js_errors": 0,
+  "actual_hit_fixture": {
+    "before": [
+      {
+        "type": "crawler",
+        "hp": 8,
+        "state": "attack",
+        "flash": 0
+      }
+    ],
+    "after": [
+      {
+        "type": "crawler",
+        "hp": 4,
+        "state": "attack",
+        "flash": 1
+      }
+    ],
+    "audio": [
+      {
+        "seq": 44,
+        "cutoff": 1580,
+        "filter": "bandpass",
+        "offset": 0.679,
+        "sampleSeconds": 0.076,
+        "context": "running"
+      }
+    ],
+    "worldMuzzle": {
+      "position": [
+        0.11213438712848171,
+        2.220444132076152,
+        1.1424777805020871
+      ],
+      "time": 71771.29999999702,
+      "scale": 0.43,
+      "opacity": 0.68
+    }
+  },
+  "actual_reload": {
+    "loaded": [
+      11,
+      12
+    ],
+    "reserve": [
+      48,
+      47
+    ],
+    "after_role_change": 12
+  },
+  "negative_fixture": {
+    "jammed": [
+      60,
+      60
+    ],
+    "empty": [
+      0,
+      0
+    ],
+    "muzzle_draws_unchanged": true,
+    "context": "Only authored creature start position is seeded. Native movement, enemy damage/pose, real shot, hit computation and VFX are observed. Later jam and empty cases likewise declare their preconditions."
+  },
+  "native_portrait": {
+    "viewport": {
+      "width": 390,
+      "height": 730
+    },
+    "weapon_checks": {
+      "machinegun": {
+        "authoritativeAmmo": [
+          60,
+          59
+        ],
+        "shownAfter": "59 / 240",
+        "shotsDelta": 1,
+        "hitDelta": 0,
+        "worldFlashDraws": 2,
+        "originalBoltDraws": 0,
+        "audio": [
+          {
+            "seq": 5,
+            "cutoff": 2350,
+            "filter": "lowpass",
+            "offset": 0.7620452154074285,
+            "sampleSeconds": 0.125,
+            "context": "running"
+          }
+        ]
+      },
+      "crossbow": {
+        "authoritativeAmmo": [
+          1,
+          0
+        ],
+        "shownAfter": "0 / 8",
+        "shotsDelta": 1,
+        "hitDelta": 0,
+        "worldFlashDraws": 0,
+        "originalBoltDraws": 3,
+        "audio": [
+          {
+            "seq": 7,
+            "cutoff": 949.7741088867188,
+            "filter": "bandpass",
+            "offset": 0.17,
+            "sampleSeconds": 0.074,
+            "context": "running"
+          }
+        ]
+      },
+      "pistol": {
+        "authoritativeAmmo": [
+          12,
+          11
+        ],
+        "shownAfter": "11 / 48",
+        "shotsDelta": 1,
+        "hitDelta": 0,
+        "worldFlashDraws": 2,
+        "originalBoltDraws": 2,
+        "audio": [
+          {
+            "seq": 11,
+            "cutoff": 3450,
+            "filter": "lowpass",
+            "offset": 0.6578212509470259,
+            "sampleSeconds": 0.085,
+            "context": "running"
+          }
+        ]
+      },
+      "rifle": {
+        "authoritativeAmmo": [
+          5,
+          4
+        ],
+        "shownAfter": "4 / 20",
+        "shotsDelta": 1,
+        "hitDelta": 0,
+        "worldFlashDraws": 3,
+        "originalBoltDraws": 0,
+        "audio": [
+          {
+            "seq": 13,
+            "cutoff": 3100,
+            "filter": "lowpass",
+            "offset": 0.4347171511824403,
+            "sampleSeconds": 0.184,
+            "context": "running"
+          }
+        ]
+      },
+      "shotgun": {
+        "authoritativeAmmo": [
+          6,
+          5
+        ],
+        "shownAfter": "5 / 24",
+        "shotsDelta": 1,
+        "hitDelta": 0,
+        "worldFlashDraws": 3,
+        "originalBoltDraws": 0,
+        "audio": [
+          {
+            "seq": 16,
+            "cutoff": 1400,
+            "filter": "lowpass",
+            "offset": 0.15297720781804736,
+            "sampleSeconds": 0.242,
+            "context": "running"
+          }
+        ]
+      }
+    },
+    "js_webgl_errors": 0,
+    "http": 0
+  },
+  "native_landscape": {
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "weapon_checks": {
+      "machinegun": {
+        "authoritativeAmmo": [
+          60,
+          59
+        ],
+        "shownAfter": "59 / 240",
+        "shotsDelta": 1,
+        "hitDelta": 0,
+        "worldFlashDraws": 2,
+        "originalBoltDraws": 0,
+        "audio": [
+          {
+            "seq": 5,
+            "cutoff": 2350,
+            "filter": "lowpass",
+            "offset": 0.418191939981833,
+            "sampleSeconds": 0.125,
+            "context": "running"
+          }
+        ]
+      },
+      "crossbow": {
+        "authoritativeAmmo": [
+          1,
+          0
+        ],
+        "shownAfter": "0 / 8",
+        "shotsDelta": 1,
+        "hitDelta": 0,
+        "worldFlashDraws": 0,
+        "originalBoltDraws": 3,
+        "audio": [
+          {
+            "seq": 7,
+            "cutoff": 987.9267578125,
+            "filter": "bandpass",
+            "offset": 0.17,
+            "sampleSeconds": 0.074,
+            "context": "running"
+          }
+        ]
+      },
+      "pistol": {
+        "authoritativeAmmo": [
+          12,
+          11
+        ],
+        "shownAfter": "11 / 48",
+        "shotsDelta": 1,
+        "hitDelta": 0,
+        "worldFlashDraws": 2,
+        "originalBoltDraws": 0,
+        "audio": [
+          {
+            "seq": 11,
+            "cutoff": 3450,
+            "filter": "lowpass",
+            "offset": 0.6402932493391384,
+            "sampleSeconds": 0.085,
+            "context": "running"
+          }
+        ]
+      },
+      "rifle": {
+        "authoritativeAmmo": [
+          5,
+          4
+        ],
+        "shownAfter": "4 / 20",
+        "shotsDelta": 1,
+        "hitDelta": 0,
+        "worldFlashDraws": 3,
+        "originalBoltDraws": 0,
+        "audio": [
+          {
+            "seq": 13,
+            "cutoff": 3100,
+            "filter": "lowpass",
+            "offset": 0.015152521818086993,
+            "sampleSeconds": 0.184,
+            "context": "running"
+          }
+        ]
+      },
+      "shotgun": {
+        "authoritativeAmmo": [
+          6,
+          5
+        ],
+        "shownAfter": "5 / 24",
+        "shotsDelta": 1,
+        "hitDelta": 0,
+        "worldFlashDraws": 3,
+        "originalBoltDraws": 0,
+        "audio": [
+          {
+            "seq": 16,
+            "cutoff": 1400,
+            "filter": "lowpass",
+            "offset": 0.4135614127047001,
+            "sampleSeconds": 0.242,
+            "context": "running"
+          }
+        ]
+      }
+    },
+    "js_webgl_errors": 0,
+    "http": 0
+  }
+}

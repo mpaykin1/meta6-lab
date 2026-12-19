@@ -7,13 +7,13 @@
     "05_topdown_combat",
     "06_touch_joystick",
     "07_overhead_gameplay",
-    "08_roadside_exit_loot"
+    "08_roadside_exit_loot",
+    "09_weapon_feedback"
   ],
-  "version": "BulletCarFusion_v08_roadside_exit_loot.html",
-  "sha256": "fa65ea0a2f075b17878d367daeaaf02b68e500c63b4e42f8c303d3006f897df8",
-  "validation": "Scoped checkpoint: v07 has native offline combat/pointer/weapon-jam tests; exact v08 has native stopped roadside exit/return with no rewards and scoped original-loot fixture interaction/marker tests. Full campaign, physical phone, monster grounding, foliage, all weapon effects and camera reference calibration remain open.",
+  "version": "BulletCarFusion_v09_weapon_feedback.html",
+  "sha256": "fe586fb8f708cc24c240fe17a2ca06015b57c22749a652b7f4c70bcb80f190cf",
+  "validation": "Scoped v09: live HUD, all five weapon profiles on desktop and both Chromium touch orientations, reload/role and controlled hit/jam/empty checks. Inherits scoped v08, not complete campaign/physical iPhone. Monster support and foliage remain open.",
   "next": [
-    "Top overlay and distinct sound/shot/hit FX for five existing weapons",
     "Terrain support per monster and split grounded/intentional-air/attached states; smaller foliage at both LODs",
     "Reference camera alignment and visual validation",
     "Reuse compatible Mayhem City effects and Monster Atlas assets",
@@ -21,5 +21,5 @@
     "Precision Guard collision/math/story",
     "Living light and Atlas Lithium"
   ],
-  "validation_report": "qa/v08-exit/v08-gate.json"
+  "validation_report": "qa/v09-weapon-feedback/v09-gate.json"
 }

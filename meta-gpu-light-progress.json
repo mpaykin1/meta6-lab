@@ -215,5 +215,35 @@
     "status": "candidate_needs_visual_review",
     "edits": 2,
     "skill_lesson": "Adjust light intensities for better shadow definition and silhouette contrast."
+  },
+  "observer-world-en/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "observer-world/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/bullet-car/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/de/genres/action/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/de/genres/adventure/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/de/genres/arcade/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/de/genres/horror/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/de/genres/story/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/de/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/de/lore.html": {
+    "status": "skipped_no_compatible_lights"
   }
 }

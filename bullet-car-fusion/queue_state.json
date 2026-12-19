@@ -12,11 +12,12 @@
     "10_small_canopies_ground_support_scoped",
     "11_warm_audio_mix",
     "11_1_clinger_silence",
-    "12_original_pickup_dual_control"
+    "12_original_pickup_dual_control",
+    "12_1_exit_from_both_roles"
   ],
-  "version": "BulletCarFusion_v12_original_pickup_dual_control.html",
-  "sha256": "a084d1989567b11eaf9f89393a8ffd56425d4fe43ad3f1e3624be764b78f3185",
-  "validation": "Offline native WebGL2: sole original exterior, desktop concurrent on-foot control and mouse hit, exit and reboarding, independent lights, landscape touch. Full campaign not certified.",
+  "version": "BulletCarFusion_v12_1_exit_from_both_roles.html",
+  "sha256": "17ef67716ebc17fe2a1c4c65b498760fe4fa4f8bb4892f6000b3b99ab2a33757",
+  "validation": "Offline desktop 1366×584: prior driver/gunner, overhead egress, combined native controls, physical weapon turn, real game hits and return. Full campaign not certified.",
   "next": [
     "Rare boss, rooftop and hanging monster contact; additional forest biomes",
     "Reference camera alignment and visual validation",
@@ -25,5 +26,5 @@
     "Precision Guard collision/math/story",
     "Living light and Atlas Lithium"
   ],
-  "validation_report": "qa/v12/QA_FINAL.md"
+  "validation_report": "qa/v12-1/QA_FINAL.md"
 }

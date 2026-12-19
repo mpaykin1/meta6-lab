@@ -1,0 +1,17 @@
+{
+  "head": "cceaca504a843e5f8145ca921e5b0292ef9d9429",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/50271492702",
+  "job": 155054767895,
+  "scenario": "node ascii-forge/f10/island-host-browser.test.cjs",
+  "chromium": "PASS original-host scenario, including fresh reverse-depth witness",
+  "webkit": {
+    "status": "FAIL",
+    "errors": [],
+    "external": [],
+    "error": "mouse.wheel: Mouse wheel is not supported in mobile WebKit",
+    "location": "island-host-browser.test.cjs:224:49"
+  },
+  "scope": "CI browser emulation, not physical iPhone; WebKit depth/native gates not reached",
+  "cause": "QA scenario requires mouse wheel in mobile WebKit. Pinned original source exposes zoom through wheel handler only; no touchstart/touchmove zoom handler was found.",
+  "next": "Choose an explicitly supported original mobile camera interaction or change actual candidate mobile controls with authorized integration. Do not dispatch synthetic wheel or write rig.distT and claim trusted input."
+}

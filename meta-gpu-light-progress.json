@@ -425,5 +425,28 @@
   },
   "playgama-catalog/ru/genres/arcade/index.html": {
     "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/ru/genres/horror/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/ru/genres/story/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/ru/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-catalog/ru/lore.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-games/archer-in-the-fog/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-games/killklan-search-glitch/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "playgama-games/twilight-isle-classic/index.html": {
+    "status": "candidate_needs_visual_review",
+    "edits": 2,
+    "skill_lesson": "Adjust light intensities for better shadow definition and silhouette contrast."
   }
 }

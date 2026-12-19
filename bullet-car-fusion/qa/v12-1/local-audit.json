@@ -1,0 +1,24 @@
+{
+  "stage": "cpu_checkpoint_audit",
+  "status": "PASS",
+  "version": "BulletCarFusion_v12_1_exit_from_both_roles.html",
+  "sha256": "17ef67716ebc17fe2a1c4c65b498760fe4fa4f8bb4892f6000b3b99ab2a33757",
+  "html_bytes": 3212222,
+  "script_sha256": "466a5709880b1f9a3664f7f382385386cd5e17f1a0cc3d462cc87627efebc7ce",
+  "embedded_js_bytes": 542403,
+  "node_syntax": true,
+  "runtime_tested": false,
+  "next_unverified": [
+    "Rare boss, rooftop and hanging monster contact; additional forest biomes",
+    "Reference camera alignment and visual validation",
+    "Reuse compatible Mayhem City effects and Monster Atlas assets",
+    "Transfer remaining applicable Living Fields animations",
+    "Precision Guard collision/math/story",
+    "Living light and Atlas Lithium"
+  ],
+  "source_revision": "fc3f210790d00c6507d715818a1d636441a2a099",
+  "source_state_blob": "86a4c0da839e69a3d1199bc865409b56c450f38d",
+  "execution": "local_cpu_not_kaggle",
+  "visual_runtime": "NOT_RUN",
+  "visual_blocker": "Local chromium launcher failed: /usr/lib/chromium/chromium missing; connected Kaggle browser unavailable. No gameplay changes or promotion."
+}

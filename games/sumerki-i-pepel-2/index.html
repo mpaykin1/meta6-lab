@@ -3282,8 +3282,8 @@ sky.renderOrder = -10; sky.frustumCulled = false;
 scene.add(sky);
 
 // lights: hemisphere + key (sun / moon) + companion wisp + beacon
-const hemi = new THREE.HemisphereLight(0xffffff, 0x222222, 1.5);
-const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x222222, 1.65);
+const keyLight = new THREE.DirectionalLight(0xffffff, 2.25);
 keyLight.target.position.set(W / 2, 0, D / 2);
 const wispLight = new THREE.PointLight(0xffcf7a, 0, 12, 1.3);
 const beaconLight = new THREE.PointLight(0xffa04a, 0, 60, 1.05);

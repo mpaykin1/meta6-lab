@@ -1,3 +1,4 @@
+import { stampCathedral } from './cathedral-variant.mjs';
 // ASCII-Кузница · детали-штампы из вокселей (технология ВОКСЕЛЬНЫЙ ЛУЧ, rules/01-stil-i-grafika/VOKSELNYY_LUCH.md).
 // Деталь = функция (put, origin, seed, opts) -> {sockets, size}. Сборка соединяет детали по сокетам.
 // Материалы — номера клеток Lithium: 1 светлый камень, 2 тёмный камень, 3 бронза, 4 огонёк, 6 витраж,
@@ -228,7 +229,7 @@ export function partTree(put, o, seed, {kind, h, burnt}) {
 
 // ===================== РЕЦЕПТЫ (сборка по сокетам) =====================
 // zone: {cx, cz, y0, w, d, h} в клетках объёма. Возвращает список клеток [x,y,z,m] без повторов.
-export function build(entity, properties, action, seed, zone) {
+export function build(entity, properties, action, seed, zone, { variant } = {}) {
   const cells = new Map(), props = new Set(properties), r = rng(seed);
   const k = props.has('giant') ? 1.45 : props.has('small') ? .6 : 1;
   const recolor = m => {
@@ -245,7 +246,11 @@ export function build(entity, properties, action, seed, zone) {
     cells.set(x + ',' + y + ',' + z, recolor(m));
   };
   const o = [zone.cx, zone.y0, zone.cz], parts = [];
-  if (entity === 'city') {
+  if (entity === 'city' && variant === 'cathedral') {
+    const cathedralPut = (x, y, z, material, part) =>
+      put(x, y, z, props.has('fire') && part === 'crown' && material === 2 ? MAT.wood : material);
+    parts.push(...stampCathedral(cathedralPut, o, seed, .5 * k));
+  } else if (entity === 'city') {
     const w = Math.round(6 * k), d = Math.round(13 * k), h = Math.round(12 * k);
     const base = partPlinth(put, [o[0], o[1], o[2] - 4], seed + 1, {w: w + 1, d: d + 1}); parts.push('plinth');
     const nave = partNave(put, base.sockets.top, seed + 2, {w, d, h}); parts.push('nave');

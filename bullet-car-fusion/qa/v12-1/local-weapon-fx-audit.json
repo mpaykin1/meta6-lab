@@ -1,0 +1,55 @@
+{
+  "stage": "integrated_weapon_fx_static_audit",
+  "status": "PASS",
+  "sha256": "17ef67716ebc17fe2a1c4c65b498760fe4fa4f8bb4892f6000b3b99ab2a33757",
+  "script_sha256": "466a5709880b1f9a3664f7f382385386cd5e17f1a0cc3d462cc87627efebc7ce",
+  "profile_ids": [
+    "machinegun",
+    "crossbow",
+    "pistol",
+    "rifle",
+    "shotgun"
+  ],
+  "distinct_audio_parameter_profiles": 5,
+  "crossbow_no_powder_profile": true,
+  "hud_source_markers": [
+    "activeWeapon()",
+    "BC3.reserve[weaponIndex]",
+    "weaponBroken?",
+    "weaponChanging>0",
+    "reload>0",
+    "ammo<=0",
+    "no-reserve",
+    "w.name",
+    "ammo+' / '+res"
+  ],
+  "world_space_shot_feedback_markers": true,
+  "runtime_tested": false,
+  "sound_listened": false,
+  "scope": "Literal profile coverage and source wiring markers only; does not prove runtime, audible differences, or real hit/aim correctness.",
+  "source_revision": "4465d2ef939cfb8cb5d483ffb4aa24b7fc6af002",
+  "source_state_blob": "86a4c0da839e69a3d1199bc865409b56c450f38d",
+  "execution": "local_cpu_not_kaggle",
+  "standard_profile_audit": {
+    "status": "PASS",
+    "scope": "profile coverage only, no runtime or audio claim",
+    "sha256": "17ef67716ebc17fe2a1c4c65b498760fe4fa4f8bb4892f6000b3b99ab2a33757",
+    "weapon_ids": [
+      "machinegun",
+      "crossbow",
+      "pistol",
+      "rifle",
+      "shotgun"
+    ],
+    "hud_authority": [
+      "activeWeapon().name",
+      "ammo",
+      "BC3.reserve[weaponIndex]",
+      "reload",
+      "weaponChanging",
+      "weaponBroken"
+    ]
+  },
+  "visual_runtime": "NOT_RUN",
+  "negative_wrong_sha_rejected": true
+}

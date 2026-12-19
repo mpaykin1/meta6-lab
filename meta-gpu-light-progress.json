@@ -120,5 +120,16 @@
     "status": "candidate_needs_visual_review",
     "edits": 4,
     "skill_lesson": "Adjust light intensities to enhance directional modeling, legibility of shadows, silhouettes, and material depth while maintaining the original mood and palette."
+  },
+  "index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "ink/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "island-sumerek-biomes/index.html": {
+    "status": "candidate_needs_visual_review",
+    "edits": 2,
+    "skill_lesson": "Adjust light intensities for better shadow definition and silhouette contrast without altering the overall mood."
   }
 }

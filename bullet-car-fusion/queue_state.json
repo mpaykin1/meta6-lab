@@ -10,11 +10,12 @@
     "08_roadside_exit_loot",
     "09_weapon_feedback",
     "10_small_canopies_ground_support_scoped",
-    "11_warm_audio_mix"
+    "11_warm_audio_mix",
+    "11_1_clinger_silence"
   ],
-  "version": "BulletCarFusion_v11_warm_mix.html",
-  "sha256": "7b6443c0fb364e6de314ef98dd0f4b2daf68ddf73c58ceba0a2319931c8db9a0",
-  "validation": "Scoped v11: actual combined audio PCM and native cold WebGL roadside exit and original crate. Scope excludes full campaign, rare encounters, every weather, and physical iPhone.",
+  "version": "BulletCarFusion_v11_1_clinger_silent.html",
+  "sha256": "056b5ad6368cb72384096c283474f5fbfe454e0d1acf93ea58bd5a7c57be9bb2",
+  "validation": "Scoped v11.1: actual attachment-only sound routes removed with no replacement and qualified A/B; expiry damage/jam/repair, ambient and weapon sound preserved. Dual-control, approved single truck exterior and light beams remain next.",
   "next": [
     "Simultaneous on-foot driving-character movement and manual covering-gunner aim/fire; consistent original open-bed truck, visible gunner, distinct functional headlight and flashlight",
     "Rare boss, rooftop and hanging monster contact; additional forest biomes",
@@ -24,5 +25,5 @@
     "Precision Guard collision/math/story",
     "Living light and Atlas Lithium"
   ],
-  "validation_report": "qa/v11-warm/QA_SUMMARY.md"
+  "validation_report": "qa/v11-1-clinger/QA_SUMMARY.md"
 }

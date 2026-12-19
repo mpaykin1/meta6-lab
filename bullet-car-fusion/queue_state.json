@@ -3,13 +3,14 @@
   "completed": [
     "02_animation_hooks",
     "03_mayhem_controls",
-    "04_living_flock"
+    "04_living_flock",
+    "05_topdown_combat"
   ],
-  "version": "BulletCarFusion_v04_living_flock.html",
-  "sha256": "c27e412769120b374cc4fe35240c941bb1433187385dd3f5704d885bfa4f30e5",
+  "version": "BulletCarFusion_v05_topdown_combat.html",
+  "sha256": "4f63c8413f01fff67b4e41a6604d7467dfe885226ad890186fa4fac2e0475ef9",
   "validation": "JavaScript syntax and packed payload; visual runtime not verified",
   "next": [
-    "Reference camera and top-down combat aiming",
+    "Reference camera alignment and visual validation",
     "Reuse compatible Mayhem City and Monster Atlas assets",
     "Transfer remaining applicable Living Fields animations",
     "Precision Guard collision/math/story",

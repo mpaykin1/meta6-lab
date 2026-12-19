@@ -131,5 +131,35 @@
     "status": "candidate_needs_visual_review",
     "edits": 2,
     "skill_lesson": "Adjust light intensities for better shadow definition and silhouette contrast without altering the overall mood."
+  },
+  "killklan-game/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "killklan/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "killklan/music/en/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "killklan/music/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "killklan/music/releases/beyond-truth/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "killklan/music/releases/credit-card/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "killklan/music/releases/mikrodvizheniya/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "killklan/music/releases/out-of-emptyness/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "killklan/music/releases/signals/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "killklan/music/releases/time-to/index.html": {
+    "status": "skipped_no_compatible_lights"
   }
 }

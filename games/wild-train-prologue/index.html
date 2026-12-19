@@ -262,11 +262,11 @@ ground.rotation.x = -Math.PI/2; ground.position.set(20, 0, -40); ground.receiveS
 scene.add(ground);
 
 // ---------------------------------------------------------------- lights
-const hemi = new THREE.HemisphereLight(0xc4a8e0, 0x6a5058, 1.8); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffa36a, 2.4); sun.position.copy(SUN_DIR).multiplyScalar(50); scene.add(sun);
+const hemi = new THREE.HemisphereLight(0xc4a8e0, 0x6a5058, 1.98); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffa36a, 2.16); sun.position.copy(SUN_DIR).multiplyScalar(50); scene.add(sun);
 sun.shadow.mapSize.set(1024,1024); sun.shadow.camera.left=-20; sun.shadow.camera.right=20; sun.shadow.camera.top=20; sun.shadow.camera.bottom=-20; sun.shadow.camera.near=1; sun.shadow.camera.far=120; sun.shadow.bias=-0.0006; sun.shadow.normalBias=0.03; scene.add(sun.target);
-const fill = new THREE.DirectionalLight(0xffd8b8, 2.2); fill.position.set(-3, 6, 8); scene.add(fill);
-const key2 = new THREE.DirectionalLight(0xff9a70, 1.2); key2.position.set(8, 3, 2); scene.add(key2);
+const fill = new THREE.DirectionalLight(0xffd8b8, 2.31); fill.position.set(-3, 6, 8); scene.add(fill);
+const key2 = new THREE.DirectionalLight(0xff9a70, 1.38); key2.position.set(8, 3, 2); scene.add(key2);
 const muzzleLight = new THREE.PointLight(0xffb060, 0, 7, 2); scene.add(muzzleLight);
 const lantern = new THREE.PointLight(0xff8a50, 0.0, 6, 2); scene.add(lantern);
 const boltLight = new THREE.DirectionalLight(0xb8c8ff, 0); scene.add(boltLight);   // lightning lights from where it struck, not everything at once

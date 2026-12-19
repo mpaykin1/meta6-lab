@@ -112,5 +112,13 @@
     "status": "candidate_needs_visual_review",
     "edits": 2,
     "skill_lesson": "Adjust light intensities for better shadow definition and silhouette contrast."
+  },
+  "games/veil-terraces/index.html": {
+    "status": "skipped_no_compatible_lights"
+  },
+  "games/wild-train-prologue/index.html": {
+    "status": "candidate_needs_visual_review",
+    "edits": 4,
+    "skill_lesson": "Adjust light intensities to enhance directional modeling, legibility of shadows, silhouettes, and material depth while maintaining the original mood and palette."
   }
 }

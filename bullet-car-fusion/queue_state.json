@@ -5,17 +5,21 @@
     "03_mayhem_controls",
     "04_living_flock",
     "05_topdown_combat",
-    "06_touch_joystick"
+    "06_touch_joystick",
+    "07_overhead_gameplay",
+    "08_roadside_exit_loot"
   ],
-  "version": "BulletCarFusion_v06_touch_joystick.html",
-  "sha256": "676facf08dd27ac1884610558a26bcbf23b7b121c06a8485d5f22bd8d4d495ae",
-  "validation": "v06 joystick/input gate passed in three cold offline Chromium WebGL2 profiles (desktop and two emulated touch orientations); reference appearance, full campaign and physical phones remain unverified.",
+  "version": "BulletCarFusion_v08_roadside_exit_loot.html",
+  "sha256": "fa65ea0a2f075b17878d367daeaaf02b68e500c63b4e42f8c303d3006f897df8",
+  "validation": "Scoped checkpoint: v07 has native offline combat/pointer/weapon-jam tests; exact v08 has native stopped roadside exit/return with no rewards and scoped original-loot fixture interaction/marker tests. Full campaign, physical phone, monster grounding, foliage, all weapon effects and camera reference calibration remain open.",
   "next": [
+    "Top overlay and distinct sound/shot/hit FX for five existing weapons",
+    "Terrain support per monster and split grounded/intentional-air/attached states; smaller foliage at both LODs",
     "Reference camera alignment and visual validation",
-    "Reuse compatible Mayhem City and Monster Atlas assets",
+    "Reuse compatible Mayhem City effects and Monster Atlas assets",
     "Transfer remaining applicable Living Fields animations",
     "Precision Guard collision/math/story",
     "Living light and Atlas Lithium"
   ],
-  "validation_report": "qa/v06-touch/v06-gate.json"
+  "validation_report": "qa/v08-exit/v08-gate.json"
 }

@@ -1,0 +1,99 @@
+{
+  "stage": "Scoped overhead controls and combat, not complete game certification",
+  "sha256": "a8f10cf889c4baf5ce583c773d4f9f35f51fb30590d3649fb577981c7e80c95e",
+  "exact_offline_controlled_combat": {
+    "pass": true,
+    "errors": 0,
+    "http": 0,
+    "fixtureSetup": "Existing crawler spawn fixture placed it 3m from truck; original enemy decides and attacks through its own engine. Aim, hit, recoil and HUD from native input only.",
+    "attackHpBefore": 13,
+    "attackHpAfter": 12,
+    "combat": {
+      "beforeHp": 8,
+      "after": [
+        {
+          "type": "crawler",
+          "state": "attack",
+          "z": -3.6,
+          "x": 0.9879347169564672,
+          "hp": 6.7,
+          "flash": 0.7
+        }
+      ],
+      "weaponHitsBefore": 0,
+      "weaponHitsAfter": 1
+    },
+    "tracer": {
+      "worldStart": [
+        0.2132502943277359,
+        2.200164794921875,
+        0.9963522553443909
+      ],
+      "worldEnd": [
+        0.8535068035125732,
+        1.8579957485198975,
+        -1.29447340965271
+      ],
+      "meshContact": [
+        0.8535068569281793,
+        1.857995719973266,
+        -1.2944736007727373
+      ],
+      "endError": 2.004869122854617e-07,
+      "opacity": 0.29000000000000004,
+      "type": "crawler",
+      "state": "attack",
+      "health": 6.7,
+      "flash": 1
+    },
+    "shotCaptureSHA256": "cb025df696aff64850899042b525c822473a40592bcd41b4713149b0da95f274"
+  },
+  "earlier_native_preview_hash": "f574522c68abc320b23a9de02d824bf2b70d99a92c99eeeb40e535d13f0d806f",
+  "earlier_native_crawler_or_spider_attack_hit": {
+    "beforeHp": 10,
+    "after": [
+      {
+        "type": "spider",
+        "state": "attack",
+        "z": -1.7505410432868063,
+        "x": 0.9562658294739814,
+        "hp": 8.7,
+        "flash": 1
+      }
+    ],
+    "weaponHitsBefore": 0,
+    "weaponHitsAfter": 1
+  },
+  "regression_tests_still_open": [
+    "complete original campaign and additional rare monsters",
+    "physical devices",
+    "foliage and ground support follow-up"
+  ],
+  "exact_offline_jam_fixture": {
+    "pass": true,
+    "setup": "Called the existing clinger encounter, advanced only its expiry clock; no ammo, health, jam state, repair, aim or shooting was written. Rear snag storyline not exercised by this fixture.",
+    "ammo": [
+      60,
+      60,
+      59
+    ],
+    "broken": [
+      true,
+      false
+    ],
+    "cursorMovesWhileJammed": [
+      {
+        "classes": "on blocked",
+        "x": 426,
+        "y": 202
+      },
+      {
+        "classes": "on blocked",
+        "x": 354,
+        "y": 257
+      }
+    ],
+    "elapsedRepairSeconds": 1.9999999999999991,
+    "errors": 0
+  }
+}

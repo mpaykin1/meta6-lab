@@ -1,0 +1,14 @@
+{
+  "release_status": "candidate until runtime evidence is linked",
+  "base_commit": "772ec1a2f15a9e50f62c12b1eef4681bee8b20d8",
+  "author_original_sha256": "3f6f4de53cfc98db47a01dfd7382254b15c0c19b3a2932d02530500b5933f15f",
+  "author_original_bytes": 3189154,
+  "base_sha256": "676facf08dd27ac1884610558a26bcbf23b7b121c06a8485d5f22bd8d4d495ae",
+  "build_sha256": "a8f10cf889c4baf5ce583c773d4f9f35f51fb30590d3649fb577981c7e80c95e",
+  "build_bytes": 3197166,
+  "build_script_sha256": "b7e354ebec2a4c9a5c3ab03dbedb873fdaa8abe3e194e46fc0756928d1531ea6",
+  "asset_shell_unchanged": true,
+  "git_blob": "71d6725b80342bb165efa4f52750fc771fb358dc",
+  "zlib": "1.4",
+  "runtime_reports": "separate exact-artifact proof; original campaign and rare branches not fully certified"
+}

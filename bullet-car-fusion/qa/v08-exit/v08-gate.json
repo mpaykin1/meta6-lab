@@ -1,0 +1,55 @@
+{
+  "status": "PASS scoped roadside exit and original loot readability smoke",
+  "base_sha256": "a8f10cf889c4baf5ce583c773d4f9f35f51fb30590d3649fb577981c7e80c95e",
+  "sha256": "fa65ea0a2f075b17878d367daeaaf02b68e500c63b4e42f8c303d3006f897df8",
+  "bytes": 3198490,
+  "git_blob": "8b1f7cb28aed72e9fc7bed4c61032c6c8b6e25eb",
+  "asset_shell_unchanged": true,
+  "zlib": "1.4",
+  "chromium": "143.0.7499.0",
+  "networkErrors": 0,
+  "runtimeErrors": 0,
+  "ordinaryNative": {
+    "movingDenied": true,
+    "pauseDenied": true,
+    "routeM": 0.8575418547958892,
+    "sameRouteM": 0.8575418547958892,
+    "walkedAwayMetres": 3.4650000000000003,
+    "noTeleportAway": true,
+    "cameraOutside": "overhead",
+    "cameraAfterReturn": "overhead",
+    "doorOpenClose": [
+      1,
+      1
+    ],
+    "cratesOutside": 0,
+    "rewardCount": 0,
+    "ammoBeforeAfter": [
+      60,
+      60
+    ],
+    "reserveUnchanged": true
+  },
+  "authenticLootFixture": {
+    "setup": "Calls original roadside cache fixture. Entry, walking, proximity check and opening use native gameplay.",
+    "originalCrates": 3,
+    "farInteractOpens": 0,
+    "nearInteractOpens": 1,
+    "depthTested": true,
+    "lightNotOnOpenedCrate": true,
+    "contrast": {
+      "source": "paired live renderer frames, QA suppressed only the marker draw in control",
+      "centerPx": [
+        436,
+        235
+      ],
+      "samplePixels": 1976,
+      "pixelsBrighterByAtLeast20_255": 279,
+      "highestDelta_255": 217.59,
+      "brightest20MedianDelta_255": 189.44,
+      "on_sha256": "ccc46baaf44cf45c04463b61423611d5c204ae0fa4244da1027741b33325f285",
+      "off_sha256": "151715aabcfc1255d37dae6d9a82aef7fed70ef34bd78091b56baf672da5f48c"
+    }
+  },
+  "limits": "WebGL2 Chromium software renderer. Stopping/boarding and real loot only; no campaign-complete, rare encounters, native iPhone, weapon-audio redesign, or foliage certification."
+}

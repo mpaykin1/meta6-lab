@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "batch": 6,
+  "artifacts": [
+    {
+      "title": "REAL ASCII · Fractal Worlds",
+      "variant": "Architecture v0.13",
+      "kind": "technical demo snapshot",
+      "path": "archive/fresh-builds/real-ascii-fractal-worlds/architecture-v013.html",
+      "bytes": 70215,
+      "sha256": "a4e4ecec6e625eb016555c99c04fdcc367f5d477d72b7854eb181b747e6e2dc0",
+      "git_blob": "e735046bacee35d22c5da4e10476cc5fc25150b4"
+    }
+  ]
+}

@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-20T05:41:13.173Z",
+  "generated_at": "2026-12-20T12:54:21.707Z",
   "sha": {
-    "lab": "ff8072e65b6734d6751f431ebec27082a995bbaf",
+    "lab": "37507b4ecce00d2b8027878f0157d8e3c9eccb05",
     "mg": "f3ef43d24820ad43b41e212c163ed7656897eb3a"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/50587092831",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/50627686914",
   "review": {
     "protected": [
       {
@@ -489,18 +489,13 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50585327447",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50626212522",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50585090085",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50606937171",
         "step": "Check published public URLs"
-      },
-      {
-        "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50454520631",
-        "step": "Play all games"
       }
     ],
     "redMg": [],
@@ -1720,7 +1715,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3888,
+      "count": 3891,
       "folders": "нет данных"
     },
     "mg": {
@@ -1751,7 +1746,7 @@
     },
     {
       "name": "ostrov-aptekarya",
-      "bot": "не прошла",
+      "bot": "прошла",
       "storefront": "нет"
     },
     {
@@ -1791,7 +1786,7 @@
     },
     {
       "name": "wild-train-prologue",
-      "bot": "не прошла",
+      "bot": "прошла",
       "storefront": "да"
     }
   ],

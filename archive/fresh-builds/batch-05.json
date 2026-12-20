@@ -1,0 +1,20 @@
+{
+  "batch": "05",
+  "type": "archive-only",
+  "artifacts": [
+    {
+      "path": "archive/fresh-builds/storm-gate/ascii-orbit.html",
+      "sha": "2a89946cbe93df7a586a5c573c818c268b1645f0",
+      "sha256": "2a4c0a72a2843a09510722846a3ad3a750a5dce1779f5ce034dd3a11c17e17d5",
+      "bytes": 41041,
+      "title": "Storm Gate — ASCII Orbit"
+    },
+    {
+      "path": "archive/fresh-builds/emerald-coast/real-ascii.html",
+      "sha": "996b495bcefc8550e2c15a6d3a0f18d3c500e46c",
+      "sha256": "86d2d46fa576d3d3539d85fe1d194a3f6e61efe1f774375a36552458d430b4c1",
+      "bytes": 15927,
+      "title": "Emerald Coast — Real ASCII"
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-20T18:52:55.135Z | МГЛ: def6beebe3a7996167cd4c1061c28111d49c11da | МГ: f3ef43d24820ad43b41e212c163ed7656897eb3a | https://github.com/mpaykin1/meta6-lab/actions/runs/50665739631
+UTC: 2026-12-20T23:53:13.955Z | МГЛ: beb90e2291dbfbcbaa25a938332940790960b40c | МГ: f3ef43d24820ad43b41e212c163ed7656897eb3a | https://github.com/mpaykin1/meta6-lab/actions/runs/50697143514
 ## ПРОВЕРИТЬ CLAUDE
 - PR #494 6ee427745c58a8e6e0a9566d7802df82c15c44f1: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #495 1ab9c49275b589922575c468d8d1b9bdd7d035fc: scripts/ascii-forge/mutate-voxel-upload.mjs
 - ещё 55: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/50664285324 | Run node scripts/dispetcher/run.mjs
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/50628570995 | Check published public URLs
+- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/50696185377 | Run node scripts/dispetcher/run.mjs
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/50671538790 | Check published public URLs
 - МГЛ: ещё 1: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
@@ -39,7 +39,7 @@ L4 — не готов: НЕТ в таблице FINISH
 #495 F8 voxel: verify sparse texture patches and brick masks | 1ab9c49275b589922575c468d8d1b9bdd7d035fc
 ещё 115: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3892 коммитов | нет данных
+МГЛ: 3894 коммитов | нет данных
 МГ: 122 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

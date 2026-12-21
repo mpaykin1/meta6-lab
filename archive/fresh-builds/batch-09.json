@@ -1,0 +1,33 @@
+{
+  "batch": 9,
+  "purpose": "Byte-exact archive of original standalone demonstrations. Not a deployment or completed game release. Physical mobile hardware not tested.",
+  "artifacts": [
+    {
+      "project": "CAR EFFECTS 3D",
+      "version": "1.25",
+      "path": "archive/fresh-builds/car-effects/car-effects-3d-v1.25.html",
+      "bytes": 2849306,
+      "sha256": "8c4f4ff9b093ac3761ea89d4c69eff59392b657f15de71b3789d36db24648467",
+      "git_blob": "9cf235cf46732704eb491d86b88a9f81ca75565c",
+      "status": "Standalone procedural effects sandbox. No Mayhem City, Bullet Car, or source ZIP included.",
+      "dependency": {
+        "name": "three.js",
+        "version": "r186",
+        "license": "MIT",
+        "notice_path": "archive/fresh-builds/car-effects/THREE-LICENSE.txt",
+        "source": "https://github.com/mrdoob/three.js/blob/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8/LICENSE"
+      },
+      "validation": "Offline desktop Chromium WebGL2 at 640 × 360: all 15 selectable effects activated runtime state; representative scene frames changed, and 20 programs linked with no shader, page, or network errors."
+    },
+    {
+      "project": "Organic Cascades — Endless River",
+      "version": "6",
+      "path": "archive/fresh-builds/organic-cascades/endless-v6.html",
+      "bytes": 59656,
+      "sha256": "ff8d1010a0a11701c7c76b0930a21f7768ced87d1348b77b3dd5861be6ac7f96",
+      "git_blob": "d34a35f4af9963bcb997b6421f910e319c462009",
+      "status": "Standalone interactive river-world demo; no bundled third-party runtime or external assets.",
+      "validation": "Offline desktop Chromium WebGL2 at 640 × 360: rendered and animated the scene, accepted pointer drag and keyboard controls, streamed tier 0 → 1 and reset to tier 0; no shader, page, or network errors."
+    }
+  ]
+}

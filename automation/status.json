@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-21T06:23:17.308Z",
+  "generated_at": "2026-12-21T16:17:49.280Z",
   "sha": {
-    "lab": "3ad45de48e69508090dab58be2220a2abd7cae94",
+    "lab": "3f7b4ac3422624bd0fdccd391e66d667e7f9ce5b",
     "mg": "f3ef43d24820ad43b41e212c163ed7656897eb3a"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/50742337331",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/50843928766",
   "review": {
     "protected": [
       {
@@ -489,18 +489,23 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50738824444",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50838378078",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50734174173",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50809725734",
         "step": "Check published public URLs"
       },
       {
-        "workflow": "LAB Progress",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50700655489",
-        "step": "Post measured readiness"
+        "workflow": "BEZ PATTERNOV",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50784346366",
+        "step": "Capture entire catalog on main and scheduled audits"
+      },
+      {
+        "workflow": "META BOT",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50750674737",
+        "step": "Play all games"
       }
     ],
     "redMg": [],
@@ -650,7 +655,7 @@
     }
   },
   "pr": {
-    "open": 16,
+    "open": 18,
     "conflicts": 4,
     "merged": 117,
     "closed": 208,
@@ -1720,7 +1725,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3896,
+      "count": 3899,
       "folders": "нет данных"
     },
     "mg": {
@@ -1791,7 +1796,7 @@
     },
     {
       "name": "wild-train-prologue",
-      "bot": "прошла",
+      "bot": "не прошла",
       "storefront": "да"
     }
   ],

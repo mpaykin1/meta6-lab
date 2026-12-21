@@ -1,0 +1,22 @@
+{
+  "batch": 7,
+  "purpose": "Archival draft; not a deployment or completed game release.",
+  "artifacts": [
+    {
+      "project": "Ink Monastery · META Hand-Drawn",
+      "version": "0.8 demonstration",
+      "path": "archive/fresh-builds/ink-monastery/ink-monastery.html",
+      "bytes": 694630,
+      "sha256": "61c06863c1b562253d5a9410c6fcf8899810cd47622f06baa6cb8b98df8a1f07",
+      "git_blob": "952a6f12a0f858c6ebbda8bcc5f4fe0560737456",
+      "dependency": {
+        "name": "three.js",
+        "version": "r160",
+        "license": "MIT",
+        "notice_path": "archive/fresh-builds/ink-monastery/THREE-LICENSE.txt",
+        "source": "https://github.com/mrdoob/three.js/blob/r160/LICENSE"
+      },
+      "validation": "Offline desktop Chromium WebGL2: scene rendered, style switching changed pixels; no page exceptions or HTTP requests. Physical mobile not tested."
+    }
+  ]
+}

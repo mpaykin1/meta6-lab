@@ -1,0 +1,17 @@
+{
+  "batch": 8,
+  "purpose": "Archival draft of an original, standalone visual prototype. Not a deployment or a completed game release.",
+  "artifacts": [
+    {
+      "project": "META Murmuration",
+      "version": "0.1.0",
+      "status": "Design candidate, not final approved art.",
+      "path": "archive/fresh-builds/murmuration/murmuration-v0.1.0.html",
+      "bytes": 196923,
+      "sha256": "e319c3b6af570c7b3aa59dfdacba61f64c94643aa3e772a77ecf820fde5465c5",
+      "git_blob": "483f69bca9210768f557eab90400060b465a3c53",
+      "contents": "Interactive Canvas 2D flock scene with 420 birds, 130 leaves and 72 feathers. Original, procedurally drawn 36-frame sprite atlas, embedded in the HTML; no third-party runtime included.",
+      "validation": "Byte-exact match to the standalone original. Offline desktop Chromium at 640 x 360: animated frames, bird/leaf/feather modes, keyboard and pointer interaction verified; no page errors or HTTP requests observed. Physical mobile untested."
+    }
+  ]
+}

@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-21T23:17:45.556Z",
+  "generated_at": "2026-12-22T05:17:48.939Z",
   "sha": {
-    "lab": "75c679e2baa2b6ba83190f08230091a60b77bc98",
-    "mg": "f3ef43d24820ad43b41e212c163ed7656897eb3a"
+    "lab": "7a3979ac1e0a70ea22f18af2193653c6e540d316",
+    "mg": "80e9b569159f39ca77613755818b2a89650f2789"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/50923216964",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/50979460683",
   "review": {
     "protected": [
       {
@@ -493,16 +493,6 @@
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
-        "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50846770142",
-        "step": "Check published public URLs"
-      },
-      {
-        "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50845663516",
-        "step": "Diagnose URLs still failing"
-      },
-      {
         "workflow": "BEZ PATTERNOV",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50784346366",
         "step": "Capture entire catalog on main and scheduled audits"
@@ -661,10 +651,15 @@
   },
   "pr": {
     "open": 16,
-    "conflicts": 4,
-    "merged": 117,
+    "conflicts": "нет данных",
+    "merged": 118,
     "closed": 210,
     "mergedItems": [
+      {
+        "number": 511,
+        "title": "Правило: полная проверка игры при каждом проходе — для всех",
+        "sha": "7a3979ac1e0a70ea22f18af2193653c6e540d316"
+      },
       {
         "number": 494,
         "title": "F-voxel: start Forge voxel-ray renderer migration",
@@ -1730,11 +1725,11 @@
   },
   "changes": {
     "lab": {
-      "count": 3901,
+      "count": 3904,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 122,
+      "count": 126,
       "folders": "нет данных"
     }
   },

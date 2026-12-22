@@ -5,6 +5,16 @@
   "notes": "Sandbox ACTIVE is a publicly playable sandbox, not a published Playgama catalog release. A DRAFT with no active sandbox must not receive a play URL or an indexed game page. Wild Train: Prologue has a documented Playgama sandbox URL in games/wild-train-prologue/README.md, but its active moderation/status is not verified in the connected Developer Console.",
   "games": [
     {
+      "applicationId": "cmxxyj4m808hlo90hetoarlqz",
+      "title": "Winter Noir: The Stranger's Sword",
+      "slug": "winter-noir",
+      "coverUrl": "https://mpaykin1.github.io/meta6/playgama-catalog/covers/winter-noir.webp",
+      "playgamaUrl": "https://playgama.ai/play/q4qlb6kfgg5sdf",
+      "source": "Playgama Developer Console",
+      "verification": "PUBLISHED, 2026-12-22",
+      "indexable": true
+    },
+    {
       "applicationId": "cmvt22v4f0kyxfx0h4rok6gm6",
       "title": "King of Ash",
       "slug": "king-of-ash",

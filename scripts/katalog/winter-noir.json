@@ -1,0 +1,20 @@
+{
+  "title": "Winter Noir: The Stranger's Sword",
+  "slug": "winter-noir",
+  "url": "https://playgama.ai/play/q4qlb6kfgg5sdf",
+  "applicationId": "cmxxyj4m808hlo90hetoarlqz",
+  "cover": "winter-noir.webp",
+  "cover_size": [960, 540],
+  "genre": ["Action", "Dark Fantasy"],
+  "pages": ["action"],
+  "text": {
+    "en": {"tag": "Action · Dark Fantasy", "alt": "a swordsman in a long coat on a snowy night road", "desc": "Fight monsters made of black leaves on a snowy night road. Cut them apart with your sword, collect embers and beat the giants."},
+    "de": {"tag": "Action · Dark Fantasy", "alt": "ein Schwertkämpfer im langen Mantel auf einer verschneiten Straße bei Nacht", "desc": "Kämpfe auf einer verschneiten Straße bei Nacht gegen Monster aus schwarzem Laub. Zerschlage sie mit dem Schwert, sammle Glut und besiege die Riesen."},
+    "ja": {"tag": "アクション・ダークファンタジー", "alt": "雪の夜道に立つロングコートの剣士", "desc": "雪の夜道で、黒い葉でできた怪物と戦おう。剣で切り裂き、残り火を集めて巨人を倒そう。"},
+    "ko": {"tag": "액션 · 다크 판타지", "alt": "눈 내린 밤길에 선 긴 코트의 검객", "desc": "눈 내린 밤길에서 검은 나뭇잎으로 이루어진 괴물과 싸우세요. 검으로 베어 흩어 버리고 불씨를 모아 거인을 쓰러뜨리세요."},
+    "fr": {"tag": "Action · Dark fantasy", "alt": "un épéiste en long manteau sur une route enneigée la nuit", "desc": "Affronte des monstres de feuilles noires sur une route enneigée, la nuit. Tranche-les à l’épée, ramasse des braises et terrasse les géants."},
+    "es": {"tag": "Acción · Fantasía oscura", "alt": "un espadachín con abrigo largo en una carretera nevada de noche", "desc": "Lucha contra monstruos de hojas negras en una carretera nevada, de noche. Córtalos con tu espada, recoge brasas y derrota a los gigantes."},
+    "pt-br": {"tag": "Ação · Fantasia sombria", "alt": "um espadachim de casaco longo em uma estrada nevada à noite", "desc": "Enfrente monstros de folhas negras em uma estrada nevada, à noite. Corte-os com a espada, colete brasas e derrote os gigantes."},
+    "ru": {"tag": "Экшен · Тёмное фэнтези", "alt": "незнакомец с мечом в длинном плаще на зимней ночной дороге", "desc": "Сражайся с монстрами из чёрной листвы на зимней ночной дороге. Руби их мечом, собирай угли и побеждай великанов."}
+  }
+}

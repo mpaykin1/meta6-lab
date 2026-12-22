@@ -22,6 +22,7 @@
 | [udacha/](udacha/) | удача и Кураж отдельным модулем: правила по 5 сложностям, пуля в миллиметре, твёрдая рука, перемотка, тексты меню + тест | [ЛЁГКАЯ СЛОЖНОСТЬ](../02-igrovye-mekhaniki/LEGKAYA_SLOZHNOST_UDACHA.md) |
 | [teplyy-zvuk/](teplyy-zvuk/) | тёплый звук отдельным модулем: тракт, мягкие тона и шумы, ноты без утечек, сигналы, радио с развитием + тест на поддельном AudioContext | [ТЁПЛЫЙ ЗВУК](../03-muzyka-i-zvuk/TEPLYY_ZVUK.md) |
 | [playgama-dva-yazyka/](playgama-dva-yazyka/) | загрузчик Playgama, сборка англ. версии и архива, бот обеих языковых версий | [ДВА ЯЗЫКА И СБОРКА](../07-publikaciya-playgama/DVA_YAZYKA_I_SBORKA_PLAYGAMA.md) |
+| [playgama-qa/](playgama-qa/) | бот проходит 59 проверок QA Tool Playgama: реклама в 4 исходах, пауза, громкость, сохранение, языки, 3 экрана; к игре подключается адаптером | [ПРОВЕРКА PLAYGAMA](../07-publikaciya-playgama/PROVERKA_PLAYGAMA_QA.md) |
 | [index.html](index.html) | всё вместе, играется на телефоне | |
 
 **Поиграть:** https://mpaykin1.github.io/meta6/rules/primery-koda/

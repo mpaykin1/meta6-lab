@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-22T07:05:17.881Z",
+  "generated_at": "2026-12-22T16:12:30.194Z",
   "sha": {
-    "lab": "c1ac1ca03f69031456d2d9e172840515a55262f9",
-    "mg": "80e9b569159f39ca77613755818b2a89650f2789"
+    "lab": "b39210869ede3880fa8b04861bb03cb566233184",
+    "mg": "bc439b885adf3bf516591f8964c0409935e1bdcd"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/50996336934",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/51105801550",
   "review": {
     "protected": [
       {
@@ -489,18 +489,28 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50994327181",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51102677570",
         "step": "Run node scripts/dispetcher/run.mjs"
+      },
+      {
+        "workflow": "LAB Pages",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51040205930",
+        "step": "Check published public URLs"
+      },
+      {
+        "workflow": "Link Guard 200",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51039124722",
+        "step": "Diagnose URLs still failing"
+      },
+      {
+        "workflow": "META BOT",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51002072817",
+        "step": "Play all games"
       },
       {
         "workflow": "BEZ PATTERNOV",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50784346366",
         "step": "Capture entire catalog on main and scheduled audits"
-      },
-      {
-        "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50750674737",
-        "step": "Play all games"
       }
     ],
     "redMg": [],
@@ -650,10 +660,10 @@
     }
   },
   "pr": {
-    "open": 16,
+    "open": 11,
     "conflicts": 4,
     "merged": 118,
-    "closed": 210,
+    "closed": 215,
     "mergedItems": [
       {
         "number": 511,
@@ -1725,11 +1735,11 @@
   },
   "changes": {
     "lab": {
-      "count": 3905,
+      "count": 3914,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 126,
+      "count": 128,
       "folders": "нет данных"
     }
   },
@@ -1756,7 +1766,7 @@
     },
     {
       "name": "ostrov-aptekarya",
-      "bot": "прошла",
+      "bot": "не прошла",
       "storefront": "нет"
     },
     {

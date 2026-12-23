@@ -1,0 +1,61 @@
+{
+  "title": "Mayhem City",
+  "slug": "mayhem-city",
+  "url": "https://playgama.ai/play/mlg3rr5vkmjfsf",
+  "applicationId": "cmxg2y0vt16djl90hc039n9pf",
+  "mesto": 2,
+  "cover": "mayhem-city.webp",
+  "cover_size": [
+    960,
+    540
+  ],
+  "genre": [
+    "Action",
+    "Crime"
+  ],
+  "pages": [
+    "action"
+  ],
+  "text": {
+    "en": {
+      "tag": "Action · Crime story",
+      "alt": "a man, a woman and a white car on a night street, seen from above",
+      "desc": "A crime story in a night city seen from above. Drive, shoot, glide and do jobs for a cynical boss. The city remembers what you do."
+    },
+    "de": {
+      "tag": "Action · Krimi",
+      "alt": "ein Mann, eine Frau und ein weißes Auto auf einer nächtlichen Straße, von oben gesehen",
+      "desc": "Eine Krimigeschichte in einer nächtlichen Stadt, von oben gesehen. Fahre, schieße, gleite und erledige Aufträge für einen zynischen Boss. Die Stadt merkt sich, was du tust."
+    },
+    "ja": {
+      "tag": "アクション・犯罪ストーリー",
+      "alt": "上から見た夜の通りに立つ男女と白い車",
+      "desc": "見下ろし視点で描く、夜の街の犯罪ストーリー。車を走らせ、撃ち、グライダーで飛び、皮肉屋のボスの仕事をこなそう。街はあなたの行いを覚えている。"
+    },
+    "ko": {
+      "tag": "액션 · 범죄 이야기",
+      "alt": "위에서 내려다본 밤거리의 남자와 여자, 그리고 흰 자동차",
+      "desc": "위에서 내려다보는 밤 도시의 범죄 이야기. 운전하고, 쏘고, 글라이더로 날며 냉소적인 보스의 일을 해결하세요. 도시는 당신이 한 일을 기억합니다."
+    },
+    "fr": {
+      "tag": "Action · Histoire criminelle",
+      "alt": "un homme, une femme et une voiture blanche dans une rue la nuit, vus du dessus",
+      "desc": "Une histoire criminelle dans une ville nocturne vue du dessus. Conduis, tire, plane et travaille pour un patron cynique. La ville se souvient de tes actes."
+    },
+    "es": {
+      "tag": "Acción · Historia criminal",
+      "alt": "un hombre, una mujer y un coche blanco en una calle de noche, vistos desde arriba",
+      "desc": "Una historia criminal en una ciudad nocturna vista desde arriba. Conduce, dispara, planea y cumple encargos para un jefe cínico. La ciudad recuerda lo que haces."
+    },
+    "pt-br": {
+      "tag": "Ação · História criminal",
+      "alt": "um homem, uma mulher e um carro branco em uma rua à noite, vistos de cima",
+      "desc": "Uma história criminal em uma cidade noturna vista de cima. Dirija, atire, plane e faça serviços para um chefe cínico. A cidade lembra o que você faz."
+    },
+    "ru": {
+      "tag": "Экшен · Криминальная история",
+      "alt": "мужчина, женщина и белая машина на ночной улице, вид сверху",
+      "desc": "Криминальная история в ночном городе, вид сверху. Води машину, стреляй, летай на дельтаплане и выполняй задания циничного босса. Город помнит всё, что ты сделал."
+    }
+  }
+}

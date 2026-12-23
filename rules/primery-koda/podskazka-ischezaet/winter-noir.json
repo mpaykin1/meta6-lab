@@ -1,0 +1,1 @@
+{"ready": "()=>!!window.__ready", "els": ["#hand", "#keys"], "els_pk": ["#k1"], "touch": "#joy", "keys": ["KeyW", "KeyA", "KeyD", "KeyS"]}

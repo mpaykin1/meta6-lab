@@ -20,3 +20,4 @@
 - [UNIVERSAL_UPGRADES.md](UNIVERSAL_UPGRADES.md) — каталог универсальных улучшений и атак
 - [BOSS_AND_HERO_RULES.md](BOSS_AND_HERO_RULES.md) — ДРАКОН И ЛУЧНИК — подробные правила боссов и героя
 - [fix.md](../../fix.md) — FIX — полный контракт неподвижного экрана (лежит в корне: на него ссылается публичная страница)
+- [PODSKAZKA_ISCHEZAET.md](PODSKAZKA_ISCHEZAET.md) — ПОДСКАЗКА ИСЧЕЗАЕТ — обучение гаснет после действия, бот-проверка

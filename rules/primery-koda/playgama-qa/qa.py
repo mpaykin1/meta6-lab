@@ -69,7 +69,7 @@ async def run(q, A):
         return len(set(k)) == 1
     async def wake(): b = await q.g.locator('#qatool-game-frame').bounding_box(); await q.g.mouse.click(b['x'] + 300, b['y'] + 300)
     # 1. начало, игра, звук
-    await q.ans('quality:ux:tutorial', 0, bool(await q.ev(A.TUTORIAL)), 'Подсказки видны с первой секунды.')
+    await q.ans('quality:ux:tutorial', 0, bool(await q.ev(A.TUTORIAL)), 'Подсказки видны с первой секунды.')  # исчезают ли они — проверяет ../podskazka-ischezaet/bot.py
     await wake(); await bot(True); a = await st(); await asyncio.sleep(125); b = await st()
     await q.ans('quality:ux:representative-playable', 0, b['progress'] > a['progress'], f"2 мин игры: {a['progress']} -> {b['progress']}")
     r = q.rms(10); await q.ans('quality:audio:exists', 0, bool(r and r > .001), f'RMS {r}')

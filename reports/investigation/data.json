@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T01:23:57.523Z",
+  "generated_at": "2026-12-23T09:58:24.851Z",
   "sources": [
     {
       "path": "ZADACHI.md",
@@ -931,7 +931,7 @@
       "project": "МГ",
       "owner": "чат ChatGPT",
       "branch": "lab/bez-patternov-ink-20261115",
-      "status": "конфликт",
+      "status": "зависла",
       "original_status": "🛑 ЗАВИС 24+ ч — ТОЛКНУТЬ",
       "pr": 324,
       "pr_state": "open",
@@ -940,7 +940,7 @@
       "url": "https://github.com/mpaykin1/meta6/pull/324",
       "taken_at": "2026-11-15 18:43",
       "last_commit_at": "2026-11-15 18:43",
-      "remaining": "Разрешить конфликты с main и повторить проверки"
+      "remaining": "Возобновить работу с последнего коммита и проверить PR"
     },
     {
       "id": 55,
@@ -2477,7 +2477,7 @@
       "title": "Готовность META GAMES — отчёт",
       "state": "open",
       "sha": null,
-      "updated_at": "2026-12-22T19:22:59Z"
+      "updated_at": "2026-12-23T01:26:10Z"
     },
     {
       "label": "automation-watchdog",
@@ -2831,24 +2831,17 @@
     },
     {
       "id": 46,
-      "date": "06.12.2026",
-      "problem": "ASCII-Кузница F3: исключение dispose одной детали прерывало освобождение остальных и скрывало исходную ошибку сборки",
-      "detection": "Регрессионный сценарий с двумя деталями, одна выбрасывает broken part cleanup; исправный сборщик освобождает обе и сохраняет причины",
-      "trap": "`scripts/ascii-forge/mutate-cleanup.mjs` — возврат прерывания очистки обязан падать на реальном assembler.test.mjs"
+      "date": "22.12.2026",
+      "problem": "Winter Noir 1.0.1 на Playgama: указующий палец на джойстике висел всегда. Правило `#joy svg{display:block}` сильнее `#hand{display:none}`, поэтому снятый класс ничего не прятал; проверка смотрела только, что подсказка появилась",
+      "detection": "Владелец, снимок с iPhone",
+      "trap": "Исправлено в 1.0.2; правило [ПОДСКАЗКА ИСЧЕЗАЕТ](rules/02-igrovye-mekhaniki/PODSKAZKA_ISCHEZAET.md); ловушка: `python3 rules/primery-koda/podskazka-ischezaet/bot.py selftest`"
     },
     {
       "id": 47,
-      "date": "06.12.2026",
-      "problem": "ASCII-Кузница F8: непустой повреждённый PNG или одинаковые списки с неверными фразами проходили проверку артефактов",
-      "detection": "Сценарии с не-PNG, обрезанным файлом, битой CRC, неполными строками и подменёнными фразами теперь отклоняются",
-      "trap": "`scripts/ascii-forge/mutate-artifacts.mjs` — отключение PNG-проверки или сопоставления фразы обязано падать на check-phrase-artifacts.test.mjs"
-    },
-    {
-      "id": 48,
-      "date": "12.12.2026",
-      "problem": "LAB Pages: ветка-превью из одного HTML без ссылок meta6 (lab/sand-throne-preview-20261211) роняла scripts/lab/build-site.sh: grep без совпадений вернул 1 при set -o pipefail, сайт МГЛ не публиковался с 06:19",
-      "detection": "Проверка Claude по логу LAB Pages (run 48950986965) и воспроизведение на пустой папке",
-      "trap": "`scripts/lab/mutate-build-site.mjs`: превью без ссылок должно собираться, снятие защиты от пустого grep в rewrite() или в перепривязке ссылок превью обязано падать"
+      "date": "22.12.2026",
+      "problem": "Каталог Playgama: карточки The Last Healer и Wild Train вели на 404",
+      "detection": "Владелец",
+      "trap": "Убраны; ловушка: `python3 scripts/katalog/ubrat.py` показывает мёртвые ссылки"
     }
   ],
   "warnings": [

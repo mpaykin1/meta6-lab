@@ -1,10 +1,10 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-23T11:52:12.605Z | МГЛ: d489e3c77285cb72c44c80de3b8d24d8e327a582 | МГ: 57edd57818866a85e66edee08725925dbd984eee | https://github.com/mpaykin1/meta6-lab/actions/runs/51325197398
+UTC: 2026-12-23T19:20:28.126Z | МГЛ: 8ea338d924abf8f7194f24d1920448ae860ef8cc | МГ: e7838d43561eb7a74ebc96c04cb96f884ab960a1 | https://github.com/mpaykin1/meta6-lab/actions/runs/51417189980
 ## ПРОВЕРИТЬ CLAUDE
 - PR #494 6ee427745c58a8e6e0a9566d7802df82c15c44f1: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #495 1ab9c49275b589922575c468d8d1b9bdd7d035fc: scripts/ascii-forge/mutate-voxel-upload.mjs
 - ещё 55: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/51323024703 | Run node scripts/dispetcher/run.mjs
+- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/51415194767 | Run node scripts/dispetcher/run.mjs
 - МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/51316933608 | Check published public URLs
 - МГЛ: ещё 1: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
@@ -39,8 +39,8 @@ L4 — не готов: НЕТ в таблице FINISH
 #494 F-voxel: start Forge voxel-ray renderer migration | 6ee427745c58a8e6e0a9566d7802df82c15c44f1
 ещё 116: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3924 коммитов | нет данных
-МГ: 129 коммитов | нет данных
+МГЛ: 3926 коммитов | нет данных
+МГ: 130 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да
 asqura-ilya-reference — не запускалась | витрина: нет

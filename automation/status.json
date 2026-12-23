@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-23T11:52:12.605Z",
+  "generated_at": "2026-12-23T19:20:28.126Z",
   "sha": {
-    "lab": "d489e3c77285cb72c44c80de3b8d24d8e327a582",
-    "mg": "57edd57818866a85e66edee08725925dbd984eee"
+    "lab": "8ea338d924abf8f7194f24d1920448ae860ef8cc",
+    "mg": "e7838d43561eb7a74ebc96c04cb96f884ab960a1"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/51325197398",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/51417189980",
   "review": {
     "protected": [
       {
@@ -489,7 +489,7 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51323024703",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51415194767",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
@@ -1725,11 +1725,11 @@
   },
   "changes": {
     "lab": {
-      "count": 3924,
+      "count": 3926,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 129,
+      "count": 130,
       "folders": "нет данных"
     }
   },

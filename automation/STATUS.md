@@ -1,12 +1,12 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-23T02:57:35.039Z | МГЛ: 650d3cc43e6d6241c6588358cc703b1d5bf9070f | МГ: bc439b885adf3bf516591f8964c0409935e1bdcd | https://github.com/mpaykin1/meta6-lab/actions/runs/51232816234
+UTC: 2026-12-23T11:52:12.605Z | МГЛ: d489e3c77285cb72c44c80de3b8d24d8e327a582 | МГ: 57edd57818866a85e66edee08725925dbd984eee | https://github.com/mpaykin1/meta6-lab/actions/runs/51325197398
 ## ПРОВЕРИТЬ CLAUDE
 - PR #494 6ee427745c58a8e6e0a9566d7802df82c15c44f1: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #495 1ab9c49275b589922575c468d8d1b9bdd7d035fc: scripts/ascii-forge/mutate-voxel-upload.mjs
 - ещё 55: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/51229753370 | Run node scripts/dispetcher/run.mjs
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/51223142191 | Check published public URLs
-- МГЛ: ещё 3: https://github.com/mpaykin1/meta6-lab/actions
+- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/51323024703 | Run node scripts/dispetcher/run.mjs
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/51316933608 | Check published public URLs
+- МГЛ: ещё 1: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
 - ещё 7: https://github.com/mpaykin1/meta6-lab/blob/main/automation/SLIYANIE.md
@@ -34,13 +34,13 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 11 | конфликт: 4 | слито: 118 | закрыто: 215
+открыто: 9 | конфликт: 4 | слито: 118 | закрыто: 217
 #511 Правило: полная проверка игры при каждом проходе — для всех | 7a3979ac1e0a70ea22f18af2193653c6e540d316
 #494 F-voxel: start Forge voxel-ray renderer migration | 6ee427745c58a8e6e0a9566d7802df82c15c44f1
 ещё 116: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3918 коммитов | нет данных
-МГ: 128 коммитов | нет данных
+МГЛ: 3924 коммитов | нет данных
+МГ: 129 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да
 asqura-ilya-reference — не запускалась | витрина: нет
@@ -58,4 +58,4 @@ wild-train-prologue — не прошла | витрина: да
 ## НОВЫЕ ОШИБКИ
 | 24 | 24.11.2026 | Bullet Car 1.2 на Playgama тормозил на телефонах: 18 ламп (7 выключенных), зеркало перерисовывало весь мир, ~270 отрисовок, ~600 КБ геометрии и большая текстура каждый кадр | Замер Claude 24.11 | [scripts/telefon-bez-tormozov-selftest.sh](s… (сокращено)
 | 25 | 24.11.2026 | «Адажио»: на небе вертикальные полосы-потёки (полосы были в самой картинке неба) и прямые швы на стыке повторов; кольцо дальнего леса (полупрозрачное) рисовалось поверх фасада тёмной горизонтальной полосой | Владелец, скриншот с iPhone | ЛО… (сокращено)
-ещё 23: https://github.com/mpaykin1/meta6-lab/blob/main/OSHIBKI.md
+ещё 22: https://github.com/mpaykin1/meta6-lab/blob/main/OSHIBKI.md

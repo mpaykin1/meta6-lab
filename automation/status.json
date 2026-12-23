@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-23T02:57:35.039Z",
+  "generated_at": "2026-12-23T11:52:12.605Z",
   "sha": {
-    "lab": "650d3cc43e6d6241c6588358cc703b1d5bf9070f",
-    "mg": "bc439b885adf3bf516591f8964c0409935e1bdcd"
+    "lab": "d489e3c77285cb72c44c80de3b8d24d8e327a582",
+    "mg": "57edd57818866a85e66edee08725925dbd984eee"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/51232816234",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/51325197398",
   "review": {
     "protected": [
       {
@@ -489,28 +489,18 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51229753370",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51323024703",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51223142191",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51316933608",
         "step": "Check published public URLs"
       },
       {
         "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51222277764",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51315857357",
         "step": "Diagnose URLs still failing"
-      },
-      {
-        "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51002072817",
-        "step": "Play all games"
-      },
-      {
-        "workflow": "BEZ PATTERNOV",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/50784346366",
-        "step": "Capture entire catalog on main and scheduled audits"
       }
     ],
     "redMg": [],
@@ -660,10 +650,10 @@
     }
   },
   "pr": {
-    "open": 11,
+    "open": 9,
     "conflicts": 4,
     "merged": 118,
-    "closed": 215,
+    "closed": 217,
     "mergedItems": [
       {
         "number": 511,
@@ -1735,11 +1725,11 @@
   },
   "changes": {
     "lab": {
-      "count": 3918,
+      "count": 3924,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 128,
+      "count": 129,
       "folders": "нет данных"
     }
   },
@@ -1833,8 +1823,7 @@
     "| 43 | 08.12.2026 | Mayhem City: в круге с грузовиком пассажир не мог сесть (расстояние считали до центра машины, а не до борта) — задание не проходилось | Бот сюжета, круг 3, задание 5 | Исправлено до публикации; [БОТ СЮЖЕТА](rules/06-rabota-ii-s-kodom/BOT_SYUZHETA.md) п. 7. АВТО-ЛОВУШКИ В РЕПОЗИТОРИИ ЕЩЁ НЕТ |",
     "| 44 | 10.12.2026 | Перенос механик игры в правила: Claude проверял полноту «на глаз», владелец переспрашивал одно и то же около 6 раз | Владелец | Ловушка: [perenos/sverka.mjs](rules/primery-koda/perenos/sverka.mjs) — список пунктов берётся из исходника скриптом, три проверки (полнота, правило, код + тест); [test-sverka.mjs](rules/primery-koda/perenos/test-sverka.mjs) и [mutate-perenos.mjs](rules/primery-koda/perenos/mutate-perenos.mjs) в CI svod-tests; правило [ПЕРЕНОС В ПРАВИЛА](rules/06-rabota-ii-s-kodom/PERENOS_V_PRAVILA.md) |",
     "| 45 | 10.12.2026 | Mayhem «Прошёл год»: льдина никогда не переворачивалась — формула крена давала меньше порога при любом грузе (обещанная «достоверная физика» не работала) | Claude при переносе в код: тест «машина на краю — переворот» упал | Исправлено в пробе и в [lyod.mjs](rules/primery-koda/pogonya-i-sezony/lyod.mjs) (крен = 2,5·момент/(R·cap)); ловушки: тесты «переворот» и «большая держит» в test-pogonya.mjs + мутация «льдина-не-кренится» |",
-    "| 46 | 06.12.2026 | ASCII-Кузница F3: исключение dispose одной детали прерывало освобождение остальных и скрывало исходную ошибку сборки | Регрессионный сценарий с двумя деталями, одна выбрасывает broken part cleanup; исправный сборщик освобождает обе и сохраняет причины | `scripts/ascii-forge/mutate-cleanup.mjs` — возврат прерывания очистки обязан падать на реальном assembler.test.mjs |",
-    "| 47 | 06.12.2026 | ASCII-Кузница F8: непустой повреждённый PNG или одинаковые списки с неверными фразами проходили проверку артефактов | Сценарии с не-PNG, обрезанным файлом, битой CRC, неполными строками и подменёнными фразами теперь отклоняются | `scripts/ascii-forge/mutate-artifacts.mjs` — отключение PNG-проверки или сопоставления фразы обязано падать на check-phrase-artifacts.test.mjs |",
-    "| 48 | 12.12.2026 | LAB Pages: ветка-превью из одного HTML без ссылок meta6 (lab/sand-throne-preview-20261211) роняла scripts/lab/build-site.sh: grep без совпадений вернул 1 при set -o pipefail, сайт МГЛ не публиковался с 06:19 | Проверка Claude по логу LAB Pages (run 48950986965) и воспроизведение на пустой папке | `scripts/lab/mutate-build-site.mjs`: превью без ссылок должно собираться, снятие защиты от пустого grep в rewrite() или в перепривязке ссылок превью обязано падать |"
+    "| 46 | 22.12.2026 | Winter Noir 1.0.1 на Playgama: указующий палец на джойстике висел всегда. Правило `#joy svg{display:block}` сильнее `#hand{display:none}`, поэтому снятый класс ничего не прятал; проверка смотрела только, что подсказка появилась | Владелец, снимок с iPhone | Исправлено в 1.0.2; правило [ПОДСКАЗКА ИСЧЕЗАЕТ](rules/02-igrovye-mekhaniki/PODSKAZKA_ISCHEZAET.md); ловушка: `python3 rules/primery-koda/podskazka-ischezaet/bot.py selftest` |",
+    "| 47 | 22.12.2026 | Каталог Playgama: карточки The Last Healer и Wild Train вели на 404 | Владелец | Убраны; ловушка: `python3 scripts/katalog/ubrat.py` показывает мёртвые ссылки |"
   ]
 }

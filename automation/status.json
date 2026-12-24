@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-24T00:53:01.678Z",
+  "generated_at": "2026-12-24T09:27:21.498Z",
   "sha": {
-    "lab": "10b1f176555bb647a5dbb996f5a7879c2cbb1426",
-    "mg": "e7838d43561eb7a74ebc96c04cb96f884ab960a1"
+    "lab": "feb7e365f4e19ef34f7147252c5dc9232f737427",
+    "mg": "f3dde2edc9055d1956dae2bcc0e15a0aa6b1b1ea"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/51476954561",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/51555010592",
   "review": {
     "protected": [
       {
@@ -488,19 +488,19 @@
     ],
     "redLab": [
       {
+        "workflow": "LAB Pages",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51554591330",
+        "step": "нет данных"
+      },
+      {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51473602108",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51550777241",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
-        "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51419128058",
-        "step": "Check published public URLs"
-      },
-      {
-        "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51418041332",
-        "step": "Diagnose URLs still failing"
+        "workflow": "META BOT",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51536535893",
+        "step": "Play all games"
       }
     ],
     "redMg": [],
@@ -650,10 +650,10 @@
     }
   },
   "pr": {
-    "open": 9,
-    "conflicts": 4,
+    "open": 8,
+    "conflicts": "нет данных",
     "merged": 118,
-    "closed": 217,
+    "closed": 218,
     "mergedItems": [
       {
         "number": 511,
@@ -1725,11 +1725,11 @@
   },
   "changes": {
     "lab": {
-      "count": 3927,
+      "count": 3932,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 130,
+      "count": 131,
       "folders": "нет данных"
     }
   },
@@ -1756,7 +1756,7 @@
     },
     {
       "name": "ostrov-aptekarya",
-      "bot": "не прошла",
+      "bot": "прошла",
       "storefront": "нет"
     },
     {

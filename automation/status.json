@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-25T07:00:55.407Z",
+  "generated_at": "2026-12-25T16:00:20.194Z",
   "sha": {
-    "lab": "4e129e327676c462db28c71d7f73a46d953514c1",
+    "lab": "b3b7940b726773994a5c5908ff1eb845342fc1a4",
     "mg": "f3dde2edc9055d1956dae2bcc0e15a0aa6b1b1ea"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/51743756782",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/51810916434",
   "review": {
     "protected": [
       {
@@ -489,22 +489,22 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51739854288",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51809827101",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51706314250",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51776699329",
         "step": "Check published public URLs"
       },
       {
         "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51705584511",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51776013679",
         "step": "Diagnose URLs still failing"
       },
       {
         "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51536535893",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/51749642061",
         "step": "Play all games"
       }
     ],
@@ -1730,7 +1730,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3940,
+      "count": 3943,
       "folders": "нет данных"
     },
     "mg": {
@@ -1761,7 +1761,7 @@
     },
     {
       "name": "ostrov-aptekarya",
-      "bot": "прошла",
+      "bot": "не прошла",
       "storefront": "нет"
     },
     {

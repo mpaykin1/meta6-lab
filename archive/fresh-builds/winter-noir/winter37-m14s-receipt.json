@@ -1,0 +1,9 @@
+{
+  "sha256": "d627b5730b894f450b8d09bc2b6ad863d4658d5784e06aee2c66194fbf09e490",
+  "bytes": 1771522,
+  "git_blob": "e523240197f54346d35e0e3da26f8e60fee4b05e",
+  "scope": "Verified desktop local visual/animation candidate; 18 scenes, physical iPhone and full artistic acceptance unverified",
+  "source_skill": "https://github.com/mpaykin1/skills/pull/313",
+  "license": "Original META scene; embedded Three.js MIT license and CMU motion attribution are preserved",
+  "status": "ARCHIVED_CANDIDATE_NOT_PRODUCTION"
+}

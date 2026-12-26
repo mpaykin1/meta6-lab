@@ -1,12 +1,11 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-26T02:40:11.811Z | МГЛ: 428566bc4d789c74fddb36ebde9bed8ce453eaa5 | МГ: f3dde2edc9055d1956dae2bcc0e15a0aa6b1b1ea | https://github.com/mpaykin1/meta6-lab/actions/runs/51885189454
+UTC: 2026-12-26T09:14:49.919Z | МГЛ: 0e594f80db599c0ffdf91146be8e1ab6b37dde97 | МГ: f3dde2edc9055d1956dae2bcc0e15a0aa6b1b1ea | https://github.com/mpaykin1/meta6-lab/actions/runs/51925924887
 ## ПРОВЕРИТЬ CLAUDE
 - PR #494 6ee427745c58a8e6e0a9566d7802df82c15c44f1: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #495 1ab9c49275b589922575c468d8d1b9bdd7d035fc: scripts/ascii-forge/mutate-voxel-upload.mjs
 - ещё 55: https://github.com/mpaykin1/meta6-lab/pulls
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/51925664332 | Check published public URLs
 - МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/51883805372 | Run node scripts/dispetcher/run.mjs
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/51880894528 | Check published public URLs
-- МГЛ: ещё 2: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
 - ещё 7: https://github.com/mpaykin1/meta6-lab/blob/main/automation/SLIYANIE.md
@@ -39,7 +38,7 @@ L4 — не готов: НЕТ в таблице FINISH
 #494 F-voxel: start Forge voxel-ray renderer migration | 6ee427745c58a8e6e0a9566d7802df82c15c44f1
 ещё 116: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3947 коммитов | нет данных
+МГЛ: 3949 коммитов | нет данных
 МГ: 131 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

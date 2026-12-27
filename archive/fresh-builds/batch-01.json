@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "batch": 1,
+  "release": false,
+  "scope": "private source checks completed; archival copies on a sandbox branch",
+  "entries": [
+    {
+      "project": "Fernery",
+      "path": "archive/fresh-builds/fernery/index.html",
+      "status": "animated-scene",
+      "bytes": 4700994,
+      "sha256": "173e79bfc2fc12662afba9a8295e0daf377969cc6202101d94406a349ef745b9",
+      "git_blob": "e0561d14cffbf4a774328f84e2e07e3cde24a1ca"
+    },
+    {
+      "project": "Atmospheric Descent",
+      "path": "reference/capsule-illustrated/capsule-canvas-a1.html",
+      "status": "canvas-prototype",
+      "bytes": 18292,
+      "sha256": "81952813dc22504fe7ce807ce49221a47e6a2b2cd9b70880d8af30c079a79a60",
+      "git_blob": "e4499ca9da5eaea093d468ac2c9eb85544ce08ad"
+    },
+    {
+      "project": "Godot Contact Engine",
+      "path": "archive/fresh-builds/godot-contact-engine/v0.5.0.html",
+      "status": "technical-demo",
+      "bytes": 10196,
+      "sha256": "fc6265bec63c28692cfd4a8133d77915dcd86469cc0965cf002f454daec76933",
+      "git_blob": "6fcb04ff5b221d5b6e94132b0534f5dd163d8d93"
+    },
+    {
+      "project": "Pixel Fusion",
+      "path": "archive/fresh-builds/pixel-fusion/v2.html",
+      "status": "authoring-tool",
+      "bytes": 20829,
+      "sha256": "0dc3179d43b63663608a379f41ef0559c469094f2a277a83a162829e2094153f",
+      "git_blob": "aac93b8b51a764981fc1fc40fa23cfcc68f9e40f"
+    }
+  ]
+}

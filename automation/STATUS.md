@@ -1,12 +1,12 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-27T14:00:57.157Z | МГЛ: a4bcd1f4c4f66ec467da839ecdc5478e5707a7a3 | МГ: f3dde2edc9055d1956dae2bcc0e15a0aa6b1b1ea | https://github.com/mpaykin1/meta6-lab/actions/runs/52119329130
+UTC: 2026-12-27T19:11:57.329Z | МГЛ: 8f0517d039672dd621eaf0d0550297e1fa33cde6 | МГ: f3dde2edc9055d1956dae2bcc0e15a0aa6b1b1ea | https://github.com/mpaykin1/meta6-lab/actions/runs/52157633284
 ## ПРОВЕРИТЬ CLAUDE
 - PR #494 6ee427745c58a8e6e0a9566d7802df82c15c44f1: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #495 1ab9c49275b589922575c468d8d1b9bdd7d035fc: scripts/ascii-forge/mutate-voxel-upload.mjs
 - ещё 55: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: vetki-uborka | https://github.com/mpaykin1/meta6-lab/actions/runs/52094916144 | Run node scripts/lab/vetki-uborka.mjs --apply --age-days "7"
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/52093416828 | Check published public URLs
-- МГЛ: ещё 2: https://github.com/mpaykin1/meta6-lab/actions
+- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/52141569424 | Run node scripts/dispetcher/run.mjs
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/52120736492 | Check published public URLs
+- МГЛ: ещё 3: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
 - ещё 7: https://github.com/mpaykin1/meta6-lab/blob/main/automation/SLIYANIE.md
@@ -34,12 +34,12 @@ L2 — не готов: НЕТ в таблице FINISH
 L3 — не готов: НЕТ в таблице FINISH
 L4 — не готов: НЕТ в таблице FINISH
 ## PR МГЛ
-открыто: 7 | конфликт: нет данных | слито: 118 | закрыто: 220
+открыто: 7 | конфликт: 4 | слито: 118 | закрыто: 220
 #511 Правило: полная проверка игры при каждом проходе — для всех | 7a3979ac1e0a70ea22f18af2193653c6e540d316
 #494 F-voxel: start Forge voxel-ray renderer migration | 6ee427745c58a8e6e0a9566d7802df82c15c44f1
 ещё 116: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3960 коммитов | нет данных
+МГЛ: 3961 коммитов | нет данных
 МГ: 131 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

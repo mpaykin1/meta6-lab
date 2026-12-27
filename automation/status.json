@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-27T14:00:57.157Z",
+  "generated_at": "2026-12-27T19:11:57.329Z",
   "sha": {
-    "lab": "a4bcd1f4c4f66ec467da839ecdc5478e5707a7a3",
+    "lab": "8f0517d039672dd621eaf0d0550297e1fa33cde6",
     "mg": "f3dde2edc9055d1956dae2bcc0e15a0aa6b1b1ea"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52119329130",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52157633284",
   "review": {
     "protected": [
       {
@@ -488,19 +488,24 @@
     ],
     "redLab": [
       {
-        "workflow": "vetki-uborka",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52094916144",
-        "step": "Run node scripts/lab/vetki-uborka.mjs --apply --age-days \"7\""
+        "workflow": "MG Dispatcher",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52141569424",
+        "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52093416828",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52120736492",
         "step": "Check published public URLs"
       },
       {
-        "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52084899945",
-        "step": "Run node scripts/dispetcher/run.mjs"
+        "workflow": "Link Guard 200",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52120063552",
+        "step": "Diagnose URLs still failing"
+      },
+      {
+        "workflow": "vetki-uborka",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52094916144",
+        "step": "Run node scripts/lab/vetki-uborka.mjs --apply --age-days \"7\""
       },
       {
         "workflow": "META BOT",
@@ -656,7 +661,7 @@
   },
   "pr": {
     "open": 7,
-    "conflicts": "нет данных",
+    "conflicts": 4,
     "merged": 118,
     "closed": 220,
     "mergedItems": [
@@ -1730,7 +1735,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3960,
+      "count": 3961,
       "folders": "нет данных"
     },
     "mg": {

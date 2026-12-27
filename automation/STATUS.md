@@ -1,12 +1,12 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-27T06:38:08.022Z | МГЛ: 715d410f1de9a7a3fc6894b8a67091609c7ef73a | МГ: f3dde2edc9055d1956dae2bcc0e15a0aa6b1b1ea | https://github.com/mpaykin1/meta6-lab/actions/runs/52069819445
+UTC: 2026-12-27T14:00:57.157Z | МГЛ: a4bcd1f4c4f66ec467da839ecdc5478e5707a7a3 | МГ: f3dde2edc9055d1956dae2bcc0e15a0aa6b1b1ea | https://github.com/mpaykin1/meta6-lab/actions/runs/52119329130
 ## ПРОВЕРИТЬ CLAUDE
 - PR #494 6ee427745c58a8e6e0a9566d7802df82c15c44f1: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #495 1ab9c49275b589922575c468d8d1b9bdd7d035fc: scripts/ascii-forge/mutate-voxel-upload.mjs
 - ещё 55: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/52039565247 | Run node scripts/dispetcher/run.mjs
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/52019171444 | Check published public URLs
-- МГЛ: ещё 1: https://github.com/mpaykin1/meta6-lab/actions
+- МГЛ: vetki-uborka | https://github.com/mpaykin1/meta6-lab/actions/runs/52094916144 | Run node scripts/lab/vetki-uborka.mjs --apply --age-days "7"
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/52093416828 | Check published public URLs
+- МГЛ: ещё 2: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
 - ещё 7: https://github.com/mpaykin1/meta6-lab/blob/main/automation/SLIYANIE.md
@@ -39,7 +39,7 @@ L4 — не готов: НЕТ в таблице FINISH
 #494 F-voxel: start Forge voxel-ray renderer migration | 6ee427745c58a8e6e0a9566d7802df82c15c44f1
 ещё 116: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3957 коммитов | нет данных
+МГЛ: 3960 коммитов | нет данных
 МГ: 131 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

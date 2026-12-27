@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-27T06:38:08.022Z",
+  "generated_at": "2026-12-27T14:00:57.157Z",
   "sha": {
-    "lab": "715d410f1de9a7a3fc6894b8a67091609c7ef73a",
+    "lab": "a4bcd1f4c4f66ec467da839ecdc5478e5707a7a3",
     "mg": "f3dde2edc9055d1956dae2bcc0e15a0aa6b1b1ea"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52069819445",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52119329130",
   "review": {
     "protected": [
       {
@@ -488,19 +488,24 @@
     ],
     "redLab": [
       {
-        "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52039565247",
-        "step": "Run node scripts/dispetcher/run.mjs"
+        "workflow": "vetki-uborka",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52094916144",
+        "step": "Run node scripts/lab/vetki-uborka.mjs --apply --age-days \"7\""
       },
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52019171444",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52093416828",
         "step": "Check published public URLs"
       },
       {
-        "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52018519958",
-        "step": "Diagnose URLs still failing"
+        "workflow": "MG Dispatcher",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52084899945",
+        "step": "Run node scripts/dispetcher/run.mjs"
+      },
+      {
+        "workflow": "META BOT",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52074708801",
+        "step": "Play all games"
       }
     ],
     "redMg": [],
@@ -1725,7 +1730,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3957,
+      "count": 3960,
       "folders": "нет данных"
     },
     "mg": {

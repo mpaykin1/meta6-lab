@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-28T07:27:49.198Z",
+  "generated_at": "2026-12-28T19:28:21.158Z",
   "sha": {
-    "lab": "441c103878b6a0e53a9a721f10a329ac70b1a99b",
-    "mg": "f3dde2edc9055d1956dae2bcc0e15a0aa6b1b1ea"
+    "lab": "5a541a25dd309c4e8939da2be2fd78db9596bbca",
+    "mg": "1276be270ab5754f191b09a1e096b0f75008375c"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52247810952",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52368554357",
   "review": {
     "protected": [
       {
@@ -489,27 +489,27 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52243858852",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52366341731",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52205397113",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52297492715",
         "step": "Check published public URLs"
       },
       {
         "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52204714643",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52296570623",
         "step": "Diagnose URLs still failing"
       },
       {
-        "workflow": "vetki-uborka",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52094916144",
-        "step": "Run node scripts/lab/vetki-uborka.mjs --apply --age-days \"7\""
+        "workflow": "BEZ PATTERNOV",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52288935432",
+        "step": "Spectral pattern guard for catalog"
       },
       {
         "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52074708801",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52255608936",
         "step": "Play all games"
       }
     ],
@@ -1735,11 +1735,11 @@
   },
   "changes": {
     "lab": {
-      "count": 3965,
+      "count": 3968,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 131,
+      "count": 133,
       "folders": "нет данных"
     }
   },
@@ -1766,7 +1766,7 @@
     },
     {
       "name": "ostrov-aptekarya",
-      "bot": "не прошла",
+      "bot": "прошла",
       "storefront": "нет"
     },
     {

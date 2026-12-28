@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T11:28:53.567Z",
+  "generated_at": "2026-12-28T22:27:54.328Z",
   "sources": [
     {
       "path": "ZADACHI.md",
@@ -931,7 +931,7 @@
       "project": "МГ",
       "owner": "чат ChatGPT",
       "branch": "lab/bez-patternov-ink-20261115",
-      "status": "конфликт",
+      "status": "зависла",
       "original_status": "🛑 ЗАВИС 24+ ч — ТОЛКНУТЬ",
       "pr": 324,
       "pr_state": "open",
@@ -940,7 +940,7 @@
       "url": "https://github.com/mpaykin1/meta6/pull/324",
       "taken_at": "2026-11-15 18:43",
       "last_commit_at": "2026-11-15 18:43",
-      "remaining": "Разрешить конфликты с main и повторить проверки"
+      "remaining": "Возобновить работу с последнего коммита и проверить PR"
     },
     {
       "id": 55,
@@ -2477,7 +2477,7 @@
       "title": "Готовность META GAMES — отчёт",
       "state": "open",
       "sha": null,
-      "updated_at": "2026-12-28T01:11:56Z"
+      "updated_at": "2026-12-28T11:38:25Z"
     },
     {
       "label": "automation-watchdog",

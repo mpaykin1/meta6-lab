@@ -1,11 +1,11 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-28T00:19:24.214Z | МГЛ: 6a857c05a37582e58f5036614c8608d736a300b7 | МГ: f3dde2edc9055d1956dae2bcc0e15a0aa6b1b1ea | https://github.com/mpaykin1/meta6-lab/actions/runs/52193887274
+UTC: 2026-12-28T07:27:49.198Z | МГЛ: 441c103878b6a0e53a9a721f10a329ac70b1a99b | МГ: f3dde2edc9055d1956dae2bcc0e15a0aa6b1b1ea | https://github.com/mpaykin1/meta6-lab/actions/runs/52247810952
 ## ПРОВЕРИТЬ CLAUDE
 - PR #494 6ee427745c58a8e6e0a9566d7802df82c15c44f1: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #495 1ab9c49275b589922575c468d8d1b9bdd7d035fc: scripts/ascii-forge/mutate-voxel-upload.mjs
 - ещё 55: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/52181295014 | Run node scripts/dispetcher/run.mjs
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/52166008656 | Check published public URLs
+- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/52243858852 | Run node scripts/dispetcher/run.mjs
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/52205397113 | Check published public URLs
 - МГЛ: ещё 3: https://github.com/mpaykin1/meta6-lab/actions
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
@@ -39,7 +39,7 @@ L4 — не готов: НЕТ в таблице FINISH
 #494 F-voxel: start Forge voxel-ray renderer migration | 6ee427745c58a8e6e0a9566d7802df82c15c44f1
 ещё 116: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3963 коммитов | нет данных
+МГЛ: 3965 коммитов | нет данных
 МГ: 131 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

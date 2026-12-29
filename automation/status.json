@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-29T12:57:15.484Z",
+  "generated_at": "2026-12-29T13:08:03.456Z",
   "sha": {
-    "lab": "57cef3f5cb9c644d7c1d7468e556fa829527e7dc",
+    "lab": "ae6031b33cd596276de6832b97ed18eb268d5c05",
     "mg": "6075801f97e4a770fdc12f4865fcd7ef046d55eb"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52525269302",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52527049864",
   "review": {
     "protected": [
       {
@@ -491,11 +491,6 @@
         "workflow": "MG Dispatcher",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52524120512",
         "step": "Run node scripts/dispetcher/run.mjs"
-      },
-      {
-        "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52523425960",
-        "step": "Check published public URLs"
       },
       {
         "workflow": "META BOT",
@@ -1735,7 +1730,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3975,
+      "count": 3976,
       "folders": "нет данных"
     },
     "mg": {

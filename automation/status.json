@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-29T03:16:09.728Z",
+  "generated_at": "2026-12-29T12:57:15.484Z",
   "sha": {
-    "lab": "f3cf0992c94f2cce57aa6dc73bc95624a8a667cf",
-    "mg": "1276be270ab5754f191b09a1e096b0f75008375c"
+    "lab": "57cef3f5cb9c644d7c1d7468e556fa829527e7dc",
+    "mg": "6075801f97e4a770fdc12f4865fcd7ef046d55eb"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52439430041",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52525269302",
   "review": {
     "protected": [
       {
@@ -489,28 +489,23 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52437912413",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52524120512",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52405867453",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52523425960",
         "step": "Check published public URLs"
       },
       {
-        "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52404979406",
-        "step": "Diagnose URLs still failing"
+        "workflow": "META BOT",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52481589674",
+        "step": "Play all games"
       },
       {
         "workflow": "BEZ PATTERNOV",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52288935432",
         "step": "Spectral pattern guard for catalog"
-      },
-      {
-        "workflow": "META BOT",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52255608936",
-        "step": "Play all games"
       }
     ],
     "redMg": [],
@@ -661,10 +656,15 @@
   },
   "pr": {
     "open": 7,
-    "conflicts": 4,
-    "merged": 118,
+    "conflicts": "нет данных",
+    "merged": 119,
     "closed": 220,
     "mergedItems": [
+      {
+        "number": 513,
+        "title": "Промпт: Афтерлайт хоррор — эталон для любого ИИ",
+        "sha": "57cef3f5cb9c644d7c1d7468e556fa829527e7dc"
+      },
       {
         "number": 511,
         "title": "Правило: полная проверка игры при каждом проходе — для всех",
@@ -1735,11 +1735,11 @@
   },
   "changes": {
     "lab": {
-      "count": 3970,
+      "count": 3975,
       "folders": "нет данных"
     },
     "mg": {
-      "count": 133,
+      "count": 134,
       "folders": "нет данных"
     }
   },
@@ -1766,7 +1766,7 @@
     },
     {
       "name": "ostrov-aptekarya",
-      "bot": "прошла",
+      "bot": "не прошла",
       "storefront": "нет"
     },
     {

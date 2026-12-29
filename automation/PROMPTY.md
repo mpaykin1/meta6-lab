@@ -6,6 +6,7 @@
 
 | Промпт (ссылка) | Для кого | Статус | Чем заменён / причина сомнения | Многоразовый | Последнее изменение (SHA, UTC) | Задач в ZADACHI.md | Из них ✅ / 🛑 / ✖ | Отличается копия в МГ |
 |---|---|---|---|---|---|---:|---|---|
+| [AFTERLIGHT_HORROR_ETALON.md](prompts/AFTERLIGHT_HORROR_ETALON.md) | любой ИИ | ДЕЙСТВУЕТ | — | да | 2026-12-29 | 0* | 0 / 0 / 0 | нет копии |
 | [CHAT_RABOTA.md](prompts/CHAT_RABOTA.md) | чат | ДЕЙСТВУЕТ | — | нет | [`59a835e5ec454ef67ff7e00e0212401d1777aa57`](https://github.com/mpaykin1/meta6-lab/commit/59a835e5ec454ef67ff7e00e0212401d1777aa57) · 2026-11-10 | 1 | 0 / 1 / 0 | нет копии |
 | [MG_PYAT_AVTOZADACH.md](prompts/MG_PYAT_AVTOZADACH.md) | 5 автозадач | ДЕЙСТВУЕТ | — | да | [`f220937580360611205ffd958cecf803faf1473f`](https://github.com/mpaykin1/meta6-lab/commit/f220937580360611205ffd958cecf803faf1473f) · 2026-11-11 | 43 | 0 / 14 / 12 | да |
 | [PROVERYAYUSHCHIJ.md](prompts/PROVERYAYUSHCHIJ.md) | чат / Claude | ДЕЙСТВУЕТ | — | да | [`e66908da86a27943223431c196c8bd3f076f075e`](https://github.com/mpaykin1/meta6-lab/commit/e66908da86a27943223431c196c8bd3f076f075e) · 2026-11-11 | 0* | 0 / 0 / 0 | нет копии |

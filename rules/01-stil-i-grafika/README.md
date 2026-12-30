@@ -12,3 +12,4 @@
 - [ZHIVYE_MASSY.md](ZHIVYE_MASSY.md) — поля, стаи, потоки и толпы для любой игры, с готовым движком
 - [GIBRID_GPU_2D.md](GIBRID_GPU_2D.md) — гибридная графика: земля и массы на GPU, герои на 2D-слое, свет поверх ночи, адаптивное качество
 - [BEZ_UPROSHCHENIYA.md](BEZ_UPROSHCHENIYA.md) — ЗАПРЕТ УПРОЩАТЬ МОДЕЛИ (23.12.2026)
+- [GLAZ_BOTA.md](GLAZ_BOTA.md) — ГЛАЗ БОТА (30.12.2026): визуальная проверка каждой правки — мерцание, рябь, z-fighting, гличи, дубли, ошибки WebGL; бот `visual.mjs` скила game-repair-boost и GitHub Actions `glaz-bota`

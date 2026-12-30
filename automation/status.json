@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-29T21:36:41.567Z",
+  "generated_at": "2026-12-30T01:07:23.600Z",
   "sha": {
-    "lab": "c6ce222baa885a7c1340975364da848e30e2aecd",
+    "lab": "a8d1d6f3b7b32751d0b2f07a0e4b534c28881b39",
     "mg": "6075801f97e4a770fdc12f4865fcd7ef046d55eb"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52618790389",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52651595398",
   "review": {
     "protected": [
       {
@@ -488,19 +488,14 @@
     ],
     "redLab": [
       {
+        "workflow": "Link Guard 200",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52641575512",
+        "step": "Diagnose URLs still failing"
+      },
+      {
         "workflow": "MG Dispatcher",
         "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52616433738",
         "step": "Run node scripts/dispetcher/run.mjs"
-      },
-      {
-        "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52577584091",
-        "step": "Check published public URLs"
-      },
-      {
-        "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52576596602",
-        "step": "Diagnose URLs still failing"
       },
       {
         "workflow": "META BOT",
@@ -662,9 +657,14 @@
   "pr": {
     "open": 6,
     "conflicts": 4,
-    "merged": 119,
+    "merged": 120,
     "closed": 221,
     "mergedItems": [
+      {
+        "number": 514,
+        "title": "Промпт: Painted Worlds — обновить скил и работать по эталону",
+        "sha": "a8d1d6f3b7b32751d0b2f07a0e4b534c28881b39"
+      },
       {
         "number": 513,
         "title": "Промпт: Афтерлайт хоррор — эталон для любого ИИ",
@@ -1740,7 +1740,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3979,
+      "count": 3982,
       "folders": "нет данных"
     },
     "mg": {

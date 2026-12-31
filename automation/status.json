@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-31T01:21:17.962Z",
+  "generated_at": "2026-12-31T09:53:37.806Z",
   "sha": {
-    "lab": "40218e0ae7cd999430aaa9fa138034dd43c584f1",
+    "lab": "f123db261866678413da90701ce94bee19eb9117",
     "mg": "adef40ce4503568318c1bd689182f774457caf99"
   },
   "checked": {
     "lab": "53ccabea4681832aefe536bb172a5541b293c743",
     "mg": "74a01e6fe0481c53fb4d715357d3aef278319aac"
   },
-  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52877734345",
+  "run": "https://github.com/mpaykin1/meta6-lab/actions/runs/52943106070",
   "review": {
     "protected": [
       {
@@ -489,17 +489,22 @@
     "redLab": [
       {
         "workflow": "MG Dispatcher",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52876197352",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52940927866",
         "step": "Run node scripts/dispetcher/run.mjs"
       },
       {
+        "workflow": "META BOT",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52927859791",
+        "step": "Play all games"
+      },
+      {
         "workflow": "LAB Pages",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52869267483",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52924831568",
         "step": "Check published public URLs"
       },
       {
         "workflow": "Link Guard 200",
-        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52868478185",
+        "url": "https://github.com/mpaykin1/meta6-lab/actions/runs/52924101854",
         "step": "Diagnose URLs still failing"
       }
     ],
@@ -1741,7 +1746,7 @@
   },
   "changes": {
     "lab": {
-      "count": 3991,
+      "count": 3994,
       "folders": "нет данных"
     },
     "mg": {

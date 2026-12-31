@@ -1,11 +1,11 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2026-12-30T19:56:03.950Z | МГЛ: ca600f732f582b58d1567175ef248ed4af4c27c5 | МГ: adef40ce4503568318c1bd689182f774457caf99 | https://github.com/mpaykin1/meta6-lab/actions/runs/52828081967
+UTC: 2026-12-31T01:21:17.962Z | МГЛ: 40218e0ae7cd999430aaa9fa138034dd43c584f1 | МГ: adef40ce4503568318c1bd689182f774457caf99 | https://github.com/mpaykin1/meta6-lab/actions/runs/52877734345
 ## ПРОВЕРИТЬ CLAUDE
 - PR #494 6ee427745c58a8e6e0a9566d7802df82c15c44f1: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #495 1ab9c49275b589922575c468d8d1b9bdd7d035fc: scripts/ascii-forge/mutate-voxel-upload.mjs
 - ещё 55: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/52826253540 | Run node scripts/dispetcher/run.mjs
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/52802508790 | Check published public URLs
+- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/52876197352 | Run node scripts/dispetcher/run.mjs
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/52869267483 | Check published public URLs
 - МГЛ: ещё 1: https://github.com/mpaykin1/meta6-lab/actions
 - МГ: svod-tests | https://github.com/mpaykin1/meta6/actions/runs/52675805960 | Код свода
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
@@ -40,7 +40,7 @@ L4 — не готов: НЕТ в таблице FINISH
 #513 Промпт: Афтерлайт хоррор — эталон для любого ИИ | 57cef3f5cb9c644d7c1d7468e556fa829527e7dc
 ещё 118: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 3989 коммитов | нет данных
+МГЛ: 3991 коммитов | нет данных
 МГ: 135 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

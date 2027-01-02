@@ -1,12 +1,12 @@
 # СВОДКА ДЛЯ CLAUDE
-UTC: 2027-01-02T07:13:13.277Z | МГЛ: 7c7f3ba9e750c52d7d7d4fde15c211e5a7ab1a95 | МГ: adef40ce4503568318c1bd689182f774457caf99 | https://github.com/mpaykin1/meta6-lab/actions/runs/53264608014
+UTC: 2027-01-02T15:53:13.284Z | МГЛ: 08ec33636964c529a8152cf1f3d5f55119fdc4ae | МГ: adef40ce4503568318c1bd689182f774457caf99 | https://github.com/mpaykin1/meta6-lab/actions/runs/53320368682
 ## ПРОВЕРИТЬ CLAUDE
 - PR #494 6ee427745c58a8e6e0a9566d7802df82c15c44f1: .github/workflows/ascii-forge.yml, .github/workflows/telefon-bez-tormozov.yml
 - PR #495 1ab9c49275b589922575c468d8d1b9bdd7d035fc: scripts/ascii-forge/mutate-voxel-upload.mjs
 - ещё 55: https://github.com/mpaykin1/meta6-lab/pulls
-- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/53262302611 | Run node scripts/dispetcher/run.mjs
-- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/53222916875 | Check published public URLs
-- МГЛ: ещё 2: https://github.com/mpaykin1/meta6-lab/actions
+- МГЛ: MG Dispatcher | https://github.com/mpaykin1/meta6-lab/actions/runs/53317932092 | Run node scripts/dispetcher/run.mjs
+- МГЛ: LAB Pages | https://github.com/mpaykin1/meta6-lab/actions/runs/53283839740 | Check published public URLs
+- МГЛ: ещё 1: https://github.com/mpaykin1/meta6-lab/actions
 - МГ: svod-tests | https://github.com/mpaykin1/meta6/actions/runs/52675805960 | Код свода
 - | PR | Группа | Ветка | Название | GitHub | Сделано (ChatGPT: слит SHA / закрыт причина / НУЖЕН CLAUDE причина / в работе) |
 - | #270 | код | `lab/biblioteka-veil-camera-20261112` | Камера Veil Terraces как отдельный модуль | closed | draft: ЖДЁТ source-only Library Machine, не Claude: [FAIL 43696794550](https://github.com/mpaykin1/meta6-lab/actions/runs/43696794550) — `scripts/librar… (сокращено)
@@ -40,7 +40,7 @@ L4 — не готов: НЕТ в таблице FINISH
 #513 Промпт: Афтерлайт хоррор — эталон для любого ИИ | 57cef3f5cb9c644d7c1d7468e556fa829527e7dc
 ещё 118: https://github.com/mpaykin1/meta6-lab/pulls?q=is%3Apr+is%3Amerged
 ## ИЗМЕНИЛОСЬ ПОСЛЕ ПРОВЕРКИ CLAUDE
-МГЛ: 4007 коммитов | нет данных
+МГЛ: 4010 коммитов | нет данных
 МГ: 135 коммитов | нет данных
 ## ИГРЫ
 archer-in-the-fog — не запускалась | витрина: да

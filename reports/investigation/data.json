@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T13:52:36.610Z",
+  "generated_at": "2027-01-02T19:59:38.316Z",
   "sources": [
     {
       "path": "ZADACHI.md",
@@ -2477,7 +2477,7 @@
       "title": "Готовность META GAMES — отчёт",
       "state": "open",
       "sha": null,
-      "updated_at": "2027-01-02T06:28:20Z"
+      "updated_at": "2027-01-02T16:19:39Z"
     },
     {
       "label": "automation-watchdog",
